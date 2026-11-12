@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0001: Integration by Long Division / 第 0001 课：用长除法积分</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/katex/katex.min.css">
+  <script src="../assets/katex/katex.min.js" defer></script>
+  <script src="../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../assets/math.js" defer></script>
+  <script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0001 &middot; about 15 minutes / 大约 15 分钟</p>
+<h1>Integration by Long Division</h1>
+<p class="zh-sub">用长除法积分</p>
+<p class="lede">When the top of a fraction is bigger than the bottom, divide first. Then integrate the pieces.</p>
+<p class="zh">分式的分子比分母大时，先做除法，再分别积分。</p>
+
+<h2 id="why">Why this matters <span class="zh-inline">为什么要学</span></h2>
+<p>
+  The exam will give you integrals like $\displaystyle\int \frac{x^2}{x+1}\,dx$. A simple u-substitution does not work here, because the top is not the derivative of the bottom. Long division breaks the fraction into parts you already know how to integrate.
+</p>
+<p class="zh">
+  考试会给你像 $\displaystyle\int \frac{x^2}{x+1}\,dx$ 这样的积分。这里用简单的换元法不行，因为分子不是分母的导数。长除法能把分式拆成你已经会积的部分。
+</p>
+<p>
+  Reference for this method: <a href="../reference/long-division-integration.html">the one-page reference sheet</a>.
+</p>
+<p class="zh">
+  这个方法的参考页：<a href="../reference/long-division-integration.html">一页速查表</a>。
+</p>
+
+<h2 id="spot">1. Spot the problem <span class="zh-inline">判断题型</span></h2>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Before you read on, which of these integrands needs long division before you integrate?
+</p>
+<p class="zh">
+  在往下看之前，先想想：下面哪个被积函数在积分前需要先做长除法？
+</p>
+<ul>
+  <li>$\dfrac{1}{x+1}$</li>
+  <li>$\dfrac{x}{x^2+1}$</li>
+  <li>$\dfrac{x^2}{x+1}$</li>
+</ul>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    The third one. If the degree of the numerator is at least the degree of the denominator, the fraction is <em>improper</em>. Here the numerator has degree 2 and the denominator has degree 1. Divide first.
+  </p>
+  <p class="zh">
+    第三个。如果分子的次数不低于分母的次数，这个分式叫<em>假分式</em>。这里分子次数是 2，分母次数是 1，所以要先除。
+  </p>
+</details>
+
+<h2 id="divide">2. Divide <span class="zh-inline">做除法</span></h2>
+<p>
+  Divide $x^2$ by $x+1$, the same way you divide numbers. Keep a placeholder for any missing term.
+</p>
+<p class="zh">
+  用 $x^2$ 除以 $x+1$，和做数字除法一样。缺的项要留一个 0 占位。
+</p>
+<div class="display">
+$$
+\begin{array}{rl}
+ & \phantom{)\,}x-1 \\[2pt]
+x+1 & \overline{)\,x^2+0x+0\,} \\[2pt]
+ & \underline{\phantom{)\,}x^2+x\phantom{+0}} \\[2pt]
+ & \phantom{)\,}-x+0 \\[2pt]
+ & \underline{\phantom{)\,}-x-1} \\[2pt]
+ & \phantom{)\,}1
+\end{array}
+$$
+</div>
+<p>
+  The quotient is $x-1$. The remainder is $1$. So:
+</p>
+<p class="zh">
+  商是 $x-1$，余数是 $1$。所以：
+</p>
+<div class="display">
+$$\frac{x^2}{x+1} = (x-1) + \frac{1}{x+1}$$
+</div>
+<p>
+  The remainder goes over the original denominator. The new fraction has a smaller top than bottom, so you can integrate it directly.
+</p>
+<p class="zh">
+  余数放在原来的分母上。新的分式分子次数比分母低，可以直接积分。
+</p>
+<p class="callout">
+  <strong>Check it.</strong> Multiply back: $(x-1)(x+1) + 1 = x^2 - 1 + 1 = x^2$. The division is correct.
+  <span class="zh"><strong>验算。</strong>把商乘回除式再加上余数：$(x-1)(x+1)+1 = x^2-1+1 = x^2$，所以除法正确。</span>
+</p>
+
+<h2 id="integrate">3. Integrate each piece <span class="zh-inline">分别积分</span></h2>
+<div class="display">
+$$\begin{aligned}
+\int \frac{x^2}{x+1}\,dx &= \int (x-1)\,dx + \int \frac{1}{x+1}\,dx \\
+&= \frac{x^2}{2} - x + \ln|x+1| + C
+\end{aligned}$$
+</div>
+<p>
+  Two things to notice. The first part is a polynomial, so you use the power rule. The second part has the form $\frac{1}{x+a}$, which gives a natural log. Keep the absolute value bars, because the input to the log can be negative.
+</p>
+<p class="zh">
+  有两点要注意。第一部分是多项式，用幂次法则。第二部分的形式是 $\frac{1}{x+a}$，积分得到自然对数。对数里的绝对值符号不能省，因为括号里的数可能是负数。
+</p>
+
+<h2 id="example-2">4. A second example, with arctan <span class="zh-inline">第二个例子：反正切</span></h2>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Work out $\displaystyle\int \frac{x^2+2}{x^2+1}\,dx$ on paper. The numerator and denominator have the same degree, so the fraction is improper. Start by dividing.
+</p>
+<p class="zh">
+  先在纸上算 $\displaystyle\int \frac{x^2+2}{x^2+1}\,dx$。分子和分母次数相同，所以是假分式，先做除法。
+</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    Write $x^2 + 2 = 1\cdot(x^2+1) + 1$. So the quotient is $1$ and the remainder is $1$:
+  </p>
+  <p class="zh">
+    写成 $x^2 + 2 = 1\cdot(x^2+1) + 1$。所以商是 $1$，余数是 $1$：
+  </p>
+  <div class="display">
+  $$\frac{x^2+2}{x^2+1} = 1 + \frac{1}{x^2+1}$$
+  </div>
+  <p>
+    Integrate each part. The first gives $x$. The second gives $\arctan x$, from the standard form $\int \frac{1}{x^2+1}\,dx = \arctan x + C$:
+  </p>
+  <p class="zh">
+    分别积分。第一项得到 $x$。第二项得到 $\arctan x$（反正切），用的是标准公式 $\int \frac{1}{x^2+1}\,dx = \arctan x + C$：
+  </p>
+  <div class="display">
+  $$\begin{aligned}
+  \int \frac{x^2+2}{x^2+1}\,dx &= \int 1\,dx + \int \frac{1}{x^2+1}\,dx \\
+  &= x + \arctan x + C
+  \end{aligned}$$
+  </div>
+</details>
+
+<h2 id="quiz">5. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="2">
+    <p>1. Which integrand needs long division first?</p>
+    <p class="zh">1. 哪个被积函数需要先做长除法？</p>
+    <div class="opts">
+      <button type="button">$\dfrac{1}{x+1}$</button>
+      <button type="button">$\dfrac{x}{x^2+1}$</button>
+      <button type="button">$\dfrac{x^2}{x+1}$</button>
+      <button type="button">$\dfrac{2}{x^2+3}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Only the third has a numerator degree (2) at least as big as its denominator degree (1).
+      <span class="zh">只有第三个的分子次数（2）不低于分母次数（1）。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>2. What is the quotient when $x^2$ is divided by $x+1$?</p>
+    <p class="zh">2. $x^2$ 除以 $x+1$ 的商是多少？</p>
+    <div class="opts">
+      <button type="button">$x + 2$</button>
+      <button type="button">$x - 2$</button>
+      <button type="button">$x + 1$</button>
+      <button type="button">$x - 1$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$x^2 = (x+1)(x-1) + 1$. The quotient is $x-1$ and the remainder is $1$.
+      <span class="zh">$x^2 = (x+1)(x-1) + 1$。商是 $x-1$，余数是 $1$。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. Which is an antiderivative of $\dfrac{x^2}{x+1}$?</p>
+    <p class="zh">3. 下面哪个是 $\dfrac{x^2}{x+1}$ 的一个原函数？</p>
+    <div class="opts">
+      <button type="button">$\frac{x^2}{2} - x + \ln|x+1|$</button>
+      <button type="button">$\frac{x^2}{2} + x - \ln|x+1|$</button>
+      <button type="button">$\frac{x^2}{2} - x - \ln|x+1|$</button>
+      <button type="button">$\frac{x^2}{2} - x + \ln|x^2+1|$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Integrate $x-1$ to get $\frac{x^2}{2} - x$. Integrate $\frac{1}{x+1}$ to get $\ln|x+1|$. Differentiating the answer returns $\frac{x^2}{x+1}$.
+      <span class="zh">对 $x-1$ 积分得到 $\frac{x^2}{2} - x$，对 $\frac{1}{x+1}$ 积分得到 $\ln|x+1|$。对结果求导可以得回 $\frac{x^2}{x+1}$。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>4. What is $\displaystyle\int \frac{x^2+2}{x^2+1}\,dx$?</p>
+    <p class="zh">4. $\displaystyle\int \frac{x^2+2}{x^2+1}\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$x + \ln|x^2+1| + C$</button>
+      <button type="button">$x - \arctan x + C$</button>
+      <button type="button">$x + \arctan x + C$</button>
+      <button type="button">$\arctan(x^2) + C$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The fraction equals $1 + \frac{1}{x^2+1}$. Integrating gives $x + \arctan x + C$.
+      <span class="zh">这个分式等于 $1+\frac{1}{x^2+1}$，积分得 $x+\arctan x+C$。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
+<p class="callout">
+  Read the course notes <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-8.php">&ldquo;Improper Rational Functions and Long Division&rdquo;</a> from UT Austin's calculus course (M408S). It states the method in the same form used here. The notes also link to the next section, on partial fractions, which you will need for the rest of this topic.
+  <span class="zh">请阅读 UT Austin 微积分课程（M408S）的讲义 <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-8.php">《Improper Rational Functions and Long Division》</a>（假分式与长除法）。它的方法和本课一致。讲义还链接到下一节部分分式，本主题的后续内容都会用到。</span>
+</p>
+
+<h2 id="next">Next time <span class="zh-inline">下次课</span></h2>
+<p>
+  Next session: partial fractions, which handles what remains after you divide. The reference sheet covers the forms you will need.
+</p>
+<p class="zh">
+  下一次学部分分式，处理除完之后剩下的部分。参考页里有你需要的各种形式。
+</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

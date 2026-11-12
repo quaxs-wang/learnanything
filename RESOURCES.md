@@ -1,0 +1,17 @@
+# AP Calculus BC Resources
+
+## Knowledge
+
+- [Course notes: "Improper Rational Functions and Long Division", UT Austin M408S](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-8.php)
+  University course notes. States the method: if the numerator's degree is at least the denominator's, divide to get P/Q = S + R/Q, with the degree of R less than Q. Use for: the core method and the reasoning behind it. Primary source for lesson 0001.
+- [College Board: AP Calculus AB and BC Course and Exam Description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf)
+  Official exam scope. Use for: confirming which topics are on the BC exam. Not yet read in a session, because the PDF could not be loaded. Check it before relying on the topic list.
+
+## Wisdom (Communities)
+
+- None listed yet. Ask the user before adding any.
+
+## Gaps
+
+- Released AP Calculus BC free-response questions on integration by long division and partial fractions. Needed for exam-style practice.
+- A second method source for partial fractions, so the lessons can cross-check the same steps.
