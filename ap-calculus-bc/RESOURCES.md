@@ -6,6 +6,12 @@
   Full unit and topic map for the 2026-27 BC course, with learning objectives, required knowledge, and page numbers into the College Board Course and Exam Description (CED). Use for: planning the study order and checking coverage. This is a third-party outline, not an official College Board source. Use the CED for final wording.
 - [Course notes: "Improper Rational Functions and Long Division", UT Austin M408S](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-8.php)
   University course notes. States the method: if the numerator's degree is at least the denominator's, divide to get P/Q = S + R/Q, with the degree of R less than Q. Use for: the core method and the reasoning behind it. Primary source for lesson 0001.
+- [Course notes: "Integration by Parts", UT Austin M408S](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-2.php)
+  Derives the formula from the product rule and states it as $\int u\,dv = uv - \int v\,du$. Use for: the formula and its reasoning. Primary source for lesson 0002.
+- [Course notes: "Integration by Parts with a definite integral" and "Going in Circles", UT Austin M408S](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-5.php)
+  Definite integrals by parts, and the cyclic method (for example $\int \sin^2 x\,dx$ by parts twice). Use for: Part 2 of integration by parts. Pages: [LM7-1-5](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-5.php), [LM7-1-7](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-7.php).
+- [OpenStax Calculus Volume 2, Section 3.1: Integration by Parts](https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts)
+  Open textbook (CC BY). Covers the LIATE rule, repeated parts, and cases where LIATE does not work. Use for: a second method source and extra practice for Part 2.
 - [College Board: AP Calculus AB and BC Course and Exam Description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf)
   Official exam scope. Use for: confirming which topics are on the BC exam. Not yet read in a session, because the PDF could not be loaded. Check it before relying on the topic list.
 

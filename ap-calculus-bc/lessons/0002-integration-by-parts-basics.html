@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0002: Integration by Parts, Part 1 / 第 0002 课：分部积分（一）</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0002 &middot; about 60 minutes / 大约 60 分钟</p>
+<h1>Integration by Parts, Part 1</h1>
+<p class="zh-sub">分部积分（一）：公式与基础题型</p>
+<p class="lede">When the integrand is a product of two different kinds of functions, split it into $u$ and $dv$. Then trade one integral for an easier one.</p>
+<p class="zh">当被积函数是两类不同函数的乘积时，把它拆成 $u$ 和 $dv$，再把一个积分换成更容易的积分。</p>
+
+<h2 id="why">Why this matters <span class="zh-inline">为什么要学</span></h2>
+<p>
+  Substitution fails on $\displaystyle\int x e^x\,dx$. The top is $x$, but the derivative of $e^x$ is $e^x$, not $x$. You need a different tool. Integration by parts is the tool for integrands that are a product of two functions. The UT Austin notes call it "probably the most important technique of integration after $u$-substitution."
+</p>
+<p class="zh">
+  换元法对 $\displaystyle\int x e^x\,dx$ 不管用。$x$ 不是 $e^x$ 的导数，所以需要别的工具。分部积分就是处理两个函数相乘的被积函数的方法。UT Austin 的讲义称它为“仅次于 $u$ 换元法最重要的积分技巧”。
+</p>
+<p>
+  Course reference: Topic 6.11 in the BC course outline, CED p. 123.
+</p>
+<p class="zh">课程依据：BC 课程大纲的 6.11 节，CED 第 123 页。</p>
+
+<h2 id="formula">1. Where the formula comes from <span class="zh-inline">公式从哪来</span></h2>
+<p class="step">Try first · 先自己想</p>
+<p>
+  The product rule says $\dfrac{d}{dx}[uv] = u\,\dfrac{dv}{dx} + v\,\dfrac{du}{dx}$. Integrate both sides with respect to $x$. What do you get?
+</p>
+<p class="zh">
+  乘积法则说 $\dfrac{d}{dx}[uv] = u\,\dfrac{dv}{dx} + v\,\dfrac{du}{dx}$。两边对 $x$ 积分，你会得到什么？
+</p>
+
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    The left side gives $uv$. The right side splits into two integrals: $uv = \int u\,dv + \int v\,du$. Move $\int v\,du$ to the left, and you have the formula:
+  </p>
+  <p class="zh">
+    左边积分得到 $uv$。右边拆成两个积分：$uv = \int u\,dv + \int v\,du$。把 $\int v\,du$ 移到左边，就得到公式：
+  </p>
+  <div class="display">
+  $$\int u\,dv = uv - \int v\,du$$
+  </div>
+</details>
+
+<p>
+  The formula is the product rule read backwards. You do not need to memorize it blindly. Sometimes you can rebuild it from the product rule in the exam.
+</p>
+<p class="zh">
+  这个公式就是把乘积法则倒着用。不必死记，考试时可以从乘积法则推出来。
+</p>
+
+<h2 id="steps">2. Four steps <span class="zh-inline">四个步骤</span></h2>
+<ol>
+  <li>
+    <strong>Pick $u$ and $dv$.</strong> $dv$ must include the $dx$.
+    <span class="zh">选 $u$ 和 $dv$。$dv$ 必须包含 $dx$。</span>
+  </li>
+  <li>
+    <strong>Find $du$</strong> by differentiating $u$, and <strong>find $v$</strong> by integrating $dv$.
+    <span class="zh">对 $u$ 求导得到 $du$，对 $dv$ 积分得到 $v$。</span>
+  </li>
+  <li>
+    <strong>Substitute</strong> into $uv - \int v\,du$.
+    <span class="zh">代入 $uv - \int v\,du$。</span>
+  </li>
+  <li>
+    <strong>Check</strong> by differentiating your answer. You should get back the original integrand.
+    <span class="zh">验算：对结果求导，应该得到原来的被积函数。</span>
+  </li>
+</ol>
+
+<h2 id="choose">3. Choosing $u$: LIATE <span class="zh-inline">选择 u：LIATE 顺序</span></h2>
+<p>
+  The goal is to make $\int v\,du$ <em>simpler</em> than $\int u\,dv$. A common rule of thumb is LIATE. Pick $u$ as the function that comes first in this list:
+</p>
+<p class="zh">
+  目标是让 $\int v\,du$ 比 $\int u\,dv$ <em>更简单</em>。常用的经验法则是 LIATE。把排在前面的函数当作 $u$：
+</p>
+<table>
+  <tr>
+    <th>Letter <span class="zh-inline">字母</span></th>
+    <th>Type <span class="zh-inline">类型</span></th>
+    <th>Example <span class="zh-inline">例子</span></th>
+  </tr>
+  <tr><td>L</td><td>Logarithmic <span class="zh-inline">对数函数</span></td><td>$\ln x$</td></tr>
+  <tr><td>I</td><td>Inverse trig <span class="zh-inline">反三角函数</span></td><td>$\arctan x$</td></tr>
+  <tr><td>A</td><td>Algebraic <span class="zh-inline">代数函数（多项式）</span></td><td>$x^2$, $x$</td></tr>
+  <tr><td>T</td><td>Trigonometric <span class="zh-inline">三角函数</span></td><td>$\sin x$, $\cos x$</td></tr>
+  <tr><td>E</td><td>Exponential <span class="zh-inline">指数函数</span></td><td>$e^x$</td></tr>
+</table>
+<p>
+  Why this order? Logs and inverse trig functions get simpler when differentiated, so they should be $u$. Exponentials barely change when integrated, so they are safe as $dv$. LIATE is a rule of thumb, not a law. Some integrals need a different choice, and you will see one next session.
+</p>
+<p class="zh">
+  为什么这样排？对数和反三角函数求导后会变简单，所以适合作 $u$。指数函数积分后几乎不变，所以适合作 $dv$。LIATE 只是经验法则，不是定律。有些积分需要不同的选择，下次课会看到。
+</p>
+<p class="callout">
+  <strong>Quick test.</strong> In $\int x\cos x\,dx$, $x$ is algebraic (A) and $\cos x$ is trig (T). A comes before T, so $u = x$ and $dv = \cos x\,dx$.
+  <span class="zh"><strong>快速判断。</strong>在 $\int x\cos x\,dx$ 中，$x$ 是代数函数（A），$\cos x$ 是三角函数（T）。A 排在 T 前面，所以 $u = x$，$dv = \cos x\,dx$。</span>
+</p>
+
+<h2 id="example-1">4. Worked example: $\int x e^x\,dx$ <span class="zh-inline">例题：$\int x e^x\,dx$</span></h2>
+<p>
+  Step 1: LIATE says A before E, so $u = x$ and $dv = e^x\,dx$.
+</p>
+<p class="zh">第一步：LIATE 中 A 排在 E 前面，所以 $u = x$，$dv = e^x\,dx$。</p>
+
+<div class="display">
+$$\begin{array}{ll}
+u = x & dv = e^x\,dx \\
+du = dx & v = e^x
+\end{array}$$
+</div>
+
+<p>
+  Step 2: Substitute into $\int u\,dv = uv - \int v\,du$:
+</p>
+<p class="zh">第二步：代入 $\int u\,dv = uv - \int v\,du$：</p>
+<div class="display">
+$$\begin{aligned}
+\int x e^x\,dx &= x e^x - \int e^x\,dx \\
+&= x e^x - e^x + C
+\end{aligned}$$
+</div>
+<p>
+  The new integral $\int e^x\,dx$ is easy. The original $\int x e^x\,dx$ was not. That is the trade.
+</p>
+<p class="zh">新的积分 $\int e^x\,dx$ 很容易，原来的 $\int x e^x\,dx$ 却不容易。这就是交换的意义。</p>
+<p>
+  Check: $\dfrac{d}{dx}\left(x e^x - e^x\right) = e^x + x e^x - e^x = x e^x$. The check passes.
+</p>
+<p class="zh">验算：$\dfrac{d}{dx}(x e^x - e^x) = e^x + x e^x - e^x = x e^x$，验算通过。</p>
+
+<h2 id="example-2">5. Try this: $\int \ln x\,dx$ <span class="zh-inline">试一试：$\int \ln x\,dx$</span></h2>
+<p class="step">Try first · 先自己想</p>
+<p>
+  There is only one function, $\ln x$, and no visible product. Write the integrand as a product with 1: $\int \ln x \cdot 1\,dx$. Then apply LIATE. Find $u$, $dv$, $du$, and $v$, and finish the integral.
+</p>
+<p class="zh">
+  这里只有一个函数 $\ln x$，看不出乘积。把它写成和 1 的乘积：$\int \ln x \cdot 1\,dx$。然后用 LIATE 选 $u$ 和 $dv$，求出 $du$ 和 $v$，完成积分。
+</p>
+
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    L comes first, so $u = \ln x$ and $dv = dx$. Then $du = \dfrac{1}{x}\,dx$ and $v = x$.
+  </p>
+  <p class="zh">L 排在最前，所以 $u = \ln x$，$dv = dx$。于是 $du = \dfrac{1}{x}\,dx$，$v = x$。</p>
+  <div class="display">
+  $$\begin{aligned}
+  \int \ln x\,dx &= x\ln x - \int x\cdot\frac{1}{x}\,dx \\
+  &= x\ln x - \int 1\,dx \\
+  &= x\ln x - x + C
+  \end{aligned}$$
+  </div>
+  <p>
+    Check: $\dfrac{d}{dx}(x\ln x - x) = \ln x + x\cdot\dfrac{1}{x} - 1 = \ln x$.
+  </p>
+  <p class="zh">验算：$\dfrac{d}{dx}(x\ln x - x) = \ln x + x\cdot\dfrac{1}{x} - 1 = \ln x$。</p>
+</details>
+
+<h2 id="practice">6. Practice set <span class="zh-inline">练习</span></h2>
+<p>
+  Do each one on paper before you open its answer. Check each answer by differentiating.
+</p>
+<p class="zh">每题先在纸上做，再打开答案。每题都要用求导来验算。</p>
+
+<p><strong>(a)</strong> $\displaystyle\int x\cos x\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $u = x$, $dv = \cos x\,dx$, $du = dx$, $v = \sin x$. Then $\int x\cos x\,dx = x\sin x - \int \sin x\,dx = x\sin x + \cos x + C$.
+  </p>
+  <p class="zh">$u = x$，$dv = \cos x\,dx$，$du = dx$，$v = \sin x$。所以 $\int x\cos x\,dx = x\sin x - \int \sin x\,dx = x\sin x + \cos x + C$。</p>
+  <p>Check: $\sin x + x\cos x - \sin x = x\cos x$.</p>
+  <p class="zh">验算：$\sin x + x\cos x - \sin x = x\cos x$。</p>
+</details>
+
+<p><strong>(b)</strong> $\displaystyle\int x e^{2x}\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $u = x$, $dv = e^{2x}\,dx$, $du = dx$, $v = \tfrac{1}{2}e^{2x}$. Then $\int x e^{2x}\,dx = \tfrac{1}{2}x e^{2x} - \tfrac{1}{2}\int e^{2x}\,dx = \tfrac{1}{2}x e^{2x} - \tfrac{1}{4}e^{2x} + C$.
+  </p>
+  <p class="zh">$u = x$，$dv = e^{2x}\,dx$，$du = dx$，$v = \tfrac{1}{2}e^{2x}$。所以 $\int x e^{2x}\,dx = \tfrac{1}{2}x e^{2x} - \tfrac{1}{2}\int e^{2x}\,dx = \tfrac{1}{2}x e^{2x} - \tfrac{1}{4}e^{2x} + C$。</p>
+  <p>Check: the derivative of $\tfrac{1}{2}x e^{2x} - \tfrac{1}{4}e^{2x}$ is $\tfrac{1}{2}e^{2x} + x e^{2x} - \tfrac{1}{2}e^{2x} = x e^{2x}$.</p>
+  <p class="zh">验算：$\tfrac{1}{2}x e^{2x} - \tfrac{1}{4}e^{2x}$ 的导数是 $\tfrac{1}{2}e^{2x} + x e^{2x} - \tfrac{1}{2}e^{2x} = x e^{2x}$。</p>
+</details>
+
+<p><strong>(c)</strong> $\displaystyle\int x\ln x\,dx$ <span class="zh-inline">（挑战）</span></p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    L comes before A, so $u = \ln x$ and $dv = x\,dx$. Then $du = \dfrac{1}{x}\,dx$ and $v = \dfrac{x^2}{2}$. So $\int x\ln x\,dx = \dfrac{x^2}{2}\ln x - \int \dfrac{x^2}{2}\cdot\dfrac{1}{x}\,dx = \dfrac{x^2}{2}\ln x - \dfrac{x^2}{4} + C$.
+  </p>
+  <p class="zh">L 排在 A 前面，所以 $u = \ln x$，$dv = x\,dx$。于是 $du = \dfrac{1}{x}\,dx$，$v = \dfrac{x^2}{2}$。所以 $\int x\ln x\,dx = \dfrac{x^2}{2}\ln x - \int \dfrac{x^2}{2}\cdot\dfrac{1}{x}\,dx = \dfrac{x^2}{2}\ln x - \dfrac{x^2}{4} + C$。</p>
+  <p>Check: $x\ln x + \dfrac{x^2}{2}\cdot\dfrac{1}{x} - \dfrac{x}{2} = x\ln x$.</p>
+  <p class="zh">验算：$x\ln x + \dfrac{x^2}{2}\cdot\dfrac{1}{x} - \dfrac{x}{2} = x\ln x$。</p>
+</details>
+
+<h2 id="mistakes">7. Common mistakes <span class="zh-inline">常见错误</span></h2>
+<ul>
+  <li>
+    Writing $+\int v\,du$ instead of $-\int v\,du$. The minus sign is part of the formula.
+    <span class="zh">把 $-\int v\,du$ 写成了 $+\int v\,du$。负号是公式的一部分。</span>
+  </li>
+  <li>
+    Forgetting the $dx$ in $dv$, so the integral is not set up correctly.
+    <span class="zh">$dv$ 里漏了 $dx$，导致积分没有正确设置。</span>
+  </li>
+  <li>
+    Choosing $u$ so that $\int v\,du$ is harder than the original. If that happens, swap your choice and try again.
+    <span class="zh">选的 $u$ 让 $\int v\,du$ 比原积分更难。这时应该换一种选法再试。</span>
+  </li>
+  <li>
+    Stopping after the first step and forgetting to finish $\int v\,du$, or forgetting $+C$.
+    <span class="zh">只做了第一步，忘了算 $\int v\,du$，或者漏写 $+C$。</span>
+  </li>
+</ul>
+
+<h2 id="quiz">8. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. In $\int x\cos x\,dx$, which choice follows LIATE?</p>
+    <p class="zh">1. 在 $\int x\cos x\,dx$ 中，哪种选法符合 LIATE？</p>
+    <div class="opts">
+      <button type="button">$u=\cos x,\ dv=x\,dx$</button>
+      <button type="button">$u=x,\ dv=\cos x\,dx$</button>
+      <button type="button">$u=x\cos x,\ dv=dx$</button>
+      <button type="button">$u=\sin x,\ dv=x\,dx$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>A comes before T in LIATE, so the algebraic factor $x$ is $u$.
+      <span class="zh">LIATE 中 A 排在 T 前面，所以代数因子 $x$ 作为 $u$。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>2. What is $\displaystyle\int x e^x\,dx$?</p>
+    <p class="zh">2. $\displaystyle\int x e^x\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$e^x - x e^x + C$</button>
+      <button type="button">$x e^x + e^x + C$</button>
+      <button type="button">$\dfrac{x^2}{2}e^x + C$</button>
+      <button type="button">$x e^x - e^x + C$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Take $u = x$, $dv = e^x\,dx$. Then $x e^x - \int e^x\,dx = x e^x - e^x + C$. Differentiating gives $x e^x$.
+      <span class="zh">取 $u = x$，$dv = e^x\,dx$。则 $x e^x - \int e^x\,dx = x e^x - e^x + C$。求导得到 $x e^x$。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. What is $\displaystyle\int \ln x\,dx$?</p>
+    <p class="zh">3. $\displaystyle\int \ln x\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$x\ln x - x + C$</button>
+      <button type="button">$x\ln x + x + C$</button>
+      <button type="button">$\ln x - x + C$</button>
+      <button type="button">$\dfrac{(\ln x)^2}{2} + C$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Write $\ln x \cdot 1$. Take $u = \ln x$, $dv = dx$. Then $x\ln x - \int 1\,dx = x\ln x - x + C$.
+      <span class="zh">把它写成 $\ln x \cdot 1$。取 $u = \ln x$，$dv = dx$。则 $x\ln x - \int 1\,dx = x\ln x - x + C$。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>4. After you apply integration by parts, the new integral $\int v\,du$ should be:</p>
+    <p class="zh">4. 应用分部积分后，新的积分 $\int v\,du$ 应该是：</p>
+    <div class="opts">
+      <button type="button">harder than the original</button>
+      <button type="button">the same as the original</button>
+      <button type="button">simpler than the original</button>
+      <button type="button">always a polynomial</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The goal is to trade a hard integral for an easier one. If $\int v\,du$ is harder, change your choice of $u$.
+      <span class="zh">目标是把难积分换成容易的积分。如果 $\int v\,du$ 更难，就要换 $u$ 的选法。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
+<p class="callout">
+  Read <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-2.php">&ldquo;Integration by Parts&rdquo;</a> from UT Austin's calculus course (M408S). It derives the formula from the product rule and states the key formula. It is the same course as lesson 0001. Read it before the practice set if you can.
+  <span class="zh">请阅读 UT Austin 微积分课程（M408S）的讲义 <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-2.php">《Integration by Parts》</a>（分部积分）。它从乘积法则推导公式，并给出关键公式。和第 0001 课是同一门课程。如果时间允许，练习前先读一下。</span>
+</p>
+<p>
+  Reference sheet for this lesson: <a href="../reference/integration-by-parts.html">one-page reference: integration by parts</a>.
+</p>
+<p class="zh">本课参考页：<a href="../reference/integration-by-parts.html">分部积分一页速查表</a>。</p>
+
+<h2 id="next">Next time <span class="zh-inline">下次课</span></h2>
+<p>
+  Next session: integration by parts, Part 2. You will see repeated parts, the cyclic integral where the original integral comes back, and definite integrals with limits. Then partial fractions.
+</p>
+<p class="zh">
+  下次课：分部积分（二）。你会看到重复使用分部积分、循环积分（原积分会重新出现），以及带上下限的定积分。之后学部分分式。
+</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

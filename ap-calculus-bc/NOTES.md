@@ -7,3 +7,21 @@
 - Source for the study plan: `course-outline.md` (BC course outline, Units 1 to 10. Units 9 and 10 and some Unit 6 and 8 topics are BC-only).
 - Language: bilingual. Each English block is followed by its Chinese translation (class="zh"). The user is a Chinese speaker. Keep math notation the same in both languages.
 - Chinese terms must stay consistent: 假分式 improper fraction, 真分式 proper fraction, 次数 degree, 商 quotient, 余数 remainder, 原函数 antiderivative, 幂次法则 power rule, 自然对数 natural log, 反正切 arctan, 验算 check.
+- Terms added for integration by parts: 分部积分 integration by parts, 乘积法则 product rule, 被积函数 integrand, 对数函数 logarithmic function, 反三角函数 inverse trig function, 代数函数 algebraic function, 三角函数 trig function, 指数函数 exponential function, 循环积分 cyclic integral (Part 2).
+- Terms for the upcoming units: 部分分式 partial fractions, 广义积分 improper integral, 无穷限 infinite limit, 无界函数 unbounded integrand, 收敛 converges, 发散 diverges.
+
+## Study plan: BC integration techniques (user's plan, set 2026-11-13)
+
+The user chose five sessions of 60 to 90 minutes each, not the 30 to 45 minutes above. Order and content:
+
+1. Integration by parts, Part 1: formula, choosing u and dv (LIATE), basic types. Lesson 0002.
+2. Integration by parts, Part 2: repeated parts, cyclic integrals, definite integrals, mixed problems.
+3. Partial fractions: decomposition idea, distinct linear factors, repeated linear factors (see the course-scope note below), then integrating each piece.
+4. Improper integrals, Part 1: infinite limits, limits, convergence and divergence.
+5. Improper integrals, Part 2: unbounded integrands, judging convergence, BC-style problems.
+
+Optional synthesis review after session 5. Treat the user's plan as the order unless the user changes it.
+
+Course-scope note: CED Topic 6.12 (course outline, p. 124) lists "linear, nonrepeating factors" only. Repeated linear factors and any algebra beyond that are outside the listed topic. Teach them as an extension, and say so in the lesson. Check the wording against the CED before relying on it for exam prep.
+
+Session length note: MISSION.md says about 30 minutes a day. This plan uses 60 to 90 minutes a session. Confirm which one the user wants before changing MISSION.md.

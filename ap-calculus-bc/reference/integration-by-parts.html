@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Integration by Parts / 参考：分部积分</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference / 参考页</p>
+<h1>Integration by Parts</h1>
+<p class="zh-sub">分部积分</p>
+<p class="lede">From <a href="../lessons/0002-integration-by-parts-basics.html">Lesson 0002</a>. Part 2 will add repeated parts, cyclic integrals, and definite integrals.</p>
+<p class="zh">来自<a href="../lessons/0002-integration-by-parts-basics.html">第 0002 课</a>。第二部分会加入重复分部积分、循环积分和定积分。</p>
+
+<h2>Formula <span class="zh-inline">公式</span></h2>
+<div class="display">
+$$\int u\,dv = uv - \int v\,du$$
+</div>
+<p>
+  Comes from the product rule $\dfrac{d}{dx}[uv] = u\,\dfrac{dv}{dx} + v\,\dfrac{du}{dx}$, integrated and rearranged.
+</p>
+<p class="zh">由乘积法则 $\dfrac{d}{dx}[uv] = u\,\dfrac{dv}{dx} + v\,\dfrac{du}{dx}$ 两边积分并移项得到。</p>
+
+<h2>When to use it <span class="zh-inline">何时使用</span></h2>
+<p>
+  The integrand is a product of two functions of different types, such as $x e^x$ or $x\sin x$, or a single function such as $\ln x$ (write it as $\ln x \cdot 1$). Substitution does not work because one factor is not the derivative of the other.
+</p>
+<p class="zh">
+  被积函数是两个不同类型函数的乘积，例如 $x e^x$ 或 $x\sin x$；或者是单个函数，例如 $\ln x$（写成 $\ln x \cdot 1$）。换元法不适用，因为一个因子不是另一个的导数。
+</p>
+
+<h2>Recipe <span class="zh-inline">步骤</span></h2>
+<ol>
+  <li>
+    <strong>Pick $u$ and $dv$</strong> with LIATE. $dv$ includes $dx$.
+    <span class="zh">用 LIATE 选 $u$ 和 $dv$。$dv$ 包含 $dx$。</span>
+  </li>
+  <li>
+    <strong>Compute</strong> $du = u'\,dx$ and $v = \int dv$.
+    <span class="zh">计算 $du = u'\,dx$ 和 $v = \int dv$。</span>
+  </li>
+  <li>
+    <strong>Substitute</strong> into $uv - \int v\,du$, and simplify.
+    <span class="zh">代入 $uv - \int v\,du$，化简。</span>
+  </li>
+  <li>
+    <strong>Check</strong> by differentiating. Add $+C$ for indefinite integrals.
+    <span class="zh">求导验算。不定积分要加 $+C$。</span>
+  </li>
+</ol>
+
+<h2>LIATE <span class="zh-inline">选 u 的顺序</span></h2>
+<table>
+  <tr><th>Priority <span class="zh-inline">优先级</span></th><th>Type <span class="zh-inline">类型</span></th><th>Example <span class="zh-inline">例子</span></th></tr>
+  <tr><td>1 (choose as $u$ first)</td><td>L: Logarithmic <span class="zh-inline">对数</span></td><td>$\ln x$</td></tr>
+  <tr><td>2</td><td>I: Inverse trig <span class="zh-inline">反三角</span></td><td>$\arctan x$</td></tr>
+  <tr><td>3</td><td>A: Algebraic <span class="zh-inline">代数</span></td><td>$x^n$</td></tr>
+  <tr><td>4</td><td>T: Trigonometric <span class="zh-inline">三角</span></td><td>$\sin x$, $\cos x$</td></tr>
+  <tr><td>5 (choose as $dv$ last)</td><td>E: Exponential <span class="zh-inline">指数</span></td><td>$e^{ax}$</td></tr>
+</table>
+<p>
+  Rule of thumb, not a law. The real test: does $\int v\,du$ come out simpler?
+</p>
+<p class="zh">经验法则，不是定律。真正的检验标准是：$\int v\,du$ 是否更简单？</p>
+
+<h2>Common setups <span class="zh-inline">常见设置</span></h2>
+<table>
+  <tr><th>Integral <span class="zh-inline">积分</span></th><th>$u$</th><th>$dv$</th><th>Result <span class="zh-inline">结果</span></th></tr>
+  <tr><td>$\displaystyle\int x e^{ax}\,dx$</td><td>$x$</td><td>$e^{ax}\,dx$</td><td>$\dfrac{x}{a}e^{ax} - \dfrac{1}{a^2}e^{ax} + C$</td></tr>
+  <tr><td>$\displaystyle\int x\sin x\,dx$</td><td>$x$</td><td>$\sin x\,dx$</td><td>$-x\cos x + \sin x + C$</td></tr>
+  <tr><td>$\displaystyle\int x\cos x\,dx$</td><td>$x$</td><td>$\cos x\,dx$</td><td>$x\sin x + \cos x + C$</td></tr>
+  <tr><td>$\displaystyle\int \ln x\,dx$</td><td>$\ln x$</td><td>$dx$</td><td>$x\ln x - x + C$</td></tr>
+  <tr><td>$\displaystyle\int x^n\ln x\,dx,\ n \ne -1$</td><td>$\ln x$</td><td>$x^n\,dx$</td><td>$\dfrac{x^{n+1}}{n+1}\ln x - \dfrac{x^{n+1}}{(n+1)^2} + C$</td></tr>
+</table>
+
+<h2>Worked forms <span class="zh-inline">例题结果</span></h2>
+<div class="display">
+$$\int x e^x\,dx = x e^x - e^x + C$$
+</div>
+<div class="display">
+$$\int \ln x\,dx = x\ln x - x + C$$
+</div>
+
+<h2>Common mistakes <span class="zh-inline">常见错误</span></h2>
+<ul>
+  <li>
+    Writing $+\int v\,du$ instead of $-\int v\,du$.
+    <span class="zh">把 $-\int v\,du$ 写成 $+\int v\,du$。</span>
+  </li>
+  <li>
+    Leaving $dx$ out of $dv$.
+    <span class="zh">$dv$ 里漏掉 $dx$。</span>
+  </li>
+  <li>
+    Choosing $u$ so that $\int v\,du$ is harder than the original.
+    <span class="zh">选的 $u$ 使 $\int v\,du$ 比原积分更难。</span>
+  </li>
+  <li>
+    Forgetting $+C$ on an indefinite integral.
+    <span class="zh">不定积分漏写 $+C$。</span>
+  </li>
+</ul>
+
+<footer>
+  Method source: <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-2.php">UT Austin M408S, Integration by Parts</a>. Formula table entries should be checked against your course formula sheet. Check each result by differentiating.
+  <span class="zh">方法来源：UT Austin M408S，《Integration by Parts》。公式表的结果请与你们课程的公式表对照。每个结果都可以通过求导验算。</span>
+</footer>
+
+</body>
+</html>
