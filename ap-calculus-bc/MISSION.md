@@ -1,16 +1,20 @@
 # Mission: AP Calculus BC
 
 ## Why
-Pass the AP Calculus BC exam in May 2027. Get comfortable with every integration technique on the BC course so that no integral on the exam feels like a dead end.
+Prepare for and pass the AP Calculus BC exam in May 2027.
+目标：备考并通过 2027 年 5 月的 AP Calculus BC 考试。
 
 ## Success looks like
-- Pick the right integration technique for a given integral, including long division and partial fractions.
-- Carry out each technique correctly under time pressure, with no algebra slips.
-- Keep pace with the class and understand each topic before the next one starts.
+- Explain each topic in the ten units of the course outline in plain words.
+- Pick the right technique for an integral or derivative problem, including long division, partial fractions, and parametric, polar, and series methods.
+- Carry out each technique correctly under exam time pressure, with no algebra slips.
+- Finish a full-length practice exam within the exam time.
 
 ## Constraints
-- Study sessions are 30-45 minutes.
-- Class starts the day after the first session.
+- About 30 minutes per study day. Each lesson, with its practice, must fit in one session.
+- From November 2026 to the May 2027 exam is about 25 weeks. At 30 minutes a day that is about 85 hours in total.
+- Bilingual lessons (English and Chinese).
+- Map: `course-outline.md`. Final wording: the College Board Course and Exam Description.
 
 ## Out of scope
 - None stated yet. Ask before adding topics.
