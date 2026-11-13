@@ -2,6 +2,8 @@
 
 ## Knowledge
 
+- [Course outline: AP Calculus BC, Omniguides by NOX (local copy: `course-outline.md`)](https://omninox.org/course-outlines/ap-calculus-bc/en/)
+  Full unit and topic map for the 2026-27 BC course, with learning objectives, required knowledge, and page numbers into the College Board Course and Exam Description (CED). Use for: planning the study order and checking coverage. This is a third-party outline, not an official College Board source. Use the CED for final wording.
 - [Course notes: "Improper Rational Functions and Long Division", UT Austin M408S](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-8.php)
   University course notes. States the method: if the numerator's degree is at least the denominator's, divide to get P/Q = S + R/Q, with the degree of R less than Q. Use for: the core method and the reasoning behind it. Primary source for lesson 0001.
 - [College Board: AP Calculus AB and BC Course and Exam Description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf)
