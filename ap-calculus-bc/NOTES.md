@@ -22,6 +22,10 @@ The user chose five sessions of 60 to 90 minutes each, not the 30 to 45 minutes 
 
 Optional synthesis review after session 5. Treat the user's plan as the order unless the user changes it.
 
-Course-scope note: CED Topic 6.12 (course outline, p. 124) lists "linear, nonrepeating factors" only. Repeated linear factors and any algebra beyond that are outside the listed topic. Teach them as an extension, and say so in the lesson. Check the wording against the CED before relying on it for exam prep.
+Course-scope decision (user, 2026-11-14): teach only what the course outline requires. CED Topic 6.12 (course outline, p. 124) lists "linear, nonrepeating factors" only, so repeated linear factors are NOT taught. Do not add them.
 
-Session length note: MISSION.md says about 30 minutes a day. This plan uses 60 to 90 minutes a session. Confirm which one the user wants before changing MISSION.md.
+Session length (user, 2026-11-14): each session is 60 minutes. MISSION.md still says about 30 minutes a day. Ask the user before changing MISSION.md.
+
+Progress:
+- Lesson 0002 (integration by parts, Part 1): completed, user confirmed 2026-11-14. Quiz scores not reported.
+- Lesson 0003 (integration by parts, Part 2): written 2026-11-14.

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0003: Integration by Parts, Part 2 / 第 0003 课：分部积分（二）</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0003 &middot; about 60 minutes / 大约 60 分钟</p>
+<h1>Integration by Parts, Part 2</h1>
+<p class="zh-sub">分部积分（二）：重复使用、循环积分与定积分</p>
+<p class="lede">Sometimes one round of parts is not enough. Sometimes the original integral comes back, and you solve for it. And with limits, you evaluate at the end.</p>
+<p class="zh">有时一次分部积分不够；有时原积分会重新出现，这时把它当作未知数解出来；有上下限时，最后代入计算即可。</p>
+
+<h2 id="recap">1. Recap <span class="zh-inline">回顾</span></h2>
+<p>
+  From Lesson 0002: $\displaystyle\int u\,dv = uv - \int v\,du$. Choose $u$ with LIATE. Check by differentiating. In this lesson, you will apply the same formula more than once.
+</p>
+<p class="zh">
+  回顾第 0002 课：$\displaystyle\int u\,dv = uv - \int v\,du$。用 LIATE 选 $u$，求导验算。本课会多次应用同一个公式。
+</p>
+
+<h2 id="repeat">2. Repeated parts <span class="zh-inline">重复使用分部积分</span></h2>
+<p>
+  Take $\displaystyle\int x^2 e^x\,dx$. Apply parts once: $u = x^2$, $dv = e^x\,dx$, so $du = 2x\,dx$ and $v = e^x$. You get:
+</p>
+<p class="zh">对 $\displaystyle\int x^2 e^x\,dx$，第一次取 $u = x^2$，$dv = e^x\,dx$，于是 $du = 2x\,dx$，$v = e^x$：</p>
+<div class="display">
+$$\int x^2 e^x\,dx = x^2 e^x - 2\int x e^x\,dx$$
+</div>
+<p>
+  The power of $x$ dropped from 2 to 1. Apply parts again to $\int x e^x\,dx$, which you already know from Lesson 0002:
+</p>
+<p class="zh">$x$ 的次数从 2 降到了 1。对 $\int x e^x\,dx$ 再用一次分部积分，这个积分你在第 0002 课已经会算了：</p>
+<div class="display">
+$$\begin{aligned}
+\int x^2 e^x\,dx &= x^2 e^x - 2\left(x e^x - e^x\right) + C \\
+&= e^x\left(x^2 - 2x + 2\right) + C
+\end{aligned}$$
+</div>
+<p>
+  Check: $\dfrac{d}{dx}\left[e^x(x^2-2x+2)\right] = e^x(x^2-2x+2) + e^x(2x-2) = e^x x^2$.
+</p>
+<p class="zh">验算：$\dfrac{d}{dx}\left[e^x(x^2-2x+2)\right] = e^x(x^2-2x+2) + e^x(2x-2) = e^x x^2$。</p>
+<p class="callout">
+  <strong>Pattern.</strong> If the integrand is $x^n$ times $e^x$, $\sin x$, or $\cos x$, each round of parts lowers the power of $x$ by one. Stop when the power is 0.
+  <span class="zh"><strong>规律。</strong>如果被积函数是 $x^n$ 乘以 $e^x$、$\sin x$ 或 $\cos x$，每做一次分部积分，$x$ 的次数就降 1。次数降到 0 时停止。</span>
+</p>
+
+<h2 id="cyclic">3. Cyclic integrals <span class="zh-inline">循环积分</span></h2>
+<p>
+  Some integrals never lose their form. Take $I = \displaystyle\int e^x \sin x\,dx$. Neither factor gets simpler, so use parts twice and watch for the original integral to come back.
+</p>
+<p class="zh">
+  有些积分不会因为分部积分变简单。取 $I = \displaystyle\int e^x \sin x\,dx$。两个因子都不会变得更简单，所以做两次分部积分，并观察原积分会不会再次出现。
+</p>
+
+<p><strong>Round 1.</strong> $u = \sin x$, $dv = e^x\,dx$, so $du = \cos x\,dx$, $v = e^x$:</p>
+<p class="zh"><strong>第一次。</strong>$u = \sin x$，$dv = e^x\,dx$，于是 $du = \cos x\,dx$，$v = e^x$：</p>
+<div class="display">
+$$I = e^x\sin x - \int e^x\cos x\,dx$$
+</div>
+
+<p><strong>Round 2.</strong> Let $J = \displaystyle\int e^x\cos x\,dx$. Apply parts to $J$, and <strong>keep the same pattern</strong>: $u = \cos x$, $dv = e^x\,dx$, so $du = -\sin x\,dx$, $v = e^x$:</p>
+<p class="zh"><strong>第二次。</strong>令 $J = \displaystyle\int e^x\cos x\,dx$。对 $J$ 做分部积分，并且<strong>保持同样的模式</strong>：$u = \cos x$，$dv = e^x\,dx$，于是 $du = -\sin x\,dx$，$v = e^x$：</p>
+<div class="display">
+$$J = e^x\cos x + \int e^x\sin x\,dx = e^x\cos x + I$$
+</div>
+
+<p>
+  Substitute $J$ back into the first equation:
+</p>
+<p class="zh">把 $J$ 代回第一个式子：</p>
+<div class="display">
+$$\begin{aligned}
+I &= e^x\sin x - \left(e^x\cos x + I\right) \\
+2I &= e^x(\sin x - \cos x) \\
+I &= \frac{e^x(\sin x - \cos x)}{2} + C
+\end{aligned}$$
+</div>
+<p>
+  The two copies of $I$ combine into one equation, and the algebra gives the answer. That is what "cyclic" means: the integral comes back, and you solve for it.
+</p>
+<p class="zh">两个 $I$ 合并成一个方程，再用代数运算就得到了答案。这就是“循环”的含义：积分重新出现，你把它当作未知数解出来。</p>
+<p class="callout">
+  <strong>The key rule.</strong> In round 2, use the other trig function as $u$, not $e^x$. Round 1 used $\sin x$, so round 2 uses $\cos x$. If you choose $u = e^x$ in round 2, you get $I = I$ at the end. That is true but tells you nothing.
+  <span class="zh"><strong>关键规则。</strong>第二次时，$u$ 应该选另一个三角函数，而不是 $e^x$。第一次用 $\sin x$，第二次就用 $\cos x$。如果第二次选 $u = e^x$，最后得到的是 $I = I$。这虽然成立，但没有任何信息。</span>
+</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  Work out $\displaystyle\int e^x\cos x\,dx$ by the same method. Start with $u = \cos x$ and see whether the original integral comes back.
+</p>
+<p class="zh">
+  用同样的方法求 $\displaystyle\int e^x\cos x\,dx$。先取 $u = \cos x$，看看原积分会不会重新出现。
+</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    Round 1: $u = \cos x$, $dv = e^x\,dx$ gives $\int e^x\cos x\,dx = e^x\cos x + \int e^x\sin x\,dx$. Round 2: $u = \sin x$, $dv = e^x\,dx$ gives $\int e^x\sin x\,dx = e^x\sin x - \int e^x\cos x\,dx$. Substitute: $I = e^x\cos x + e^x\sin x - I$, so $2I = e^x(\sin x + \cos x)$.
+  </p>
+  <p class="zh">第一次：$u = \cos x$，$dv = e^x\,dx$，得到 $\int e^x\cos x\,dx = e^x\cos x + \int e^x\sin x\,dx$。第二次：$u = \sin x$，$dv = e^x\,dx$，得到 $\int e^x\sin x\,dx = e^x\sin x - \int e^x\cos x\,dx$。代入：$I = e^x\cos x + e^x\sin x - I$，所以 $2I = e^x(\sin x + \cos x)$。</p>
+  <div class="display">
+  $$\int e^x\cos x\,dx = \frac{e^x(\sin x + \cos x)}{2} + C$$
+  </div>
+  <p>
+    Check: the derivative of $\tfrac12 e^x(\sin x + \cos x)$ is $\tfrac12 e^x\left[(\sin x + \cos x) + (\cos x - \sin x)\right] = e^x\cos x$.
+  </p>
+  <p class="zh">验算：$\tfrac12 e^x(\sin x + \cos x)$ 的导数是 $\tfrac12 e^x\left[(\sin x + \cos x) + (\cos x - \sin x)\right] = e^x\cos x$。</p>
+</details>
+
+<h2 id="definite">4. Definite integrals <span class="zh-inline">定积分</span></h2>
+<p>
+  With limits, you have two choices. Either find the antiderivative, then evaluate at the limits (the usual method), or carry the limits along with each piece. Both work. This lesson uses the first.
+</p>
+<p class="zh">
+  有上下限时有两种做法：先求原函数，再代入上下限（常用方法）；或者在每一步都带着上下限。两种都可以。本课用第一种。
+</p>
+<p class="step">Worked example · 例题</p>
+<p>
+  Evaluate $\displaystyle\int_0^1 x e^x\,dx$.
+</p>
+<p class="zh">计算 $\displaystyle\int_0^1 x e^x\,dx$。</p>
+<p>
+  From Lesson 0002, $\displaystyle\int x e^x\,dx = x e^x - e^x + C = e^x(x-1) + C$. Call $F(x) = e^x(x-1)$. Then:
+</p>
+<p class="zh">由第 0002 课，$\displaystyle\int x e^x\,dx = x e^x - e^x + C = e^x(x-1) + C$。记 $F(x) = e^x(x-1)$，则：</p>
+<div class="display">
+$$\int_0^1 x e^x\,dx = F(1) - F(0) = e^1(0) - e^0(-1) = 0 + 1 = 1$$
+</div>
+<p>
+  Note: you do not need the $+C$ here. It cancels when you subtract.
+</p>
+<p class="zh">注意：这里不需要 $+C$，相减时它会抵消。</p>
+
+<p class="callout">
+  <strong>Be skeptical of your sources.</strong> The UT Austin notes (M408S, Integration by Parts with a definite integral) give $\displaystyle\int x\ln x\,dx = x\ln x - \tfrac14 x^2 + C$. Differentiate it: $\ln x + 1 - \tfrac{x}{2}$, which is not $x\ln x$. The correct antiderivative is $\dfrac{x^2}{2}\ln x - \dfrac{x^2}{4} + C$. The answer to $\displaystyle\int_1^e x\ln x\,dx$ is therefore $\dfrac{e^2}{4} + \dfrac14$, not $e - \dfrac{e^2}{4} + \dfrac14$. Always check by differentiating, even against a textbook.
+  <span class="zh"><strong>对来源要保持怀疑。</strong>UT Austin 的讲义（M408S，定积分的分部积分）写道 $\displaystyle\int x\ln x\,dx = x\ln x - \tfrac14 x^2 + C$。对它求导得到 $\ln x + 1 - \tfrac{x}{2}$，不等于 $x\ln x$。正确的原函数是 $\dfrac{x^2}{2}\ln x - \dfrac{x^2}{4} + C$。因此 $\displaystyle\int_1^e x\ln x\,dx = \dfrac{e^2}{4} + \dfrac14$，而不是 $e - \dfrac{e^2}{4} + \dfrac14$。即使是教材，也要用求导检查。</span>
+</p>
+
+<h2 id="choice">5. When LIATE needs a twist <span class="zh-inline">LIATE 不管用时</span></h2>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Take $\displaystyle\int x^3 e^{x^2}\,dx$. LIATE says $u = x^3$, but then you would need $\int e^{x^2}\,dx$, which has no elementary antiderivative. Look at the other factor: $x e^{x^2}\,dx$ is easy to integrate, because $\dfrac{d}{dx}e^{x^2} = 2x e^{x^2}$. So try $u = x^2$ and $dv = x e^{x^2}\,dx$.
+</p>
+<p class="zh">
+  取 $\displaystyle\int x^3 e^{x^2}\,dx$。LIATE 会选 $u = x^3$，但这样需要 $\int e^{x^2}\,dx$，它没有初等原函数。看看另一部分：$x e^{x^2}\,dx$ 很容易积分，因为 $\dfrac{d}{dx}e^{x^2} = 2x e^{x^2}$。所以试试 $u = x^2$，$dv = x e^{x^2}\,dx$。
+</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $u = x^2$, $du = 2x\,dx$, $v = \tfrac12 e^{x^2}$. Then $\int x^3e^{x^2}\,dx = \tfrac12 x^2 e^{x^2} - \int \tfrac12 e^{x^2}\cdot 2x\,dx = \tfrac12 x^2 e^{x^2} - \tfrac12 e^{x^2} + C$.
+  </p>
+  <p class="zh">$u = x^2$，$du = 2x\,dx$，$v = \tfrac12 e^{x^2}$。则 $\int x^3e^{x^2}\,dx = \tfrac12 x^2 e^{x^2} - \int \tfrac12 e^{x^2}\cdot 2x\,dx = \tfrac12 x^2 e^{x^2} - \tfrac12 e^{x^2} + C$。</p>
+  <p>Check: $\tfrac12(x^2-1)e^{x^2}$ differentiates to $x e^{x^2}(x^2-1) + x e^{x^2} = x^3 e^{x^2}$.</p>
+  <p class="zh">验算：$\tfrac12(x^2-1)e^{x^2}$ 求导得 $x e^{x^2}(x^2-1) + x e^{x^2} = x^3 e^{x^2}$。</p>
+</details>
+
+<h2 id="practice">6. Practice set <span class="zh-inline">练习</span></h2>
+<p>Do each on paper, then open the solution. Check each answer by differentiating.</p>
+<p class="zh">每题先在纸上做，再打开解答。每题都要用求导验算。</p>
+
+<p><strong>(a)</strong> $\displaystyle\int x^2 \sin x\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    Round 1: $u = x^2$, $dv = \sin x\,dx$ gives $-x^2\cos x + 2\int x\cos x\,dx$. Round 2: $u = x$, $dv = \cos x\,dx$ gives $\int x\cos x\,dx = x\sin x + \cos x + C$. So $\int x^2\sin x\,dx = -x^2\cos x + 2x\sin x + 2\cos x + C$.
+  </p>
+  <p class="zh">第一次：$u = x^2$，$dv = \sin x\,dx$，得到 $-x^2\cos x + 2\int x\cos x\,dx$。第二次：$u = x$，$dv = \cos x\,dx$，得到 $\int x\cos x\,dx = x\sin x + \cos x + C$。所以 $\int x^2\sin x\,dx = -x^2\cos x + 2x\sin x + 2\cos x + C$。</p>
+  <p>Check: the derivative is $-2x\cos x + x^2\sin x + 2\sin x + 2x\cos x - 2\sin x = x^2\sin x$.</p>
+  <p class="zh">验算：导数为 $-2x\cos x + x^2\sin x + 2\sin x + 2x\cos x - 2\sin x = x^2\sin x$。</p>
+</details>
+
+<p><strong>(b)</strong> $\displaystyle\int_0^{\pi/2} x\sin x\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $u = x$, $dv = \sin x\,dx$, $du = dx$, $v = -\cos x$. So $\int x\sin x\,dx = -x\cos x + \sin x$. Evaluate: $F(\tfrac{\pi}{2}) - F(0) = (0 + 1) - (0 + 0) = 1$.
+  </p>
+  <p class="zh">$u = x$，$dv = \sin x\,dx$，$du = dx$，$v = -\cos x$。所以 $\int x\sin x\,dx = -x\cos x + \sin x$。代入：$F(\tfrac{\pi}{2}) - F(0) = (0 + 1) - (0 + 0) = 1$。</p>
+</details>
+
+<p><strong>(c)</strong> $\displaystyle\int e^{2x}\cos x\,dx$ <span class="zh-inline">（挑战）</span></p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    Let $I = \int e^{2x}\cos x\,dx$ and $K = \int e^{2x}\sin x\,dx$. Parts with $u = \cos x$: $I = \tfrac12 e^{2x}\cos x + \tfrac12 K$. Parts with $u = \sin x$: $K = \tfrac12 e^{2x}\sin x - \tfrac12 I$. Substitute: $I = \tfrac12 e^{2x}\cos x + \tfrac14 e^{2x}\sin x - \tfrac14 I$, so $\tfrac54 I = e^{2x}\left(\tfrac12\cos x + \tfrac14\sin x\right)$. Multiply by $\tfrac45$: $I = \dfrac{e^{2x}(2\cos x + \sin x)}{5} + C$.
+  </p>
+  <p class="zh">令 $I = \int e^{2x}\cos x\,dx$，$K = \int e^{2x}\sin x\,dx$。取 $u = \cos x$ 做分部：$I = \tfrac12 e^{2x}\cos x + \tfrac12 K$。取 $u = \sin x$ 做分部：$K = \tfrac12 e^{2x}\sin x - \tfrac12 I$。代入：$I = \tfrac12 e^{2x}\cos x + \tfrac14 e^{2x}\sin x - \tfrac14 I$，所以 $\tfrac54 I = e^{2x}\left(\tfrac12\cos x + \tfrac14\sin x\right)$。两边乘 $\tfrac45$：$I = \dfrac{e^{2x}(2\cos x + \sin x)}{5} + C$。</p>
+  <p>Check: the derivative of $\tfrac15 e^{2x}(2\cos x + \sin x)$ is $\tfrac15 e^{2x}\left[2(2\cos x + \sin x) + (-2\sin x + \cos x)\right] = \tfrac15 e^{2x}\cdot 5\cos x = e^{2x}\cos x$.</p>
+  <p class="zh">验算：$\tfrac15 e^{2x}(2\cos x + \sin x)$ 的导数是 $\tfrac15 e^{2x}\left[2(2\cos x + \sin x) + (-2\sin x + \cos x)\right] = \tfrac15 e^{2x}\cdot 5\cos x = e^{2x}\cos x$。</p>
+</details>
+
+<h2 id="mistakes">7. Common mistakes <span class="zh-inline">常见错误</span></h2>
+<ul>
+  <li>
+    In a cyclic integral, switching $u$ back in round 2 and getting the original integral. Keep the pattern from Section 3.
+    <span class="zh">循环积分中，第二次把 $u$ 换回去，结果又得到原积分。要保持第 3 节的模式。</span>
+  </li>
+  <li>
+    Forgetting to solve for $I$ after the algebra, and writing $I = \ldots + I$ as the answer.
+    <span class="zh">代数运算后忘了解出 $I$，把 $I = \ldots + I$ 当成答案。</span>
+  </li>
+  <li>
+    Sign errors in $-\int v\,du$ when $du$ contains a minus sign, such as $du = -\sin x\,dx$.
+    <span class="zh">当 $du$ 带负号（例如 $du = -\sin x\,dx$）时，$-\int v\,du$ 的符号出错。</span>
+  </li>
+  <li>
+    Writing $+C$ in a definite integral, or forgetting the minus sign when you subtract $F(a)$.
+    <span class="zh">在定积分中写了 $+C$，或者减去 $F(a)$ 时漏掉负号。</span>
+  </li>
+</ul>
+
+<h2 id="quiz">8. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="2">
+    <p>1. What is $\displaystyle\int x^2 e^x\,dx$?</p>
+    <p class="zh">1. $\displaystyle\int x^2 e^x\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$x^2 e^x - x e^x + C$</button>
+      <button type="button">$e^x(x^2 - 2x) + C$</button>
+      <button type="button">$e^x(x^2 - 2x + 2) + C$</button>
+      <button type="button">$x^2 e^x - 2e^x + C$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Two rounds of parts: $x^2e^x - 2(xe^x - e^x) = e^x(x^2 - 2x + 2)$. Differentiating gives $x^2e^x$.
+      <span class="zh">两次分部积分：$x^2e^x - 2(xe^x - e^x) = e^x(x^2 - 2x + 2)$。求导得 $x^2e^x$。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>2. In $I = \int e^x\sin x\,dx$, after two rounds of parts the integral $I$ reappears. What should you do next?</p>
+    <p class="zh">2. 在 $I = \int e^x\sin x\,dx$ 中，做两次分部积分后 $I$ 重新出现。接下来应该怎么做？</p>
+    <div class="opts">
+      <button type="button">Solve the equation for $I$</button>
+      <button type="button">Use parts a third time</button>
+      <button type="button">Add $+C$ and stop</button>
+      <button type="button">Reset $u = e^x$ and restart</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The two copies of $I$ give one equation. Solve it algebraically: $2I = e^x(\sin x - \cos x)$.
+      <span class="zh">两个 $I$ 合并成一个方程，用代数解出：$2I = e^x(\sin x - \cos x)$。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>3. What is $\displaystyle\int_0^1 x e^x\,dx$?</p>
+    <p class="zh">3. $\displaystyle\int_0^1 x e^x\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$e - 1$</button>
+      <button type="button">$1$</button>
+      <button type="button">$e$</button>
+      <button type="button">$0$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$F(x) = e^x(x-1)$. Then $F(1) - F(0) = 0 - (-1) = 1$.
+      <span class="zh">$F(x) = e^x(x-1)$。则 $F(1) - F(0) = 0 - (-1) = 1$。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>4. Which is a correct antiderivative of $x\ln x$?</p>
+    <p class="zh">4. 下面哪个是 $x\ln x$ 的一个原函数？</p>
+    <div class="opts">
+      <button type="button">$x\ln x - \tfrac14 x^2$</button>
+      <button type="button">$\tfrac12 x^2\ln x + \tfrac14 x^2$</button>
+      <button type="button">$x\ln x - x$</button>
+      <button type="button">$\tfrac12 x^2\ln x - \tfrac14 x^2$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Differentiate $\tfrac12 x^2\ln x - \tfrac14 x^2$: $x\ln x + \tfrac12 x - \tfrac12 x = x\ln x$. The first option fails this test, which is why you must check by differentiating.
+      <span class="zh">对 $\tfrac12 x^2\ln x - \tfrac14 x^2$ 求导：$x\ln x + \tfrac12 x - \tfrac12 x = x\ln x$。第一个选项通不过这个检验，所以必须求导验算。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
+<p class="callout">
+  Read <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-7.php">&ldquo;Going in Circles&rdquo;</a> from UT Austin's calculus course (M408S). It covers the cyclic method. Two of its examples are worked out with the same method used in this lesson. For the definite integral example, use the correction in Section 4 above.
+  <span class="zh">请阅读 UT Austin 微积分课程（M408S）的 <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-7.php">《Going in Circles》</a>（循环积分）。它讲解了循环方法，其中两个例子与本课使用的方法相同。关于定积分的例子，请参考第 4 节的更正。</span>
+</p>
+<p>
+  Reference sheet: <a href="../reference/integration-by-parts.html">one-page reference: integration by parts</a>. It now includes the cyclic and definite forms.
+</p>
+<p class="zh">参考页：<a href="../reference/integration-by-parts.html">分部积分一页速查表</a>，已包含循环积分和定积分的形式。</p>
+
+<h2 id="next">Next time <span class="zh-inline">下次课</span></h2>
+<p>
+  Next session: partial fractions. You will split a rational function into simpler fractions, then integrate each one. The course covers distinct linear factors only.
+</p>
+<p class="zh">
+  下次课：部分分式。你会把有理函数拆成更简单的分式，再分别积分。课程只要求不重复的一次因式。
+</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

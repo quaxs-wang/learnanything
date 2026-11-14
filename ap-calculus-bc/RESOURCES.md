@@ -9,7 +9,8 @@
 - [Course notes: "Integration by Parts", UT Austin M408S](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-2.php)
   Derives the formula from the product rule and states it as $\int u\,dv = uv - \int v\,du$. Use for: the formula and its reasoning. Primary source for lesson 0002.
 - [Course notes: "Integration by Parts with a definite integral" and "Going in Circles", UT Austin M408S](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-5.php)
-  Definite integrals by parts, and the cyclic method (for example $\int \sin^2 x\,dx$ by parts twice). Use for: Part 2 of integration by parts. Pages: [LM7-1-5](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-5.php), [LM7-1-7](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-7.php).
+  Definite integrals by parts, and the cyclic method (for example $\int \sin^2 x\,dx$ by parts twice). Use for: Part 2 of integration by parts (lesson 0003). Pages: [LM7-1-5](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-5.php), [LM7-1-7](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-1-7.php).
+  **Error found (checked 2026-11-14):** LM7-1-5 states $\int x\ln x\,dx = x\ln x - \tfrac14 x^2 + C$. Differentiating gives $\ln x + 1 - \tfrac{x}{2} \ne x\ln x$. The correct antiderivative is $\tfrac{x^2}{2}\ln x - \tfrac{x^2}{4} + C$, so $\int_1^e x\ln x\,dx = \tfrac{e^2}{4} + \tfrac14$, not the page's $e - \tfrac{e^2}{4} + \tfrac14$. Do not use that page's worked value. Lesson 0003 has the correction.
 - [OpenStax Calculus Volume 2, Section 3.1: Integration by Parts](https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts)
   Open textbook (CC BY). Covers the LIATE rule, repeated parts, and cases where LIATE does not work. Use for: a second method source and extra practice for Part 2.
 - [College Board: AP Calculus AB and BC Course and Exam Description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf)

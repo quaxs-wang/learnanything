@@ -15,8 +15,8 @@
 <p class="kicker">AP Calculus BC &middot; Reference / 参考页</p>
 <h1>Integration by Parts</h1>
 <p class="zh-sub">分部积分</p>
-<p class="lede">From <a href="../lessons/0002-integration-by-parts-basics.html">Lesson 0002</a>. Part 2 will add repeated parts, cyclic integrals, and definite integrals.</p>
-<p class="zh">来自<a href="../lessons/0002-integration-by-parts-basics.html">第 0002 课</a>。第二部分会加入重复分部积分、循环积分和定积分。</p>
+<p class="lede">From <a href="../lessons/0002-integration-by-parts-basics.html">Lesson 0002</a> and <a href="../lessons/0003-integration-by-parts-advanced.html">Lesson 0003</a>.</p>
+<p class="zh">来自<a href="../lessons/0002-integration-by-parts-basics.html">第 0002 课</a>和<a href="../lessons/0003-integration-by-parts-advanced.html">第 0003 课</a>。</p>
 
 <h2>Formula <span class="zh-inline">公式</span></h2>
 <div class="display">
@@ -78,6 +78,37 @@ $$\int u\,dv = uv - \int v\,du$$
   <tr><td>$\displaystyle\int \ln x\,dx$</td><td>$\ln x$</td><td>$dx$</td><td>$x\ln x - x + C$</td></tr>
   <tr><td>$\displaystyle\int x^n\ln x\,dx,\ n \ne -1$</td><td>$\ln x$</td><td>$x^n\,dx$</td><td>$\dfrac{x^{n+1}}{n+1}\ln x - \dfrac{x^{n+1}}{(n+1)^2} + C$</td></tr>
 </table>
+
+<h2>Repeated parts <span class="zh-inline">重复使用</span></h2>
+<p>
+  If the integrand is $x^n$ times $e^x$, $\sin x$, or $\cos x$, each round lowers the power of $x$ by 1. Stop when the power is 0.
+</p>
+<p class="zh">被积函数是 $x^n$ 乘以 $e^x$、$\sin x$ 或 $\cos x$ 时，每做一次，$x$ 的次数降 1，降到 0 时停止。</p>
+<div class="display">
+$$\int x^2 e^x\,dx = e^x(x^2 - 2x + 2) + C$$
+</div>
+
+<h2>Cyclic integrals <span class="zh-inline">循环积分</span></h2>
+<p>
+  When the integral comes back, call it $I$ and solve. Keep the pattern: if round 1 used $\sin x$ as $u$, round 2 uses $\cos x$ as $u$.
+</p>
+<p class="zh">积分重新出现时，把它记为 $I$ 并解方程。保持模式：第一次用 $\sin x$ 作 $u$，第二次就用 $\cos x$ 作 $u$。</p>
+<div class="display">
+$$\int e^x\sin x\,dx = \frac{e^x(\sin x - \cos x)}{2} + C \qquad \int e^x\cos x\,dx = \frac{e^x(\sin x + \cos x)}{2} + C$$
+</div>
+
+<h2>Definite integrals <span class="zh-inline">定积分</span></h2>
+<p>
+  Find the antiderivative first, then evaluate: $\displaystyle\int_a^b f\,dx = F(b) - F(a)$. Drop $+C$.
+</p>
+<p class="zh">先求原函数，再代入：$\displaystyle\int_a^b f\,dx = F(b) - F(a)$。不需要 $+C$。</p>
+<div class="display">
+$$\int_0^1 x e^x\,dx = 1 \qquad \int_1^e x\ln x\,dx = \frac{e^2}{4} + \frac14$$
+</div>
+<p class="callout">
+  Warning: the antiderivative of $x\ln x$ is $\dfrac{x^2}{2}\ln x - \dfrac{x^2}{4}$, not $x\ln x - \dfrac{x^2}{4}$. The second one is wrong, and one UT Austin page uses it. Check by differentiating.
+  <span class="zh">注意：$x\ln x$ 的原函数是 $\dfrac{x^2}{2}\ln x - \dfrac{x^2}{4}$，不是 $x\ln x - \dfrac{x^2}{4}$。后者是错的，但 UT Austin 的一页讲义用了它。请用求导检查。</span>
+</p>
 
 <h2>Worked forms <span class="zh-inline">例题结果</span></h2>
 <div class="display">
