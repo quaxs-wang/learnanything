@@ -12,7 +12,7 @@
 
 ## Study plan: BC integration techniques (user's plan, set 2026-11-13)
 
-The user chose five sessions of 60 to 90 minutes each, not the 30 to 45 minutes above. Order and content:
+The user chose five sessions. Session length is about 30 minutes (see the session length note below). Order and content:
 
 1. Integration by parts, Part 1: formula, choosing u and dv (LIATE), basic types. Lesson 0002.
 2. Integration by parts, Part 2: repeated parts, cyclic integrals, definite integrals, mixed problems.
@@ -24,7 +24,9 @@ Optional synthesis review after session 5. Treat the user's plan as the order un
 
 Course-scope decision (user, 2026-11-14): teach only what the course outline requires. CED Topic 6.12 (course outline, p. 124) lists "linear, nonrepeating factors" only, so repeated linear factors are NOT taught. Do not add them.
 
-Session length (user, 2026-11-14): each session is 60 minutes. MISSION.md still says about 30 minutes a day. Ask the user before changing MISSION.md.
+Session length (user, 2026-11-14): each session is about 30 minutes, matching MISSION.md. The user first asked for 60 minutes, then reverted to 30 the same day. Keep lessons at about 30 minutes.
+
+Teaching preference (user, 2026-11-14): when a new method is introduced, first show an example where the previous method fails, then teach the new method. Do not present the new method first. Let the learner try the old method and see it fail (use a "Try first" prompt).
 
 Progress:
 - Lesson 0002 (integration by parts, Part 1): completed, user confirmed 2026-11-14. Quiz scores not reported.
