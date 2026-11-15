@@ -9,6 +9,7 @@
 - Chinese terms must stay consistent: 假分式 improper fraction, 真分式 proper fraction, 次数 degree, 商 quotient, 余数 remainder, 原函数 antiderivative, 幂次法则 power rule, 自然对数 natural log, 反正切 arctan, 验算 check.
 - Terms added for integration by parts: 分部积分 integration by parts, 乘积法则 product rule, 被积函数 integrand, 对数函数 logarithmic function, 反三角函数 inverse trig function, 代数函数 algebraic function, 三角函数 trig function, 指数函数 exponential function, 循环积分 cyclic integral (Part 2).
 - Terms for the upcoming units: 部分分式 partial fractions, 广义积分 improper integral, 无穷限 infinite limit, 无界函数 unbounded integrand, 收敛 converges, 发散 diverges.
+- Terms added for lesson 0004: 切线 tangent line, 斜率 slope, 平均值 average value, 正切 tangent function (tan x), 余弦 cosine, 换元 substitution (change of variable), 渐近线 asymptote.
 
 ## Study plan: BC integration techniques (user's plan, set 2026-11-13)
 
@@ -31,3 +32,4 @@ Teaching preference (user, 2026-11-14): when a new method is introduced, first s
 Progress:
 - Lesson 0002 (integration by parts, Part 1): completed, user confirmed 2026-11-14. Quiz scores not reported.
 - Lesson 0003 (integration by parts, Part 2): written 2026-11-14.
+- Lesson 0004 (tangent line, area, and average value with tan x): written 2026-11-15. This was an extra problem from the user's own textbook (problem 106), not part of the five-session plan. The plan order is unchanged, so partial fractions is still next.

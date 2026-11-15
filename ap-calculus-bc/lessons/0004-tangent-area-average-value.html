@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0004: Tangent, Area, and Average Value / 第 0004 课：切线、面积与平均值</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0004 &middot; about 30 minutes / 大约 30 分钟</p>
+<h1>Tangent, Area, and Average Value</h1>
+<p class="zh-sub">切线、面积与平均值：一道 tan x 的题</p>
+<p class="lede">One function, three questions. Each question needs a different tool. Try each part before you open the answer.</p>
+<p class="zh">一个函数，三个问题，每问用的工具不同。每一问都先自己试，再打开答案。</p>
+
+<div class="callout">
+  <p>
+    Let $f(x) = -\tan x + 1$.
+    <br>(a) Find an equation of the tangent line to the graph of $f$ at $x = \pi/6$.
+    <br>(b) Find an expression that represents the area of the region bounded by the graph of $f$, the $x$-axis, and the $y$-axis.
+    <br>(c) Find the average value of $f$ on the interval $\left[\dfrac{\pi}{6}, \dfrac{\pi}{4}\right]$.
+  </p>
+  <p class="zh">
+    设 $f(x) = -\tan x + 1$。
+    <br>(a) 求 $f$ 的图像在 $x = \pi/6$ 处的切线方程。
+    <br>(b) 求一个表达式，表示 $f$ 的图像、$x$ 轴和 $y$ 轴所围区域的面积。
+    <br>(c) 求 $f$ 在区间 $\left[\dfrac{\pi}{6}, \dfrac{\pi}{4}\right]$ 上的平均值。
+  </p>
+</div>
+
+<p>Three tools, one per part:</p>
+<p class="zh">三问三个工具：</p>
+<ul>
+  <li>(a) A point and a slope. <span class="zh">(a) 一个点和一个斜率。</span></li>
+  <li>(b) An integral with limits, found from the $x$-intercept. <span class="zh">(b) 一个定积分，上下限由 $x$ 轴交点决定。</span></li>
+  <li>(c) The average value formula. <span class="zh">(c) 平均值公式。</span></li>
+</ul>
+
+<h2 id="tangent">1. Part (a): the tangent line <span class="zh-inline">切线</span></h2>
+<p>
+  A line needs two things: a point and a slope. The point is $\bigl(a, f(a)\bigr)$. The slope is $f'(a)$. Then use point-slope form: $y - f(a) = f'(a)(x - a)$.
+</p>
+<p class="zh">
+  一条直线需要两样东西：一个点和一个斜率。点是 $\bigl(a, f(a)\bigr)$，斜率是 $f'(a)$。然后用点斜式：$y - f(a) = f'(a)(x - a)$。
+</p>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Find $f(\pi/6)$ and $f'(x)$. Then find $f'(\pi/6)$. Which trig derivative do you need?
+</p>
+<p class="zh">先求 $f(\pi/6)$ 和 $f'(x)$，再求 $f'(\pi/6)$。你需要哪个三角函数的导数？</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    The point: $f(\pi/6) = 1 - \tan\dfrac{\pi}{6} = 1 - \dfrac{\sqrt3}{3}$.
+  </p>
+  <p class="zh">点：$f(\pi/6) = 1 - \tan\dfrac{\pi}{6} = 1 - \dfrac{\sqrt3}{3}$。</p>
+  <p>
+    The slope: $f'(x) = -\sec^2 x$. Since $\sec^2\dfrac{\pi}{6} = \dfrac{1}{\cos^2(\pi/6)} = \dfrac{1}{3/4} = \dfrac{4}{3}$, we get $f'(\pi/6) = -\dfrac{4}{3}$.
+  </p>
+  <p class="zh">斜率：$f'(x) = -\sec^2 x$。因为 $\sec^2\dfrac{\pi}{6} = \dfrac{1}{\cos^2(\pi/6)} = \dfrac{1}{3/4} = \dfrac{4}{3}$，所以 $f'(\pi/6) = -\dfrac{4}{3}$。</p>
+  <p>
+    Point-slope form, then solve for $y$:
+  </p>
+  <p class="zh">用点斜式，再解出 $y$：</p>
+  <div class="display">
+  $$\begin{aligned}
+  y - \left(1 - \tfrac{\sqrt3}{3}\right) &= -\tfrac43\left(x - \tfrac{\pi}{6}\right) \\
+  y &= -\tfrac43 x + \tfrac{2\pi}{9} + 1 - \tfrac{\sqrt3}{3}
+  \end{aligned}$$
+  </div>
+  <p>
+    Numerically, $y \approx -1.333x + 1.121$. Check: at $x = \pi/6 \approx 0.524$, the line gives $y \approx 0.423$, which matches $f(\pi/6) \approx 0.423$.
+  </p>
+  <p class="zh">数值上，$y \approx -1.333x + 1.121$。验算：当 $x = \pi/6 \approx 0.524$ 时，直线给出 $y \approx 0.423$，与 $f(\pi/6) \approx 0.423$ 一致。</p>
+</details>
+<p class="callout">
+  <strong>Watch out.</strong> The slope is $f'(a)$, not $f(a)$. Also, $\sec^2 x = 1 + \tan^2 x$, not $\tan^2 x$. Check: $1 + \tan^2\dfrac{\pi}{6} = 1 + \dfrac13 = \dfrac43$.
+  <span class="zh"><strong>注意。</strong>斜率是 $f'(a)$，不是 $f(a)$。另外 $\sec^2 x = 1 + \tan^2 x$，不是 $\tan^2 x$。验算：$1 + \tan^2\dfrac{\pi}{6} = 1 + \dfrac13 = \dfrac43$。</span>
+</p>
+
+<h2 id="area">2. Part (b): the area <span class="zh-inline">面积</span></h2>
+<p>
+  The region ends where the graph crosses the $x$-axis. So the first job is to find that crossing and to check the sign of $f$ on each piece.
+</p>
+<p class="zh">区域在图像与 $x$ 轴相交处结束。所以第一步是找到这个交点，并检查每一段上 $f$ 的正负。</p>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Solve $f(x) = 0$. Then decide whether the region can go past that point. What happens to $f$ as $x \to \pi/2^-$?
+</p>
+<p class="zh">解 $f(x) = 0$。然后判断区域能否越过这个点。当 $x \to \pi/2^-$ 时，$f$ 怎么变？</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $f(x) = 0$ means $\tan x = 1$, so $x = \dfrac{\pi}{4}$ on $\left[0, \dfrac{\pi}{2}\right)$. On $\left[0, \dfrac{\pi}{4}\right]$, $\tan x \le 1$, so $f(x) \ge 0$. The region lies above the $x$-axis.
+  </p>
+  <p class="zh">$f(x) = 0$ 即 $\tan x = 1$，在 $\left[0, \dfrac{\pi}{2}\right)$ 上 $x = \dfrac{\pi}{4}$。在 $\left[0, \dfrac{\pi}{4}\right]$ 上 $\tan x \le 1$，所以 $f(x) \ge 0$，区域在 $x$ 轴上方。</p>
+  <p>
+    Past $\pi/4$, the graph drops below the axis and goes to $-\infty$ as $x \to \pi/2^-$. It never comes back to close a region with the $y$-axis. So the region sits over $\left[0, \dfrac{\pi}{4}\right]$, and
+  </p>
+  <p class="zh">过了 $\pi/4$，图像落到 $x$ 轴下方，并且当 $x \to \pi/2^-$ 时趋于 $-\infty$。它不会回来与 $y$ 轴围成区域。所以区域位于 $\left[0, \dfrac{\pi}{4}\right]$ 上，于是</p>
+  <div class="display">
+  $$A = \int_0^{\pi/4} \bigl(1 - \tan x\bigr)\,dx$$
+  </div>
+</details>
+
+<p>
+  Now the integral. The part $\int 1\,dx$ is easy. What about $\int \tan x\,dx$?
+</p>
+<p class="zh">现在求积分。$\int 1\,dx$ 很容易，那 $\int \tan x\,dx$ 呢？</p>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Look at the basic table: $\int\sin x\,dx$, $\int\cos x\,dx$, $\int\sec^2 x\,dx$. Is $\tan x$ there? If not, rewrite $\tan x$ using $\sin x$ and $\cos x$. Which function's derivative do you see?
+</p>
+<p class="zh">看基本表：$\int\sin x\,dx$、$\int\cos x\,dx$、$\int\sec^2 x\,dx$。表里有 $\tan x$ 吗？如果没有，用 $\sin x$ 和 $\cos x$ 改写 $\tan x$。你看到哪个函数的导数？</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    The table has no $\tan x$ entry. Rewrite it: $\tan x = \dfrac{\sin x}{\cos x}$. Let $u = \cos x$. Then $du = -\sin x\,dx$, so $\sin x\,dx = -du$. The integral becomes
+  </p>
+  <p class="zh">表里没有 $\tan x$。改写为 $\tan x = \dfrac{\sin x}{\cos x}$。令 $u = \cos x$，则 $du = -\sin x\,dx$，所以 $\sin x\,dx = -du$。积分变为</p>
+  <div class="display">
+  $$\int \tan x\,dx = \int \frac{\sin x}{\cos x}\,dx = -\int \frac{du}{u} = -\ln|u| + C = -\ln|\cos x| + C$$
+  </div>
+  <p>
+    Check by differentiating: $\dfrac{d}{dx}\bigl[-\ln|\cos x|\bigr] = -\dfrac{-\sin x}{\cos x} = \tan x$. ✓
+  </p>
+  <p class="zh">验算：$\dfrac{d}{dx}\bigl[-\ln|\cos x|\bigr] = -\dfrac{-\sin x}{\cos x} = \tan x$。✓</p>
+  <p>
+    Evaluate on $\left[0, \dfrac{\pi}{4}\right]$. Note $-\ln\dfrac{\sqrt2}{2} = \ln\sqrt2 = \dfrac12\ln 2$:
+  </p>
+  <p class="zh">在 $\left[0, \dfrac{\pi}{4}\right]$ 上计算。注意 $-\ln\dfrac{\sqrt2}{2} = \ln\sqrt2 = \dfrac12\ln 2$：</p>
+  <div class="display">
+  $$\int_0^{\pi/4}\tan x\,dx = \Bigl[-\ln\cos x\Bigr]_0^{\pi/4} = -\ln\tfrac{\sqrt2}{2} + \ln 1 = \tfrac12\ln 2$$
+  </div>
+  <p>
+    So
+  </p>
+  <p class="zh">所以</p>
+  <div class="display">
+  $$A = \frac{\pi}{4} - \frac12\ln 2 \approx 0.4388$$
+  </div>
+</details>
+<p class="callout">
+  <strong>Key idea.</strong> The table covers $\sin$, $\cos$, and $\sec^2$. For $\tan x$, rewrite it as $\dfrac{\sin x}{\cos x}$ and let $u = \cos x$. This is substitution, or change of variable (换元).
+  <span class="zh"><strong>关键。</strong>基本表只有 $\sin$、$\cos$ 和 $\sec^2$。对 $\tan x$，改写成 $\dfrac{\sin x}{\cos x}$，再令 $u = \cos x$。这就是换元。</span>
+</p>
+
+<h2 id="average">3. Part (c): the average value <span class="zh-inline">平均值</span></h2>
+<p>
+  For a continuous function on $[a, b]$, the average value is
+</p>
+<p class="zh">对于 $[a, b]$ 上的连续函数，平均值是</p>
+<div class="display">
+$$\text{average value} = \frac{1}{b - a}\int_a^b f(x)\,dx$$
+</div>
+<p class="zh">平均值 $= \dfrac{1}{b - a}\displaystyle\int_a^b f(x)\,dx$。</p>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Set $a = \pi/6$ and $b = \pi/4$. What is $b - a$? Then write the average value as one integral divided by $b - a$, and compute the integral. You already have $\int \tan x\,dx$ from part (b).
+</p>
+<p class="zh">设 $a = \pi/6$，$b = \pi/4$。$b - a$ 是多少？然后把平均值写成一个积分除以 $b - a$，再计算积分。你在 (b) 中已经有 $\int \tan x\,dx$。</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    The length is $b - a = \dfrac{\pi}{4} - \dfrac{\pi}{6} = \dfrac{\pi}{12}$. The integral of $f$ splits into two parts:
+  </p>
+  <p class="zh">区间长度是 $b - a = \dfrac{\pi}{4} - \dfrac{\pi}{6} = \dfrac{\pi}{12}$。$f$ 的积分分成两部分：</p>
+  <div class="display">
+  $$\int_{\pi/6}^{\pi/4}\bigl(1 - \tan x\bigr)\,dx = \frac{\pi}{12} - \int_{\pi/6}^{\pi/4}\tan x\,dx$$
+  </div>
+  <p>
+    For the tangent part, use the antiderivative $-\ln|\cos x|$ from part (b):
+  </p>
+  <p class="zh">对于正切部分，使用 (b) 中的原函数 $-\ln|\cos x|$：</p>
+  <div class="display">
+  $$\int_{\pi/6}^{\pi/4}\tan x\,dx = -\ln\tfrac{\sqrt2}{2} + \ln\tfrac{\sqrt3}{2} = \ln\sqrt{\tfrac32} = \tfrac12\ln\tfrac32$$
+  </div>
+  <p>
+    Then the average value is
+  </p>
+  <p class="zh">于是平均值为</p>
+  <div class="display">
+  $$\frac{12}{\pi}\left(\frac{\pi}{12} - \frac12\ln\frac32\right) = 1 - \frac{6}{\pi}\ln\frac32 \approx 0.2256$$
+  </div>
+  <p>
+    Independent check (Simpson's rule on three points, $x = \dfrac{\pi}{6}$, $\dfrac{5\pi}{24}$, $\dfrac{\pi}{4}$): the values are $f \approx 0.4226$, $0.2327$, and $0$, so the average is about $\dfrac16(0.4226 + 4 \cdot 0.2327 + 0) \approx 0.2256$. It matches.
+  </p>
+  <p class="zh">独立检查（用三点的辛普森法则，$x = \dfrac{\pi}{6}$、$\dfrac{5\pi}{24}$、$\dfrac{\pi}{4}$）：函数值分别约为 $0.4226$、$0.2327$、$0$，平均值约为 $\dfrac16(0.4226 + 4 \cdot 0.2327 + 0) \approx 0.2256$。与结果一致。</p>
+</details>
+
+<h2 id="pattern">4. The pattern summary <span class="zh-inline">套路总结</span></h2>
+<p>
+  Keep these five steps. They cover most free-response problems of this type.
+</p>
+<p class="zh">记住这五步，大多数这类自由作答题都能覆盖。</p>
+<ol>
+  <li>
+    <strong>Tangent line:</strong> point $(a, f(a))$, slope $f'(a)$, then $y - f(a) = f'(a)(x - a)$. <span class="zh"><strong>切线：</strong>点 $(a, f(a))$，斜率 $f'(a)$，然后 $y - f(a) = f'(a)(x - a)$。</span>
+  </li>
+  <li>
+    <strong>Area with axes:</strong> find the $x$-intercepts to set the limits. Check the sign of $f$ on each piece. Where $f < 0$, the area is $-\int f$. Stop where the region cannot close (for example, at an asymptote). <span class="zh"><strong>与坐标轴围成的面积：</strong>用 $x$ 轴交点定上下限，检查每段上 $f$ 的正负。$f < 0$ 的部分取 $-\int f$。区域无法闭合时停止（例如遇到渐近线）。</span>
+  </li>
+  <li>
+    <strong>Integrals of $\tan x$:</strong> $\int\tan x\,dx = -\ln|\cos x| + C$. Derive it with $u = \cos x$ in ten seconds, so you never have to memorize it blind. <span class="zh"><strong>$\tan x$ 的积分：</strong>$\int\tan x\,dx = -\ln|\cos x| + C$。用 $u = \cos x$ 十秒内推出，不必死记。</span>
+  </li>
+  <li>
+    <strong>Average value:</strong> $\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$. Divide by the length $b - a$. <span class="zh"><strong>平均值：</strong>$\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx$。要除以区间长度 $b - a$。</span>
+  </li>
+  <li>
+    <strong>Check:</strong> differentiate your antiderivative, and compare the final number with a rough estimate (a midpoint or Simpson's rule). <span class="zh"><strong>验算：</strong>对原函数求导，并把最后的数值与粗略估计（中点法或辛普森法则）比较。</span>
+  </li>
+</ol>
+
+<p><strong>Common mistakes.</strong> <span class="zh-inline">常见错误</span></p>
+<ul>
+  <li>
+    Using $f(a)$ as the slope. <span class="zh">把 $f(a)$ 当成斜率。</span>
+  </li>
+  <li>
+    Writing $du = \sin x\,dx$ instead of $du = -\sin x\,dx$, which loses the minus sign. <span class="zh">把 $du = -\sin x\,dx$ 写成 $du = \sin x\,dx$，丢了负号。</span>
+  </li>
+  <li>
+    Writing $\ln|\cos x|$ as the antiderivative of $\tan x$. Differentiate it to catch this. <span class="zh">把 $\ln|\cos x|$ 写成 $\tan x$ 的原函数。求导就能发现。</span>
+  </li>
+  <li>
+    Integrating $1 - \tan x$ past $\pi/4$ without checking the sign. <span class="zh">不检查正负，就把 $1 - \tan x$ 积分到 $\pi/4$ 之后。</span>
+  </li>
+  <li>
+    Forgetting to divide by $b - a$ in part (c). <span class="zh">在 (c) 中忘了除以 $b - a$。</span>
+  </li>
+</ul>
+
+<h2 id="practice">5. Practice <span class="zh-inline">练习</span></h2>
+<p>Do each on paper, then open the solution.</p>
+<p class="zh">每题先在纸上做，再打开解答。</p>
+
+<p><strong>(a)</strong> Find the tangent line to $y = \tan x$ at $x = \dfrac{\pi}{4}$.</p>
+<p class="zh"><strong>(a)</strong> 求 $y = \tan x$ 在 $x = \dfrac{\pi}{4}$ 处的切线。</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    Point $\left(\dfrac{\pi}{4}, 1\right)$. Slope $\sec^2\dfrac{\pi}{4} = 2$. So $y - 1 = 2\left(x - \dfrac{\pi}{4}\right)$, which gives $y = 2x + 1 - \dfrac{\pi}{2}$.
+  </p>
+  <p class="zh">点 $\left(\dfrac{\pi}{4}, 1\right)$，斜率 $\sec^2\dfrac{\pi}{4} = 2$。所以 $y - 1 = 2\left(x - \dfrac{\pi}{4}\right)$，即 $y = 2x + 1 - \dfrac{\pi}{2}$。</p>
+</details>
+
+<p><strong>(b)</strong> Evaluate $\displaystyle\int_0^{\pi/3}\tan x\,dx$.</p>
+<p class="zh"><strong>(b)</strong> 求 $\displaystyle\int_0^{\pi/3}\tan x\,dx$。</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $\Bigl[-\ln\cos x\Bigr]_0^{\pi/3} = -\ln\dfrac12 + \ln 1 = \ln 2$.
+  </p>
+  <p class="zh">$\Bigl[-\ln\cos x\Bigr]_0^{\pi/3} = -\ln\dfrac12 + \ln 1 = \ln 2$。</p>
+</details>
+
+<h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
+<p class="callout">
+  Read Section 5.6 of <a href="https://openstax.org/books/calculus-volume-1/pages/5-6-integrals-involving-exponential-and-logarithmic-functions">OpenStax Calculus Volume 1, &ldquo;Integrals Involving Exponential and Logarithmic Functions&rdquo;</a>. Its worked example $\displaystyle\int_0^{\pi/2}\frac{\sin x}{1 + \cos x}\,dx$ uses the same move as part (b): it sets $u = 1 + \cos x$, so the $\sin x\,dx$ in the numerator turns into $-du$. Exercise 356 asks for $\int_0^{\pi/4}\tan x\,dx$. Read it after you have tried part (b) yourself.
+  <span class="zh">请阅读 OpenStax《Calculus Volume 1》第 5.6 节《Integrals Involving Exponential and Logarithmic Functions》。其中的例题 $\displaystyle\int_0^{\pi/2}\frac{\sin x}{1 + \cos x}\,dx$ 与 (b) 用的是同样的办法：令 $u = 1 + \cos x$，分子中的 $\sin x\,dx$ 变成 $-du$。习题 356 求 $\int_0^{\pi/4}\tan x\,dx$。请先自己做完 (b) 再读。</span>
+</p>
+<p>
+  The average value formula is in Section 5.3 of the same book (formula 5.15 and the example on finding the average value of a function).
+</p>
+<p class="zh">平均值公式在同一本书第 5.3 节（公式 5.15 和求函数平均值的例题）。</p>
+
+<h2 id="quiz">6. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="2">
+    <p>1. What is the slope of the tangent line to $f(x) = -\tan x + 1$ at $x = \dfrac{\pi}{6}$?</p>
+    <p class="zh">1. 函数 $f(x) = -\tan x + 1$ 在 $x = \dfrac{\pi}{6}$ 处切线的斜率是多少？</p>
+    <div class="opts">
+      <button type="button">$\dfrac{4}{3}$</button>
+      <button type="button">$-\dfrac{\sqrt3}{3}$</button>
+      <button type="button">$-\dfrac{4}{3}$</button>
+      <button type="button">$\dfrac{\sqrt3}{3}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$f'(x) = -\sec^2 x$, and $\sec^2\dfrac{\pi}{6} = \dfrac43$. So the slope is $-\dfrac43$.
+      <span class="zh">$f'(x) = -\sec^2 x$，且 $\sec^2\dfrac{\pi}{6} = \dfrac43$。所以斜率是 $-\dfrac43$。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>2. In part (b), which value closes the region on the right?</p>
+    <p class="zh">2. 在 (b) 中，哪个值是区域右边界？</p>
+    <div class="opts">
+      <button type="button">$x = \dfrac{\pi}{4}$</button>
+      <button type="button">$x = \dfrac{\pi}{6}$</button>
+      <button type="button">$x = \dfrac{\pi}{3}$</button>
+      <button type="button">$x = \dfrac{\pi}{2}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$f(x) = 0$ when $\tan x = 1$, so $x = \dfrac{\pi}{4}$. Past that point the graph is below the axis and heads to $-\infty$, so the region closes at $\dfrac{\pi}{4}$.
+      <span class="zh">$f(x) = 0$ 时 $\tan x = 1$，所以 $x = \dfrac{\pi}{4}$。过了这点，图像在 $x$ 轴下方并趋于 $-\infty$，所以区域在 $\dfrac{\pi}{4}$ 处结束。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>3. Which expression is an antiderivative of $\tan x$?</p>
+    <p class="zh">3. 哪个表达式是 $\tan x$ 的原函数？</p>
+    <div class="opts">
+      <button type="button">$\ln|\cos x|$</button>
+      <button type="button">$\sec^2 x$</button>
+      <button type="button">$-\ln|\sin x|$</button>
+      <button type="button">$-\ln|\cos x|$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Differentiate: $\dfrac{d}{dx}\bigl[-\ln|\cos x|\bigr] = \tan x$. The first option is off by a sign.
+      <span class="zh">求导：$\dfrac{d}{dx}\bigl[-\ln|\cos x|\bigr] = \tan x$。第一个选项差一个负号。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>4. Which expression gives the average value of $f$ on $\left[\dfrac{\pi}{6}, \dfrac{\pi}{4}\right]$?</p>
+    <p class="zh">4. 哪个表达式给出 $f$ 在 $\left[\dfrac{\pi}{6}, \dfrac{\pi}{4}\right]$ 上的平均值？</p>
+    <div class="opts">
+      <button type="button">$\dfrac{f(\pi/6) + f(\pi/4)}{2}$</button>
+      <button type="button">$\dfrac{1}{\pi/4 - \pi/6}\displaystyle\int_{\pi/6}^{\pi/4} f(x)\,dx$</button>
+      <button type="button">$\displaystyle\int_{\pi/6}^{\pi/4} f(x)\,dx$</button>
+      <button type="button">$\dfrac{1}{\pi/4 - \pi/6}\displaystyle\int_{\pi/4}^{\pi/6} f(x)\,dx$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The average value divides the integral by the length of the interval, with the limits in the usual order. The first option averages only the endpoints. The third leaves out the division. The fourth reverses the limits.
+      <span class="zh">平均值是把积分除以区间长度，上下限按通常顺序。第一个选项只平均了两个端点。第三个漏了除法。第四个上下限颠倒了。</span></p>
+  </div>
+
+</div>
+
+<h2 id="next">Next time <span class="zh-inline">下次课</span></h2>
+<p>
+  This lesson was an extra problem from your textbook, so the study plan is unchanged. Next time: partial fractions. You will see why a rational function cannot be integrated directly, then split it into simpler fractions. The course covers distinct linear factors only.
+</p>
+<p class="zh">
+  这节课是你带来的一道额外习题，所以学习计划不变。下次课：部分分式。你会先看到有理函数为什么不能直接积分，再把它拆成更简单的分式。课程只要求不重复的一次因式。
+</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

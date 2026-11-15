@@ -16,6 +16,11 @@
 - [College Board: AP Calculus AB and BC Course and Exam Description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf)
   Official exam scope. Use for: confirming which topics are on the BC exam. Not yet read in a session, because the PDF could not be loaded. Check it before relying on the topic list.
 
+- [OpenStax Calculus Volume 1, Section 5.6: Integrals Involving Exponential and Logarithmic Functions](https://openstax.org/books/calculus-volume-1/pages/5-6-integrals-involving-exponential-and-logarithmic-functions)
+  Open textbook (CC BY-NC-SA). Shows the rule $\int x^{-1}\,dx = \ln|x| + C$ and the worked example $\int_0^{\pi/2}\frac{\sin x}{1+\cos x}\,dx = \ln 2$, which uses the $u$-substitution $u = 1+\cos x$. Exercises 332 and 356 cover $\int\tan\theta\,d\theta$ and $\int_0^{\pi/4}\tan x\,dx$. Use for: the $u = \cos x$ move for $\int\tan x\,dx$ (lesson 0004). Primary source for lesson 0004. The book does not work out $\int\tan x\,dx$ in the text, so the lesson derives it.
+- [OpenStax Calculus Volume 1, Section 5.3: The Fundamental Theorem of Calculus](https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus)
+  Open textbook. Gives the average value of a function, $f_{\text{avg}} = \frac{1}{b-a}\int_a^b f(x)\,dx$ (formula 5.15), with a worked example. Use for: the average value formula (lesson 0004, part c).
+
 ## Wisdom (Communities)
 
 - None listed yet. Ask the user before adding any.
