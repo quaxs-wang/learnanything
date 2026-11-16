@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0001 · Estimators · 估计量 | AP Statistics Unit 3</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../assets/math.js"></script>
+  <script defer src="../../assets/quiz.js"></script>
+</head>
+<body>
+
+<p class="kicker">AP Statistics · Unit 3 · Topic 3.1 · Lesson 0001</p>
+<h1>Estimators: Is the Method Aimed at the Target?</h1>
+<p class="zh-sub">估计量：产生估计值的方法，瞄准的是目标吗？</p>
+
+<p class="lede">One sample gives one number. Whether the method behind that number can be trusted is a separate question.</p>
+<p class="zh">一个样本只给出一个数。能不能信任产生这个数的方法，是另一个问题。</p>
+
+<p>Learning objective (CED 3.1): justify why an estimator is or is not unbiased, and calculate estimates for a population parameter.</p>
+<p class="zh">课程要求（CED 3.1）：论证估计量是否无偏；计算总体参数的估计值。</p>
+
+<h2>Try first · 先自己想</h2>
+<p>A large school has 30% of its students with a part-time job. You pick 2 students at random. What values can the sample proportion $\hat p$ take?</p>
+<p class="zh">某所大学生很多，其中 30% 有兼职。随机抽 2 名学生。样本比例 $\hat p$ 可能取哪些值？</p>
+
+<details>
+  <summary>Answer · 答案</summary>
+  <p>Each student either has a job or does not, so $\hat p$ is 0, 0.5, or 1. Neither has a job: 0. Exactly one has a job: $1/2 = 0.5$. Both have jobs: 1.</p>
+  <p class="zh">每名学生要么有兼职，要么没有，所以 $\hat p$ 可能是 0、0.5 或 1。两人都没有得 0；恰有一人有得 $1/2 = 0.5$；两人都有得 1。</p>
+</details>
+
+<h2>1 · Parameter and statistic · 参数与统计量</h2>
+<p>A <strong>parameter</strong> describes the whole population. It is fixed but usually unknown. For a proportion we write $p$.</p>
+<p class="zh">参数描述整个总体。它是固定的，但通常未知。比例的参数写作 $p$。</p>
+<p>A <strong>statistic</strong> is computed from the sample. For a proportion we write $\hat p$. It changes from sample to sample.</p>
+<p class="zh">统计量由样本计算得出。比例的统计量写作 $\hat p$。它会随样本不同而变化。</p>
+
+<div class="display">$$\hat p=\frac{\text{number in the sample with a job}}{n}$$</div>
+
+<h2>2 · Estimator and estimate · 估计量与估计值</h2>
+<p>An <strong>estimator</strong> is the rule, built from the sample, that we use to estimate a parameter. An <strong>estimate</strong> is the number one particular sample produces.</p>
+<p class="zh">估计量是用样本构造、用来估计参数的规则。估计值是某一个具体样本算出的数字。</p>
+<p>Example: 12 of 40 sampled students have a job. The rule "count the students with a job and divide by $n$" is the estimator. The estimate is $\hat p = 12/40 = 0.30$.</p>
+<p class="zh">例子：被抽中的 40 名学生里有 12 人有兼职。“数出有兼职的人数，再除以 $n$”是估计量。估计值是 $\hat p = 12/40 = 0.30$。</p>
+
+<h2>3 · Unbiased · 无偏</h2>
+<p>An estimator is <strong>unbiased</strong> when the center of its sampling distribution equals the parameter it estimates. The sampling distribution is the pattern of estimates we would see if we repeated the sampling process many times.</p>
+<p class="zh">当估计量的抽样分布中心等于它所估计的参数时，这个估计量是<strong>无偏</strong>的。抽样分布是把抽样过程重复很多次后，所有估计值形成的分布。</p>
+
+<div class="display">$$E(\hat p)=p \qquad\text{so the bias is}\qquad E(\hat p)-p=0$$</div>
+
+<p>Source for this definition: OpenIntro Statistics, Section 4.6 (see Sources below).</p>
+<p class="zh">这个定义的来源：OpenIntro Statistics 第 4.6 节（见文末来源）。</p>
+
+<h2>Worked example · 例题</h2>
+<p>Suppose $p = 0.3$ and we sample $n = 2$ students. Treat the school as large, so each student says "yes" with probability 0.3, independently.</p>
+<p class="zh">假设 $p = 0.3$，抽取 $n = 2$ 名学生。学校很大，所以每人回答“有”的概率都是 0.3，且彼此独立。</p>
+
+<table>
+  <tr><th>Outcome 结果</th><th>$\hat p$</th><th>Probability 概率</th></tr>
+  <tr><td>Both no 两人都没有</td><td>0</td><td>$0.7 \times 0.7 = 0.49$</td></tr>
+  <tr><td>Exactly one yes 恰有一人有</td><td>0.5</td><td>$2 \times 0.3 \times 0.7 = 0.42$</td></tr>
+  <tr><td>Both yes 两人都有</td><td>1</td><td>$0.3 \times 0.3 = 0.09$</td></tr>
+</table>
+
+<div class="display">$$E(\hat p)=0(0.49)+0.5(0.42)+1(0.09)=0.30=p$$</div>
+
+<p>Every possible sample misses 0.3, but the misses go both ways and balance out on average. So $\hat p$ is unbiased. Unbiased does not mean every single estimate is right.</p>
+<p class="zh">每一种可能的样本都与 0.3 有偏差，但偏差有正有负，平均下来正好是 0.3。所以 $\hat p$ 是无偏的。无偏并不代表每一次估计都正确。</p>
+
+<h2>4 · Bias versus random variability · 偏差与随机变异</h2>
+<table>
+  <tr><th></th><th>Random variability 随机变异</th><th>Bias 偏差</th></tr>
+  <tr><td>Cause 来源</td><td>Chance decides who is selected 谁被抽中由机会决定</td><td>The sampling or measuring method is flawed 抽样或测量方法有缺陷</td></tr>
+  <tr><td>Effect 影响</td><td>Estimates scatter around $p$ 估计值围绕 $p$ 散布</td><td>Estimates lean one way 估计值系统性地偏向一边</td></tr>
+  <tr><td>Bigger $n$ 样本变大</td><td>Scatter shrinks 散布变小</td><td>Bias stays 偏差不会消失</td></tr>
+</table>
+
+<p>Bias is a systematic error. A bigger sample from a flawed method gives a more precise wrong answer.</p>
+<p class="zh">偏差是系统性误差。用有缺陷的方法抽更大的样本，只会得到更精确的错误答案。</p>
+
+<p>Example: a website pops up a survey, and only visitors who click it answer. Those visitors may differ from all customers, so $\hat p$ is likely biased. This is <strong>voluntary response bias</strong>. Nonresponse bias is different: it happens when people who were chosen do not answer.</p>
+<p class="zh">例子：网站弹出一份问卷，只有点击的访客会回答。这些访客可能与所有顾客不同，所以 $\hat p$ 很可能有偏。这是<strong>自愿回应偏差</strong>。未回应偏差不同：它发生在被选中的人没有作答时。</p>
+
+<h2>Check yourself · 检查自己</h2>
+<div class="quiz">
+
+  <div class="q" data-answer="2">
+    <p>Which number is a statistic? <span class="zh-inline">哪一个数是统计量？</span></p>
+    <div class="opts">
+      <button type="button">$\mu$, the mean of all students</button>
+      <button type="button">$p$, the proportion of all students</button>
+      <button type="button">$\hat p = 0.3$, from our 40 students</button>
+      <button type="button">$\sigma$, the SD of the whole population</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\hat p$ comes from the sample, so it is a statistic. $\mu$, $p$ and $\sigma$ describe the whole population, so they are parameters. / $\hat p$ 来自样本，是统计量。$\mu$、$p$、$\sigma$ 描述整个总体，是参数。</p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>12 of 40 sampled students have a job. What is the estimate $\hat p$? <span class="zh-inline">40 名样本学生中有 12 人有兼职，估计值 $\hat p$ 是多少？</span></p>
+    <div class="opts">
+      <button type="button">0.12</button>
+      <button type="button">0.30</button>
+      <button type="button">0.33</button>
+      <button type="button">0.40</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Divide the count with a job by $n = 40$: $12 \div 40 = 0.30$. / 用有兼职的人数除以 $n = 40$：$12 \div 40 = 0.30$。</p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>What does it mean for an estimator to be unbiased? <span class="zh-inline">无偏估计量是什么意思？</span></p>
+    <div class="opts">
+      <button type="button">Its sampling distribution is centered on the parameter.</button>
+      <button type="button">Its sampling distribution has a small spread.</button>
+      <button type="button">It uses a sample of size 1000 or more.</button>
+      <button type="button">Its estimates always equal the parameter exactly.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Unbiased is about the center of the sampling distribution. Spread and sample size are different ideas, and a single estimate can still miss. / 无偏说的是抽样分布的中心。散布和样本大小是另外的概念，单次估计仍可能偏离。</p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>Only website visitors who click the pop-up answer. Is $\hat p$ likely unbiased for all customers? <span class="zh-inline">只有点击弹窗的访客会回答。$\hat p$ 对所有顾客可能无偏吗？</span></p>
+    <div class="opts">
+      <button type="button">Yes, because the sample is really quite large.</button>
+      <button type="button">Yes, because each visitor chose to answer it.</button>
+      <button type="button">No, because a bigger sample would fix it.</button>
+      <button type="button">No, because volunteers may differ from other people.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The flaw is in the method: volunteers can differ systematically from customers. A larger sample from the same method keeps that bias. / 问题在方法本身：自愿者可能系统性地不同于其他顾客。用同样的方法抽更大的样本，偏差仍然存在。</p>
+  </div>
+
+</div>
+
+<h2>Key takeaways · 要点</h2>
+<ul>
+  <li>A parameter describes the population; a statistic describes the sample. <span class="zh">参数描述总体，统计量描述样本。</span></li>
+  <li>Unbiased means the sampling distribution is centered on the parameter: $E(\hat p)=p$. <span class="zh">无偏指抽样分布中心等于参数：$E(\hat p)=p$。</span></li>
+  <li>Bias comes from the method and does not shrink as $n$ grows. Random variability does shrink. <span class="zh">偏差来自方法，不会随 $n$ 变大而消失；随机变异会变小。</span></li>
+</ul>
+
+<h2>Next · 下一课</h2>
+<p>Lesson 0002 (Topic 3.2) describes how far $\hat p$ typically falls from $p$, and when its distribution is approximately normal. It starts from the sampling distribution you just used.</p>
+<p class="zh">第 0002 课（主题 3.2）讲 $\hat p$ 通常离 $p$ 多远，以及什么时候它的分布近似正态。它从你刚用过的抽样分布开始。</p>
+<p>Reference: <a href="../reference/unit-3-glossary.html">Unit 3 glossary and notation · 第三单元术语与符号</a>.</p>
+
+<h2>Sources · 来源</h2>
+<ul>
+  <li>Primary: College Board, <a href="https://apcentral.collegeboard.org/media/pdf/ap-statistics-course-and-exam-description.pdf?course=ap-statistics">AP Statistics Course and Exam Description, Effective Fall 2026</a>, Unit 3, Topic 3.1 (Estimators). Use it for exact exam wording.</li>
+  <li><a href="https://stats.libretexts.org/Bookshelves/Introductory_Statistics/OpenIntro_Statistics_(Diez_et_al).">OpenIntro Statistics, Section 4.6</a> (free, CC BY-SA, LibreTexts copy): definition of an unbiased point estimate.</li>
+  <li><a href="https://www.openintro.org/book/os/">OpenIntro Statistics</a> (free PDF): Section 5.1 on point estimates, bias, and sampling variability.</li>
+</ul>
+
+<footer>Questions? Ask me in the chat at any point. 有问题随时在对话里问我。</footer>
+
+</body>
+</html>
