@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0005: Partial Fractions / 第 0005 课：部分分式</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0005 &middot; about 30 minutes / 大约 30 分钟</p>
+<h1>Partial Fractions</h1>
+<p class="zh-sub">部分分式：不同一次因式</p>
+<p class="lede">Some fractions are sums of simpler fractions in disguise. Finding those simpler fractions makes the integral easy.</p>
+<p class="zh">有些分式其实是几个简单分式的和。找出这些简单分式，积分就变容易了。</p>
+
+<h2 id="old">1. When the old methods fail <span class="zh-inline">旧方法行不通</span></h2>
+<p>
+  Take $\displaystyle\int \frac{1}{x(x+1)}\,dx$. You have u-substitution from earlier courses, and integration by parts (Lessons 0002 and 0003).
+</p>
+<p class="zh">
+  取 $\displaystyle\int \frac{1}{x(x+1)}\,dx$。你已经会 $u$ 换元法（早期课程），也学过分部积分（第 0002、0003 课）。
+</p>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Try $u = x(x+1)$. What is $du$, and does the integrand match it? Then try $u = x+1$. Does the integral become easier?
+</p>
+<p class="zh">
+  试 $u = x(x+1)$。$du$ 是多少？被积函数和它匹配吗？再试 $u = x+1$，积分变得更容易了吗？
+</p>
+<details>
+  <summary>Show what happens · 显示结果</summary>
+  <p>
+    With $u = x(x+1)$, $du = (2x+1)\,dx$, but the numerator is $1$, not $2x+1$. With $u = x+1$, the integral becomes $\displaystyle\int \frac{1}{u(u-1)}\,du$, which is just as hard. Parts makes it worse. None of the methods you know finishes this integral.
+  </p>
+  <p class="zh">
+    若 $u = x(x+1)$，$du = (2x+1)\,dx$，但分子是 $1$，不是 $2x+1$。若 $u = x+1$，积分变成 $\displaystyle\int \frac{1}{u(u-1)}\,du$，和原来一样难。分部积分更糟。你学过的方法都无法完成这个积分。
+  </p>
+</details>
+
+<h2 id="idea">2. The new idea: split the fraction <span class="zh-inline">新思路：把分式拆开</span></h2>
+<p>
+  Here is the key fact. Add two simple fractions back together and see what you get:
+</p>
+<p class="zh">关键事实：把两个简单分式加回去，看看会得到什么：</p>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Compute $\dfrac{1}{x} - \dfrac{1}{x+1}$ as a single fraction.
+</p>
+<p class="zh">把 $\dfrac{1}{x} - \dfrac{1}{x+1}$ 合并成一个分式。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    $\dfrac{1}{x} - \dfrac{1}{x+1} = \dfrac{(x+1) - x}{x(x+1)} = \dfrac{1}{x(x+1)}$.
+  </p>
+  <p class="zh">$\dfrac{1}{x} - \dfrac{1}{x+1} = \dfrac{(x+1) - x}{x(x+1)} = \dfrac{1}{x(x+1)}$。</p>
+  <p>
+    So $\dfrac{1}{x(x+1)} = \dfrac{1}{x} - \dfrac{1}{x+1}$. The hard fraction is a sum of two easy fractions. Partial fractions is the method for finding that split, given only the denominator.
+  </p>
+  <p class="zh">所以 $\dfrac{1}{x(x+1)} = \dfrac{1}{x} - \dfrac{1}{x+1}$。难的分式是两个简单分式的和。部分分式就是：只给出分母，找出这种拆分的方法。</p>
+</details>
+<p>
+  Once split, the integral is easy: $\displaystyle\int\left(\frac{1}{x} - \frac{1}{x+1}\right)dx = \ln|x| - \ln|x+1| + C$.
+</p>
+<p class="zh">拆开后积分很简单：$\displaystyle\int\left(\frac{1}{x} - \frac{1}{x+1}\right)dx = \ln|x| - \ln|x+1| + C$。</p>
+
+<h2 id="method">3. The method <span class="zh-inline">方法</span></h2>
+<p>
+  This lesson covers a proper fraction $\dfrac{P(x)}{Q(x)}$ (degree of $P$ less than degree of $Q$) whose denominator $Q(x)$ factors into different linear factors, such as $(x+1)(x+2)$. The steps are:
+</p>
+<p class="zh">
+  本课讨论真分式 $\dfrac{P(x)}{Q(x)}$（$P$ 的次数小于 $Q$ 的次数），并且 $Q(x)$ 能分解成不同的一次因式，例如 $(x+1)(x+2)$。步骤如下：
+</p>
+<ol>
+  <li>
+    <strong>Check the degree.</strong> If the numerator's degree is at least the denominator's, divide first (Lesson 0001).
+    <span class="zh">检查次数。如果分子次数不低于分母，先做除法（第 0001 课）。</span>
+  </li>
+  <li>
+    <strong>Factor</strong> the denominator into linear factors.
+    <span class="zh">把分母分解成一次因式。</span>
+  </li>
+  <li>
+    <strong>Set up</strong> one term for each factor: $\dfrac{A}{x-a}$. The constants $A$, $B$, ... are unknown.
+    <span class="zh">设置形式：每个因式对应一项 $\dfrac{A}{x-a}$。常数 $A$、$B$ 等是待定常数。</span>
+  </li>
+  <li>
+    <strong>Clear denominators</strong> and solve for the constants. For each factor, plug in the value of $x$ that makes that factor zero.
+    <span class="zh">去分母，求出常数。对每个因式，代入使它等于 0 的 $x$ 值。</span>
+  </li>
+  <li>
+    <strong>Integrate</strong> each term: $\displaystyle\int \frac{A}{x-a}\,dx = A\ln|x-a| + C$.
+    <span class="zh">对每一项积分：$\displaystyle\int \frac{A}{x-a}\,dx = A\ln|x-a| + C$。</span>
+  </li>
+</ol>
+
+<h2 id="worked">4. Worked example <span class="zh-inline">例题</span></h2>
+<p>
+  Evaluate $\displaystyle\int \frac{3x+5}{(x+1)(x+2)}\,dx$.
+</p>
+<p class="zh">计算 $\displaystyle\int \frac{3x+5}{(x+1)(x+2)}\,dx$。</p>
+<p>
+  The degree of the numerator is 1 and the denominator is 2, so the fraction is proper. The factors are already linear and distinct. Set up:
+</p>
+<p class="zh">分子次数为 1，分母次数为 2，所以是真分式。因式已经是不同的一次因式。设置形式：</p>
+<div class="display">
+$$\frac{3x+5}{(x+1)(x+2)} = \frac{A}{x+1} + \frac{B}{x+2}$$
+</div>
+<p>
+  Multiply both sides by $(x+1)(x+2)$:
+</p>
+<p class="zh">两边乘以 $(x+1)(x+2)$：</p>
+<div class="display">
+$$3x + 5 = A(x+2) + B(x+1)$$
+</div>
+<p>
+  To find $A$, set $x = -1$, which makes the $B$ term vanish: $2 = A(1)$, so $A = 2$. To find $B$, set $x = -2$: $-1 = B(-1)$, so $B = 1$. Then:
+</p>
+<p class="zh">
+  求 $A$：令 $x = -1$，$B$ 那一项为 0：$2 = A(1)$，所以 $A = 2$。求 $B$：令 $x = -2$：$-1 = B(-1)$，所以 $B = 1$。于是：
+</p>
+<div class="display">
+$$\int \frac{3x+5}{(x+1)(x+2)}\,dx = \int\left(\frac{2}{x+1} + \frac{1}{x+2}\right)dx = 2\ln|x+1| + \ln|x+2| + C$$
+</div>
+<p>
+  Check: $\dfrac{2}{x+1} + \dfrac{1}{x+2} = \dfrac{2(x+2) + (x+1)}{(x+1)(x+2)} = \dfrac{3x+5}{(x+1)(x+2)}$.
+</p>
+<p class="zh">验算：$\dfrac{2}{x+1} + \dfrac{1}{x+2} = \dfrac{2(x+2) + (x+1)}{(x+1)(x+2)} = \dfrac{3x+5}{(x+1)(x+2)}$。</p>
+<p class="callout">
+  <strong>Why plugging in works.</strong> A value that makes one factor zero kills every other term, so only one unknown is left. This shortcut works when all factors are different linear factors, as they are here.
+  <span class="zh"><strong>代入为什么有效。</strong>使某个因式为 0 的值会让其他所有项都变成 0，只剩下一个未知数。这个方法适用于不同的一次因式，本课正是这种情况。</span>
+</p>
+
+<h2 id="try">5. Try this one <span class="zh-inline">试一试</span></h2>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Evaluate $\displaystyle\int \frac{1}{x^2-1}\,dx$. Factor $x^2-1$ first.
+</p>
+<p class="zh">计算 $\displaystyle\int \frac{1}{x^2-1}\,dx$。先分解 $x^2-1$。</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $x^2 - 1 = (x-1)(x+1)$. Set $\dfrac{1}{(x-1)(x+1)} = \dfrac{A}{x-1} + \dfrac{B}{x+1}$, so $1 = A(x+1) + B(x-1)$. Set $x = 1$: $A = \tfrac12$. Set $x = -1$: $1 = -2B$, so $B = -\tfrac12$. Then:
+  </p>
+  <p class="zh">$x^2 - 1 = (x-1)(x+1)$。设 $\dfrac{1}{(x-1)(x+1)} = \dfrac{A}{x-1} + \dfrac{B}{x+1}$，于是 $1 = A(x+1) + B(x-1)$。令 $x = 1$：$A = \tfrac12$。令 $x = -1$：$1 = -2B$，所以 $B = -\tfrac12$。则：</p>
+  <div class="display">
+  $$\int \frac{1}{x^2-1}\,dx = \tfrac12\ln|x-1| - \tfrac12\ln|x+1| + C = \tfrac12\ln\left|\frac{x-1}{x+1}\right| + C$$
+  </div>
+  <p>
+    Check: $\dfrac{d}{dx}\left[\tfrac12\left(\ln|x-1| - \ln|x+1|\right)\right] = \tfrac12\left(\dfrac{1}{x-1} - \dfrac{1}{x+1}\right) = \dfrac{1}{x^2-1}$.
+  </p>
+  <p class="zh">验算：$\dfrac{d}{dx}\left[\tfrac12\left(\ln|x-1| - \ln|x+1|\right)\right] = \tfrac12\left(\dfrac{1}{x-1} - \dfrac{1}{x+1}\right) = \dfrac{1}{x^2-1}$。</p>
+</details>
+
+<h2 id="mistakes">6. Common mistakes <span class="zh-inline">常见错误</span></h2>
+<ul>
+  <li>
+    Skipping the degree check, and applying partial fractions to an improper fraction.
+    <span class="zh">跳过次数检查，对假分式直接拆分。</span>
+  </li>
+  <li>
+    Forgetting the absolute value in $\ln|x-a|$.
+    <span class="zh">忘了 $\ln|x-a|$ 里的绝对值。</span>
+  </li>
+  <li>
+    Swapping the constants: putting the value found at $x=-1$ into the wrong term.
+    <span class="zh">把常数对调：把 $x=-1$ 求出的值放进了错误的那一项。</span>
+  </li>
+  <li>
+    Checking the answer by expanding only one term, instead of adding the fractions back together.
+    <span class="zh">检验时只展开一项，而不是把分式全部加回去。</span>
+  </li>
+</ul>
+
+<h2 id="quiz">7. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. What is the correct setup for $\dfrac{1}{x(x+3)}$?</p>
+    <p class="zh">1. $\dfrac{1}{x(x+3)}$ 的正确设置是什么？</p>
+    <div class="opts">
+      <button type="button">$\dfrac{A}{x} + \dfrac{B}{x^2+3}$</button>
+      <button type="button">$\dfrac{A}{x} + \dfrac{B}{x+3}$</button>
+      <button type="button">$\dfrac{A}{x+3}$</button>
+      <button type="button">$Ax + \dfrac{B}{x+3}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Each linear factor gets one term with a constant numerator: $x$ gives $\frac{A}{x}$ and $x+3$ gives $\frac{B}{x+3}$.
+      <span class="zh">每个一次因式对应一项，分子是常数：$x$ 对应 $\frac{A}{x}$，$x+3$ 对应 $\frac{B}{x+3}$。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>2. What is $\displaystyle\int \frac{2}{x(x+2)}\,dx$?</p>
+    <p class="zh">2. $\displaystyle\int \frac{2}{x(x+2)}\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$\ln|x| + \ln|x+2| + C$</button>
+      <button type="button">$2\ln|x| - \ln|x+2| + C$</button>
+      <button type="button">$\ln|x+2| - \ln|x| + C$</button>
+      <button type="button">$\ln|x| - \ln|x+2| + C$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\frac{2}{x(x+2)} = \frac{1}{x} - \frac{1}{x+2}$. Check: $\frac{(x+2) - x}{x(x+2)} = \frac{2}{x(x+2)}$. Integrating gives $\ln|x| - \ln|x+2| + C$.
+      <span class="zh">$\frac{2}{x(x+2)} = \frac{1}{x} - \frac{1}{x+2}$。验算：$\frac{(x+2) - x}{x(x+2)} = \frac{2}{x(x+2)}$。积分得 $\ln|x| - \ln|x+2| + C$。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. What is $\displaystyle\int \frac{1}{x^2-1}\,dx$?</p>
+    <p class="zh">3. $\displaystyle\int \frac{1}{x^2-1}\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$\tfrac12\ln\left|\dfrac{x-1}{x+1}\right| + C$</button>
+      <button type="button">$\ln\left|\dfrac{x-1}{x+1}\right| + C$</button>
+      <button type="button">$\tfrac12\ln|x^2-1| + C$</button>
+      <button type="button">$\arctan x + C$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\frac{1}{x^2-1} = \frac12\left(\frac{1}{x-1} - \frac{1}{x+1}\right)$. Integrating gives $\frac12\ln\left|\frac{x-1}{x+1}\right| + C$. The factor $\frac12$ is required.
+      <span class="zh">$\frac{1}{x^2-1} = \frac12\left(\frac{1}{x-1} - \frac{1}{x+1}\right)$。积分得 $\frac12\ln\left|\frac{x-1}{x+1}\right| + C$。系数 $\frac12$ 不能省。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
+<p class="callout">
+  Read <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-3.php">&ldquo;Partial Fractions: Linear Factors&rdquo;</a> from UT Austin's calculus course (M408S). It gives the setup rule for each factor and the same $\frac{1}{x^2-1}$ example as Section 5. Try the example yourself before you read its solution.
+  <span class="zh">请阅读 UT Austin 微积分课程（M408S）的 <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-3.php">《Partial Fractions: Linear Factors》</a>（线性因式的部分分式）。它给出每个因式的设置规则，并有与第 5 节相同的 $\frac{1}{x^2-1}$ 例子。请先自己做，再看解答。</span>
+</p>
+<p>
+  Second source, to check the method: <a href="https://tutorial.math.lamar.edu/classes/calcii/partialfractions.aspx">Paul's Online Math Notes, Partial Fractions</a>. Its Example 1 is the practice problem (a) below.
+</p>
+<p class="zh">第二来源，用来核对方法：<a href="https://tutorial.math.lamar.edu/classes/calcii/partialfractions.aspx">Paul's Online Math Notes，Partial Fractions</a>。其例 1 就是下面的练习 (a)。</p>
+<p>
+  Reference sheet: <a href="../reference/partial-fractions.html">one-page reference: partial fractions</a>.
+</p>
+<p class="zh">参考页：<a href="../reference/partial-fractions.html">部分分式一页速查表</a>。</p>
+
+<h2 id="practice">8. Practice <span class="zh-inline">练习</span></h2>
+<p>Do each on paper, then open the solution.</p>
+<p class="zh">每题先在纸上做，再打开解答。</p>
+
+<p><strong>(a)</strong> $\displaystyle\int \frac{3x+11}{x^2-x-6}\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $x^2 - x - 6 = (x-3)(x+2)$. Set $\dfrac{3x+11}{(x-3)(x+2)} = \dfrac{A}{x-3} + \dfrac{B}{x+2}$, so $3x + 11 = A(x+2) + B(x-3)$. Set $x = 3$: $20 = 5A$, so $A = 4$. Set $x = -2$: $5 = -5B$, so $B = -1$. The integral is $4\ln|x-3| - \ln|x+2| + C$.
+  </p>
+  <p class="zh">$x^2 - x - 6 = (x-3)(x+2)$。设 $\dfrac{3x+11}{(x-3)(x+2)} = \dfrac{A}{x-3} + \dfrac{B}{x+2}$，于是 $3x + 11 = A(x+2) + B(x-3)$。令 $x = 3$：$20 = 5A$，所以 $A = 4$。令 $x = -2$：$5 = -5B$，所以 $B = -1$。积分为 $4\ln|x-3| - \ln|x+2| + C$。</p>
+  <p>Check: $\dfrac{4}{x-3} - \dfrac{1}{x+2} = \dfrac{4(x+2) - (x-3)}{(x-3)(x+2)} = \dfrac{3x+11}{x^2-x-6}$.</p>
+  <p class="zh">验算：$\dfrac{4}{x-3} - \dfrac{1}{x+2} = \dfrac{4(x+2) - (x-3)}{(x-3)(x+2)} = \dfrac{3x+11}{x^2-x-6}$。</p>
+</details>
+
+<p><strong>(b)</strong> $\displaystyle\int_2^3 \frac{1}{x^2-x}\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $x^2 - x = x(x-1)$, and $\dfrac{1}{x(x-1)} = \dfrac{1}{x-1} - \dfrac{1}{x}$. An antiderivative is $\ln|x-1| - \ln|x|$. Evaluate: $\left[\ln\left|\dfrac{x-1}{x}\right|\right]_2^3 = \ln\tfrac23 - \ln\tfrac12 = \ln\tfrac43$.
+  </p>
+  <p class="zh">$x^2 - x = x(x-1)$，且 $\dfrac{1}{x(x-1)} = \dfrac{1}{x-1} - \dfrac{1}{x}$。一个原函数是 $\ln|x-1| - \ln|x|$。代入上下限：$\left[\ln\left|\dfrac{x-1}{x}\right|\right]_2^3 = \ln\tfrac23 - \ln\tfrac12 = \ln\tfrac43$。</p>
+</details>
+
+<h2 id="next">Next time <span class="zh-inline">下次课</span></h2>
+<p>
+  Next session: improper integrals, Part 1. You will meet integrals over an infinite interval, and you will use limits to evaluate them.
+</p>
+<p class="zh">
+  下次课：广义积分（一）。你会遇到无穷区间上的积分，并用极限来计算。
+</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

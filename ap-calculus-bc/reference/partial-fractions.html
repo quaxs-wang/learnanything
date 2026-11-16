@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Partial Fractions / 参考：部分分式</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference / 参考页</p>
+<h1>Partial Fractions</h1>
+<p class="zh-sub">部分分式（不同一次因式）</p>
+<p class="lede">From <a href="../lessons/0005-partial-fractions-linear.html">Lesson 0005</a>. Scope: proper fractions whose denominator factors into different linear factors.</p>
+<p class="zh">来自<a href="../lessons/0005-partial-fractions-linear.html">第 0005 课</a>。范围：分母能分解成不同一次因式的真分式。</p>
+
+<h2>When to use it <span class="zh-inline">何时使用</span></h2>
+<p>
+  The integrand is a rational function $\dfrac{P(x)}{Q(x)}$, the numerator's degree is less than the denominator's, and substitution does not work. Factor $Q(x)$ into distinct linear factors.
+</p>
+<p class="zh">
+  被积函数是有理函数 $\dfrac{P(x)}{Q(x)}$，分子次数小于分母次数，并且换元法行不通。把 $Q(x)$ 分解成不同的一次因式。
+</p>
+
+<h2>Recipe <span class="zh-inline">步骤</span></h2>
+<ol>
+  <li>
+    <strong>Check the degree.</strong> If $\deg P \ge \deg Q$, divide first.
+    <span class="zh">检查次数。若 $\deg P \ge \deg Q$，先做除法。</span>
+  </li>
+  <li>
+    <strong>Factor</strong> $Q(x)$ into linear factors.
+    <span class="zh">把 $Q(x)$ 分解成一次因式。</span>
+  </li>
+  <li>
+    <strong>Set up</strong>: $\dfrac{P}{Q} = \dfrac{A}{x-a} + \dfrac{B}{x-b} + \cdots$
+    <span class="zh">设置：$\dfrac{P}{Q} = \dfrac{A}{x-a} + \dfrac{B}{x-b} + \cdots$</span>
+  </li>
+  <li>
+    <strong>Solve</strong>: clear denominators, then plug in $x = a$, $x = b$, ... to find each constant.
+    <span class="zh">求解：去分母，再代入 $x = a$、$x = b$ 等求出各常数。</span>
+  </li>
+  <li>
+    <strong>Integrate</strong>: $\displaystyle\int \frac{A}{x-a}\,dx = A\ln|x-a| + C$.
+    <span class="zh">积分：$\displaystyle\int \frac{A}{x-a}\,dx = A\ln|x-a| + C$。</span>
+  </li>
+</ol>
+
+<h2>Plug-in shortcut <span class="zh-inline">代入法</span></h2>
+<p>
+  To find the constant for $(x-a)$, set $x = a$ in the cleared equation. Every other term becomes zero.
+</p>
+<p class="zh">要求 $(x-a)$ 对应的常数，在去分母后的等式中令 $x = a$，其他项都会变为 0。</p>
+
+<h2>Worked forms <span class="zh-inline">例题结果</span></h2>
+<div class="display">
+$$\int \frac{3x+5}{(x+1)(x+2)}\,dx = 2\ln|x+1| + \ln|x+2| + C$$
+</div>
+<div class="display">
+$$\int \frac{1}{x^2-1}\,dx = \tfrac12\ln\left|\frac{x-1}{x+1}\right| + C$$
+</div>
+<div class="display">
+$$\int \frac{3x+11}{x^2-x-6}\,dx = 4\ln|x-3| - \ln|x+2| + C$$
+</div>
+
+<h2>Common mistakes <span class="zh-inline">常见错误</span></h2>
+<ul>
+  <li>
+    Applying partial fractions to an improper fraction without dividing first.
+    <span class="zh">对假分式直接拆分，没有先做除法。</span>
+  </li>
+  <li>
+    Dropping the absolute value in $\ln|x-a|$.
+    <span class="zh">漏掉 $\ln|x-a|$ 中的绝对值。</span>
+  </li>
+  <li>
+    Missing a constant factor, such as the $\tfrac12$ in $\int \frac{1}{x^2-1}\,dx$.
+    <span class="zh">漏掉常数系数，例如 $\int \frac{1}{x^2-1}\,dx$ 中的 $\tfrac12$。</span>
+  </li>
+  <li>
+    Swapping constants between terms.
+    <span class="zh">把两项的常数对调。</span>
+  </li>
+</ul>
+
+<h2>Check <span class="zh-inline">验算</span></h2>
+<p>
+  Add the fractions back together to recover the integrand, or differentiate the answer.
+</p>
+<p class="zh">把分式加回去以恢复被积函数，或对结果求导。</p>
+
+<footer>
+  Method sources: <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-3.php">UT Austin M408S, Partial Fractions: Linear Factors</a>; <a href="https://tutorial.math.lamar.edu/classes/calcii/partialfractions.aspx">Paul's Online Math Notes, Partial Fractions</a>. Check results against your course formula sheet.
+  <span class="zh">方法来源：UT Austin M408S，《Partial Fractions: Linear Factors》；Paul's Online Math Notes，《Partial Fractions》。请与你们课程的公式表核对。</span>
+</footer>
+
+</body>
+</html>

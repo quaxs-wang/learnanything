@@ -13,6 +13,10 @@
   **Error found (checked 2026-11-14):** LM7-1-5 states $\int x\ln x\,dx = x\ln x - \tfrac14 x^2 + C$. Differentiating gives $\ln x + 1 - \tfrac{x}{2} \ne x\ln x$. The correct antiderivative is $\tfrac{x^2}{2}\ln x - \tfrac{x^2}{4} + C$, so $\int_1^e x\ln x\,dx = \tfrac{e^2}{4} + \tfrac14$, not the page's $e - \tfrac{e^2}{4} + \tfrac14$. Do not use that page's worked value. Lesson 0003 has the correction.
 - [OpenStax Calculus Volume 2, Section 3.1: Integration by Parts](https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts)
   Open textbook (CC BY). Covers the LIATE rule, repeated parts, and cases where LIATE does not work. Use for: a second method source and extra practice for Part 2.
+- [Course notes: "Partial Fractions: Linear Factors", UT Austin M408S](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-3.php)
+  Gives the setup rule for each linear factor, the plug-in method for the constants, and the example $\int \frac{6}{x^2-1}\,dx$. Use for: the method and its reasoning. Primary source for lesson 0005. Overview page: [LM7-4-2](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-2.php).
+- [Paul's Online Math Notes: "Partial Fractions", Lamar University](https://tutorial.math.lamar.edu/classes/calcii/partialfractions.aspx)
+  Second method source. Example 1, $\int \frac{3x+11}{x^2-x-6}\,dx = 4\ln|x-3| - \ln|x+2| + C$, is used as practice in lesson 0005. Use for: cross-checking the steps. Its section on repeated factors is outside the course scope.
 - [College Board: AP Calculus AB and BC Course and Exam Description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf)
   Official exam scope. Use for: confirming which topics are on the BC exam. Not yet read in a session, because the PDF could not be loaded. Check it before relying on the topic list.
 
@@ -28,4 +32,3 @@
 ## Gaps
 
 - Released AP Calculus BC free-response questions on integration by long division and partial fractions. Needed for exam-style practice.
-- A second method source for partial fractions, so the lessons can cross-check the same steps.

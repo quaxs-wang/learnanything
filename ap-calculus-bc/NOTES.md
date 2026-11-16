@@ -31,5 +31,7 @@ Teaching preference (user, 2026-11-14): when a new method is introduced, first s
 
 Progress:
 - Lesson 0002 (integration by parts, Part 1): completed, user confirmed 2026-11-14. Quiz scores not reported.
-- Lesson 0003 (integration by parts, Part 2): written 2026-11-14.
+- Lesson 0003 (integration by parts, Part 2): written 2026-11-14. Rewritten the same day to 30 minutes. User said "good, next" on 2026-11-17.
+- Lesson 0005 (partial fractions, distinct linear factors): written 2026-11-17. It is numbered 0005 because lesson 0004 is the extra tan x textbook problem (see above). Next: improper integrals, Part 1, as lesson 0006.
+- Terms added for lesson 0005: 待定常数 unknown (undetermined) constant, 一次因式 linear factor, 代入法 plug-in method (choose x to zero out a factor), 真分式 proper fraction (existing term).
 - Lesson 0004 (tangent line, area, and average value with tan x): written 2026-11-15. This was an extra problem from the user's own textbook (problem 106), not part of the five-session plan. The plan order is unchanged, so partial fractions is still next.
