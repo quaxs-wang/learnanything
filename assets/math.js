@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
       { left: "$", right: "$", display: false },
       { left: "\\(", right: "\\)", display: false }
     ],
+    ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "option", "svg"],
     throwOnError: false
   });
 });

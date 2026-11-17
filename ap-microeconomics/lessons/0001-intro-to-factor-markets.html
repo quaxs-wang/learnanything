@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0001 · Introduction to Factor Markets · 要素市场导论 | AP Microeconomics Unit 5</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../assets/math.js"></script>
+  <script defer src="../../assets/quiz.js"></script>
+</head>
+<body>
+
+<p class="kicker">AP Microeconomics · Unit 5 · Topic 5.1 · Lesson 0001 · ~30 min</p>
+<h1>Introduction to Factor Markets &amp; Derived Demand</h1>
+<p class="zh-sub">要素市场导论与派生需求：当买卖双方互换角色</p>
+
+<p class="lede">In Units 1–4, firms sold goods and households bought them. In Unit 5, the arrows flip: households supply labor and capital, and firms are the buyers deciding how much each worker is worth.</p>
+<p class="zh">在前四单元的产品市场中，企业卖商品、家庭买商品。到了第五单元要素市场，箭头反转：家庭供给劳动和资本，企业成为买方，衡量每多雇一名工人值多少钱。</p>
+
+<div class="lesson-nav">
+  <span>Unit 5 · Lesson 1 of 5</span>
+  <a href="../reference/unit-5-factor-markets.html">Reference · 速查表</a>
+  <a href="0002-factor-demand-and-supply-shifts.html">Next: 0002 · Factor Shifts &rarr;</a>
+</div>
+
+<p>Learning objective (CED 5.1, PRD-4.A): define factor markets and derived demand, explain how firms value inputs, and calculate marginal product ($MP$) and marginal revenue product ($MRP$).</p>
+<p class="zh">课程要求（CED 5.1，PRD-4.A）：定义要素市场与派生需求，解释企业如何为生产要素估值，并计算边际产量（$MP$）和边际收益产品（$MRP$）。</p>
+
+<h2>Try first · 先自己想</h2>
+<p>Two assembly workers work equally hard and each adds $3$ extra chips per hour. Worker A makes potato chips that sell for $\$2$ a bag; Worker B makes computer chips that sell for $\$80$ each. Why is a firm willing to pay Worker B forty times more per hour, even though their physical output is identical?</p>
+<p class="zh">两名装配工人同样努力，每小时都能多生产 $3$ 片“芯片/薯片”。工人 A 生产的薯片每袋卖 $\$2$；工人 B 生产的电脑芯片每片卖 $\$80$。两人的实物产出完全相同，为什么企业愿意付给工人 B 四十倍的时薪？</p>
+
+<details>
+  <summary>Answer · 答案</summary>
+  <p>Firms do not pay workers in bags or silicon wafers; they pay out of revenue. Worker A brings in $3 \times \$2 = \$6$ of extra revenue per hour, while Worker B brings in $3 \times \$80 = \$240$ per hour. A worker's economic value to a firm depends on <em>both</em> physical productivity and the revenue each unit brings.</p>
+  <p class="zh">企业不是用薯片发工资，而是用销售收入发工资。工人 A 每小时带来 $3 \times \$2 = \$6$ 的额外收入，而工人 B 每小时带来 $3 \times \$80 = \$240$。生产要素对企业的价值同时取决于<strong>实物生产率</strong>和<strong>产出带来的收益</strong>。</p>
+</details>
+
+<h2>1 · Role Reversal in the Circular Flow · 循环流动模型中的角色反转</h2>
+<p>A <strong>factor market</strong> is where the four <strong>factors of production</strong> are bought and sold. Compare it with the <strong>product market</strong> inside the <strong>circular-flow model</strong>: households own the inputs and supply them to earn income, while firms demand inputs to make output.</p>
+<p class="zh"><strong>要素市场</strong>是交易四类<strong>生产要素</strong>的市场。在<strong>循环流动模型</strong>中与<strong>产品市场</strong>对比：家庭拥有并供给生产要素以赚取收入，企业则需求生产要素来生产产品。</p>
+
+<figure class="diagram">
+  <svg viewBox="0 0 680 265" role="img" aria-label="Circular flow model contrasting product market at top and factor market at bottom">
+    <defs>
+      <marker id="cf-real" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#8a3b12"/>
+      </marker>
+      <marker id="cf-money" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f6b3a"/>
+      </marker>
+    </defs>
+
+    <!-- Top Box: Product Market -->
+    <rect x="225" y="14" width="230" height="54" rx="6" fill="#fffdf8" stroke="#6b6b6b" stroke-width="1.5"/>
+    <text x="340" y="36" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#1d1d1f">Product Market · 产品市场</text>
+    <text x="340" y="55" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#6b6b6b">Firms supply · Households demand</text>
+
+    <!-- Left Box: Firms -->
+    <rect x="24" y="102" width="150" height="62" rx="6" fill="#fffdf8" stroke="#1d1d1f" stroke-width="1.8"/>
+    <text x="99" y="129" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d1d1f">Firms · 企业</text>
+    <text x="99" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#8a3b12">Buyers in Unit 5</text>
+
+    <!-- Right Box: Households -->
+    <rect x="506" y="102" width="150" height="62" rx="6" fill="#fffdf8" stroke="#1d1d1f" stroke-width="1.8"/>
+    <text x="581" y="129" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#1d1d1f">Households · 家庭</text>
+    <text x="581" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#2f6b3a">Sellers in Unit 5</text>
+
+    <!-- Bottom Box: Factor Market (Highlighted) -->
+    <rect x="215" y="192" width="250" height="60" rx="6" fill="#fffdf8" stroke="#8a3b12" stroke-width="2.4"/>
+    <text x="340" y="216" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#8a3b12">Factor Market · 要素市场 (Unit 5)</text>
+    <text x="340" y="237" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d1d1f">Households supply · Firms demand</text>
+
+    <!-- Top flows (Product Market) -->
+    <path d="M 99 102 Q 99 32 220 32" fill="none" stroke="#8a3b12" stroke-width="1.8" marker-end="url(#cf-real)"/>
+    <text x="128" y="26" font-family="system-ui, sans-serif" font-size="10.5" fill="#8a3b12">Goods · 商品</text>
+
+    <path d="M 455 32 Q 581 32 581 98" fill="none" stroke="#8a3b12" stroke-width="1.8" marker-end="url(#cf-real)"/>
+    <text x="520" y="26" font-family="system-ui, sans-serif" font-size="10.5" fill="#8a3b12">Goods · 商品</text>
+
+    <path d="M 550 102 Q 530 56 460 56" fill="none" stroke="#2f6b3a" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#cf-money)"/>
+    <text x="502" y="84" font-family="system-ui, sans-serif" font-size="10.5" fill="#2f6b3a">Spending · 支出</text>
+
+    <path d="M 225 56 Q 150 56 130 98" fill="none" stroke="#2f6b3a" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#cf-money)"/>
+    <text x="180" y="84" font-family="system-ui, sans-serif" font-size="10.5" fill="#2f6b3a">Revenue · 收益</text>
+
+    <!-- Bottom flows (Factor Market - emphasized) -->
+    <!-- Real flow: Households -> Factor Market -> Firms -->
+    <path d="M 581 164 Q 581 234 470 234" fill="none" stroke="#8a3b12" stroke-width="2.2" marker-end="url(#cf-real)"/>
+    <text x="546" y="254" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#8a3b12">Supply Labor, Land, Capital</text>
+
+    <path d="M 215 234 Q 99 234 99 169" fill="none" stroke="#8a3b12" stroke-width="2.2" marker-end="url(#cf-real)"/>
+    <text x="134" y="254" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#8a3b12">Inputs Hired · 雇佣要素</text>
+
+    <!-- Money flow: Firms -> Factor Market -> Households -->
+    <path d="M 132 164 Q 152 206 210 206" fill="none" stroke="#2f6b3a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#cf-money)"/>
+    <text x="172" y="185" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#2f6b3a">Wages, Rent · 要素成本</text>
+
+    <path d="M 465 206 Q 528 206 548 168" fill="none" stroke="#2f6b3a" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#cf-money)"/>
+    <text x="506" y="185" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#2f6b3a">Factor Income · 要素收入</text>
+  </svg>
+  <figcaption>
+    Solid rust arrows show physical goods and inputs; dashed green arrows show money payments. In the bottom box (Unit 5), households supply inputs and firms demand them.
+    <span class="zh">实线棕箭头表示实物与要素流向，虚线绿箭头表示货币流向。在下方要素市场中，家庭是供给方，企业是需求方。</span>
+  </figcaption>
+</figure>
+
+<table>
+  <tr><th>Factor of Production 生产要素</th><th>Meaning 含义</th><th>Factor Payment 要素报酬</th></tr>
+  <tr><td>Labor ($L$) · 劳动</td><td>Human time, effort, and skill 人的工作时间与技能</td><td>Wage ($W$) · 工资</td></tr>
+  <tr><td>Capital ($K$) · 资本</td><td>Physical tools, machines, buildings (not money) 机器设备与厂房（非货币资金）</td><td>Interest / Rental rate ($R$) · 利息 / 租金率</td></tr>
+  <tr><td>Land · 土地</td><td>Natural resources, land, raw materials 自然资源与土地</td><td>Rent · 租金</td></tr>
+  <tr><td>Entrepreneurship · 企业家才能</td><td>Organizing inputs and bearing business risk 组织生产并承担风险</td><td>Profit · 利润</td></tr>
+</table>
+
+<h2>2 · Derived Demand and Marginal Revenue Product · 派生需求与边际收益产品</h2>
+<p>Factor demand is a <strong>derived demand</strong>: a bakery does not hire bakers for the joy of watching dough rise; it hires bakers because customers buy bread. If bread demand collapses, the bakery's demand for bakers falls too, even when bakers' skills have not changed.</p>
+<p class="zh">要素需求是一种<strong>派生需求</strong>：面包店雇面包师不是为了欣赏揉面，而是因为顾客买面包。哪怕面包师手艺不变，只要面包需求暴跌，对面包师的劳动需求也会随之下降。</p>
+
+<p>To measure how much one extra worker adds to the firm, separate physical output from dollar revenue (<a href="https://openstax.org/books/principles-microeconomics-3e/pages/14-1-the-theory-of-labor-markets">OpenStax Section 14.1</a>):</p>
+<p class="zh">要衡量多雇一名工人给企业带来多少价值，必须把“实物产量”与“美元收益”分开计算（见 <a href="https://openstax.org/books/principles-microeconomics-3e/pages/14-1-the-theory-of-labor-markets">OpenStax 第 14.1 节</a>）：</p>
+
+<ul>
+  <li><strong>Marginal product ($MP_L$) · 边际产量</strong>: extra units of output from hiring one more worker: $MP_L = \dfrac{\Delta TP}{\Delta L}$. <span class="zh">每多雇一单位劳动增加的实物总产量：$MP_L = \dfrac{\Delta TP}{\Delta L}$。</span></li>
+  <li><strong>Marginal revenue product ($MRP_L$) · 边际收益产品</strong>: extra total revenue generated by hiring one more worker. <span class="zh">每多雇一单位劳动增加的企业总收益。</span></li>
+</ul>
+
+<div class="display">$$MRP_L = \frac{\Delta TR}{\Delta L} = MR \times MP_L$$</div>
+
+<p>When the firm sells its output in a perfectly competitive product market, marginal revenue equals product price ($MR = P$). Only in that case does $MRP_L$ equal the <strong>value of marginal product</strong> ($VMP_L$):</p>
+<p class="zh">当企业在完全竞争的产品市场出售产品时，边际收益等于产品价格（$MR = P$）。<strong>只有在这种情况下</strong>，$MRP_L$ 才等于<strong>边际产品价值</strong>（$VMP_L$）：</p>
+
+<div class="display">$$VMP_L = P \times MP_L \qquad (\text{equals } MRP_L \text{ only when } MR = P)$$</div>
+
+<h2>3 · Why the Firm's Labor Demand Curve Slopes Down · 为什么劳动需求曲线向右下方倾斜</h2>
+<p>A firm's labor demand curve $D_L$ is its $MRP_L$ curve: at any wage $W$, the curve tells the maximum the firm is willing to pay for the marginal worker. Why does $MRP_L$ slope downward?</p>
+<p class="zh">企业的劳动需求曲线 $D_L$ 就是它的 $MRP_L$ 曲线：在任意工资 $W$ 下，它给出企业愿意为边际工人支付的最高金额。为什么 $MRP_L$ 向右下方倾斜？</p>
+
+<ol>
+  <li><strong>Law of diminishing marginal returns · 边际收益递减规律</strong>: in the short run, capital is fixed, so adding workers eventually lowers $MP_L$. <span class="zh">短期内资本固定，不断增加工人最终会使边际产量 $MP_L$ 递减。</span></li>
+  <li><strong>Product-market power (if imperfect competition) · 产品市场势力（若不完全竞争）</strong>: a monopolist must cut price to sell more output, so $MR &lt; P$ and $MR$ also falls as output grows. Its $MRP_L$ curve lies below $VMP_L$ and slopes down even more steeply. <span class="zh">若产品市场是垄断或不完全竞争，多卖产品必须降价，导致 $MR &lt; P$ 且随产量递减；因此其 $MRP_L$ 位于 $VMP_L$ 下方且更陡峭。</span></li>
+</ol>
+
+<figure class="diagram">
+  <svg viewBox="0 0 680 265" role="img" aria-label="Graph comparing VMP when product market is competitive versus steeper MRP when firm has product market power">
+    <defs>
+      <marker id="l1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#1d1d1f"/>
+      </marker>
+    </defs>
+
+    <!-- Axes -->
+    <line x1="82" y1="216" x2="585" y2="216" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#l1-arrow)"/>
+    <line x1="82" y1="216" x2="82" y2="28" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#l1-arrow)"/>
+    <text x="72" y="34" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1d1d1f">Wage / MRP ($)</text>
+    <text x="582" y="242" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1d1d1f">Quantity of Labor · 劳动数量 (L)</text>
+
+    <!-- Grid ticks for L = 1, 2, 3, 4 and $ values $4, $8, $12, $16 (matching OpenStax Table 14.2 & 14.3!) -->
+    <!-- Y scale: $0 -> 216, $16 -> 56 (10 px per $1) -->
+    <!-- X scale: L=0 -> 82, L=1 -> 182, L=2 -> 282, L=3 -> 382, L=4 -> 482 -->
+    <line x1="82" y1="56" x2="520" y2="56" stroke="#d9d4c7" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="82" y1="96" x2="520" y2="96" stroke="#d9d4c7" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="82" y1="136" x2="520" y2="136" stroke="#d9d4c7" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="82" y1="176" x2="520" y2="176" stroke="#d9d4c7" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <text x="73" y="60" text-anchor="end" font-family="Georgia, serif" font-size="12" fill="#6b6b6b">$16</text>
+    <text x="73" y="100" text-anchor="end" font-family="Georgia, serif" font-size="12" fill="#6b6b6b">$12</text>
+    <text x="73" y="140" text-anchor="end" font-family="Georgia, serif" font-size="12" fill="#6b6b6b">$8</text>
+    <text x="73" y="180" text-anchor="end" font-family="Georgia, serif" font-size="12" fill="#6b6b6b">$4</text>
+
+    <text x="182" y="234" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#6b6b6b">1</text>
+    <text x="282" y="234" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#6b6b6b">2</text>
+    <text x="382" y="234" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#6b6b6b">3</text>
+    <text x="482" y="234" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#6b6b6b">4</text>
+
+    <!-- Curve 1: Competitive output seller VMP = P * MP: (1, $16)->(182,56), (2, $12)->(282,96), (3, $8)->(382,136), (4, $4)->(482,176) -->
+    <polyline points="182,56 282,96 382,136 482,176" fill="none" stroke="#2f6b3a" stroke-width="2.6"/>
+    <circle cx="182" cy="56" r="4" fill="#2f6b3a"/>
+    <circle cx="282" cy="96" r="4" fill="#2f6b3a"/>
+    <circle cx="382" cy="136" r="4" fill="#2f6b3a"/>
+    <circle cx="482" cy="176" r="4" fill="#2f6b3a"/>
+    <text x="492" y="168" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2f6b3a">D<tspan baseline-shift="sub" font-size="8.5">L</tspan> = VMP = P × MP</text>
+    <text x="492" y="183" font-family="system-ui, sans-serif" font-size="10.5" fill="#2f6b3a">(Competitive output: MP falls only)</text>
+
+    <!-- Curve 2: Imperfectly competitive output seller MRP = MR * MP: (1, $16)->(182,56), (2, $9)->(282,126), (3, $4)->(382,176), (4, $1)->(482,206) -->
+    <polyline points="182,56 282,126 382,176 482,206" fill="none" stroke="#8a3b12" stroke-width="2.6"/>
+    <circle cx="182" cy="56" r="4" fill="#8a3b12"/>
+    <circle cx="282" cy="126" r="4" fill="#8a3b12"/>
+    <circle cx="382" cy="176" r="4" fill="#8a3b12"/>
+    <circle cx="482" cy="206" r="4" fill="#8a3b12"/>
+    <text x="292" y="198" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#8a3b12">D<tspan baseline-shift="sub" font-size="8.5">L</tspan> = MRP = MR × MP</text>
+    <text x="292" y="211" font-family="system-ui, sans-serif" font-size="10.5" fill="#8a3b12">(Imperfect output: both MP and MR fall)</text>
+  </svg>
+  <figcaption>
+    Data from OpenStax Tables 14.2 and 14.3 ($MP_L = 4, 3, 2, 1$). A price-taking seller keeps $P = \$4$, so $VMP$ falls steadily ($16, 12, 8, 4$). A firm with market power faces falling $MR$ ($4, 3, 2, 1$), pulling $MRP$ down faster ($16, 9, 4, 1$).
+    <span class="zh">数据取自 OpenStax 表 14.2 与 14.3（$MP_L = 4, 3, 2, 1$）。完全竞争卖方保持 $P = \$4$，$VMP$ 随 $MP_L$ 递减（$16, 12, 8, 4$）；拥有产品市场势力的企业面临递减的 $MR$（$4, 3, 2, 1$），使 $MRP$ 下降得更快（$16, 9, 4, 1$）。</span>
+  </figcaption>
+</figure>
+
+<h2>Worked example · 例题</h2>
+<p>A coffee shop sells lattes in a perfectly competitive local drink market at $P = \$5$ per cup. Below is its short-run daily production schedule:</p>
+<p class="zh">一家咖啡店在完全竞争的饮品市场以每杯 $P = \$5$ 出售拿铁，短期每日生产表如下：</p>
+
+<table>
+  <tr><th>Workers ($L$) 工人数</th><th>Total Product ($TP$) 总产量</th><th>Marginal Product ($MP_L$) 边际产量</th><th>$MRP_L = P \times MP_L$ 边际收益产品</th></tr>
+  <tr><td>$0$</td><td>$0$</td><td>—</td><td>—</td></tr>
+  <tr><td>$1$</td><td>$24$</td><td>$24$</td><td>$\$120$</td></tr>
+  <tr><td>$2$</td><td>$44$</td><td>$20$</td><td>$\$100$</td></tr>
+  <tr><td>$3$</td><td>$58$</td><td>$14$</td><td>$\$70$</td></tr>
+  <tr><td>$4$</td><td>$66$</td><td>$8$</td><td>$\$40$</td></tr>
+</table>
+
+<p class="step">Try first · 先自己想</p>
+<p>Suppose the daily wage is $W = \$80$. Using marginal benefit vs. marginal cost reasoning, should the shop hire the 2nd worker? Should it hire the 3rd worker?</p>
+<p class="zh">假设日工资为 $W = \$80$。用边际收益与边际成本的比较逻辑，咖啡店应该雇佣第 2 名工人吗？应该雇佣第 3 名工人吗？</p>
+
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>The 2nd worker adds $MP_L = 44 - 24 = 20$ cups, bringing $MRP_L = 20 \times \$5 = \$100$ in revenue against an extra wage cost of $\$80$ — a net gain of $+\$20$, so <strong>hire Worker 2</strong>. The 3rd worker adds $MP_L = 58 - 44 = 14$ cups, bringing $MRP_L = \$70 &lt; \$80$ — hiring Worker 3 would reduce daily profit by $\$10$. Stop at $L = 2$ workers.</p>
+  <p class="zh">第 2 名工人增加 $MP_L = 44 - 24 = 20$ 杯，带来 $MRP_L = 20 \times \$5 = \$100$ 的额外收益，高于额外工资成本 $\$80$（净赚 $+\$20$），<strong>应该雇佣</strong>。第 3 名工人仅带来 $MRP_L = \$70 &lt; \$80$，雇佣会亏损 $\$10$，因此在 $L = 2$ 人处停止。</p>
+</details>
+
+<p class="callout">
+  <strong>Exam trap · 常见陷阱：</strong> If a table gives total revenue ($TR$) directly for a monopolist, always compute $MRP_L = \Delta TR / \Delta L$. Never multiply $P \times MP_L$ when product price $P$ changes with output, because $MR &lt; P$!
+  <span class="zh"><strong>考试高频陷阱：</strong>如果题目给出的是垄断企业的产品价格随产量下降，千万不要用 $P \times MP_L$ 算 $MRP_L$！必须先算总收益 $TR = P \times TP$，再用 $MRP_L = \Delta TR / \Delta L$（或 $MR \times MP_L$），因为此时 $MR &lt; P$。</span>
+</p>
+
+<h2>Check yourself · 自测</h2>
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. In a factor market, which statement accurately describes the roles of households and firms? <span class="zh-inline">在要素市场中，家庭与企业的角色是什么？</span></p>
+    <div class="opts">
+      <button type="button">Firms supply factors and households pay wages.</button>
+      <button type="button">Households supply factors and firms pay income.</button>
+      <button type="button">Both firms and households only demand outputs.</button>
+      <button type="button">Government supplies labor and firms pay taxes.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>In factor markets, roles flip relative to product markets: households supply labor, land, and capital, while firms demand those inputs and pay factor income. / 在要素市场中角色反转：家庭供给劳动、土地与资本，企业需求要素并支付要素收入。</p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>2. Why do economists call a firm's demand for labor a "derived demand"? <span class="zh-inline">经济学家为什么称企业的劳动需求为“派生需求”？</span></p>
+    <div class="opts">
+      <button type="button">It is derived purely from government wage laws.</button>
+      <button type="button">It is derived from workers' leisure preferences.</button>
+      <button type="button">It is derived from historical payroll averages.</button>
+      <button type="button">It comes from consumer demand for final output.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Firms demand inputs only because consumers demand the goods and services those inputs produce. / 企业需求生产要素，源于消费者对这些要素所生产的最终产品的需求。</p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. Hire 3 workers: $TP = 30$, $P = \$10$. Hire 4 workers: $TP = 36$, $P = \$9$. What is the 4th worker's $MRP_L$? <span class="zh-inline">雇 3 人时 $TP=30, P=\$10$；雇 4 人时 $TP=36, P=\$9$。第 4 名工人的 $MRP_L$ 是多少？</span></p>
+    <div class="opts">
+      <button type="button">$\$24$ of additional revenue</button>
+      <button type="button">$\$54$ of additional revenue</button>
+      <button type="button">$\$60$ of additional revenue</button>
+      <button type="button">$\$36$ of additional revenue</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Price drops as output rises, so $MR \ne P$! Compute $\Delta TR$: at $L=3$, $TR = 30 \times \$10 = \$300$; at $L=4$, $TR = 36 \times \$9 = \$324$. Thus $MRP_L = \$324 - \$300 = \$24$ (not $6 \times \$9 = \$54$). / 产品价格随产量下降说明 $MR \ne P$！必须用总收益之差：$TR_3 = \$300$，$TR_4 = \$324$，故 $MRP_L = \$324 - \$300 = \$24$，绝不能误算成 $6 \times \$9 = \$54$。</p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>4. For a price-taking seller in the output market, why does its $MRP_L$ curve slope downward in the short run? <span class="zh-inline">对产品市场上的价格接受者而言，其短期 $MRP_L$ 曲线为何向右下方倾斜？</span></p>
+    <div class="opts">
+      <button type="button">Output price falls whenever the firm sells more.</button>
+      <button type="button">Market wages always drop as employment expands.</button>
+      <button type="button">Diminishing marginal returns lower $MP_L$ as $L$ grows.</button>
+      <button type="button">Fixed capital costs expand as new staff arrive.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>A price-taking output seller faces constant product price $P$, so $MRP_L = P \times MP_L$ slopes down solely because diminishing marginal returns cause $MP_L$ to decline. / 产品市场完全竞争企业的产品价格 $P$ 恒定，因此 $MRP_L = P \times MP_L$ 向下倾斜完全是因为边际收益递减规律使 $MP_L$ 下降。</p>
+  </div>
+
+</div>
+
+<h2>Key takeaways · 本课要点</h2>
+<ul>
+  <li>In a factor market (要素市场), households are suppliers and firms are demanders. <span class="zh">要素市场中家庭是供给方、企业是需求方，与产品市场相反。</span></li>
+  <li>$MRP_L = \Delta TR / \Delta L = MR \times MP_L$ is the firm's labor demand curve ($D_L$). It equals $VMP_L = P \times MP_L$ only in a competitive output market. <span class="zh">$MRP_L = \Delta TR / \Delta L = MR \times MP_L$ 即企业的劳动需求曲线，仅在产品市场完全竞争时等于 $VMP_L = P \times MP_L$。</span></li>
+  <li>Short-run $MRP_L$ slopes downward due to diminishing marginal returns (边际收益递减规律). <span class="zh">短期内受边际收益递减规律支配，$MRP_L$ 向右下方倾斜。</span></li>
+</ul>
+
+<h2>Primary source &amp; Next lesson · 来源与下一课</h2>
+<p class="callout">
+  <strong>Primary source · 主要来源：</strong> <a href="https://openstax.org/books/principles-microeconomics-3e/pages/14-1-the-theory-of-labor-markets">OpenStax <em>Principles of Microeconomics 3e</em>, Section 14.1: The Theory of Labor Markets</a> (Tables 14.1–14.3 on $VMPL$ vs. $MRPL$). Also aligned with College Board CED Topic 5.1 (PRD-4.A).
+  <span class="zh">建议对照阅读 OpenStax《微观经济学原理（第 3 版）》第 14.1 节（含表 14.1–14.3 对 $VMPL$ 与 $MRPL$ 的推导）。</span>
+</p>
+<p>Next: <a href="0002-factor-demand-and-supply-shifts.html">Lesson 0002 · Changes in Factor Demand and Factor Supply</a> — what shifts $D_L$ and $S_L$, and what happens under a binding minimum wage. Reference: <a href="../reference/unit-5-factor-markets.html">Unit 5 Reference Sheet · 第五单元速查表</a>.</p>
+<p class="zh">下一课：<a href="0002-factor-demand-and-supply-shifts.html">第 0002 课 · 要素需求与要素供给的变动</a>——区分沿曲线移动与整条曲线平移，并分析最低工资的影响。</p>
+
+<footer>Questions about derived demand or calculating $MRP$? Ask me in the chat! 对派生需求或 $MRP$ 计算有任何疑问，随时在对话里问我！</footer>
+
+</body>
+</html>

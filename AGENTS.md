@@ -5,6 +5,7 @@ These instructions apply to any agent working in this repository, whatever tool 
 This repository holds several learning topics. Each topic has its own folder:
 
 - `ap-calculus-bc/`: AP Calculus BC
+- `ap-microeconomics/`: AP Microeconomics
 - `ap-statistics/`: AP Statistics
 - `assets/`: shared stylesheet, quiz and math scripts, and KaTeX. Every topic uses these.
 

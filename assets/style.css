@@ -99,6 +99,46 @@ a {
   padding: 0.9rem 1.1rem;
 }
 
+/* Reusable SVG diagram figure across lessons and reference sheets. */
+figure.diagram {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.9rem 1rem 0.75rem;
+  margin: 1.25rem 0;
+}
+
+figure.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+figure.diagram figcaption {
+  font-family: system-ui, sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.lesson-nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.65rem 0.9rem;
+  margin: 1.25rem 0;
+}
+
 .step {
   font-family: system-ui, sans-serif;
   font-size: 0.8rem;

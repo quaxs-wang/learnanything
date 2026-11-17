@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0005 · Monopsonistic Markets · 买方垄断要素市场 | AP Microeconomics Unit 5</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../assets/math.js"></script>
+  <script defer src="../../assets/quiz.js"></script>
+</head>
+<body>
+
+<p class="kicker">AP Microeconomics · Unit 5 · Topic 5.4 · Lesson 0005 · ~30 min</p>
+<h1>Monopsonistic Factor Markets</h1>
+<p class="zh-sub">买方垄断要素市场：当全镇只有一家雇主</p>
+
+<p class="lede">A monopoly is a single seller in a product market; a monopsony is a single buyer in a factor market. Just as a monopolist cuts price on all units to sell one more ($MR &lt; P$), a monopsonist must raise the wage for all workers to hire one more ($MRC &gt; W$).</p>
+<p class="zh">卖方垄断（Monopoly）是产品市场上唯一的卖者；<strong>买方垄断（Monopsony）</strong>则是要素市场上唯一的买者。正如卖方垄断多卖一件必须给所有商品降价（$MR &lt; P$），买方垄断多雇一人必须给所有在岗员工加薪（$MRC &gt; W$）。</p>
+
+<div class="lesson-nav">
+  <a href="0004-combining-inputs-least-cost.html">&larr; 0004 · Least-Cost Mix</a>
+  <a href="../reference/unit-5-factor-markets.html">Reference · 速查表</a>
+  <span>Unit 5 · Lesson 5 of 5</span>
+</div>
+
+<p>Learning objective (CED 5.4, PRD-4.D.1, PRD-4.D.2): explain why $MRC &gt; W$ in a monopsony, find profit-maximizing employment $Q_m$ and wage $W_m$ on tables and graphs, compare monopsony with competition, and evaluate a minimum wage under monopsony.</p>
+<p class="zh">课程要求（CED 5.4，PRD-4.D.1/D.2）：解释买方垄断下为何 $MRC &gt; W$，在表格和图像上求利润最大化雇佣量 $Q_m$ 与工资 $W_m$，与完全竞争对比，并分析最低工资在买方垄断下的特殊效果。</p>
+
+<h2>Try first · 先自己想</h2>
+<p>A remote hospital is the only employer of surgical nurses in town, and it pays all nurses the same hourly wage (no wage discrimination). At $W = \$30$/hr, $3$ nurses work there. To attract a $4$th nurse, the hospital must offer $\$32$/hr. Why isn't the marginal resource cost ($MRC$) of that $4$th nurse equal to $\$32$?</p>
+<p class="zh">某偏远小镇只有一家医院雇佣手术室护士，且所有同岗护士同工同酬（不能工资歧视）。时薪 $\$30$ 时有 $3$ 名护士愿意工作；为了招到第 $4$ 名护士，医院必须把时薪提高到 $\$32$。为什么雇佣第 $4$ 名护士的边际要素成本（$MRC$）<strong>不是</strong> $\$32$？</p>
+
+<details>
+  <summary>Answer · 答案</summary>
+  <p>At $3$ nurses, total wage bill is $3 \times \$30 = \$90$/hr. At $4$ nurses, total wage bill jumps to $4 \times \$32 = \$128$/hr. So $MRC = \$128 - \$90 = \$38$/hr! You pay $\$32$ to the $4$th nurse <strong>plus a $\$2$ raise to each of the $3$ existing nurses</strong>: $\$32 + 3(\$2) = \$38 &gt; \$32$.</p>
+  <p class="zh">雇 $3$ 人时总工资成本为 $3 \times \$30 = \$90$；雇 $4$ 人时总工资成本跃升至 $4 \times \$32 = \$128$。因此第 $4$ 人的 $MRC = \$128 - \$90 = \$38$/小时！除了付给新护士 $\$32$，医院还必须给<strong>原先 $3$ 名老护士每人补涨 $\$2$</strong>：$\$32 + 3 \times \$2 = \$38 &gt; \$32$。</p>
+</details>
+
+<h2>1 · Why $MRC$ Lies Above the Labor Supply Curve $S_L$ · 为什么 $MRC$ 位于供给曲线上方</h2>
+<p>A <strong>monopsony</strong> has one buyer of labor, immobile workers with few outside options (classic examples: a coal-mining company town or the sole rural hospital), and <strong>wage-maker</strong> power. Because the monopsonist <em>is</em> the entire market buyer, it faces the upward-sloping market labor supply curve $S_L$ (<a href="https://openstax.org/books/principles-microeconomics-3e/pages/14-2-wages-and-employment-in-an-imperfectly-competitive-labor-market">OpenStax Section 14.2</a>).</p>
+<p class="zh"><strong>买方垄断</strong>具有单一买方、劳动者难以跨区流动（经典例子：煤矿公司镇或偏远地区唯一医院）等特征，企业是<strong>工资制定者（wage maker）</strong>。由于它独自面对整条向右上方倾斜的市场劳动供给曲线 $S_L$（见 <a href="https://openstax.org/books/principles-microeconomics-3e/pages/14-2-wages-and-employment-in-an-imperfectly-competitive-labor-market">OpenStax 第 14.2 节</a>），多招人就必须提薪。</p>
+
+<div class="display">$$MRC = \underbrace{W_{\text{new}}}_{\text{new worker}} + \underbrace{L_{\text{existing}} \times \Delta W}_{\text{raises for prior workers}} &gt; W \qquad (\text{for every } L &gt; 1)$$</div>
+
+<p>With a linear supply curve $W = a + bL$, total labor cost is $TC_L = W \cdot L = aL + bL^2$, so $MRC = a + 2bL$ — same vertical intercept $a$, and <strong>twice the slope</strong> of $S_L$! Check it on a table:</p>
+<p class="zh">若劳动供给为线性函数 $W = a + bL$，总要素成本 $TC_L = W \cdot L = aL + bL^2$，则边际要素成本 $MRC = a + 2bL$——与 $S_L$ 纵截距相同，但<strong>斜率是 $S_L$ 的两倍</strong>！用表格验证：</p>
+
+<table>
+  <tr>
+    <th>Workers ($L$)</th>
+    <th>Supply Wage $W$ ($S_L$)</th>
+    <th>Total Labor Cost $TC_L = W \times L$</th>
+    <th>$MRC = \Delta TC_L / \Delta L$</th>
+    <th>$MRP_L$ ($D_L$)</th>
+  </tr>
+  <tr><td>$0$</td><td>—</td><td>$\$0$</td><td>—</td><td>—</td></tr>
+  <tr><td>$1$</td><td>$\$10$</td><td>$\$10$</td><td>$\$10$</td><td>$\$26$</td></tr>
+  <tr><td>$2$</td><td>$\$12$</td><td>$\$24$</td><td>$\$14$</td><td>$\$23$</td></tr>
+  <tr><td>$3$</td><td>$\$14$</td><td>$\$42$</td><td>$\$18$</td><td>$\$20$</td></tr>
+  <tr><td>$4$</td><td>$\$16$</td><td>$\$64$</td><td>$\$22$</td><td>$\$16$</td></tr>
+  <tr><td>$5$</td><td>$\$18$</td><td>$\$90$</td><td>$\$26$</td><td>$\$12$</td></tr>
+</table>
+
+<p>From the table: at $L = 3$, $MRP_L (\$20) &gt; MRC (\$18)$, so hire the 3rd worker. At $L = 4$, $MRP_L (\$16) &lt; MRC (\$22)$, so do <em>not</em> hire the 4th! The monopsonist hires <strong>$Q_m = 3$ workers</strong> and pays the supply wage needed to attract 3 workers: <strong>$W_m = \$14$</strong> (NOT $\$18$ and NOT $\$20$!). Notice that a competitive market ($MRP_L = S_L$) would have hired <strong>$Q_c = 4$ workers at $W_c = \$16$</strong>.</p>
+<p class="zh">读表可知：$L=3$ 时 $MRP_L (\$20) &gt; MRC (\$18)$，雇佣；$L=4$ 时 $MRP_L (\$16) &lt; MRC (\$22)$，停止！因此买方垄断雇佣 <strong>$Q_m = 3$ 人</strong>，并按供给表上招到 $3$ 人所需的最低工资支付 <strong>$W_m = \$14$</strong>（绝不是 $\$18$，也不是 $\$20$！）。若换成完全竞争市场（$MRP_L = S_L$），则会雇佣 <strong>$Q_c = 4$ 人、支付 $W_c = \$16$</strong>。</p>
+
+<h2>2 · The Monopsony Two-Step Graph &amp; Deadweight Loss · 买方垄断两步读图法与无谓损失</h2>
+<ol>
+  <li><strong>Step 1 (Quantity) · 第一步定数量</strong>: Find where $MRP_L = MRC$ and drop straight down to read monopsony employment $Q_m$. <span class="zh">找到 $MRP_L$ 与 $MRC$ 的交点，向下垂直对应买方垄断雇佣量 $Q_m$。</span></li>
+  <li><strong>Step 2 (Wage) · 第二步定工资</strong>: From $Q_m$, stop at the <strong>labor supply curve $S_L$</strong> (never read across from $MRC$!) and read left to get $W_m$. <span class="zh">在 $Q_m$ 这条竖线上<strong>向下读到供给曲线 $S_L$</strong>（千万不要读上面的 $MRC$ 交点！），向左对应实际支付工资 $W_m$。</span></li>
+</ol>
+
+<figure class="diagram">
+  <svg viewBox="0 0 680 300" role="img" aria-label="Monopsony labor market graph showing MRC above S_L, Q_m and W_m below competitive Q_c and W_c, and deadweight loss triangle">
+    <defs>
+      <marker id="l5-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#1d1d1f"/>
+      </marker>
+      <marker id="l5-step" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#8a3b12"/>
+      </marker>
+    </defs>
+
+    <!-- Axes -->
+    <line x1="95" y1="246" x2="590" y2="246" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#l5-axis)"/>
+    <line x1="95" y1="246" x2="95" y2="28" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#l5-axis)"/>
+    <text x="85" y="36" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1d1d1f">Wage / MRC ($)</text>
+    <text x="586" y="270" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1d1d1f">Quantity of Labor · 劳动数量 (Q<tspan baseline-shift="sub" font-size="9">L</tspan>)</text>
+
+    <!-- Exact linear geometry:
+         Origin x0 = 95, y0 = 246.
+         Let S_L start at (95, 210) with slope dy/dx = -0.35 -> y_S(x) = 210 - 0.35*(x - 95).
+         Then MRC has SAME intercept (95, 210) and TWICE the slope dy/dx = -0.70 -> y_MRC(x) = 210 - 0.70*(x - 95).
+         Let MRP start at (95, 56) with slope dy/dx = +0.40 -> y_MRP(x) = 56 + 0.40*(x - 95).
+         Check Monopsony intersection MRP = MRC:
+           56 + 0.40*dx = 210 - 0.70*dx  =>  1.10*dx = 154  =>  dx = 140  =>  x_m = 235!
+           At x_m = 235: y_MRC = y_MRP = 56 + 56 = 112!
+           And wage on S_L at x_m = 235: y_Wm = 210 - 0.35*140 = 210 - 49 = 161!
+         Check Competitive intersection MRP = S_L:
+           56 + 0.40*dx = 210 - 0.35*dx  =>  0.75*dx = 154  =>  dx = 205.3  =>  x_c = 300.3!
+           At x_c = 300.3: y_Wc = 56 + 0.40*205.3 = 138.1!
+    -->
+
+    <!-- Deadweight Loss Triangle: vertices (235, 112), (300.3, 138.1), (235, 161) -->
+    <polygon points="235,112 300.3,138.1 235,161" fill="#8a3b12" fill-opacity="0.18" stroke="#8a3b12" stroke-width="1"/>
+    <text x="257" y="142" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#8a3b12">DWL</text>
+
+    <!-- Curves -->
+    <!-- S_L from x=95 (y=210) to x=515 (dx=420 => y = 210 - 147 = 63) -->
+    <line x1="95" y1="210" x2="515" y2="63" stroke="#2f6b3a" stroke-width="2.5"/>
+    <text x="521" y="66" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2f6b3a">S<tspan baseline-shift="sub" font-size="9">L</tspan> (Supply = Wage)</text>
+
+    <!-- MRC from x=95 (y=210) to x=335 (dx=240 => y = 210 - 168 = 42) -->
+    <line x1="95" y1="210" x2="335" y2="42" stroke="#9b2c2c" stroke-width="2.6"/>
+    <text x="342" y="47" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#9b2c2c">MRC (Marginal Resource Cost)</text>
+
+    <!-- MRP from x=95 (y=56) to x=515 (dx=420 => y = 56 + 168 = 224) -->
+    <line x1="95" y1="56" x2="515" y2="224" stroke="#8a3b12" stroke-width="2.5"/>
+    <text x="521" y="227" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#8a3b12">D<tspan baseline-shift="sub" font-size="9">L</tspan> = MRP<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+
+    <!-- Guides for Monopsony (x_m = 235, y_int = 112, y_Wm = 161) -->
+    <line x1="95" y1="112" x2="235" y2="112" stroke="#6b6b6b" stroke-width="1.1" stroke-dasharray="3 3"/>
+    <line x1="235" y1="112" x2="235" y2="246" stroke="#1d1d1f" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <line x1="95" y1="161" x2="235" y2="161" stroke="#1d1d1f" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+    <!-- Downward step arrow from A (235,112) to B (235,161) -->
+    <line x1="223" y1="117" x2="223" y2="154" stroke="#8a3b12" stroke-width="1.7" marker-end="url(#l5-step)"/>
+    <text x="217" y="139" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#8a3b12">Read down to S<tspan baseline-shift="sub" font-size="7.5">L</tspan></text>
+
+    <!-- Guides for Competitive Outcome (x_c = 300.3, y_Wc = 138.1) -->
+    <line x1="95" y1="138.1" x2="300.3" y2="138.1" stroke="#6b6b6b" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="300.3" y1="138.1" x2="300.3" y2="246" stroke="#6b6b6b" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+    <!-- Points -->
+    <circle cx="235" cy="112" r="4.3" fill="#9b2c2c"/>
+    <text x="242" y="106" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#9b2c2c">1. MRP = MRC</text>
+
+    <circle cx="235" cy="161" r="4.6" fill="#1d1d1f"/>
+    <text x="243" y="175" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1d1d1f">2. Pay W<tspan baseline-shift="sub" font-size="8">m</tspan> on S<tspan baseline-shift="sub" font-size="8">L</tspan></text>
+
+    <circle cx="300.3" cy="138.1" r="4" fill="#2f6b3a"/>
+    <text x="309" y="136" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#2f6b3a">Competitive (E<tspan baseline-shift="sub" font-size="8">c</tspan>)</text>
+
+    <!-- Axis Labels -->
+    <text x="87" y="115" text-anchor="end" font-family="Georgia, serif" font-size="11" fill="#6b6b6b">MRP<tspan baseline-shift="sub" font-size="8">m</tspan></text>
+    <text x="87" y="142" text-anchor="end" font-family="Georgia, serif" font-size="11.5" fill="#2f6b3a">W<tspan baseline-shift="sub" font-size="8.5">c</tspan></text>
+    <text x="87" y="165" text-anchor="end" font-family="Georgia, serif" font-size="12.5" font-weight="bold" fill="#1d1d1f">W<tspan baseline-shift="sub" font-size="9">m</tspan></text>
+
+    <text x="235" y="265" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="bold" fill="#1d1d1f">Q<tspan baseline-shift="sub" font-size="9">m</tspan></text>
+    <text x="300.3" y="265" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#2f6b3a">Q<tspan baseline-shift="sub" font-size="8.5">c</tspan></text>
+    <text x="268" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#9b2c2c">Monopsony: Q<tspan baseline-shift="sub" font-size="8.5">m</tspan> &lt; Q<tspan baseline-shift="sub" font-size="8.5">c</tspan>  and  W<tspan baseline-shift="sub" font-size="8.5">m</tspan> &lt; W<tspan baseline-shift="sub" font-size="8.5">c</tspan> &lt; MRP<tspan baseline-shift="sub" font-size="8.5">m</tspan></text>
+  </svg>
+  <figcaption>
+    Compared to a competitive labor market ($Q_c, W_c$), a monopsonist hires <strong>fewer workers</strong> ($Q_m &lt; Q_c$), pays a <strong>lower wage</strong> ($W_m &lt; W_c$), pays workers less than their marginal revenue product ($W_m &lt; MRP_m$), and creates <strong>deadweight loss ($DWL$)</strong>.
+    <span class="zh">与完全竞争均衡（$Q_c, W_c$）相比，买方垄断<strong>雇佣更少工人</strong>（$Q_m &lt; Q_c$）、<strong>支付更低工资</strong>（$W_m &lt; W_c$），且工人工资低于其边际收益产品（$W_m &lt; MRP_m$），产生阴影三角形的<strong>无谓损失（$DWL$）</strong>。</span>
+  </figcaption>
+</figure>
+
+<h2>3 · Mirror Symmetry &amp; Minimum Wage Twist · 对称结构与最低工资反转</h2>
+<p>Notice how Monopoly (Unit 4) and Monopsony (Unit 5) are exact mirror images:</p>
+<p class="zh">对比第四单元卖方垄断与第五单元买方垄断的完美镜像关系：</p>
+
+<table>
+  <tr><th>Feature 维度</th><th>Product Monopoly 卖方垄断 (Unit 4)</th><th>Factor Monopsony 买方垄断 (Unit 5)</th></tr>
+  <tr><td>Market power 市场势力</td><td>Single seller; price maker 唯一卖方</td><td>Single buyer; wage maker 唯一买方</td></tr>
+  <tr><td>Marginal curve 边际曲线位置</td><td>$MR &lt; P$ (below $D$) 位于需求曲线下方</td><td>$MRC &gt; W$ (above $S_L$) 位于供给曲线上方</td></tr>
+  <tr><td>Quantity step 第一步定数量</td><td>Produce $Q_m$ where $MR = MC$</td><td>Hire $Q_m$ where $MRP = MRC$</td></tr>
+  <tr><td>Price / Wage step 第二步定价</td><td>Go <strong>UP</strong> to $D$ to charge high $P_m$</td><td>Go <strong>DOWN</strong> to $S_L$ to pay low $W_m$</td></tr>
+</table>
+
+<p><strong>The AP Exam's Favorite Twist — Minimum Wage Under Monopsony:</strong> In <a href="0002-factor-demand-and-supply-shifts.html">Lesson 0002</a>, a binding minimum wage in a competitive market always reduced employment. What if the government sets a minimum wage $W_{\min}$ on a <strong>monopsonist</strong> strictly between $W_m$ and $W_c$ (for instance, right at $W_{\min} = W_c$)?</p>
+<p class="zh"><strong>AP 考试最爱考的反转——买方垄断下的最低工资：</strong>在<a href="0002-factor-demand-and-supply-shifts.html">第 0002 课</a>的完全竞争市场中，有效最低工资必定减少就业。但如果政府对<strong>买方垄断企业</strong>设定一个介于 $W_m$ 与 $W_c$ 之间的最低工资（例如恰好设在 $W_{\min} = W_c$），会发生什么？</p>
+
+<p>Because the firm must legally pay $W_{\min}$ for every worker up to $Q_c$, hiring one more worker up to $Q_c$ no longer requires giving raises to existing workers! Its $MRC$ curve becomes <strong>flat (horizontal) at $W_{\min}$</strong> all the way to $S_L$, then jumps up to the original $MRC$ curve beyond $Q_c$. At $W_{\min} = W_c$, the monopsonist now hires $Q_c &gt; Q_m$ workers — <strong>raising BOTH the wage AND employment at the same time!</strong></p>
+<p class="zh">由于法律强制规定雇佣不超过 $Q_c$ 名工人时每人都必须拿 $W_{\min}$，在此区间内多雇一人<strong>不再需要给老员工额外补涨工资</strong>！于是企业的 $MRC$ 曲线在 $Q_c$ 之前变成一条高度为 $W_{\min}$ 的<strong>水平线</strong>，超过 $Q_c$ 后才跳回原 $MRC$ 曲线。当 $W_{\min} = W_c$ 时，买方垄断企业的雇佣量从 $Q_m$ 增至 $Q_c$——<strong>工资和就业量同时上升！</strong></p>
+
+<figure class="diagram">
+  <svg viewBox="0 0 680 265" role="img" aria-label="Minimum wage set at competitive wage W_c in a monopsony flattening MRC up to Q_c and increasing both wage and employment">
+    <defs>
+      <marker id="l5b-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#1d1d1f"/>
+      </marker>
+      <marker id="l5b-gain" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f6b3a"/>
+      </marker>
+    </defs>
+
+    <line x1="95" y1="222" x2="585" y2="222" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#l5b-axis)"/>
+    <line x1="95" y1="222" x2="95" y2="24" stroke="#1d1d1f" stroke-width="1.8" marker-end="url(#l5b-axis)"/>
+    <text x="85" y="32" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1d1d1f">Wage ($)</text>
+    <text x="582" y="246" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#1d1d1f">Labor · 劳动数量 (Q<tspan baseline-shift="sub" font-size="9">L</tspan>)</text>
+
+    <!-- Same clean equations shifted up by 24px:
+         y_S(x) = 186 - 0.35*(x - 95)
+         y_MRC(x) = 186 - 0.70*(x - 95)
+         y_MRP(x) = 32 + 0.40*(x - 95)
+         x_m = 235 (y_int = 88, y_Wm = 137)
+         x_c = 300.3 (y_Wc = 114.1, original y_MRC(300.3) = 186 - 0.70*205.3 = 42.3)
+    -->
+
+    <!-- Irrelevant (dashed) portions of S_L and original MRC for x < 300.3 -->
+    <line x1="95" y1="186" x2="300.3" y2="114.1" stroke="#6b6b6b" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <line x1="95" y1="186" x2="300.3" y2="42.3" stroke="#9b2c2c" stroke-width="1.6" stroke-dasharray="4 4" stroke-opacity="0.55"/>
+
+    <!-- Active S_L beyond x_c = 300.3 to x = 495 (dx=400 => y = 186 - 140 = 46) -->
+    <line x1="300.3" y1="114.1" x2="495" y2="46" stroke="#2f6b3a" stroke-width="2.5"/>
+    <text x="502" y="50" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2f6b3a">S<tspan baseline-shift="sub" font-size="8.5">L</tspan></text>
+
+    <!-- Active new MRC with minimum wage W_min = W_c (y = 114.1):
+         1) Horizontal from x=95 to x=300.3 at y=114.1
+         2) Discontinuous jump at x=300.3 from y=114.1 up to y=42.3, then along original MRC to x=325 (dx=230 => y=25) -->
+    <line x1="95" y1="114.1" x2="300.3" y2="114.1" stroke="#2f6b3a" stroke-width="3.2"/>
+    <line x1="300.3" y1="114.1" x2="300.3" y2="42.3" stroke="#9b2c2c" stroke-width="1.8" stroke-dasharray="3 3"/>
+    <line x1="300.3" y1="42.3" x2="325" y2="25" stroke="#9b2c2c" stroke-width="2.8"/>
+    <text x="331" y="31" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#9b2c2c">New MRC (for Q &gt; Q<tspan baseline-shift="sub" font-size="8.5">c</tspan>)</text>
+    <text x="195" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#2f6b3a">New MRC = W<tspan baseline-shift="sub" font-size="8">min</tspan></text>
+
+    <!-- MRP curve -->
+    <line x1="95" y1="32" x2="495" y2="192" stroke="#8a3b12" stroke-width="2.5"/>
+    <text x="501" y="196" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#8a3b12">D<tspan baseline-shift="sub" font-size="8.5">L</tspan> = MRP<tspan baseline-shift="sub" font-size="8.5">L</tspan></text>
+
+    <!-- Old Q_m vs New Q_c guides -->
+    <line x1="235" y1="137" x2="235" y2="222" stroke="#6b6b6b" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="95" y1="137" x2="235" y2="137" stroke="#6b6b6b" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="300.3" y1="114.1" x2="300.3" y2="222" stroke="#2f6b3a" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+    <circle cx="235" cy="137" r="3.8" fill="#6b6b6b"/>
+    <circle cx="300.3" cy="114.1" r="4.8" fill="#2f6b3a"/>
+
+    <!-- Employment increase arrow -->
+    <line x1="243" y1="206" x2="292" y2="206" stroke="#2f6b3a" stroke-width="2" marker-end="url(#l5b-gain)"/>
+    <text x="268" y="198" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#2f6b3a">Q &uarr;</text>
+
+    <text x="87" y="118" text-anchor="end" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#2f6b3a">W<tspan baseline-shift="sub" font-size="8.5">min</tspan>=W<tspan baseline-shift="sub" font-size="8.5">c</tspan></text>
+    <text x="87" y="141" text-anchor="end" font-family="Georgia, serif" font-size="11.5" fill="#6b6b6b">W<tspan baseline-shift="sub" font-size="8.5">m</tspan></text>
+    <text x="235" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" fill="#6b6b6b">Q<tspan baseline-shift="sub" font-size="8.5">m</tspan></text>
+    <text x="300.3" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#2f6b3a">Q<tspan baseline-shift="sub" font-size="9">c</tspan></text>
+  </svg>
+  <figcaption>
+    Setting $W_{\min} = W_c$ flattens the monopsonist's $MRC$ at $W_{\min}$ up to $Q_c$. The new intersection $MRP_L = \text{New } MRC$ occurs at $(Q_c, W_c)$, eliminating deadweight loss and raising employment from $Q_m$ to $Q_c$. (If $W_{\min}$ rises way above $MRP_m$, employment eventually falls below $Q_m$.)
+    <span class="zh">将最低工资设在 $W_{\min} = W_c$ 会使 $Q_c$ 之前的 $MRC$ 变成水平线，新均衡点移至 $(Q_c, W_c)$，消除无谓损失并使就业量从 $Q_m$ 增至 $Q_c$！（但若 $W_{\min}$ 定得过高、超过 $MRP_m$，就业量仍会回落到 $Q_m$ 以下。）</span>
+  </figcaption>
+</figure>
+
+<h2>Check yourself · 自测</h2>
+<div class="quiz">
+
+  <div class="q" data-answer="2">
+    <p>1. Why is a non-wage-discriminating monopsonist's $MRC$ greater than the wage $W$ for every worker beyond the first? <span class="zh-inline">对不实行工资歧视的买方垄断者而言，为什么第 1 名工人之后恒有 $MRC &gt; W$？</span></p>
+    <div class="opts">
+      <button type="button">Marginal product rises whenever more staff join.</button>
+      <button type="button">Output price drops whenever extra goods are sold.</button>
+      <button type="button">Hiring one more requires raising prior staff pay.</button>
+      <button type="button">Government payroll taxes double on extra workers.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Facing an upward-sloping $S_L$, attracting one additional worker requires offering a higher wage not only to the new worker, but also to all previously employed workers. / 面对向上倾斜的劳动供给曲线 $S_L$，多招一人不仅要付给新员工更高工资，还必须把所有在岗老员工的工资一并上调。</p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>2. At $L = 5$, supply wage is $\$20$/hr. To hire $L = 6$, the monopsonist must pay $\$22$/hr. What is the $6$th worker's $MRC$? <span class="zh-inline">雇 $5$ 人时供给工资为 $\$20$/小时；要雇到 $6$ 人须付 $\$22$/小时。第 $6$ 名工人的 $MRC$ 是多少？</span></p>
+    <div class="opts">
+      <button type="button">$\$22$ per hour</button>
+      <button type="button">$\$32$ per hour</button>
+      <button type="button">$\$24$ per hour</button>
+      <button type="button">$\$132$ per hour</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$TC_5 = 5 \times \$20 = \$100$; $TC_6 = 6 \times \$22 = \$132$. Thus $MRC_6 = \$132 - \$100 = \$32$/hr ($\$22$ for Worker 6 plus $5 \times \$2 = \$10$ in raises). / $TC_5 = \$100$，$TC_6 = \$132$，故 $MRC_6 = \$132 - \$100 = \$32$/小时（含新员工工资 $\$22$ 加 $5$ 名老员工每人涨薪 $\$2$）。</p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>3. Compared with a perfectly competitive labor market, an unregulated profit-maximizing monopsonist will: <span class="zh-inline">与完全竞争劳动市场相比，不受管制的利润最大化买方垄断企业会：</span></p>
+    <div class="opts">
+      <button type="button">Hire more workers and pay a lower hourly wage.</button>
+      <button type="button">Hire fewer workers and pay a higher hourly wage.</button>
+      <button type="button">Hire the same workers and pay a wage equal to $MRP$.</button>
+      <button type="button">Hire fewer workers and pay a lower hourly wage.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Because $MRC$ lies above $S_L$, $MRP = MRC$ yields $Q_m &lt; Q_c$, and reading down to $S_L$ gives $W_m &lt; W_c$. / 由于 $MRC$ 位于 $S_L$ 上方，$MRP = MRC$ 决定的雇佣量 $Q_m &lt; Q_c$，再向下读 $S_L$ 决定的工资 $W_m &lt; W_c$。</p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>4. A monopsony currently pays $W_m = \$14$ while the competitive wage would be $W_c = \$18$. If a minimum wage of $\$17$ is imposed: <span class="zh-inline">某买方垄断当前支付 $W_m = \$14$，而对应完全竞争均衡工资为 $W_c = \$18$。若设定 $\$17$ 的最低工资：</span></p>
+    <div class="opts">
+      <button type="button">Both the wage paid and total employment increase.</button>
+      <button type="button">The wage rises to $\$17$, and employment decreases.</button>
+      <button type="button">Nothing changes because $\$17$ lies below $\$18$.</button>
+      <button type="button">Employment falls to zero and the firm shuts down.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Any minimum wage strictly between $W_m$ ($\$14$) and $W_c$ ($\$18$) flattens $MRC$ at $\$17$ up to $S_L$, inducing the monopsonist to expand hiring toward $Q_c$ while paying a higher wage! / 任何介于 $W_m$（$\$14$）与 $W_c$（$\$18$）之间的最低工资都会将有效区间内的 $MRC$ 拉平为 $\$17$，使买方垄断企业在涨薪的同时扩大雇佣量！</p>
+  </div>
+
+</div>
+
+<h2>Key takeaways · 本课要点</h2>
+<ul>
+  <li>A monopsony is a single buyer of labor facing upward-sloping $S_L$, so $MRC &gt; W$ for all $L &gt; 1$. <span class="zh">买方垄断独自面对向上倾斜的 $S_L$，必须给全员加薪才能多招人，因此 $MRC &gt; W$。</span></li>
+  <li><strong>Monopsony two-step · 两步读图法</strong>: find $Q_m$ where $MRP_L = MRC$, then go <strong>down to $S_L$</strong> to find $W_m$. Never read the wage from the $MRC$ intersection! <span class="zh">第一步由 $MRP_L = MRC$ 定 $Q_m$，第二步垂直向下到 $S_L$ 读工资 $W_m$——绝不能从 $MRC$ 交点直接读工资！</span></li>
+  <li>Monopsony causes $Q_m &lt; Q_c$, $W_m &lt; W_c$, and deadweight loss; a minimum wage between $W_m$ and $W_c$ raises <em>both</em> wages and employment. <span class="zh">买方垄断导致低就业、低工资与无谓损失；介于 $W_m$ 与 $W_c$ 之间的最低工资能使工资和就业量双双上升。</span></li>
+</ul>
+
+<h2>Primary source &amp; Unit 5 Wrap-up · 来源与单元总结</h2>
+<p class="callout">
+  <strong>Primary source · 主要来源：</strong> <a href="https://openstax.org/books/principles-microeconomics-3e/pages/14-2-wages-and-employment-in-an-imperfectly-competitive-labor-market">OpenStax <em>Principles of Microeconomics 3e</em>, Section 14.2: Wages and Employment in an Imperfectly Competitive Labor Market</a> (Table 14.5 &amp; Figures 14.8–14.9) and College Board CED Topic 5.4 (PRD-4.D).
+  <span class="zh">建议对照阅读 OpenStax《微观经济学原理（第 3 版）》第 14.2 节（表 14.5 与图 14.8–14.9）及官方大纲 Topic 5.4。</span>
+</p>
+<p>You have completed all 5 lessons of Unit 5: Factor Markets! Bookmark the one-page <a href="../reference/unit-5-factor-markets.html">Unit 5 Reference Sheet · 第五单元速查表</a> for quick review before quizzes and mock exams, or jump back to <a href="0001-intro-to-factor-markets.html">Lesson 0001</a>.</p>
+<p class="zh">恭喜完成第五单元（要素市场）全部 5 节课！你可以随时打开<a href="../reference/unit-5-factor-markets.html">第五单元一页速查表</a>复习全部公式、图像与术语，也可以在对话里让我给你出一道完整的 AP 综合模拟 FRQ。</p>
+
+<footer>Questions about monopsony graphs, $MRC$ math, or ready for a full Unit 5 FRQ test? Ask me in the chat! 对买方垄断图像、$MRC$ 计算有疑问，或想做一道第五单元完整模拟大题，随时在对话里告诉我！</footer>
+
+</body>
+</html>

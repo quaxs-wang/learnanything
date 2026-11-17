@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0004 · Combining Inputs: Least-Cost &amp; Profit-Max · 多要素最优组合 | AP Microeconomics Unit 5</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="../../assets/math.js"></script>
+  <script defer src="../../assets/quiz.js"></script>
+</head>
+<body>
+
+<p class="kicker">AP Microeconomics · Unit 5 · Topic 5.3 (Part 2) · Lesson 0004 · ~30 min</p>
+<h1>Combining Multiple Inputs: Least-Cost &amp; Profit-Maximizing Rules</h1>
+<p class="zh-sub">多要素组合决策：成本最小化法则与利润最大化法则</p>
+
+<p class="lede">Lesson 0003 held capital fixed and chose labor alone. When a firm can adjust both labor ($L$) and capital ($K$), comparing raw marginal products is a trap — you have to compare marginal product <em>per dollar</em>.</p>
+<p class="zh">第 0003 课假定资本固定、只决定雇多少工人。当企业同时调整劳动（$L$）和资本（$K$）时，直接比较边际产量大小会掉进陷阱——必须比较<strong>每花一美元带来的边际产量</strong>。</p>
+
+<div class="lesson-nav">
+  <a href="0003-competitive-factor-markets.html">&larr; 0003 · Competitive Hiring</a>
+  <a href="../reference/unit-5-factor-markets.html">Reference · 速查表</a>
+  <a href="0005-monopsony-markets.html">Next: 0005 · Monopsony &rarr;</a>
+</div>
+
+<p>Learning objective (CED 5.3, PRD-4.C.3): determine whether an input mix minimizes cost or maximizes profit, and decide which input to increase or decrease when the rule fails.</p>
+<p class="zh">课程要求（CED 5.3，PRD-4.C.3）：判断生产要素组合是否实现成本最小化或利润最大化，并在未达最优时指出应多雇哪种要素、少雇哪种要素。</p>
+
+<h2>Try first · 先自己想</h2>
+<p>First see why naive comparison fails: a warehouse robot adds $MP_K = 30$ packages per hour, while a human packer adds $MP_L = 12$ packages per hour. Your manager says, "Robots are $2.5$ times more productive — replace workers with robots!" Suppose a robot rents for $P_K = \$15$/hour and a worker earns $P_L = \$4$/hour. Is the manager right?</p>
+<p class="zh">先看直觉为什么会出错：一台仓库机器人每小时多打包 $MP_K = 30$ 件，一名打包员每小时多打包 $MP_L = 12$ 件。经理说：“机器人效率是工人的 $2.5$ 倍，应该多租机器人换掉工人！”已知机器人每小时租金 $P_K = \$15$，工人时薪 $P_L = \$4$。经理说得对吗？</p>
+
+<details>
+  <summary>Answer · 答案</summary>
+  <p><strong>No!</strong> Divide by price to see what $\$1$ buys: $\$1$ spent on robots yields $30 \div 15 = 2$ packages, whereas $\$1$ spent on workers yields $12 \div 4 = 3$ packages. Shifting $\$15$ away from $1$ robot ($-30$ packages) and hiring $3.75$ hours of labor ($+45$ packages) produces $15$ <em>more</em> packages for the exact same money!</p>
+  <p class="zh"><strong>不对！</strong>除以价格看“每一美元能买到多少产出”：花在机器人上的最后一美元带来 $30 \div 15 = 2$ 件，而花在工人上的最后一美元带来 $12 \div 4 = 3$ 件！把 $\$15$ 从机器人转投给工人，同样的总支出能多产出 $15$ 件包裹。</p>
+</details>
+
+<h2>1 · The Least-Cost Rule (Cost Minimization) · 成本最小化法则</h2>
+<p>To produce any target output $Q_0$ at the lowest possible cost (or get the most output from a fixed budget), a competitive input buyer equalizes <strong>marginal product per dollar</strong> across all inputs (CED PRD-4.C.3) — the exact producer twin of Unit 1's consumer utility rule $MU_x / P_x = MU_y / P_y$:</p>
+<p class="zh">为了以最低成本生产给定目标产量 $Q_0$（或在固定预算下获得最大产量），企业必须使花在每种要素上的<strong>最后一美元带来的边际产量相等</strong>（CED PRD-4.C.3）——这与第一单元消费者效用最大化法则 $MU_x / P_x = MU_y / P_y$ 完全同构：</p>
+
+<div class="display">$$\frac{MP_L}{P_L} = \frac{MP_K}{P_K}$$</div>
+
+<p>Here $P_L$ is the wage $W$ and $P_K$ is the rental price of capital $R$. What if the two sides are unequal while holding output fixed?</p>
+<p class="zh">其中 $P_L$ 为工资 $W$，$P_K$ 为资本租金率 $R$。如果在保持总产量不变的前提下两边不相等，该如何调整？</p>
+
+<figure class="diagram">
+  <svg viewBox="0 0 680 235" role="img" aria-label="Rebalancing mechanism when MP_L over P_L exceeds MP_K over P_K">
+    <defs>
+      <marker id="l4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 9 5 L 0 9 z" fill="#8a3b12"/>
+      </marker>
+    </defs>
+
+    <!-- Step 1 Box: Imbalance -->
+    <rect x="18" y="28" width="196" height="178" rx="6" fill="#fffdf8" stroke="#8a3b12" stroke-width="2"/>
+    <text x="116" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#8a3b12">1. Imbalance · 比例失衡</text>
+    <text x="116" y="84" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#1d1d1f">MP<tspan baseline-shift="sub" font-size="10">L</tspan> / P<tspan baseline-shift="sub" font-size="10">L</tspan>  &gt;  MP<tspan baseline-shift="sub" font-size="10">K</tspan> / P<tspan baseline-shift="sub" font-size="10">K</tspan></text>
+    <text x="116" y="114" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#2f6b3a" font-weight="600">$1 on Labor = 3 units</text>
+    <text x="116" y="135" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#9b2c2c" font-weight="600">$1 on Capital = 2 units</text>
+    <text x="116" y="166" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#6b6b6b">Labor gives more</text>
+    <text x="116" y="182" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#6b6b6b">bang per buck · 劳动更划算</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="218" y1="117" x2="246" y2="117" stroke="#8a3b12" stroke-width="2.2" marker-end="url(#l4-arrow)"/>
+
+    <!-- Step 2 Box: Reallocate & Diminishing Returns -->
+    <rect x="252" y="28" width="196" height="178" rx="6" fill="#fffdf8" stroke="#1d1d1f" stroke-width="1.8"/>
+    <text x="350" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1d1d1f">2. Reallocate · 重新调配</text>
+    <text x="350" y="82" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2f6b3a">Hire MORE Labor (L &uarr;)</text>
+    <text x="350" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#6b6b6b">Diminishing returns &rArr; MP<tspan baseline-shift="sub" font-size="8">L</tspan> &darr;</text>
+    <line x1="276" y1="116" x2="424" y2="116" stroke="#d9d4c7" stroke-width="1"/>
+    <text x="350" y="140" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#9b2c2c">Rent LESS Capital (K &darr;)</text>
+    <text x="350" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#6b6b6b">Fewer machines &rArr; MP<tspan baseline-shift="sub" font-size="8">K</tspan> &uarr;</text>
+    <text x="350" y="186" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#1d1d1f">Total cost falls for same Q</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="452" y1="117" x2="480" y2="117" stroke="#8a3b12" stroke-width="2.2" marker-end="url(#l4-arrow)"/>
+
+    <!-- Step 3 Box: Least-Cost Equilibrium -->
+    <rect x="486" y="28" width="176" height="178" rx="6" fill="#fffdf8" stroke="#2f6b3a" stroke-width="2.2"/>
+    <text x="574" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2f6b3a">3. Least-Cost · 成本最小</text>
+    <text x="574" y="92" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#1d1d1f">MP<tspan baseline-shift="sub" font-size="10">L</tspan> / P<tspan baseline-shift="sub" font-size="10">L</tspan>  =  MP<tspan baseline-shift="sub" font-size="10">K</tspan> / P<tspan baseline-shift="sub" font-size="10">K</tspan></text>
+    <text x="574" y="132" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#2f6b3a" font-weight="600">No further swap can</text>
+    <text x="574" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#2f6b3a" font-weight="600">lower cost for output Q</text>
+    <text x="574" y="180" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" fill="#6b6b6b">每美元边际产量相等</text>
+  </svg>
+  <figcaption>
+    Always shift spending <strong>toward the input with the higher $MP/P$ ratio</strong> and away from the lower one. Diminishing marginal returns automatically push the two ratios together until they match.
+    <span class="zh">永远把支出<strong>投向 $MP/P$ 比值更高</strong>的要素、减少比值更低的要素；边际收益递减规律会自动让高者下降、低者回升，直至两者相等。</span>
+  </figcaption>
+</figure>
+
+<h2>2 · Least-Cost vs. Profit-Maximizing Combination · 成本最小化与利润最大化的区别</h2>
+<p>Watch out: producing $10$ cakes in the cheapest way possible does not mean $10$ cakes maximizes profit — maybe you should bake $50$ cakes! To maximize total profit across multiple competitive inputs, <em>every</em> input must satisfy $MRP = P$, which forces each input's revenue-to-price ratio to equal <strong>$1$</strong>:</p>
+<p class="zh">注意关键区别：用最省钱的方式做 $10$ 个蛋糕，不代表做 $10$ 个蛋糕利润最大——也许做 $50$ 个赚得更多！要实现<strong>利润最大化投入组合法则</strong>，每种要素都必须满足 $MRP = P$，即收益与要素价格之比都必须<strong>等于 $1$</strong>：</p>
+
+<div class="display">$$\frac{MRP_L}{P_L} = \frac{MRP_K}{P_K} = 1 \qquad\Longleftrightarrow\qquad MRP_L = P_L \;\;\text{and}\;\; MRP_K = P_K$$</div>
+
+<figure class="diagram">
+  <svg viewBox="0 0 680 185" role="img" aria-label="Nested set diagram showing profit-maximizing input combination inside the larger set of least-cost combinations">
+    <!-- Outer Set: All Least-Cost Combinations -->
+    <rect x="34" y="18" width="612" height="148" rx="10" fill="#fffdf8" stroke="#6b6b6b" stroke-width="1.8"/>
+    <text x="54" y="44" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1d1d1f">All Least-Cost Combinations · 所有成本最小化组合： MP<tspan baseline-shift="sub" font-size="8.5">L</tspan>/P<tspan baseline-shift="sub" font-size="8.5">L</tspan> = MP<tspan baseline-shift="sub" font-size="8.5">K</tspan>/P<tspan baseline-shift="sub" font-size="8.5">K</tspan>  (or MRP<tspan baseline-shift="sub" font-size="8.5">L</tspan>/P<tspan baseline-shift="sub" font-size="8.5">L</tspan> = MRP<tspan baseline-shift="sub" font-size="8.5">K</tspan>/P<tspan baseline-shift="sub" font-size="8.5">K</tspan>)</text>
+    <text x="54" y="72" font-family="system-ui, sans-serif" font-size="11.5" fill="#6b6b6b">Example: MRP<tspan baseline-shift="sub" font-size="8.5">L</tspan>/P<tspan baseline-shift="sub" font-size="8.5">L</tspan> = $40/$20 = 2  and  MRP<tspan baseline-shift="sub" font-size="8.5">K</tspan>/P<tspan baseline-shift="sub" font-size="8.5">K</tspan> = $80/$40 = 2.</text>
+    <text x="54" y="92" font-family="system-ui, sans-serif" font-size="11.5" fill="#8a3b12" font-weight="600">&rarr; Cheapest mix for current output, BUT NOT maximizing profit ($1 spent brings $2 back: hire MORE of both!)</text>
+    <text x="54" y="110" font-family="system-ui, sans-serif" font-size="10.5" fill="#6b6b6b">&rarr; 当前产量下配比最省钱，但未达利润最大（每花 $1 能赚回 $2，应当同时增加两种要素！）</text>
+
+    <!-- Inner Subset: Profit-Maximizing Combination -->
+    <rect x="175" y="120" width="450" height="36" rx="6" fill="#eaf4ec" stroke="#2f6b3a" stroke-width="2"/>
+    <text x="400" y="143" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#2f6b3a">Profit-Maximizing Point · 利润最大化点： MRP<tspan baseline-shift="sub" font-size="8.5">L</tspan>/P<tspan baseline-shift="sub" font-size="8.5">L</tspan> = MRP<tspan baseline-shift="sub" font-size="8.5">K</tspan>/P<tspan baseline-shift="sub" font-size="8.5">K</tspan> = 1</text>
+  </svg>
+  <figcaption>
+    Since $MRP = MR \times MP$, multiplying both sides of $MP_L/P_L = MP_K/P_K$ by $MR$ gives $MRP_L/P_L = MRP_K/P_K$. Every profit-maximizing mix is least-cost, <strong>but a least-cost mix only maximizes profit when both ratios equal $1$</strong>.
+    <span class="zh">将成本最小化等式两边同乘 $MR$ 即得 $MRP_L/P_L = MRP_K/P_K$。因此<strong>利润最大化必然满足成本最小化，但成本最小化只有当比值恰好等于 $1$ 时才实现利润最大化</strong>。</span>
+  </figcaption>
+</figure>
+
+<h2>Worked example · 例题</h2>
+<p>A firm hires workers at $P_L = \$20$ and rents machines at $P_K = \$40$. It sells output in a competitive product market at $P = \$5$ per unit:</p>
+<p class="zh">某企业雇佣工人的工资为 $P_L = \$20$，租用机器的租金为 $P_K = \$40$，产品在完全竞争市场按 $P = \$5$ 出售：</p>
+
+<table>
+  <tr>
+    <th>Unit 单位</th>
+    <th>$MP_L$</th>
+    <th>$MP_L / P_L$ ($\div \$20$)</th>
+    <th>$MRP_L$ ($\times \$5$)</th>
+    <th>$MP_K$</th>
+    <th>$MP_K / P_K$ ($\div \$40$)</th>
+    <th>$MRP_K$ ($\times \$5$)</th>
+  </tr>
+  <tr><td>1st</td><td>$10$</td><td>$0.50$</td><td>$\$50$</td><td>$24$</td><td>$0.60$</td><td>$\$120$</td></tr>
+  <tr><td>2nd</td><td>$8$</td><td>$0.40$</td><td>$\$40$</td><td>$16$</td><td>$0.40$</td><td>$\$80$</td></tr>
+  <tr><td>3rd</td><td>$6$</td><td>$0.30$</td><td>$\$30$</td><td>$12$</td><td>$0.30$</td><td>$\$60$</td></tr>
+  <tr><td>4th</td><td>$4$</td><td>$0.20$</td><td>$\$20$</td><td>$8$</td><td>$0.20$</td><td>$\$40$</td></tr>
+  <tr><td>5th</td><td>$3$</td><td>$0.15$</td><td>$\$15$</td><td>$4$</td><td>$0.10$</td><td>$\$20$</td></tr>
+</table>
+
+<p class="step">Try first · 先自己想</p>
+<p>(a) With a fixed budget of $\$180$, which $(L, K)$ combination maximizes output (and produces that output at least cost)? (b) With no budget cap, which $(L, K)$ combination maximizes total profit?</p>
+<p class="zh">(a) 若给定总预算 $\$180$，哪组 $(L, K)$ 能使产量最大（即以最低成本生产该产量）？(b) 若无预算上限，哪组 $(L, K)$ 实现总利润最大化？</p>
+
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p><strong>(a) Least-cost with $\$180$:</strong> Buy highest $MP/P$ first: 1st $K$ ($0.60$, spent $\$40$), 1st $L$ ($0.50$, total $\$60$), 2nd $L$ &amp; 2nd $K$ (both $0.40$, total $\$120$), 3rd $L$ &amp; 3rd $K$ (both $0.30$, total $3 \times \$20 + 3 \times \$40 = \$180$). Answer: <strong>$L = 3, K = 3$</strong>, where $MP_L/P_L = 0.30 = MP_K/P_K$, producing $(10+8+6)+(24+16+12) = 76$ units.</p>
+  <p class="zh"><strong>(a) 预算 $\$180$ 下的成本最小化组合：</strong>按每美元边际产量从高到低购买，恰好买到 <strong>$L = 3$ 人、$K = 3$ 台</strong>（总花费 $3 \times \$20 + 3 \times \$40 = \$180$），此时 $MP_L/P_L = 6/20 = 0.30 = 12/40 = MP_K/P_K$，产出 $76$ 单位。</p>
+  <p><strong>(b) Profit-maximizing mix:</strong> At $L=3, K=3$, $MRP_L = \$30 &gt; \$20$ and $MRP_K = \$60 &gt; \$40$, so keep expanding! Hire up to $MRP_L = P_L$ ($4$th worker: $\$20 = \$20$) and $MRP_K = P_K$ ($4$th machine: $\$40 = \$40$). Answer: <strong>$L = 4, K = 4$</strong>, where $MRP_L/P_L = 1 = MRP_K/P_K$.</p>
+  <p class="zh"><strong>(b) 利润最大化组合：</strong>在 $3$ 人 $3$ 台处，$MRP$ 仍高于要素价格；继续雇佣直到第 $4$ 人（$MRP_L = \$20 = P_L$）和第 $4$ 台机器（$MRP_K = \$40 = P_K$）。答案为 <strong>$L = 4, K = 4$</strong>，此时两者的 $MRP/P$ 均等于 $1$。</p>
+</details>
+
+<h2>Check yourself · 自测</h2>
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. Currently $MP_L = 20, P_L = \$10$ and $MP_K = 24, P_K = \$8$. To produce the same output at lower cost, the firm should: <span class="zh-inline">当前 $MP_L = 20, P_L = \$10$，且 $MP_K = 24, P_K = \$8$。为以更低成本生产当前产量，企业应当：</span></p>
+    <div class="opts">
+      <button type="button">Hire more labor and rent fewer machines now.</button>
+      <button type="button">Rent more machines and hire less labor now.</button>
+      <button type="button">Keep both inputs fixed because $MP_K &gt; MP_L$.</button>
+      <button type="button">Cut both labor and machines by ten percent.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$MP_L/P_L = 20/10 = 2$ units per dollar, while $MP_K/P_K = 24/8 = 3$ units per dollar. Capital gives more output per dollar, so use more $K$ and less $L$. / 计算每美元边际产量：$MP_L/P_L = 2 &lt; MP_K/P_K = 3$。资本每花一美元带来的产出更高，应多用资本 $K$、少用劳动 $L$。</p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>2. At a firm's current mix, $MRP_L = \$30, P_L = \$15$ and $MRP_K = \$50, P_K = \$25$. Which statement is true? <span class="zh-inline">某企业当前 $MRP_L = \$30, P_L = \$15$ 且 $MRP_K = \$50, P_K = \$25$。以下哪项正确？</span></p>
+    <div class="opts">
+      <button type="button">It maximizes profit, though cost is not minimized.</button>
+      <button type="button">It minimizes cost and maximizes total profit now.</button>
+      <button type="button">It should hire less of both labor and capital now.</button>
+      <button type="button">It minimizes cost, yet should hire more of both.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$MRP_L/P_L = 30/15 = 2$ equals $MRP_K/P_K = 50/25 = 2$, so the least-cost rule holds! Because both ratios exceed $1$ ($MRP &gt; P$), hiring more of both $L$ and $K$ raises profit. / 两者比值均为 $2$，说明已满足当前产量的成本最小化；但由于比值大于 $1$（边际收益产品大于要素价格），同时增加 $L$ 和 $K$ 能进一步扩大利润。</p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. A firm starts in least-cost equilibrium. Then the wage $P_L$ doubles while $P_K$ stays constant. To minimize cost for the same output, it will: <span class="zh-inline">企业原本处于成本最小化均衡；现工资 $P_L$ 翻倍而 $P_K$ 不变。为维持原产量的最低成本，企业将：</span></p>
+    <div class="opts">
+      <button type="button">Substitute capital for labor: $K$ rises, $L$ falls.</button>
+      <button type="button">Substitute labor for capital: $L$ rises, $K$ falls.</button>
+      <button type="button">Keep the exact same $(L, K)$ input combination.</button>
+      <button type="button">Double its labor force to offset the wage hike.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Doubling $P_L$ cuts $MP_L/P_L$ in half, making $MP_K/P_K &gt; MP_L/P_L$. The firm substitutes toward relatively cheaper capital ($K \uparrow, L \downarrow$) — automation! / $P_L$ 翻倍使 $MP_L/P_L$ 减半，导致 $MP_K/P_K &gt; MP_L/P_L$，企业用相对更划算的资本替代劳动（$K \uparrow, L \downarrow$），即自动化替代。</p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>4. Which condition guarantees BOTH cost minimization AND profit maximization in competitive factor markets? <span class="zh-inline">在完全竞争要素市场中，哪个条件能<strong>同时保证</strong>成本最小化与利润最大化？</span></p>
+    <div class="opts">
+      <button type="button">$MP_L = MP_K$ across the last units employed</button>
+      <button type="button">$MP_L \times P_L = MP_K \times P_K$ at the margin</button>
+      <button type="button">$MRP_L / P_L = MRP_K / P_K = 1$ at the margin</button>
+      <button type="button">$MRP_L / P_L = MRP_K / P_K = 2$ at the margin</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Equal ratios ensure least-cost mix; setting each ratio equal to $1$ ($MRP_L = P_L$ and $MRP_K = P_K$) also pins down the profit-maximizing scale of production. / 比值相等保证要素配比成本最低；比值同时等于 $1$（即 $MRP_L = P_L$ 且 $MRP_K = P_K$）进一步锁定了利润最大化的总产出规模。</p>
+  </div>
+
+</div>
+
+<h2>Key takeaways · 本课要点</h2>
+<ul>
+  <li>Never compare raw $MP_L$ with $MP_K$; always divide by input prices first. <span class="zh">切勿直接比较 $MP_L$ 与 $MP_K$，第一步永远是先除以各自的要素价格。</span></li>
+  <li><strong>Least-cost rule · 成本最小化法则</strong>: $\dfrac{MP_L}{P_L} = \dfrac{MP_K}{P_K}$. If $\dfrac{MP_L}{P_L} &gt; \dfrac{MP_K}{P_K}$, use more $L$ and less $K$. <span class="zh">成本最小化要求 $\dfrac{MP_L}{P_L} = \dfrac{MP_K}{P_K}$；哪边“每美元产出”更大就多用哪边。</span></li>
+  <li><strong>Profit-maximizing input rule · 利润最大化投入组合法则</strong>: $\dfrac{MRP_L}{P_L} = \dfrac{MRP_K}{P_K} = 1$. <span class="zh">利润最大化不仅要求比值相等，还要求每个比值都等于 $1$。</span></li>
+</ul>
+
+<h2>Primary source &amp; Next lesson · 来源与下一课</h2>
+<p class="callout">
+  <strong>Primary source · 主要来源：</strong> <a href="https://apcentral.collegeboard.org/media/pdf/ap-microeconomics-course-and-exam-description.pdf">College Board AP Microeconomics CED (Effective Fall 2026), Topic 5.3, Essential Knowledge PRD-4.C.3</a> and <a href="https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_lec15.pdf">MIT OCW 14.01 Lecture 15 Summary</a> ($MRP_L = w$ and $MRP_K = r$).
+  <span class="zh">对应 College Board 官方大纲 Topic 5.3（PRD-4.C.3）及 MIT 14.01 第 15 讲关于劳动与资本同步雇佣的推导。</span>
+</p>
+<p>Next: <a href="0005-monopsony-markets.html">Lesson 0005 · Monopsonistic Factor Markets</a> — what happens when one dominant employer is the only buyer in town. Reference: <a href="../reference/unit-5-factor-markets.html">Unit 5 Reference Sheet · 第五单元速查表</a>.</p>
+<p class="zh">下一课：<a href="0005-monopsony-markets.html">第 0005 课 · 买方垄断市场（Monopsony）</a>——当全镇只有一家雇主招人时，$MRC$ 为什么会跑到供给曲线上方？</p>
+
+<footer>Questions on least-cost tables or budget puzzles? Ask me in the chat! 对多要素表格题或预算分配题有疑问，随时在对话里问我！</footer>
+
+</body>
+</html>
