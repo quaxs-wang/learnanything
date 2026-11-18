@@ -3,6 +3,8 @@
 - Shared teaching rules (bilingual, try-first, LaTeX, quizzes, commit and push) are in `../AGENTS.md`.
 - Session length: about 30 minutes per lesson, matching the user's workspace norm across AP topics.
 - Visual requirement (user, 2026-11-17): draw diagrams in inline SVG inside the HTML lessons and render/inspect them visually to verify there are no layout, text overlap, or math rendering defects.
+- Explanation layout (user, 2026-11-18): when a paragraph needs a picture, the picture must stay on screen while the reader is on that paragraph and change at the next paragraph. Use the reusable `scrolly` component (`assets/scrolly.css`, `assets/scrolly.js`): one sticky SVG per step, swapped as the reader scrolls. Lesson 0002 section 2 is the first example. Use this format for new explanations that need a picture.
+- AP scope note (2026-11-18): CED Topic 5.2 requires only the shifters of labor supply and the upward slope. Consumption-leisure indifference analysis and backward-bending labor supply did not appear in the Unit 5 text I checked, so lesson 0002 shows them as intuition only and labels the backward-bending case as extra.
 - Currency safety with KaTeX: write dollar amounts inside math mode as `$\$20$` in HTML prose and tables so `$` delimiters never pair accidentally across two dollar figures; `<svg>` is ignored by `assets/math.js` so `$20` inside SVG `<text>` renders directly.
 
 ## Five-lesson plan for Unit 5: Factor Markets (CED Topics 5.1–5.4)
