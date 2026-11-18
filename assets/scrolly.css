@@ -1,0 +1,101 @@
+/* Scrollytelling: a sticky figure that changes as the reader scrolls past each step.
+   Markup (see ap-microeconomics/lessons/0002-factor-demand-and-supply-shifts.html):
+   <section class="scrolly" data-scrolly>
+     <div class="scrolly-figure">
+       <div class="scrolly-count"></div>
+       <svg class="scrolly-art is-active" data-step="0">...</svg>
+       <svg class="scrolly-art" data-step="1">...</svg>
+     </div>
+     <div class="scrolly-steps">
+       <div class="scrolly-step" data-step="0"><p>...</p></div>
+       <div class="scrolly-step" data-step="1"><p>...</p></div>
+     </div>
+   </section>
+   Load scrolly.js after this file. Without JS, the first figure still shows.
+*/
+
+.scrolly {
+  position: relative;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.scrolly-figure {
+  position: sticky;
+  top: 0.6rem;
+  z-index: 2;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem 0.4rem;
+}
+
+.scrolly-count {
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+  margin-bottom: 0.2rem;
+}
+
+.scrolly-art {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.scrolly-art.is-active {
+  display: block;
+}
+
+.scrolly-steps {
+  margin-top: 0.75rem;
+}
+
+.scrolly-step {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5rem 0.9rem;
+  border-left: 3px solid transparent;
+  transition: opacity 0.25s ease, border-color 0.25s ease;
+}
+
+.scrolly-step > p:first-child {
+  margin-top: 0;
+}
+
+.scrolly-step.is-current {
+  border-left-color: var(--accent);
+}
+
+.scrolly.is-ready .scrolly-step {
+  opacity: 0.4;
+}
+
+.scrolly.is-ready .scrolly-step.is-current {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .scrolly-step {
+    min-height: 45vh;
+  }
+}
+
+@media print {
+  .scrolly-figure {
+    position: static;
+  }
+
+  .scrolly-step {
+    min-height: 0;
+    opacity: 1;
+  }
+
+  .scrolly-art {
+    display: block;
+  }
+}
