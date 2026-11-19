@@ -10,6 +10,8 @@
   <script defer src="../../assets/katex/contrib/auto-render.min.js"></script>
   <script defer src="../../assets/math.js"></script>
   <script defer src="../../assets/quiz.js"></script>
+  <link rel="stylesheet" href="../../assets/scrolly.css">
+  <script defer src="../../assets/scrolly.js"></script>
 </head>
 <body>
 
@@ -45,8 +47,84 @@
 
 <div class="display">$$\frac{MP_L}{P_L} = \frac{MP_K}{P_K}$$</div>
 
-<p>Here $P_L$ is the wage $W$ and $P_K$ is the rental price of capital $R$. What if the two sides are unequal while holding output fixed?</p>
-<p class="zh">其中 $P_L$ 为工资 $W$，$P_K$ 为资本租金率 $R$。如果在保持总产量不变的前提下两边不相等，该如何调整？</p>
+<p>Here $P_L$ is the wage $W$ and $P_K$ is the rental price of capital $R$. Scroll slowly: each step shows one part of the rebalancing story.</p>
+<p class="zh">其中 $P_L$ 为工资 $W$，$P_K$ 为资本租金率 $R$。慢慢往下滑：每一步的图对应调整过程的一个环节。</p>
+
+<section class="scrolly" data-scrolly aria-label="Rebalancing inputs to least cost, step by step · 逐步图解">
+  <div class="scrolly-figure">
+    <div class="scrolly-count">1 / 3</div>
+
+    <svg class="scrolly-art is-active" data-step="0" viewBox="0 0 680 260" role="img" aria-label="Labor gives 3 units per dollar while capital gives 2 units per dollar, so the mix is not least-cost.">
+      <g font-family="system-ui, 'Microsoft YaHei', sans-serif">
+        <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">Imbalance: labor gives more output per dollar</text>
+        <text x="340" y="40" text-anchor="middle" font-size="12" fill="#6b6b6b">失衡：劳动每美元产出更多</text>
+        <text x="340" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">MP<tspan baseline-shift="sub" font-size="9">L</tspan> / P<tspan baseline-shift="sub" font-size="9">L</tspan> &gt; MP<tspan baseline-shift="sub" font-size="9">K</tspan> / P<tspan baseline-shift="sub" font-size="9">K</tspan></text>
+        <line x1="110" y1="220" x2="570" y2="220" stroke="#1d1d1f" stroke-width="1.6"/>
+        <rect x="170" y="100" width="110" height="120" fill="#dcebdf" stroke="#2f6b3a" stroke-width="1.5"/>
+        <rect x="400" y="140" width="110" height="80" fill="#f8e9e9" stroke="#9b2c2c" stroke-width="1.5"/>
+        <text x="225" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6b3a">3 units</text>
+        <text x="455" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#9b2c2c">2 units</text>
+        <text x="225" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f6b3a">$1 on labor</text>
+        <text x="455" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9b2c2c">$1 on capital</text>
+        <text x="340" y="256" text-anchor="middle" font-size="12" fill="#6b6b6b">Compare per dollar, not raw marginal products · 比较每美元</text>
+      </g>
+    </svg>
+
+    <svg class="scrolly-art" data-step="1" viewBox="0 0 680 260" role="img" aria-label="Spend more on labor, which lowers MP_L through diminishing returns, and less on capital, which raises MP_K. The ratios move toward each other.">
+      <g font-family="system-ui, 'Microsoft YaHei', sans-serif">
+        <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">Reallocate: spend more on labor, less on capital</text>
+        <text x="340" y="40" text-anchor="middle" font-size="12" fill="#6b6b6b">重新调配：多花在劳动上，少花在资本上</text>
+        <rect x="30" y="62" width="290" height="150" rx="8" fill="#eaf4ec" stroke="#2f6b3a" stroke-width="2"/>
+        <text x="175" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6b3a">Labor: hire MORE</text>
+        <text x="175" y="120" text-anchor="middle" font-size="12.5" fill="#1d1d1f">L ↑ → MP<tspan baseline-shift="sub" font-size="9">L</tspan> ↓ (diminishing returns)</text>
+        <text x="175" y="146" text-anchor="middle" font-size="12.5" fill="#1d1d1f">MP<tspan baseline-shift="sub" font-size="9">L</tspan> / P<tspan baseline-shift="sub" font-size="9">L</tspan> falls</text>
+        <text x="175" y="172" text-anchor="middle" font-size="12" fill="#6b6b6b">劳动增加 → 边际产量下降</text>
+        <rect x="360" y="62" width="290" height="150" rx="8" fill="#f8e9e9" stroke="#9b2c2c" stroke-width="2"/>
+        <text x="505" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#9b2c2c">Capital: rent LESS</text>
+        <text x="505" y="120" text-anchor="middle" font-size="12.5" fill="#1d1d1f">K ↓ → MP<tspan baseline-shift="sub" font-size="9">K</tspan> ↑ (fewer machines)</text>
+        <text x="505" y="146" text-anchor="middle" font-size="12.5" fill="#1d1d1f">MP<tspan baseline-shift="sub" font-size="9">K</tspan> / P<tspan baseline-shift="sub" font-size="9">K</tspan> rises</text>
+        <text x="505" y="172" text-anchor="middle" font-size="12" fill="#6b6b6b">机器减少 → 资本边际产量上升</text>
+        <text x="340" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#1d1d1f">Both ratios move toward each other · 两个比值相互靠拢</text>
+        <text x="340" y="256" text-anchor="middle" font-size="12" fill="#6b6b6b">Total cost falls for the same output · 同样产量下总成本下降</text>
+      </g>
+    </svg>
+
+    <svg class="scrolly-art" data-step="2" viewBox="0 0 680 260" role="img" aria-label="When the two ratios are equal, no swap can lower the cost of the same output. Both inputs buy 2 units per dollar.">
+      <g font-family="system-ui, 'Microsoft YaHei', sans-serif">
+        <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">Equal ratios: no swap can lower the cost</text>
+        <text x="340" y="40" text-anchor="middle" font-size="12" fill="#6b6b6b">比值相等：再调配也无法降低成本</text>
+        <text x="340" y="70" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">MP<tspan baseline-shift="sub" font-size="9">L</tspan> / P<tspan baseline-shift="sub" font-size="9">L</tspan> = MP<tspan baseline-shift="sub" font-size="9">K</tspan> / P<tspan baseline-shift="sub" font-size="9">K</tspan></text>
+        <line x1="110" y1="220" x2="570" y2="220" stroke="#1d1d1f" stroke-width="1.6"/>
+        <rect x="170" y="140" width="110" height="80" fill="#dcebdf" stroke="#2f6b3a" stroke-width="1.5"/>
+        <rect x="400" y="140" width="110" height="80" fill="#dcebdf" stroke="#2f6b3a" stroke-width="1.5"/>
+        <text x="225" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6b3a">2 units</text>
+        <text x="455" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6b3a">2 units</text>
+        <text x="225" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">$1 on labor</text>
+        <text x="455" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">$1 on capital</text>
+        <text x="340" y="256" text-anchor="middle" font-size="12" fill="#6b6b6b">Every dollar buys the same output on both sides · 每一美元在两边买到相同产出</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="scrolly-steps">
+    <div class="scrolly-step" data-step="0">
+      <p><strong>Imbalance.</strong> Spend one dollar on labor and you get 3 units of output. Spend it on capital and you get 2 units. Labor gives more output per dollar, so this mix is not least-cost, and the firm should shift spending toward labor. Compare ratios per dollar, not raw marginal products.</p>
+      <p class="zh"><strong>失衡。</strong>每花一美元在劳动上得到 3 单位产出，在资本上只得到 2 单位。劳动每美元产出更多，所以这个组合不是成本最小，应把支出向劳动倾斜。要比较的是每美元的比值，而不是原始的边际产量。</p>
+    </div>
+    <div class="scrolly-step" data-step="1">
+      <p><strong>Reallocate.</strong> Hire more workers, so $MP_L$ falls because of diminishing returns. Rent fewer machines, so $MP_K$ rises. The two ratios move toward each other. For the same output, total cost falls with every swap.</p>
+      <p class="zh"><strong>重新调配。</strong>多雇工人，$MP_L$ 因边际收益递减而下降；少租机器，$MP_K$ 上升。两个比值因此相互靠拢。同样的产出，每次调配都会降低总成本。</p>
+    </div>
+    <div class="scrolly-step" data-step="2">
+      <p><strong>Equilibrium.</strong> When the two ratios are equal, no swap can cut the cost of the same output. Each dollar's last unit buys the same extra output on both sides, so the mix is least-cost.</p>
+      <div class="display">$$\frac{MP_L}{P_L} = \frac{MP_K}{P_K}$$</div>
+      <p class="zh"><strong>均衡。</strong>两个比值相等时，再调配也无法降低同样产量的成本。每一美元的最后一单位在两边买到的额外产出相同，所以组合是成本最小的。</p>
+    </div>
+  </div>
+</section>
+
+<p>The static three-box summary below shows the same three steps in one picture.</p>
+<p class="zh">下面的三格总览图把这三步放在一张图里，用来回顾。</p>
 
 <figure class="diagram">
   <svg viewBox="0 0 680 235" role="img" aria-label="Rebalancing mechanism when MP_L over P_L exceeds MP_K over P_K">
@@ -96,10 +174,70 @@
 </figure>
 
 <h2>2 · Least-Cost vs. Profit-Maximizing Combination · 成本最小化与利润最大化的区别</h2>
-<p>Watch out: producing $10$ cakes in the cheapest way possible does not mean $10$ cakes maximizes profit — maybe you should bake $50$ cakes! To maximize total profit across multiple competitive inputs, <em>every</em> input must satisfy $MRP = P$, which forces each input's revenue-to-price ratio to equal <strong>$1$</strong>:</p>
-<p class="zh">注意关键区别：用最省钱的方式做 $10$ 个蛋糕，不代表做 $10$ 个蛋糕利润最大——也许做 $50$ 个赚得更多！要实现<strong>利润最大化投入组合法则</strong>，每种要素都必须满足 $MRP = P$，即收益与要素价格之比都必须<strong>等于 $1$</strong>：</p>
+<section class="scrolly" data-scrolly aria-label="Least-cost versus profit-maximizing mix, step by step · 逐步图解">
+  <div class="scrolly-figure">
+    <div class="scrolly-count">1 / 2</div>
 
-<div class="display">$$\frac{MRP_L}{P_L} = \frac{MRP_K}{P_K} = 1 \qquad\Longleftrightarrow\qquad MRP_L = P_L \;\;\text{and}\;\; MRP_K = P_K$$</div>
+    <svg class="scrolly-art is-active" data-step="0" viewBox="0 0 680 260" role="img" aria-label="Both ratios equal 2, which is least-cost for today's output, but a profit-maximizing firm keeps hiring until each ratio falls to 1. The dashed line marks the target of 1.">
+      <g font-family="system-ui, 'Microsoft YaHei', sans-serif">
+        <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">Least-cost mix at ratio 2: hire more of both</text>
+        <text x="340" y="40" text-anchor="middle" font-size="12" fill="#6b6b6b">比值为 2：两种要素都应多雇</text>
+        <line x1="110" y1="220" x2="570" y2="220" stroke="#1d1d1f" stroke-width="1.6"/>
+        <rect x="170" y="80" width="110" height="140" fill="#dcebdf" stroke="#2f6b3a" stroke-width="1.5"/>
+        <rect x="400" y="80" width="110" height="140" fill="#dcebdf" stroke="#2f6b3a" stroke-width="1.5"/>
+        <text x="225" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6b3a">ratio = 2</text>
+        <text x="455" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#2f6b3a">ratio = 2</text>
+        <line x1="120" y1="150" x2="570" y2="150" stroke="#9b2c2c" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <text x="570" y="144" text-anchor="end" font-size="12" font-weight="700" fill="#9b2c2c">profit target = 1</text>
+        <text x="225" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1d1f">MRP<tspan baseline-shift="sub" font-size="8">L</tspan> / P<tspan baseline-shift="sub" font-size="8">L</tspan></text>
+        <text x="455" y="240" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1d1f">MRP<tspan baseline-shift="sub" font-size="8">K</tspan> / P<tspan baseline-shift="sub" font-size="8">K</tspan></text>
+        <text x="340" y="256" text-anchor="middle" font-size="12" fill="#6b6b6b">Each dollar brings back $2 · 每一美元收回 2 美元</text>
+      </g>
+    </svg>
+
+    <svg class="scrolly-art" data-step="1" viewBox="0 0 680 260" role="img" aria-label="Hiring more of both inputs pushes both ratios down from 2 to 1, which is the profit-maximizing rule.">
+      <defs>
+        <marker id="b1-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 9 5 L 0 9 z" fill="#8a3b12"/>
+        </marker>
+      </defs>
+      <g font-family="system-ui, 'Microsoft YaHei', sans-serif">
+        <text x="340" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1d1f">Profit-max: push both ratios down to 1</text>
+        <text x="340" y="40" text-anchor="middle" font-size="12" fill="#6b6b6b">利润最大化：把两个比值都压到 1</text>
+        <line x1="80" y1="220" x2="600" y2="220" stroke="#1d1d1f" stroke-width="1.6"/>
+        <text x="205" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#6b6b6b">Today · 现在 (ratio 2)</text>
+        <rect x="110" y="80" width="70" height="140" fill="#dcebdf" stroke="#2f6b3a" stroke-width="1.5"/>
+        <rect x="200" y="80" width="70" height="140" fill="#dcebdf" stroke="#2f6b3a" stroke-width="1.5"/>
+        <line x1="300" y1="170" x2="410" y2="170" stroke="#8a3b12" stroke-width="2.4" marker-end="url(#b1-arr)"/>
+        <text x="355" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#8a3b12">hire more</text>
+        <text x="510" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6b3a">After hiring · 雇佣后 (ratio 1)</text>
+        <line x1="80" y1="150" x2="600" y2="150" stroke="#9aa39c" stroke-width="1" stroke-dasharray="3 3"/>
+        <rect x="430" y="150" width="70" height="70" fill="#eaf4ec" stroke="#2f6b3a" stroke-width="2"/>
+        <rect x="520" y="150" width="70" height="70" fill="#eaf4ec" stroke="#2f6b3a" stroke-width="2"/>
+        <text x="145" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">L</text>
+        <text x="235" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">K</text>
+        <text x="465" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">L</text>
+        <text x="555" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d1d1f">K</text>
+        <text x="340" y="256" text-anchor="middle" font-size="12" fill="#6b6b6b">Last worker and last machine just pay for themselves · 最后一人、最后一台恰好回本</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="scrolly-steps">
+    <div class="scrolly-step" data-step="0">
+      <p><strong>Least-cost is not profit-max.</strong> With both ratios at 2, this mix is least-cost for today's output. But each dollar brings back $2, so the firm should hire more of both. The dashed line marks the profit target of 1.</p>
+      <p class="zh"><strong>成本最小不等于利润最大。</strong>两个比值都是 2，对今天的产量来说成本最小。但每花一美元能收回 2 美元，所以企业应该两种要素都多雇。虚线是利润目标 1。</p>
+    </div>
+    <div class="scrolly-step" data-step="1">
+      <p><strong>Profit-maximizing rule.</strong> Keep expanding until each ratio falls to 1: $\frac{MRP_L}{P_L} = \frac{MRP_K}{P_K} = 1$, meaning $MRP_L = P_L$ and $MRP_K = P_K$. Then the last worker and the last machine just pay for themselves. This is the one-line rule; the nested-sets figure below shows that profit-max mixes sit inside the least-cost set.</p>
+      <div class="display">$$\frac{MRP_L}{P_L} = \frac{MRP_K}{P_K} = 1 \qquad\Longleftrightarrow\qquad MRP_L = P_L \;\;\text{and}\;\; MRP_K = P_K$$</div>
+      <p class="zh"><strong>利润最大化法则。</strong>一直多雇，直到每个比值降为 1：$\frac{MRP_L}{P_L} = \frac{MRP_K}{P_K} = 1$，即 $MRP_L = P_L$ 且 $MRP_K = P_K$。此时最后一人和最后一台机器恰好回本。下面的嵌套集合图显示，利润最大化的组合包含在成本最小的集合之中。</p>
+    </div>
+  </div>
+</section>
+
+<p>The nested-sets summary below shows how the two rules relate.</p>
+<p class="zh">下面的嵌套集合总览图说明两条法则的关系。</p>
 
 <figure class="diagram">
   <svg viewBox="0 0 680 185" role="img" aria-label="Nested set diagram showing profit-maximizing input combination inside the larger set of least-cost combinations">
