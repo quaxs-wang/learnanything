@@ -67,7 +67,22 @@
   </tr>
 </table>
 
-<h2>2 · Visual Contrast: Wage Taker vs. Monopsony · 图像对比</h2>
+<h2>2 · Why Monopsony $MRC$ Has Twice the Slope of $S_L$ · 为什么买方垄断 $MRC$ 斜率是 $S_L$ 的两倍</h2>
+<div class="callout">
+  <p><strong>1. Linear labor supply ($S_L$):</strong> $W = a + bL$, where $L$ is workers hired, $b$ is the wage raise per extra worker (slope), and $a$ is the vertical intercept ($W$ at $L = 0$). Example from Lesson 0005: $W = 8 + 2L$ gives $10, 12, 14, 16, 18$.</p>
+  <p class="zh"><strong>1. 线性劳动供给（$S_L$）：</strong>$W = a + bL$，其中 $L$ 为雇佣人数，$b$ 为每多雇一人全员加薪的幅度（斜率），$a$ 为纵截距（$L=0$ 时的起点工资）。第 0005 课表格中 $W = 8 + 2L$ 对应工资 $10, 12, 14, 16, 18$。</p>
+
+  <p><strong>2. Total labor cost ($TC_L$):</strong> Because every worker receives the same wage $W$, $$TC_L = W \times L = (a + bL)L = aL + bL^2$$</p>
+  <p class="zh"><strong>2. 总劳动成本（$TC_L$）：</strong>因为不实行工资歧视、所有 $L$ 名工人都拿同一工资 $W$，所以 $TC_L = W \times L = (a + bL)L = aL + bL^2$。</p>
+
+  <p><strong>3. Marginal resource cost ($MRC$):</strong> Differentiating $TC_L$ with respect to $L$ gives $$MRC = \frac{dTC_L}{dL} = a + 2bL$$ Intuitively, hiring one more worker costs the new worker's wage ($a + bL$) <em>plus</em> the raise $b$ paid to all $L$ existing workers ($bL$), totaling $a + 2bL$.</p>
+  <p class="zh"><strong>3. 边际要素成本（$MRC$）：</strong>对 $TC_L$ 关于 $L$ 求导得 $MRC = a + 2bL$。直观理解：多雇一人要付两笔钱——新员工工资（$a + bL$）加上给原有 $L$ 名老员工每人加薪 $b$（共 $bL$），合计 $a + 2bL$。</p>
+
+  <p><strong>4. Same intercept, double slope (and discrete tables):</strong> $S_L$ ($a + bL$) and $MRC$ ($a + 2bL$) start at the same intercept $a$, while $MRC$ rises twice as fast ($2b$ vs. $b$). In discrete tables jumping by $1$ whole worker at a time, $MRC_L = a + b(2L - 1)$ (in Lesson 0005: $10, 14, 18, 22, 26$ — still rising by $2b = 4$ per worker, while $W$ rises by $b = 2$).</p>
+  <p class="zh"><strong>4. 同截距、两倍斜率（及离散表格）：</strong>$S_L$（$a + bL$）与 $MRC$（$a + 2bL$）从同一纵截距 $a$ 出发，但 $MRC$ 爬坡速度是 $S_L$ 的两倍（$2b$ 对 $b$）。若在表格里按整数人数一格一格跳，精确离散公式为 $MRC_L = a + b(2L - 1)$（第 0005 课表为 $10, 14, 18, 22, 26$，同样每多 $1$ 人增加 $2b = 4$，而工资只增加 $b = 2$）。</p>
+</div>
+
+<h2>3 · Visual Contrast: Wage Taker vs. Monopsony · 图像对比</h2>
 <figure class="diagram">
   <svg viewBox="0 0 680 270" role="img" aria-label="Comparison between a perfectly competitive wage-taking firm and a monopsonist">
     <defs>
@@ -144,7 +159,7 @@
   </figcaption>
 </figure>
 
-<h2>3 · Bilingual Glossary · 双语标准术语表</h2>
+<h2>4 · Bilingual Glossary · 双语标准术语表</h2>
 <table>
   <tr><th>English Term</th><th>中文标准译名</th><th>Definition &amp; Exam Note 定义与考点提示</th></tr>
   <tr><td>Factor market</td><td>要素市场</td><td>Market where firms buy inputs (land, labor, capital) supplied by households. 企业购买、家庭出售生产要素的市场。</td></tr>
