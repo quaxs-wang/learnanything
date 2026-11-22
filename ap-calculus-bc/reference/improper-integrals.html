@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Improper Integrals / 参考：广义积分</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference / 参考页</p>
+<h1>Improper Integrals</h1>
+<p class="zh-sub">广义积分：无穷限（Part 1）</p>
+<p class="lede">From <a href="../lessons/0006-improper-integrals-infinite.html">Lesson 0006</a>. Part 2 (unbounded integrands) will be added after that lesson.</p>
+<p class="zh">来自<a href="../lessons/0006-improper-integrals-infinite.html">第 0006 课</a>。第二部分（无界被积函数）将在那一课之后补充。</p>
+
+<h2>Definition <span class="zh-inline">定义</span></h2>
+<div class="display">
+$$\int_a^{\infty} f(x)\,dx = \lim_{t\to\infty}\int_a^t f(x)\,dx \qquad \int_{-\infty}^b f(x)\,dx = \lim_{t\to-\infty}\int_t^b f(x)\,dx$$
+</div>
+<p>
+  Replace $\infty$ with a variable, compute, then take the limit. Converges if the limit is a finite number. Diverges if it is infinite or does not exist.
+</p>
+<p class="zh">
+  把 $\infty$ 换成变量，先计算，再取极限。极限是有限数则收敛；极限是无穷大或不存在则发散。
+</p>
+
+<h2>Two infinite ends <span class="zh-inline">两端都是无穷</span></h2>
+<div class="display">
+$$\int_{-\infty}^{\infty} f(x)\,dx = \int_{-\infty}^a f(x)\,dx + \int_a^{\infty} f(x)\,dx$$
+</div>
+<p>
+  Choose any $a$ (zero is convenient). Converges only if <strong>both</strong> pieces converge.
+</p>
+<p class="zh">任选一个 $a$（取 0 方便）。只有<strong>两段都收敛</strong>，整个积分才收敛。</p>
+
+<h2>Power pattern <span class="zh-inline">幂次规律</span></h2>
+<table>
+  <tr><th>Integral <span class="zh-inline">积分</span></th><th>Result <span class="zh-inline">结果</span></th></tr>
+  <tr><td>$\displaystyle\int_1^{\infty} \frac{1}{x^p}\,dx,\ p > 1$</td><td>converges to $\dfrac{1}{p-1}$ <span class="zh-inline">收敛到 $\dfrac{1}{p-1}$</span></td></tr>
+  <tr><td>$\displaystyle\int_1^{\infty} \frac{1}{x^p}\,dx,\ p \le 1$</td><td>diverges <span class="zh-inline">发散</span></td></tr>
+</table>
+
+<h2>Worked forms <span class="zh-inline">例题结果</span></h2>
+<div class="display">
+$$\int_1^{\infty} \frac{1}{x^2}\,dx = 1 \qquad \int_1^{\infty} \frac{1}{x}\,dx \text{ diverges}$$
+</div>
+<div class="display">
+$$\int_0^{\infty} e^{-x}\,dx = 1 \qquad \int_0^{\infty} e^{-2x}\,dx = \tfrac12$$
+</div>
+
+<h2>Common mistakes <span class="zh-inline">常见错误</span></h2>
+<ul>
+  <li>
+    Substituting $\infty$ into an antiderivative.
+    <span class="zh">把 $\infty$ 代入原函数。</span>
+  </li>
+  <li>
+    Saying "converges" because the integrand goes to 0. The area must be finite.
+    <span class="zh">因为被积函数趋于 0 就说收敛。面积必须是有限的。</span>
+  </li>
+  <li>
+    Taking only one limit for $\int_{-\infty}^{\infty}$.
+    <span class="zh">对 $\int_{-\infty}^{\infty}$ 只取了一端的极限。</span>
+  </li>
+</ul>
+
+<footer>
+  Method sources: <a href="https://web.ma.utexas.edu/users/m408s/m408d/CurrentWeb/LM7-8-2.php">UT Austin M408S, Improper Integrals (Type 1)</a>; <a href="https://tutorial.math.lamar.edu/classes/calcii/improperintegrals.aspx">Paul's Online Math Notes, Improper Integrals</a>. Check results against your course formula sheet.
+  <span class="zh">方法来源：UT Austin M408S，《Improper Integrals》（Type 1）；Paul's Online Math Notes，《Improper Integrals》。请与你们课程的公式表核对。</span>
+</footer>
+
+</body>
+</html>

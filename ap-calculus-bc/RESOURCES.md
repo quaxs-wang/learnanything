@@ -17,6 +17,10 @@
   Gives the setup rule for each linear factor, the plug-in method for the constants, and the example $\int \frac{6}{x^2-1}\,dx$. Use for: the method and its reasoning. Primary source for lesson 0005. Overview page: [LM7-4-2](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-4-2.php).
 - [Paul's Online Math Notes: "Partial Fractions", Lamar University](https://tutorial.math.lamar.edu/classes/calcii/partialfractions.aspx)
   Second method source. Example 1, $\int \frac{3x+11}{x^2-x-6}\,dx = 4\ln|x-3| - \ln|x+2| + C$, is used as practice in lesson 0005. Use for: cross-checking the steps. Its section on repeated factors is outside the course scope.
+- [Course notes: "Improper Integrals", Type 1, UT Austin M408S](https://web.ma.utexas.edu/users/m408s/m408d/CurrentWeb/LM7-8-2.php)
+  Defines improper integrals with infinite limits as limits of ordinary integrals, and says $\infty$ is "a process, not a number." Use for: the definition and the convergence rule. Primary source for lesson 0006.
+- [Paul's Online Math Notes: "Improper Integrals", Lamar University](https://tutorial.math.lamar.edu/classes/calcii/improperintegrals.aspx)
+  Second source. Worked example: $\int_1^{\infty} \frac{1}{x^2}\,dx = 1$, computed by replacing $\infty$ with $t$. Use for: cross-checking the method. Its comparison-test section is outside the course scope.
 - [College Board: AP Calculus AB and BC Course and Exam Description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf)
   Official exam scope. Use for: confirming which topics are on the BC exam. Not yet read in a session, because the PDF could not be loaded. Check it before relying on the topic list.
 

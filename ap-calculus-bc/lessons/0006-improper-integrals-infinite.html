@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0006: Improper Integrals, Part 1 / 第 0006 课：广义积分（一）</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0006 &middot; about 30 minutes / 大约 30 分钟</p>
+<h1>Improper Integrals, Part 1</h1>
+<p class="zh-sub">广义积分（一）：无穷区间</p>
+<p class="lede">The integral runs out to infinity. The old method needs a number at each limit. So you replace $\infty$ with a variable, then take a limit.</p>
+<p class="zh">积分一直延伸到无穷。旧方法需要上下限都是数，所以要把 $\infty$ 换成一个变量，再取极限。</p>
+
+<h2 id="old">1. When the old method fails <span class="zh-inline">旧方法行不通</span></h2>
+<p>
+  In Lesson 0005 and Lesson 0003, you found an antiderivative $F$ and computed $F(b) - F(a)$. Try that on $\displaystyle\int_1^{\infty} \frac{1}{x^2}\,dx$.
+</p>
+<p class="zh">
+  在第 0003 课和第 0005 课中，你先求原函数 $F$，再计算 $F(b) - F(a)$。试试用这个方法做 $\displaystyle\int_1^{\infty} \frac{1}{x^2}\,dx$。
+</p>
+<p class="step">Try first · 先自己想</p>
+<p>
+  An antiderivative is $F(x) = -\dfrac{1}{x}$. What is $F(\infty)$?
+</p>
+<p class="zh">原函数是 $F(x) = -\dfrac{1}{x}$。$F(\infty)$ 是多少？</p>
+<details>
+  <summary>Show what happens · 显示结果</summary>
+  <p>
+    You cannot substitute $\infty$ into $F$. $\infty$ is not a number. It describes a process: keep going forever. The old method needs two numbers, and here it has only one.
+  </p>
+  <p class="zh">
+    你不能把 $\infty$ 代入 $F$。$\infty$ 不是数，它描述的是一个过程：一直走下去。旧方法需要两个数，而这里只有一个。
+  </p>
+</details>
+
+<h2 id="definition">2. The new method: replace $\infty$ with $t$ <span class="zh-inline">新方法：用 t 代替 ∞</span></h2>
+<p>
+  Replace the upper limit with a variable $t$, compute the ordinary definite integral, then let $t$ go to infinity:
+</p>
+<p class="zh">把上限换成变量 $t$，先算普通的定积分，再让 $t$ 趋向无穷：</p>
+<div class="display">
+$$\int_a^{\infty} f(x)\,dx = \lim_{t\to\infty} \int_a^t f(x)\,dx$$
+</div>
+<p>
+  The integral <strong>converges</strong> if this limit is a finite number. It <strong>diverges</strong> if the limit is infinite or does not exist.
+</p>
+<p class="zh">
+  如果这个极限是有限数，积分<strong>收敛</strong>。如果极限是无穷大或不存在，积分<strong>发散</strong>。
+</p>
+<p class="step">Worked example · 例题</p>
+<div class="display">
+$$\begin{aligned}
+\int_1^{\infty} \frac{1}{x^2}\,dx &= \lim_{t\to\infty} \int_1^t x^{-2}\,dx \\
+&= \lim_{t\to\infty} \left[-\frac{1}{x}\right]_1^t \\
+&= \lim_{t\to\infty} \left(1 - \frac{1}{t}\right) = 1
+\end{aligned}$$
+</div>
+<p>
+  The limit is the finite number 1, so the integral converges to 1. The region under $y = 1/x^2$ from $x = 1$ onward has finite area.
+</p>
+<p class="zh">
+  极限是有限数 1，所以积分收敛到 1。从 $x = 1$ 开始、位于 $y = 1/x^2$ 下方的区域面积是有限的。
+</p>
+
+<h2 id="same-shape">3. Same shape, different answer <span class="zh-inline">形状相似，结果不同</span></h2>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Evaluate $\displaystyle\int_1^{\infty} \frac{1}{x}\,dx$ with the same method. Does the limit exist?
+</p>
+<p class="zh">用同样的方法计算 $\displaystyle\int_1^{\infty} \frac{1}{x}\,dx$。极限存在吗？</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $\displaystyle\int_1^t \frac{1}{x}\,dx = \ln t$. As $t \to \infty$, $\ln t \to \infty$. The limit is infinite, so the integral <strong>diverges</strong>.
+  </p>
+  <p class="zh">
+    $\displaystyle\int_1^t \frac{1}{x}\,dx = \ln t$。当 $t \to \infty$ 时，$\ln t \to \infty$。极限是无穷大，所以积分<strong>发散</strong>。
+  </p>
+</details>
+<p>
+  $1/x^2$ converges and $1/x$ diverges. Both shrink to zero as $x$ grows, but $1/x$ shrinks slowly enough that the total area is infinite. You cannot decide by looking at the graph; you must compute the limit.
+</p>
+<p class="zh">
+  $1/x^2$ 收敛，$1/x$ 发散。两者都随 $x$ 增大而趋于 0，但 $1/x$ 趋于 0 的速度太慢，总面积是无穷的。不能只看图形判断，必须算极限。
+</p>
+
+<h2 id="pattern">4. The power pattern <span class="zh-inline">幂次规律</span></h2>
+<p>
+  For $p > 0$, the same computation gives a rule for $\displaystyle\int_1^{\infty} \frac{1}{x^p}\,dx$. When $p \ne 1$, the antiderivative is $\dfrac{x^{1-p}}{1-p}$, so:
+</p>
+<p class="zh">对 $p > 0$，同样的计算给出 $\displaystyle\int_1^{\infty} \frac{1}{x^p}\,dx$ 的规律。当 $p \ne 1$ 时，原函数是 $\dfrac{x^{1-p}}{1-p}$，所以：</p>
+<div class="display">
+$$\int_1^{\infty} \frac{1}{x^p}\,dx \text{ converges if } p > 1 \text{ (to } \tfrac{1}{p-1}\text{)}, \qquad \text{diverges if } p \le 1$$
+</div>
+<p class="callout">
+  <strong>The p-test (infinite limit).</strong> For $p > 1$: the integral equals $\dfrac{1}{p-1}$. For $p \le 1$: it diverges. The case $p = 1$ gives $\ln t \to \infty$.
+  <span class="zh"><strong>p 检验（无穷上限）。</strong>当 $p > 1$ 时，积分等于 $\dfrac{1}{p-1}$。当 $p \le 1$ 时，积分发散。$p = 1$ 的情况给出 $\ln t \to \infty$。</span>
+</p>
+
+<h2 id="exp">5. Exponentials <span class="zh-inline">指数函数</span></h2>
+<p>
+  Take $\displaystyle\int_0^{\infty} e^{-x}\,dx$. Replace $\infty$ with $t$:
+</p>
+<p class="zh">取 $\displaystyle\int_0^{\infty} e^{-x}\,dx$。把 $\infty$ 换成 $t$：</p>
+<div class="display">
+$$\int_0^{\infty} e^{-x}\,dx = \lim_{t\to\infty} \left[-e^{-x}\right]_0^t = \lim_{t\to\infty} \left(1 - e^{-t}\right) = 1$$
+</div>
+<p>
+  Since $e^{-t} \to 0$, the limit is 1. The integral converges to 1.
+</p>
+<p class="zh">因为 $e^{-t} \to 0$，极限是 1。积分收敛到 1。</p>
+
+<h2 id="both">6. Infinite on both ends <span class="zh-inline">两端都是无穷</span></h2>
+<p>
+  For $\displaystyle\int_{-\infty}^{\infty} f(x)\,dx$, split the integral at any point $a$ (zero is convenient). Each piece needs its own limit. The whole integral converges only if <strong>both</strong> pieces converge.
+</p>
+<p class="zh">
+  对于 $\displaystyle\int_{-\infty}^{\infty} f(x)\,dx$，在任一点 $a$ 处拆开（取 0 很方便）。每一段都要单独取极限。只有<strong>两段都收敛</strong>，整个积分才收敛。
+</p>
+<p class="callout">
+  <strong>Warning.</strong> Do not write $\int_{-\infty}^{\infty} f\,dx$ as $\left[F\right]_{-\infty}^{\infty}$ and substitute. That is the old method again, and it does not work with infinite limits.
+  <span class="zh"><strong>注意。</strong>不要把 $\int_{-\infty}^{\infty} f\,dx$ 写成 $\left[F\right]_{-\infty}^{\infty}$ 再代入。那又回到了旧方法，对无穷限不适用。</span>
+</p>
+
+<h2 id="mistakes">7. Common mistakes <span class="zh-inline">常见错误</span></h2>
+<ul>
+  <li>
+    Substituting $\infty$ into an antiderivative as if it were a number.
+    <span class="zh">把 $\infty$ 当成数代入原函数。</span>
+  </li>
+  <li>
+    Writing "$= \infty$" for a convergent integral, or "$= 1$" without taking the limit.
+    <span class="zh">对收敛的积分写"$= \infty$"，或者没取极限就写"$= 1$"。</span>
+  </li>
+  <li>
+    For $\int_{-\infty}^{\infty}$, taking only one limit and forgetting the other end.
+    <span class="zh">对 $\int_{-\infty}^{\infty}$ 只取了一端的极限，忘了另一端。</span>
+  </li>
+  <li>
+    Saying "converges" because the integrand goes to 0. The integrand going to 0 is not enough; the area must be finite.
+    <span class="zh">因为被积函数趋于 0 就说"收敛"。被积函数趋于 0 不够，面积必须是有限的。</span>
+  </li>
+</ul>
+
+<h2 id="practice">8. Practice <span class="zh-inline">练习</span></h2>
+<p>Do each on paper, then open the solution.</p>
+<p class="zh">每题先在纸上做，再打开解答。</p>
+
+<p><strong>(a)</strong> $\displaystyle\int_2^{\infty} \frac{1}{x^3}\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $\displaystyle\int_2^t x^{-3}\,dx = \left[-\tfrac{1}{2x^2}\right]_2^t = -\tfrac{1}{2t^2} + \tfrac18$. As $t \to \infty$, the limit is $\tfrac18$. The integral converges to $\tfrac18$.
+  </p>
+  <p class="zh">$\displaystyle\int_2^t x^{-3}\,dx = \left[-\tfrac{1}{2x^2}\right]_2^t = -\tfrac{1}{2t^2} + \tfrac18$。当 $t \to \infty$ 时，极限是 $\tfrac18$。积分收敛到 $\tfrac18$。</p>
+</details>
+
+<p><strong>(b)</strong> $\displaystyle\int_0^{\infty} e^{-2x}\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $\displaystyle\int_0^t e^{-2x}\,dx = \left[-\tfrac12 e^{-2x}\right]_0^t = \tfrac12 - \tfrac12 e^{-2t}$. As $t \to \infty$, the limit is $\tfrac12$.
+  </p>
+  <p class="zh">$\displaystyle\int_0^t e^{-2x}\,dx = \left[-\tfrac12 e^{-2x}\right]_0^t = \tfrac12 - \tfrac12 e^{-2t}$。当 $t \to \infty$ 时，极限是 $\tfrac12$。</p>
+</details>
+
+<p><strong>(c)</strong> $\displaystyle\int_{-\infty}^0 e^{x}\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $\displaystyle\int_s^0 e^{x}\,dx = \left[e^x\right]_s^0 = 1 - e^{s}$. As $s \to -\infty$, $e^s \to 0$, so the limit is 1. The integral converges to 1.
+  </p>
+  <p class="zh">$\displaystyle\int_s^0 e^{x}\,dx = \left[e^x\right]_s^0 = 1 - e^{s}$。当 $s \to -\infty$ 时，$e^s \to 0$，所以极限是 1。积分收敛到 1。</p>
+</details>
+
+<h2 id="quiz">9. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="2">
+    <p>1. What is $\displaystyle\int_1^{\infty} \frac{1}{x^2}\,dx$?</p>
+    <p class="zh">1. $\displaystyle\int_1^{\infty} \frac{1}{x^2}\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$\infty$, it diverges</button>
+      <button type="button">$2$</button>
+      <button type="button">$1$</button>
+      <button type="button">$\tfrac12$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\int_1^t x^{-2}\,dx = 1 - \frac{1}{t} \to 1$. The integral converges to 1.
+      <span class="zh">$\int_1^t x^{-2}\,dx = 1 - \frac{1}{t} \to 1$。积分收敛到 1。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>2. Which integral diverges?</p>
+    <p class="zh">2. 下面哪个积分发散？</p>
+    <div class="opts">
+      <button type="button">$\displaystyle\int_1^{\infty} x^{-3}\,dx$</button>
+      <button type="button">$\displaystyle\int_1^{\infty} x^{-1}\,dx$</button>
+      <button type="button">$\displaystyle\int_1^{\infty} x^{-2}\,dx$</button>
+      <button type="button">$\displaystyle\int_0^{\infty} e^{-x}\,dx$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$p = 1$ gives $\ln t \to \infty$, so $\int_1^{\infty} x^{-1}\,dx$ diverges. The other three converge (p = 3 and p = 2 are greater than 1, and $e^{-x}$ integrates to 1).
+      <span class="zh">$p = 1$ 时 $\ln t \to \infty$，所以 $\int_1^{\infty} x^{-1}\,dx$ 发散。其他三个都收敛（$p = 3$ 和 $p = 2$ 大于 1，$e^{-x}$ 的积分是 1）。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>3. What is $\displaystyle\int_0^{\infty} e^{-2x}\,dx$?</p>
+    <p class="zh">3. $\displaystyle\int_0^{\infty} e^{-2x}\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$2$</button>
+      <button type="button">$\infty$, it diverges</button>
+      <button type="button">$-\tfrac12$</button>
+      <button type="button">$\tfrac12$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\int_0^t e^{-2x}\,dx = \tfrac12 - \tfrac12 e^{-2t} \to \tfrac12$.
+      <span class="zh">$\int_0^t e^{-2x}\,dx = \tfrac12 - \tfrac12 e^{-2t} \to \tfrac12$。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
+<p class="callout">
+  Read <a href="https://web.ma.utexas.edu/users/m408s/m408d/CurrentWeb/LM7-8-2.php">&ldquo;Improper Integrals&rdquo;</a>, Type 1, from UT Austin's calculus course (M408S). It states the definition, the convergence rule, and the point that $\infty$ is a process, not a number. Read it after you have tried Section 1.
+  <span class="zh">请阅读 UT Austin 微积分课程（M408S）的 <a href="https://web.ma.utexas.edu/users/m408s/m408d/CurrentWeb/LM7-8-2.php">《Improper Integrals》</a>中的 Type 1 部分。它给出定义、收敛规则，并说明 $\infty$ 是一个过程，而不是数。请在自己做完第 1 节之后再读。</span>
+</p>
+<p>
+  Second source, to check the method: <a href="https://tutorial.math.lamar.edu/classes/calcii/improperintegrals.aspx">Paul's Online Math Notes, Improper Integrals</a>. It also replaces the infinity with a variable and takes the limit.
+</p>
+<p class="zh">第二来源，用来核对方法：<a href="https://tutorial.math.lamar.edu/classes/calcii/improperintegrals.aspx">Paul's Online Math Notes，Improper Integrals</a>。它同样用一个变量代替无穷，再取极限。</p>
+<p>
+  Reference sheet: <a href="../reference/improper-integrals.html">one-page reference: improper integrals</a>.
+</p>
+<p class="zh">参考页：<a href="../reference/improper-integrals.html">广义积分一页速查表</a>。</p>
+
+<h2 id="next">Next time <span class="zh-inline">下次课</span></h2>
+<p>
+  Next session: improper integrals, Part 2. The integrand can also be unbounded at a point, for example $\dfrac{1}{x}$ at $x = 0$. You will handle that with a limit too, and then judge convergence in mixed problems.
+</p>
+<p class="zh">
+  下次课：广义积分（二）。被积函数也可能在某一点无界，例如 $x = 0$ 处的 $\dfrac{1}{x}$。同样用极限处理，然后在综合题中判断收敛性。
+</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>
