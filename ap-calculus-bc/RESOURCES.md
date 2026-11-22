@@ -19,6 +19,8 @@
   Second method source. Example 1, $\int \frac{3x+11}{x^2-x-6}\,dx = 4\ln|x-3| - \ln|x+2| + C$, is used as practice in lesson 0005. Use for: cross-checking the steps. Its section on repeated factors is outside the course scope.
 - [Course notes: "Improper Integrals", Type 1, UT Austin M408S](https://web.ma.utexas.edu/users/m408s/m408d/CurrentWeb/LM7-8-2.php)
   Defines improper integrals with infinite limits as limits of ordinary integrals, and says $\infty$ is "a process, not a number." Use for: the definition and the convergence rule. Primary source for lesson 0006.
+- [Course notes: "Improper Integrals", Type 2, UT Austin M408S](https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-8-4.php)
+  Defines integrals with discontinuous integrands, uses $\int_{-1}^1 \frac{dx}{x^2}$ as its example, and gives the rule for splitting at an interior point. Use for: the definition and the split rule. Primary source for lesson 0007.
 - [Paul's Online Math Notes: "Improper Integrals", Lamar University](https://tutorial.math.lamar.edu/classes/calcii/improperintegrals.aspx)
   Second source. Worked example: $\int_1^{\infty} \frac{1}{x^2}\,dx = 1$, computed by replacing $\infty$ with $t$. Use for: cross-checking the method. Its comparison-test section is outside the course scope.
 - [College Board: AP Calculus AB and BC Course and Exam Description](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf)

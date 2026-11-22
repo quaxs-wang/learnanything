@@ -15,8 +15,8 @@
 <p class="kicker">AP Calculus BC &middot; Reference / 参考页</p>
 <h1>Improper Integrals</h1>
 <p class="zh-sub">广义积分：无穷限（Part 1）</p>
-<p class="lede">From <a href="../lessons/0006-improper-integrals-infinite.html">Lesson 0006</a>. Part 2 (unbounded integrands) will be added after that lesson.</p>
-<p class="zh">来自<a href="../lessons/0006-improper-integrals-infinite.html">第 0006 课</a>。第二部分（无界被积函数）将在那一课之后补充。</p>
+<p class="lede">From <a href="../lessons/0006-improper-integrals-infinite.html">Lesson 0006</a> (infinite limits) and <a href="../lessons/0007-improper-integrals-unbounded.html">Lesson 0007</a> (unbounded integrands).</p>
+<p class="zh">来自<a href="../lessons/0006-improper-integrals-infinite.html">第 0006 课</a>（无穷限）和<a href="../lessons/0007-improper-integrals-unbounded.html">第 0007 课</a>（无界被积函数）。</p>
 
 <h2>Definition <span class="zh-inline">定义</span></h2>
 <div class="display">
@@ -53,8 +53,28 @@ $$\int_1^{\infty} \frac{1}{x^2}\,dx = 1 \qquad \int_1^{\infty} \frac{1}{x}\,dx \
 $$\int_0^{\infty} e^{-x}\,dx = 1 \qquad \int_0^{\infty} e^{-2x}\,dx = \tfrac12$$
 </div>
 
+<h2>Unbounded integrands <span class="zh-inline">无界被积函数（瑕点）</span></h2>
+<p>
+  Find the singular point $c$ (where the integrand is undefined or unbounded). If $c$ is an endpoint, replace it with a variable and take the limit from inside the interval. If $c$ is inside, split at $c$ first.
+</p>
+<p class="zh">找到瑕点 $c$（被积函数无定义或无界的点）。如果 $c$ 是端点，用变量代替并从区间内部取极限。如果 $c$ 在内部，先在 $c$ 处拆开。</p>
+<div class="display">
+$$\int_0^1 \frac{1}{x^p}\,dx \text{ converges if } p < 1 \text{ (to } \tfrac{1}{1-p}\text{)}, \qquad \text{diverges if } p \ge 1$$
+</div>
+<div class="display">
+$$\int_{-1}^{1} \frac{1}{x^2}\,dx \text{ diverges} \qquad \int_0^1 \ln x\,dx = -1$$
+</div>
+<p class="callout">
+  Warning: symmetry is not a shortcut. $\int_{-1}^1 \frac{1}{x}\,dx$ looks like 0, but it diverges.
+  <span class="zh">注意：对称不是捷径。$\int_{-1}^1 \frac{1}{x}\,dx$ 看起来是 0，但它发散。</span>
+</p>
+
 <h2>Common mistakes <span class="zh-inline">常见错误</span></h2>
 <ul>
+  <li>
+    Applying FTC II to an interval that contains a hidden singular point.
+    <span class="zh">对包含隐藏瑕点的区间直接用微积分基本定理。</span>
+  </li>
   <li>
     Substituting $\infty$ into an antiderivative.
     <span class="zh">把 $\infty$ 代入原函数。</span>

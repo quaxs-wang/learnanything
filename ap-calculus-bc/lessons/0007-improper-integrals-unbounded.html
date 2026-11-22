@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0007: Improper Integrals, Part 2 / 第 0007 课：广义积分（二）</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0007 &middot; about 30 minutes / 大约 30 分钟</p>
+<h1>Improper Integrals, Part 2</h1>
+<p class="zh-sub">广义积分（二）：无界被积函数</p>
+<p class="lede">The interval is finite, but the integrand blows up somewhere inside it or at an endpoint. The old method can give a wrong answer without warning you.</p>
+<p class="zh">积分区间是有限的，但被积函数在区间内部或端点处趋于无穷。旧方法可能给出错误答案，而且不会提醒你。</p>
+
+<h2 id="old">1. The old method gives a wrong answer <span class="zh-inline">旧方法给出了错误答案</span></h2>
+<p>
+  Take $\displaystyle\int_{-1}^{1} \frac{1}{x^2}\,dx$. Use the method you know: find an antiderivative and evaluate it at the endpoints.
+</p>
+<p class="zh">
+  取 $\displaystyle\int_{-1}^{1} \frac{1}{x^2}\,dx$。用你熟悉的方法：先求原函数，再在端点处代入。
+</p>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Compute $F(1) - F(-1)$ with $F(x) = -\dfrac{1}{x}$. Then ask: can the answer be negative? The integrand is $\dfrac{1}{x^2} > 0$ everywhere it is defined.
+</p>
+<p class="zh">
+  用 $F(x) = -\dfrac{1}{x}$ 计算 $F(1) - F(-1)$。然后问自己：答案可能是负数吗？被积函数 $\dfrac{1}{x^2}$ 在有定义的地方都大于 0。
+</p>
+<details>
+  <summary>Show what happens · 显示结果</summary>
+  <p>
+    $F(1) - F(-1) = -1 - 1 = -2$. But the integrand is positive, so the area cannot be negative. The method gave a wrong answer.
+  </p>
+  <p class="zh">
+    $F(1) - F(-1) = -1 - 1 = -2$。但被积函数是正的，面积不可能是负数。这个方法给出了错误答案。
+  </p>
+  <p>
+    The reason: the function is undefined at $x = 0$, which lies inside $[-1, 1]$. The old method (FTC II) needs a continuous integrand on the whole interval. It cannot see the problem at $x = 0$.
+  </p>
+  <p class="zh">
+    原因：函数在 $x = 0$ 处无定义，而 $x = 0$ 在 $[-1, 1]$ 之内。旧方法（微积分基本定理）要求被积函数在整个区间上连续。它看不到 $x = 0$ 处的问题。
+  </p>
+</details>
+
+<h2 id="new">2. The new method: replace the bad point with a limit <span class="zh-inline">新方法：把问题点换成极限</span></h2>
+<p>
+  The trouble point is called a <strong>singular point</strong> (瑕点). Find it first. Then handle it the same way you handled infinity: replace the bad point with a variable and take a limit from inside the interval.
+</p>
+<p class="zh">
+  问题点叫做<strong>瑕点</strong>。先找到它。然后用处理无穷的同样方法：用一个变量代替问题点，并从区间内部取极限。
+</p>
+<div class="display">
+$$\int_a^b f(x)\,dx = \lim_{t\to a^+}\int_t^b f(x)\,dx \qquad \text{(singular at } a\text{)}$$
+</div>
+<div class="display">
+$$\int_a^b f(x)\,dx = \lim_{t\to b^-}\int_a^t f(x)\,dx \qquad \text{(singular at } b\text{)}$$
+</div>
+<p>
+  If the singular point $c$ is <strong>inside</strong> $(a, b)$, split the integral at $c$. Each piece needs its own limit. The whole integral converges only if <strong>both</strong> pieces converge.
+</p>
+<p class="zh">
+  如果瑕点 $c$ 在 $(a, b)$ <strong>内部</strong>，就在 $c$ 处拆开积分。每一段都要单独取极限。只有<strong>两段都收敛</strong>，整个积分才收敛。
+</p>
+
+<p class="step">Worked example · 例题</p>
+<p>
+  Back to $\displaystyle\int_{-1}^{1} \frac{1}{x^2}\,dx$. The singular point is $c = 0$, inside the interval. Split:
+</p>
+<p class="zh">回到 $\displaystyle\int_{-1}^{1} \frac{1}{x^2}\,dx$。瑕点是 $c = 0$，在区间内部。拆开：</p>
+<div class="display">
+$$\int_{-1}^{1} \frac{1}{x^2}\,dx = \int_{-1}^{0} \frac{1}{x^2}\,dx + \int_{0}^{1} \frac{1}{x^2}\,dx$$
+</div>
+<p>
+  Look at the right piece first, with a limit from the right at 0:
+</p>
+<p class="zh">先看右边这一段，在 0 处从右侧取极限：</p>
+<div class="display">
+$$\int_t^1 \frac{1}{x^2}\,dx = \left[-\frac{1}{x}\right]_t^1 = -1 + \frac{1}{t} \;\longrightarrow\; \infty \quad (t\to0^+)$$
+</div>
+<p>
+  The limit is infinite, so $\displaystyle\int_0^1 \frac{1}{x^2}\,dx$ <strong>diverges</strong>. The whole integral diverges, even though the old method gave a number.
+</p>
+<p class="zh">
+  极限是无穷大，所以 $\displaystyle\int_0^1 \frac{1}{x^2}\,dx$ <strong>发散</strong>。整个积分也发散，尽管旧方法给出了一个数。
+</p>
+
+<h2 id="power">3. The power pattern near zero <span class="zh-inline">0 附近的幂次规律</span></h2>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Evaluate $\displaystyle\int_0^1 \frac{1}{\sqrt{x}}\,dx$ with the same method. Write it as $\displaystyle\int_0^1 x^{-1/2}\,dx$, replace 0 by $t$, and take $t \to 0^+$.
+</p>
+<p class="zh">
+  用同样的方法计算 $\displaystyle\int_0^1 \frac{1}{\sqrt{x}}\,dx$。把它写成 $\displaystyle\int_0^1 x^{-1/2}\,dx$，用 $t$ 代替 0，并取 $t \to 0^+$。
+</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $\displaystyle\int_t^1 x^{-1/2}\,dx = \left[2\sqrt{x}\right]_t^1 = 2 - 2\sqrt{t}$. As $t \to 0^+$, $2\sqrt{t} \to 0$. The limit is 2. The integral <strong>converges</strong> to 2.
+  </p>
+  <p class="zh">
+    $\displaystyle\int_t^1 x^{-1/2}\,dx = \left[2\sqrt{x}\right]_t^1 = 2 - 2\sqrt{t}$。当 $t \to 0^+$ 时，$2\sqrt{t} \to 0$。极限是 2。积分<strong>收敛</strong>到 2。
+  </p>
+</details>
+<p>
+  For $p > 0$, the same computation gives a rule for $\displaystyle\int_0^1 x^{-p}\,dx$:
+</p>
+<p class="zh">对 $p > 0$，同样的计算给出 $\displaystyle\int_0^1 x^{-p}\,dx$ 的规律：</p>
+<div class="display">
+$$\int_0^1 \frac{1}{x^p}\,dx \text{ converges if } p < 1 \text{ (to } \tfrac{1}{1-p}\text{)}, \qquad \text{diverges if } p \ge 1$$
+</div>
+<p class="callout">
+  <strong>The p-test (singular endpoint).</strong> For $p < 1$: the integral equals $\dfrac{1}{1-p}$. For $p \ge 1$: it diverges. Compare with Lesson 0006: at infinity the threshold is $p > 1$; at zero it is $p < 1$.
+  <span class="zh"><strong>p 检验（瑕点在端点）。</strong>当 $p < 1$ 时，积分等于 $\dfrac{1}{1-p}$。当 $p \ge 1$ 时，积分发散。对比第 0006 课：在无穷处的门槛是 $p > 1$；在 0 处的门槛是 $p < 1$。</span>
+</p>
+
+<h2 id="log">4. Mixing with integration by parts <span class="zh-inline">与分部积分结合</span></h2>
+<p>
+  Take $\displaystyle\int_0^1 \ln x\,dx$. Lesson 0002 gives $\displaystyle\int \ln x\,dx = x\ln x - x + C$. The integrand is unbounded at 0, so write the integral with a limit:
+</p>
+<p class="zh">
+  取 $\displaystyle\int_0^1 \ln x\,dx$。第 0002 课给出 $\displaystyle\int \ln x\,dx = x\ln x - x + C$。被积函数在 0 处无界，所以用极限来写：
+</p>
+<div class="display">
+$$\int_0^1 \ln x\,dx = \lim_{t\to0^+}\left[x\ln x - x\right]_t^1 = \lim_{t\to0^+}\left(-1 - t\ln t + t\right) = -1$$
+</div>
+<p>
+  Here $t\ln t \to 0$ as $t \to 0^+$. Plugging $x = 0$ directly would give $0\cdot\ln 0$, which is undefined. The limit is what makes it work.
+</p>
+<p class="zh">
+  这里 $t\ln t \to 0$（当 $t \to 0^+$）。如果直接代入 $x = 0$，会得到 $0\cdot\ln 0$，没有定义。极限才让它成立。
+</p>
+
+<h2 id="checklist">5. A checklist for every integral <span class="zh-inline">每个积分都要检查</span></h2>
+<ol>
+  <li>
+    <strong>Look for trouble.</strong> Is an endpoint infinite? Is the integrand undefined or unbounded at a point inside or at an endpoint?
+    <span class="zh">检查问题。端点是无穷吗？被积函数在区间内部或端点处无定义或无界吗？</span>
+  </li>
+  <li>
+    <strong>Split</strong> at any interior trouble point.
+    <span class="zh">在任何内部问题点处拆开。</span>
+  </li>
+  <li>
+    <strong>Replace</strong> each bad endpoint with a variable, and take the limit.
+    <span class="zh">把每个问题端点换成变量，取极限。</span>
+  </li>
+  <li>
+    <strong>Decide.</strong> Converges only if every piece converges to a finite number.
+    <span class="zh">判断。只有每一段都收敛到有限数，积分才收敛。</span>
+  </li>
+</ol>
+<p class="callout">
+  <strong>Symmetry is not a shortcut.</strong> $\displaystyle\int_{-1}^{1} \frac{1}{x}\,dx$ looks like 0 because $1/x$ is odd. But the integral is improper at $x = 0$, and $\displaystyle\int_0^1 \frac{1}{x}\,dx$ diverges. So the whole integral diverges.
+  <span class="zh"><strong>对称不是捷径。</strong>$\displaystyle\int_{-1}^{1} \frac{1}{x}\,dx$ 看起来等于 0，因为 $1/x$ 是奇函数。但这个积分在 $x = 0$ 处是广义积分，而 $\displaystyle\int_0^1 \frac{1}{x}\,dx$ 发散。所以整个积分发散。</span>
+</p>
+
+<h2 id="mistakes">6. Common mistakes <span class="zh-inline">常见错误</span></h2>
+<ul>
+  <li>
+    Applying FTC II to an interval that contains a hidden singular point, and reporting the result.
+    <span class="zh">对包含隐藏瑕点的区间直接用微积分基本定理，并报告结果。</span>
+  </li>
+  <li>
+    Splitting at the singular point but taking a limit on only one piece.
+    <span class="zh">在瑕点处拆开，但只对一段取极限。</span>
+  </li>
+  <li>
+    Using symmetry to say an integral is 0 when it is improper.
+    <span class="zh">因为对称就说广义积分等于 0。</span>
+  </li>
+  <li>
+    Using the infinity threshold $p > 1$ at a singular endpoint, where it is $p < 1$.
+    <span class="zh">在瑕点端点处使用无穷处的门槛 $p > 1$，而正确的门槛是 $p < 1$。</span>
+  </li>
+</ul>
+
+<h2 id="quiz">7. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. Which integral converges?</p>
+    <p class="zh">1. 下面哪个积分收敛？</p>
+    <div class="opts">
+      <button type="button">$\displaystyle\int_0^1 \frac{1}{x}\,dx$</button>
+      <button type="button">$\displaystyle\int_0^1 \frac{1}{\sqrt{x}}\,dx$</button>
+      <button type="button">$\displaystyle\int_0^1 \frac{1}{x^2}\,dx$</button>
+      <button type="button">$\displaystyle\int_1^{\infty} \frac{1}{x}\,dx$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$p = \tfrac12 < 1$ at the singular endpoint 0, so $\int_0^1 x^{-1/2}\,dx$ converges to 2. The other three diverge.
+      <span class="zh">在瑕点 0 处 $p = \tfrac12 < 1$，所以 $\int_0^1 x^{-1/2}\,dx$ 收敛到 2。其他三个都发散。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>2. What is $\displaystyle\int_{-1}^{1} \frac{1}{x^2}\,dx$?</p>
+    <p class="zh">2. $\displaystyle\int_{-1}^{1} \frac{1}{x^2}\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$-2$</button>
+      <button type="button">$2$</button>
+      <button type="button">It diverges</button>
+      <button type="button">$0$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The integrand is unbounded at $x = 0$. The right piece $\int_0^1 x^{-2}\,dx$ diverges, so the whole integral diverges. The naive answer $-2$ is wrong because the integrand is positive.
+      <span class="zh">被积函数在 $x = 0$ 处无界。右边的 $\int_0^1 x^{-2}\,dx$ 发散，所以整个积分发散。直接算出的 $-2$ 是错的，因为被积函数是正的。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>3. What is $\displaystyle\int_0^1 \ln x\,dx$?</p>
+    <p class="zh">3. $\displaystyle\int_0^1 \ln x\,dx$ 等于多少？</p>
+    <div class="opts">
+      <button type="button">$0$</button>
+      <button type="button">$1$</button>
+      <button type="button">It diverges</button>
+      <button type="button">$-1$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\lim_{t\to0^+}\left(-1 - t\ln t + t\right) = -1$, because $t\ln t \to 0$.
+      <span class="zh">$\lim_{t\to0^+}\left(-1 - t\ln t + t\right) = -1$，因为 $t\ln t \to 0$。</span></p>
+  </div>
+
+</div>
+
+<h2 id="practice">8. Practice <span class="zh-inline">练习</span></h2>
+<p>Do each on paper, then open the solution.</p>
+<p class="zh">每题先在纸上做，再打开解答。</p>
+
+<p><strong>(a)</strong> $\displaystyle\int_0^1 x^{-2/3}\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    $p = \tfrac23 < 1$, so it converges to $\dfrac{1}{1 - 2/3} = 3$. Check: $\int_t^1 x^{-2/3}\,dx = \left[3x^{1/3}\right]_t^1 = 3 - 3t^{1/3} \to 3$.
+  </p>
+  <p class="zh">$p = \tfrac23 < 1$，所以收敛到 $\dfrac{1}{1 - 2/3} = 3$。验算：$\int_t^1 x^{-2/3}\,dx = \left[3x^{1/3}\right]_t^1 = 3 - 3t^{1/3} \to 3$。</p>
+</details>
+
+<p><strong>(b)</strong> $\displaystyle\int_{-1}^{1} \frac{1}{x}\,dx$</p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    Singular point $x = 0$ inside the interval. Split: $\int_{-1}^{0}$ and $\int_0^1$. The piece $\int_t^1 \frac{1}{x}\,dx = -\ln t \to \infty$ as $t \to 0^+$. So $\int_0^1$ diverges, and the whole integral diverges. Symmetry does not rescue it.
+  </p>
+  <p class="zh">瑕点 $x = 0$ 在区间内部。拆开：$\int_{-1}^{0}$ 和 $\int_0^1$。$\int_t^1 \frac{1}{x}\,dx = -\ln t \to \infty$（当 $t \to 0^+$）。所以 $\int_0^1$ 发散，整个积分发散。对称无法挽救它。</p>
+</details>
+
+<p><strong>(c)</strong> $\displaystyle\int_0^{\infty} x e^{-x}\,dx$ <span class="zh-inline">（挑战：两种广义积分）</span></p>
+<details>
+  <summary>Show the solution · 显示解答</summary>
+  <p>
+    The integral is improper at infinity. Use integration by parts (Lesson 0002) to get $\displaystyle\int_0^t x e^{-x}\,dx = \left[-(x+1)e^{-x}\right]_0^t = 1 - (t+1)e^{-t}$. As $t\to\infty$, $(t+1)e^{-t}\to 0$. The limit is 1. The integral converges to 1.
+  </p>
+  <p class="zh">这个积分在无穷处是广义积分。用分部积分（第 0002 课）得到 $\displaystyle\int_0^t x e^{-x}\,dx = \left[-(x+1)e^{-x}\right]_0^t = 1 - (t+1)e^{-t}$。当 $t\to\infty$ 时，$(t+1)e^{-t}\to 0$。极限是 1。积分收敛到 1。</p>
+  <p>Check: $\dfrac{d}{dx}\left[-(x+1)e^{-x}\right] = -e^{-x} + (x+1)e^{-x} = x e^{-x}$.</p>
+  <p class="zh">验算：$\dfrac{d}{dx}\left[-(x+1)e^{-x}\right] = -e^{-x} + (x+1)e^{-x} = x e^{-x}$。</p>
+</details>
+
+<h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
+<p class="callout">
+  Read <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-8-4.php">&ldquo;Improper Integrals&rdquo;, Type 2</a>, from UT Austin's calculus course (M408S). It defines discontinuous integrands, uses $\int_{-1}^1 \frac{dx}{x^2}$ as its example, and gives the split rule. Read it after you have tried Section 1.
+  <span class="zh">请阅读 UT Austin 微积分课程（M408S）的 <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-8-4.php">《Improper Integrals》Type 2</a>。它定义了不连续被积函数，以 $\int_{-1}^1 \frac{dx}{x^2}$ 为例，并给出拆分规则。请在自己做完第 1 节之后再读。</span>
+</p>
+<p>
+  Second source, to check the method: <a href="https://tutorial.math.lamar.edu/classes/calcii/improperintegrals.aspx">Paul's Online Math Notes, Improper Integrals</a>. Its section on discontinuous integrands uses the same limit method.
+</p>
+<p class="zh">第二来源，用来核对方法：<a href="https://tutorial.math.lamar.edu/classes/calcii/improperintegrals.aspx">Paul's Online Math Notes，Improper Integrals</a>。它关于不连续被积函数的部分使用同样的极限方法。</p>
+<p>
+  Reference sheet: <a href="../reference/improper-integrals.html">one-page reference: improper integrals</a>. It now includes the unbounded-integrand rules.
+</p>
+<p class="zh">参考页：<a href="../reference/improper-integrals.html">广义积分一页速查表</a>，现已包含无界被积函数的规则。</p>
+
+<h2 id="next">Next time <span class="zh-inline">下次课</span></h2>
+<p>
+  This is the last lesson in the five-session plan. The optional next step is a synthesis review: a mixed set of problems from all five topics, with time limits like the exam.
+</p>
+<p class="zh">
+  这是五次学习计划中的最后一课。可选的下一步是综合复习：把五个主题的题目混合起来，像考试一样限时完成。
+</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>
