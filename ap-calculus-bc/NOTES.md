@@ -36,5 +36,6 @@ Progress:
 - Terms added for lesson 0005: 待定常数 unknown (undetermined) constant, 一次因式 linear factor, 代入法 plug-in method (choose x to zero out a factor), 真分式 proper fraction (existing term).
 - Lesson 0006 (improper integrals, Part 1: infinite limits): written 2026-11-22. Terms added: p 检验 p-test, 无穷大 infinity (a process, not a number), 极限 limit, 有限 finite.
 - Lesson 0007 (improper integrals, Part 2: unbounded integrands): written 2026-11-22. Terms added: 瑕点 singular point (where the integrand is unbounded), 无界 unbounded.
+- Lesson 0007 was condensed on 2026-11-23 at the user's request. The user read the first half the night before and did not do the practice. The condensed version has practice before each answer and covers only the power pattern near zero and the ln x integral with a limit. The full version is in commit 1c36fa8. Practice-first is the user's preferred format for skill sections.
 - The five-session plan is complete after lesson 0007. The optional next step is a synthesis review across all five topics, timed like the exam. Ask the user before starting it.
 - Lesson 0004 (tangent line, area, and average value with tan x): written 2026-11-15. This was an extra problem from the user's own textbook (problem 106), not part of the five-session plan. The plan order is unchanged, so partial fractions is still next.
