@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lesson 0008: Differential Equations, Modeling and Verifying / 第 0008 课：微分方程，建模与验证</title>
+  <title>Lesson 0008: Differential Equations — Bridge, Modeling, and Verifying / 第 0008 课：微分方程（衔接、建模与验证）</title>
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <script src="../../assets/katex/katex.min.js" defer></script>
@@ -13,246 +13,764 @@
 </head>
 <body>
 
-<p class="kicker">AP Calculus BC &middot; Lesson 0008 &middot; Topics 7.1 and 7.2 &middot; about 30 minutes / 大约 30 分钟</p>
-<h1>Differential Equations: Modeling and Verifying</h1>
-<p class="zh-sub">微分方程：建模与验证</p>
-<p class="lede">Part 1 turns a word problem into an equation. Part 2 checks whether a function solves that equation. Work each &ldquo;Try first&rdquo; before you open its answer.</p>
-<p class="zh">第一部分把文字题变成方程。第二部分检查一个函数是否满足这个方程。每个&ldquo;先自己想&rdquo;都要先做，再打开答案。</p>
+<p class="kicker">AP Calculus BC &middot; Lesson 0008 &middot; Topics 7.1 and 7.2 &middot; Unhurried pace (about 45 min) / 放慢节奏（约 45 分钟）</p>
+<h1>Differential Equations: Bridge, Modeling, and Verifying</h1>
+<p class="zh-sub">微分方程：从第 6 单元衔接、建模与验证</p>
+<p class="lede">We start from what you already know in Unit 6, explain what a differential equation actually is, and walk through every standard solution step by step without skipping.</p>
+<p class="zh">我们从你已经学过的第 6 单元出发，先讲清楚“微分方程”到底是什么，再一步一步、不跳步地走完每一道标准例题。</p>
 
-<h2 id="recall">Recall <span class="zh-inline">回顾</span></h2>
-<p class="callout">
-  A <strong>differential equation</strong> is an equation that contains an unknown function $y$ and one or more of its derivatives. A <strong>solution</strong> is a function that makes the equation true when you substitute it and its derivatives into the equation.
-  <span class="zh">微分方程是含有未知函数 $y$ 及其导数的方程。解是一个函数，把它和它的导数代入方程后，方程成立。</span>
-</p>
+<nav class="lesson-nav" aria-label="Lesson navigation">
+  <span>&larr; <a href="0007-improper-integrals-unbounded.html">Lesson 0007 (Unit 6)</a></span>
+  <span>
+    <a href="#bridge">1. Bridge 衔接</a> &middot;
+    <a href="#why-new">2. Why Unit 7 为什么新</a> &middot;
+    <a href="#part1">3. Modeling 7.1</a> &middot;
+    <a href="#part2">4. Verifying 7.2</a> &middot;
+    <a href="#quiz">5. Quiz 自测</a>
+  </span>
+</nav>
 
-<h2 id="part1">Part 1 · Modeling (7.1) <span class="zh-inline">第一部分：建模（7.1）</span></h2>
+<!-- ===================================================================== -->
+<h2 id="bridge">1. Bridge from Unit 6: What is a differential equation? <span class="zh-inline">第 1 节：从第 6 单元衔接——什么是微分方程？</span></h2>
 
-<p class="step">Try first · 先自己想</p>
 <p>
-  A tank holds $V$ liters of water. Water flows in at 5 L/min. Water flows out at $0.1V$ L/min, where $V$ is the volume at that moment. Can you find $V(t)$ by integrating the rate $5 - 0.1V$ with respect to $t$? Try for two minutes, then check.
+  Before any new formulas, let us name something you have <strong>already done</strong> in Unit 6.
 </p>
-<p class="zh">一个水箱装有 $V$ 升水。水以 5 升/分钟的速度流入。水以 $0.1V$ 升/分钟的速度流出，其中 $V$ 是此时的体积。你能通过对变化率 $5 - 0.1V$ 关于 $t$ 积分，求出 $V(t)$ 吗？试两分钟，再对答案。</p>
+<p class="zh">
+  在学任何新公式之前，我们先给一个你在第 6 单元<strong>已经做过很多次</strong>的东西起个名字。
+</p>
+
+<p>
+  In middle-school algebra, an equation like $2x + 3 = 11$ asks you to find an unknown <strong>number</strong> $x$. You solve it and get a number: $x = 4$.
+</p>
+<p class="zh">
+  在初中代数里，像 $2x + 3 = 11$ 这样的方程，未知数是一个<strong>数字</strong> $x$。你解出来的答案是一个数：$x = 4$。
+</p>
+
+<p>
+  In Calculus (Unit 6), you often saw problems like: &ldquo;Given $y' = 3x^2$ (or $\dfrac{dy}{dx} = 3x^2$), find $y$.&rdquo; Look closely at that equation:
+</p>
+<p class="zh">
+  在微积分（第 6 单元）里，你经常见到这样的题目：“已知 $y' = 3x^2$（或者写成 $\dfrac{dy}{dx} = 3x^2$），求 $y$。”仔细看这个式子：
+</p>
+
+<div class="display">
+$$\frac{dy}{dx} = 3x^2 \qquad \text{(or } y' = 3x^2\text{)}$$
+</div>
+
+<ul>
+  <li>
+    Here, the unknown is <strong>not a single number</strong>. The unknown is a <strong>function</strong> $y(x)$.
+    <span class="zh">在这里，要求的东西<strong>不是一个数字</strong>，而是一个<strong>函数</strong> $y(x)$。</span>
+  </li>
+  <li>
+    The equation contains the derivative of that unknown function ($\dfrac{dy}{dx}$ or $y'$).
+    <span class="zh">这个等式里面包含了未知函数的导数（$\dfrac{dy}{dx}$ 或 $y'$）。</span>
+  </li>
+</ul>
+
+<p class="callout">
+  <strong>Definition · 定义:</strong> Any equation that contains an unknown function $y$ and one or more of its derivatives ($y'$, $y''$, or $\dfrac{dy}{dx}$) is called a <strong>differential equation</strong> (微分方程).
+  <span class="zh">凡是含有未知函数 $y$ 以及它的一个或多个导数（例如 $y'$、$y''$ 或 $\dfrac{dy}{dx}$）的方程，就叫做<strong>微分方程</strong>（differential equation，注意它是“方程”equation，不是“函数”function）。</span>
+</p>
+
+<p>
+  So when we ask for a <strong>solution</strong> (解) to $\dfrac{dy}{dx} = 3x^2$, we are asking: &ldquo;Which function $y(x)$ has derivative $3x^2$?&rdquo;
+</p>
+<p class="zh">
+  所以，当我们找 $\dfrac{dy}{dx} = 3x^2$ 的<strong>解</strong>（solution）时，我们问的是：“哪个函数 $y(x)$ 求导以后等于 $3x^2$？”
+</p>
+
+<p>
+  From Unit 6, you already know how to answer that by taking an antiderivative:
+</p>
+<p class="zh">
+  从第 6 单元你已经知道，只要对两边求原函数（不定积分）就能找到答案：
+</p>
+
+<div class="display">
+$$y = \int 3x^2\,dx = x^3 + C$$
+</div>
+
+<p>
+  Notice three important words for what you just wrote:
+</p>
+<p class="zh">
+  注意你刚才写出的结果里，藏着三个在 Unit 7 会反复使用的名字：
+</p>
+
+<ol>
+  <li>
+    <strong>Solution (解):</strong> Any single function that makes the equation true when you plug it in. For example, $y = x^3$ is a solution because $(x^3)' = 3x^2$. And $y = x^3 + 5$ is also a solution because $(x^3 + 5)' = 3x^2$.
+    <span class="zh"><strong>解（solution）：</strong>任何代入方程后能使等式成立的函数。例如 $y = x^3$ 是一个解，因为 $(x^3)' = 3x^2$；$y = x^3 + 5$ 也是一个解，因为 $(x^3 + 5)' = 3x^2$。</span>
+  </li>
+  <li>
+    <strong>General solution (通解):</strong> The whole family $y = x^3 + C$, where $C$ can be any constant. Because a constant disappears when you differentiate, there are infinitely many solutions.
+    <span class="zh"><strong>通解（general solution）：</strong>带着任意常数 $C$ 的一整族函数 $y = x^3 + C$。因为常数求导后变成 $0$，所以满足方程的解有无穷多个。</span>
+  </li>
+  <li>
+    <strong>Initial condition (初始条件) &amp; Particular solution (特解):</strong> Suppose the problem also gives you one point on the curve, such as $y(0) = 5$. That extra point is called an <strong>initial condition</strong>. Plugging in $x = 0$ and $y = 5$ gives $5 = 0^3 + C$, so $C = 5$. That picks out one specific function, $y = x^3 + 5$, called a <strong>particular solution</strong>. (A differential equation together with an initial condition is called an <strong>initial-value problem</strong>.)
+    <span class="zh"><strong>初始条件（initial condition）与特解（particular solution）：</strong>如果题目还多给了一个点，例如 $y(0) = 5$，这个条件叫做<strong>初始条件</strong>。把 $x = 0$、$y = 5$ 代入通解，得到 $5 = 0^3 + C$，算出 $C = 5$。这就从无穷多条曲线里选出了唯一一条 $y = x^3 + 5$，叫做<strong>特解</strong>。（微分方程加上初始条件，合起来叫做<strong>初值问题</strong> initial-value problem。）</span>
+  </li>
+</ol>
+
+<p class="step">Try first · 先自己想（热身：用第 6 单元的方法热身）</p>
+<p>
+  Consider the differential equation $y' = 2x$.
+  <br>(1) Is a solution to this equation a single number, or a function?
+  <br>(2) Write the <strong>general solution</strong> (with $+ C$).
+  <br>(3) Suppose we also know the initial condition $y(1) = 4$. Find the <strong>particular solution</strong> step by step.
+</p>
+<p class="zh">
+  来看微分方程 $y' = 2x$。
+  <br>(1) 这个方程的解是一个数字，还是一个函数？
+  <br>(2) 写出它的<strong>通解</strong>（带上 $+ C$）。
+  <br>(3) 如果题目又给了初始条件 $y(1) = 4$，请一步一步求出它的<strong>特解</strong>。
+</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
+  <summary>Show the standard solution · 显示标准解答</summary>
   <p>
-    No. The unknown $V$ sits inside its own rate, so you cannot integrate the right side until you already know $V$. In Unit 6 you integrated rates that depended only on $t$, such as the constant $5$. Here the rate depends on the answer. So the first step is to write the equation, not to integrate.
+    <strong>(1)</strong> A solution is a <strong>function</strong> $y(x)$ whose derivative is $2x$.
   </p>
-  <p class="zh">不能。未知的 $V$ 出现在它自己的变化率里，在知道 $V$ 之前，你无法对右边积分。第 6 单元中，你积分的变化率只依赖 $t$，例如常数 $5$。这里的变化率依赖于要求的答案。所以第一步是列方程，而不是积分。</p>
+  <p class="zh">
+    <strong>(1)</strong> 解是一个<strong>函数</strong> $y(x)$，它的导数等于 $2x$。
+  </p>
+  <p>
+    <strong>(2)</strong> Integrate $2x$ with respect to $x$:
+  </p>
+  <p class="zh">
+    <strong>(2)</strong> 对 $2x$ 关于 $x$ 求原函数（积分）：
+  </p>
+  <div class="display">
+  $$y = \int 2x\,dx = x^2 + C$$
+  </div>
+  <p>
+    This family $y = x^2 + C$ is the <strong>general solution</strong>.
+  </p>
+  <p class="zh">这一族函数 $y = x^2 + C$ 就是<strong>通解</strong>。</p>
+  <p>
+    <strong>(3)</strong> Substitute the initial condition $y(1) = 4$ (meaning $x = 1$ and $y = 4$) into $y = x^2 + C$:
+  </p>
+  <p class="zh">
+    <strong>(3)</strong> 把初始条件 $y(1) = 4$（意思是当 $x = 1$ 时 $y = 4$）代入 $y = x^2 + C$：
+  </p>
+  <div class="display">
+  $$\begin{aligned}
+  4 &= 1^2 + C \\
+  4 &= 1 + C \\
+  C &= 4 - 1 = 3
+  \end{aligned}$$
+  </div>
+  <p>
+    Plug $C = 3$ back into the general solution: the <strong>particular solution</strong> is $y = x^2 + 3$.
+  </p>
+  <p class="zh">把 $C = 3$ 代回通解，得到<strong>特解</strong>为 $y = x^2 + 3$。</p>
 </details>
 
-<h3>Translate the words · 把文字译成符号</h3>
+<!-- ===================================================================== -->
+<h2 id="why-new">2. Why Unit 7 is new: When direct integration stops working <span class="zh-inline">第 2 节：为什么需要第 7 单元——直接积分什么时候会卡住？</span></h2>
+
+<p>
+  If every differential equation could be solved by integrating right away like $y' = 2x$, we would not need a new unit! Look at what changes in Unit 7 by comparing two equations side by side:
+</p>
+<p class="zh">
+  如果所有微分方程都能像 $y' = 2x$ 那样直接积分，那第 6 单元就全搞定了，根本不需要第 7 单元。对比下面两个方程，看看区别在哪里：
+</p>
 
 <table>
   <tr>
-    <th>Words <span class="zh-inline">文字</span></th>
-    <th>Equation <span class="zh-inline">方程</span></th>
+    <th>Unit 6 style <span class="zh-inline">第 6 单元的类型</span></th>
+    <th>Unit 7 style <span class="zh-inline">第 7 单元的类型</span></th>
   </tr>
   <tr>
-    <td>&ldquo;The rate of change of $y$&rdquo; <span class="zh">$y$ 的变化率</span></td>
-    <td>$\dfrac{dy}{dt}$ or $y'$ <span class="zh">（$y$ 对 $t$ 的导数）</span></td>
+    <td>$\dfrac{dy}{dt} = 2t$</td>
+    <td>$\dfrac{dy}{dt} = 2y$</td>
   </tr>
   <tr>
-    <td>&ldquo;Rate proportional to $y$&rdquo; <span class="zh">变化率与 $y$ 成正比</span></td>
-    <td>$\dfrac{dy}{dt} = ky$, with $k$ constant <span class="zh">（$k$ 为常数）</span></td>
+    <td>Right side depends <strong>only on $t$</strong> (the input variable).<span class="zh">右边<strong>只含有 $t$</strong>（自变量）。</span></td>
+    <td>Right side contains <strong>$y$ itself</strong> (the unknown function!).<span class="zh">右边出现了 <strong>$y$ 自己</strong>（未知函数本身！）。</span></td>
   </tr>
   <tr>
-    <td>&ldquo;Rate in minus rate out&rdquo; <span class="zh">流入速度减流出速度</span></td>
-    <td>$\dfrac{dV}{dt} = \text{in} - \text{out}$</td>
-  </tr>
-  <tr>
-    <td>&ldquo;Approaches $M$ at a rate proportional to the difference&rdquo; <span class="zh">以与差值成正比的速度趋向 $M$</span></td>
-    <td>$\dfrac{dy}{dt} = -k(y - M)$, with $k > 0$ <span class="zh">（$k > 0$）</span></td>
+    <td>You can integrate immediately: $y = \int 2t\,dt = t^2 + C$.<span class="zh">可以直接积分：$y = \int 2t\,dt = t^2 + C$。</span></td>
+    <td>You <strong>cannot</strong> integrate $\int 2y\,dt$ directly.<span class="zh">你<strong>不能</strong>直接对 $\int 2y\,dt$ 积分。</span></td>
   </tr>
 </table>
 
+<p class="step">Try first · 先自己想（为什么 $\int 2y\,dt$ 不能直接算？）</p>
+<p>
+  Suppose a student tries to treat $y$ like a constant and writes:
+  $y = \int 2y\,dt = 2yt + C$.
+  Why is that wrong? Check by differentiating $2yt + C$ with respect to $t$.
+</p>
+<p class="zh">
+  假设有同学把 $y$ 当成常数，直接积分写成 $y = \int 2y\,dt = 2yt + C$。为什么这样不对？试着把 $2yt + C$ 对 $t$ 求导看看。
+</p>
+<details>
+  <summary>Show why it fails · 显示原因</summary>
+  <p>
+    Because $y$ is a <strong>function of $t$</strong>, not a constant! As $t$ changes, $y(t)$ also changes. So if you differentiate $2yt + C$ with respect to $t$, you must use the product rule:
+  </p>
+  <p class="zh">
+    因为 $y$ 是<strong>关于 $t$ 的函数</strong>，不是常数！当 $t$ 变化时，$y(t)$ 也在变化。如果你把 $2yt + C$ 对 $t$ 求导，必须用乘积法则：
+  </p>
+  <div class="display">
+  $$\frac{d}{dt}(2yt + C) = 2y'\cdot t + 2y \cdot 1 + 0 = 2ty' + 2y \ne 2y$$
+  </div>
+  <p>
+    You do not know what $y(t)$ is yet, so you cannot integrate $\int 2y\,dt$ until you know how to handle equations where $y$ appears on the right side.
+  </p>
+  <p class="zh">
+    因为在求出答案之前你还不知道 $y(t)$ 长什么样，所以当 $y$ 出现在等式右边时，第 6 单元的“直接积分”就卡住了。
+  </p>
+</details>
+
 <p class="callout">
-  <strong>Check the sign.</strong> If $y$ is above $M$, then $y$ must fall. The factor $y - M$ is positive, so a minus sign goes in front of $k$.
-  <span class="zh"><strong>检查符号。</strong>如果 $y$ 高于 $M$，$y$ 就会下降。因子 $y - M$ 为正，所以 $k$ 前面要加负号。</span>
+  <strong>Where today's lesson fits · 今天这节课学什么：</strong> Later in Unit 7 (Topic 7.6), you will learn how to <em>solve</em> equations like $\dfrac{dy}{dt} = 2y$ from scratch. Today, we take the first two gentle steps:<br>
+  &bull; <strong>Topic 7.1 (Modeling):</strong> Turn a word story into a differential equation (without solving it yet).<br>
+  &bull; <strong>Topic 7.2 (Verifying):</strong> Someone gives you a candidate function $y$; check step by step whether it solves the differential equation.
+  <span class="zh">到第 7 单元后面（7.6 节），你会学到怎么从头<em>解出</em>像 $\dfrac{dy}{dt} = 2y$ 这样的方程。今天我们先学最基础、最稳的两步：<br>
+  &bull; <strong>7.1（建模）：</strong>把文字应用题翻译成微分方程（先列出来，暂时不求解）。<br>
+  &bull; <strong>7.2（验证）：</strong>题目已经把候选函数 $y$ 给你了，你一步一步检查它是不是方程的解。</span>
 </p>
 
-<p class="step">Practice 1a · 练习 1a</p>
+<!-- ===================================================================== -->
+<h2 id="part1">3. Part 1 · Modeling Situations with Differential Equations (Topic 7.1) <span class="zh-inline">第 3 节：第一部分——建立微分方程模型（7.1）</span></h2>
+
 <p>
-  Coffee at $90^\circ$C cools in a room at $20^\circ$C. Its temperature $T$ changes at a rate proportional to $T - 20$, with constant $k > 0$. Write the differential equation for $T$.
+  In Topic 7.1, your only job is <strong>translation</strong>: turn an English sentence about rates of change into an equation with a derivative. You do <strong>not</strong> solve the equation in 7.1.
 </p>
-<p class="zh">咖啡温度为 $90^\circ$C，放在 $20^\circ$C 的房间里冷却。温度 $T$ 的变化率与 $T - 20$ 成正比，$k > 0$ 为常数。写出 $T$ 的微分方程。</p>
+<p class="zh">
+  在 7.1 节，你的唯一任务是<strong>翻译</strong>：把描写变化率的文字题，翻译成带导数的等式。在 7.1 节<strong>不需要</strong>把方程解出来。
+</p>
+
+<p>
+  Let us build the translation toolkit one small piece at a time.
+</p>
+<p class="zh">我们一次只看一小块，把翻译工具箱一块一块搭起来。</p>
+
+<h3>Piece A: &ldquo;Rate of change&rdquo; means derivative · 工具 A：“变化率”就是导数</h3>
+<p>
+  Whenever a problem says &ldquo;the rate of change of $Q$ (with respect to time $t$),&rdquo; write:
+</p>
+<p class="zh">只要题目里出现“$Q$（随时间 $t$）的变化率”，就立刻写成导数：</p>
+<div class="display">
+$$\frac{dQ}{dt} \qquad \text{or} \qquad Q'(t)$$
+</div>
+<p>
+  For example, in motion problems: if $s(t)$ is position, the rate of change of position is velocity, so $\dfrac{ds}{dt} = v(t)$. The rate of change of velocity is acceleration, so $\dfrac{dv}{dt} = a(t)$.
+</p>
+<p class="zh">例如在运动问题里：如果 $s(t)$ 是位置，位置的变化率是速度，就写 $\dfrac{ds}{dt} = v(t)$；速度的变化率是加速度，就写 $\dfrac{dv}{dt} = a(t)$。</p>
+
+<h3>Piece B: &ldquo;Proportional to&rdquo; means multiply by $k$ · 工具 B：“成正比”就是乘以常数 $k$</h3>
+<p>
+  In math, saying &ldquo;$A$ is proportional to $B$&rdquo; means:
+</p>
+<p class="zh">在数学里，“$A$ 与 $B$ 成正比”（proportional to）的意思是：</p>
+<div class="display">
+$$A = k \cdot B$$
+</div>
+<p>
+  where $k$ is a constant (the <strong>proportionality constant</strong> 比例常数). It means <strong>multiply</strong> by $k$, never add $k$.
+</p>
+<p class="zh">其中 $k$ 是一个常数（叫做<strong>比例常数</strong>）。记住：“成正比”是<strong>乘以 $k$</strong>，绝不是加上 $k$。</p>
+
+<p>
+  Now combine Piece A and Piece B, and pay close attention to the <strong>sign ($+$ or $-$)</strong> when $k > 0$:
+</p>
+<p class="zh">现在把工具 A 和工具 B 合起来。当题目规定 $k > 0$ 时，要特别注意<strong>正负号（$+$ 还是 $-$）</strong>：</p>
+<ul>
+  <li>
+    &ldquo;A population $P$ <strong>grows</strong> at a rate proportional to $P$, with $k > 0$.&rdquo;
+    Since $P$ is growing, $\dfrac{dP}{dt} > 0$, so: $\dfrac{dP}{dt} = kP$.
+    <span class="zh">“种群数量 $P$ 的<strong>增长</strong>速度与 $P$ 成正比，$k > 0$。”因为数量在增加，$\dfrac{dP}{dt}$ 必须是正的，所以写 $\dfrac{dP}{dt} = kP$。</span>
+  </li>
+  <li>
+    &ldquo;A drug amount $A$ <strong>decreases</strong> at a rate proportional to $A$, with $k > 0$.&rdquo;
+    Since $A > 0$ and $k > 0$, $kA$ is positive. Because $A$ is <em>decreasing</em>, $\dfrac{dA}{dt}$ must be <em>negative</em>, so put a minus sign in front: $\dfrac{dA}{dt} = -kA$.
+    <span class="zh">“药物含量 $A$ 的<strong>减少</strong>速度与 $A$ 成正比，$k > 0$。”因为 $A > 0$ 且 $k > 0$，所以 $kA$ 是正数；但药量在<em>减少</em>，变化率 $\dfrac{dA}{dt}$ 必须是<em>负数</em>，所以前面要加负号：$\dfrac{dA}{dt} = -kA$。</span>
+  </li>
+</ul>
+
+<h3>Piece C: &ldquo;Rate in minus rate out&rdquo; · 工具 C：流入速度减流出速度</h3>
+<p>
+  Think of money in a bank account or water in a tank. If something enters at one rate and leaves at another rate, then:
+</p>
+<p class="zh">想象银行账户里的钱，或者水箱里的水。如果有东西流进来，同时又有东西流出去，那么净变化率就是：</p>
+<div class="display">
+$$\text{Net rate of change} = (\text{Rate in}) - (\text{Rate out})$$
+</div>
+
+<p class="step">Standard Worked Example 1 · 标准例题 1（水箱问题，一步一步来）</p>
+<p>
+  <strong>Problem:</strong> A tank holds $V$ liters of water at time $t$ (in minutes). Water flows <strong>into</strong> the tank at $5\text{ L/min}$. Water flows <strong>out</strong> of the tank at a rate equal to $0.1V\text{ L/min}$. Write a differential equation that models $V(t)$.
+</p>
+<p class="zh">
+  <strong>题目：</strong>在时间 $t$（单位：分钟）时，一个水箱里有 $V$ 升水。水以 $5\text{ L/min}$ 的速度<strong>流入</strong>水箱，同时以 $0.1V\text{ L/min}$ 的速度<strong>流出</strong>水箱。写出描述 $V(t)$ 的微分方程。
+</p>
+<div class="callout">
+  <p><strong>Standard Solution · 标准解答：</strong></p>
+  <p><strong>Step 1 (Write the left side):</strong> The changing quantity is volume $V$, and time is $t$. So the net rate of change of volume is $\dfrac{dV}{dt}$.</p>
+  <p class="zh"><strong>第 1 步（写左边）：</strong>正在变化的量是体积 $V$，时间是 $t$，所以体积的净变化率写作 $\dfrac{dV}{dt}$。</p>
+  <p><strong>Step 2 (Find Rate in):</strong> Water enters at $5\text{ L/min}$, which adds to $V$. So $\text{Rate in} = 5$.</p>
+  <p class="zh"><strong>第 2 步（找流入速度）：</strong>水以 $5\text{ L/min}$ 流入，让水变多，所以流入速度 $= 5$。</p>
+  <p><strong>Step 3 (Find Rate out):</strong> Water leaves at $0.1V\text{ L/min}$, which takes away from $V$. So $\text{Rate out} = 0.1V$.</p>
+  <p class="zh"><strong>第 3 步（找流出速度）：</strong>水以 $0.1V\text{ L/min}$ 流出，让水变少，所以流出速度 $= 0.1V$。</p>
+  <p><strong>Step 4 (Combine):</strong> Put $\text{Rate in} - \text{Rate out}$ on the right side:</p>
+  <p class="zh"><strong>第 4 步（合起来）：</strong>右边写“流入速度 $-$ 流出速度”：</p>
+  <div class="display">
+  $$\frac{dV}{dt} = 5 - 0.1V$$
+  </div>
+  <p>That is the complete answer for Topic 7.1! We stop right here; we do not try to solve for $V(t)$ yet.</p>
+  <p class="zh">这就是 7.1 节要求的全部答案！写到这里就结束了，先不用去解 $V(t)$。</p>
+</div>
+
+<h3>Piece D: &ldquo;Proportional to the difference from a target $M$&rdquo; · 工具 D：与“到目标值 $M$ 的差”成正比</h3>
+<p>
+  Many AP questions describe a temperature (or value) $y$ moving toward a fixed surrounding value $M$, such as room temperature. Let us walk through a standard example line by line, paying special attention to the sign.
+</p>
+<p class="zh">
+  很多 AP 考题会描述一个温度（或数值）$y$ 慢慢靠近一个固定的环境值 $M$（比如室温）。我们逐行看一道标准例题，特别注意正负号怎么判断。
+</p>
+
+<p class="step">Standard Worked Example 2 · 标准例题 2（冷却问题，检查正负号）</p>
+<p>
+  <strong>Problem:</strong> Coffee starts at $90^\circ\text{C}$ in a $20^\circ\text{C}$ room. Its temperature $T(t)$ cools at a rate proportional to the difference $(T - 20)$, with proportionality constant $k > 0$. Write a differential equation for $T$.
+</p>
+<p class="zh">
+  <strong>题目：</strong>一杯 $90^\circ\text{C}$ 的热咖啡放在 $20^\circ\text{C}$ 的房间里。它的温度 $T(t)$ 下降的速度与差值 $(T - 20)$ 成正比，比例常数 $k > 0$。写出关于 $T$ 的微分方程。
+</p>
+<div class="callout">
+  <p><strong>Standard Solution · 标准解答：</strong></p>
+  <p><strong>Step 1 (Write the left side):</strong> Temperature $T$ changes with time $t$, so the rate of change is $\dfrac{dT}{dt}$.</p>
+  <p class="zh"><strong>第 1 步（写左边）：</strong>温度 $T$ 随时间 $t$ 变化，所以变化率是 $\dfrac{dT}{dt}$。</p>
+  <p><strong>Step 2 (Translate &ldquo;proportional to $(T - 20)$&rdquo;):</strong> Multiply the difference $(T - 20)$ by $k$ to get $k(T - 20)$.</p>
+  <p class="zh"><strong>第 2 步（翻译“与 $(T - 20)$ 成正比”）：</strong>把差值 $(T - 20)$ 乘以 $k$，得到 $k(T - 20)$。</p>
+  <p><strong>Step 3 (Check the sign with a real number!):</strong> Right now the coffee is at $T = 90^\circ\text{C}$, which is hotter than $20^\circ\text{C}$. So $(T - 20) = 90 - 20 = 70 > 0$. Since $k > 0$, the product $k(T - 20)$ is <strong>positive</strong>.
+  <br>Wait: the coffee is <em>cooling</em>, which means $T$ is going <em>down</em>, so $\dfrac{dT}{dt}$ MUST be <strong>negative</strong>! Therefore we must put a minus sign in front:</p>
+  <p class="zh"><strong>第 3 步（代个具体数字检查正负号！）：</strong>现在咖啡是 $T = 90^\circ\text{C}$，比室温 $20^\circ\text{C}$ 热，所以 $(T - 20) = 90 - 20 = 70 > 0$。又因为题目说 $k > 0$，所以乘积 $k(T - 20)$ 是<strong>正数</strong>。
+  <br>但是咖啡在<em>冷却</em>，温度在<em>下降</em>，所以变化率 $\dfrac{dT}{dt}$ 必须是<strong>负数</strong>！因此前面必须加一个负号：</p>
+  <div class="display">
+  $$\frac{dT}{dt} = -k(T - 20)$$
+  </div>
+  <p><strong>Quick check:</strong> What if the coffee reaches room temperature $T = 20$? Then $T - 20 = 0$, so $\dfrac{dT}{dt} = 0$ (it stops cooling). What if a cold drink at $5^\circ\text{C}$ is in the same room? Then $T - 20 = -15 < 0$, so $-k(-15) > 0$ (it warms up!). The formula works in every case.</p>
+  <p class="zh"><strong>快速验算：</strong>如果咖啡降到室温 $T = 20$，那么 $T - 20 = 0$，于是 $\dfrac{dT}{dt} = 0$（停止降温）。如果换成一杯 $5^\circ\text{C}$ 的冰水放进同一间房，此时 $T - 20 = -15 < 0$，那么 $-k(-15) > 0$（温度上升！）。这个式子在每种情况下都符合直觉。</p>
+</div>
+
+<h3>Summary table for Topic 7.1 · 7.1 翻译对照小结</h3>
+<table>
+  <tr>
+    <th>English phrase <span class="zh-inline">英文描述</span></th>
+    <th>Math piece <span class="zh-inline">对应数学式</span></th>
+  </tr>
+  <tr>
+    <td>&ldquo;Rate of change of $y$ with respect to $t$&rdquo; <span class="zh">$y$ 随 $t$ 的变化率</span></td>
+    <td>$\dfrac{dy}{dt}$ or $y'(t)$</td>
+  </tr>
+  <tr>
+    <td>&ldquo;Grows / decays at a rate proportional to $y$&rdquo; ($k > 0$) <span class="zh">增长 / 衰减速度与 $y$ 成正比（$k > 0$）</span></td>
+    <td>$\dfrac{dy}{dt} = ky$ (growth) / $\dfrac{dy}{dt} = -ky$ (decay)</td>
+  </tr>
+  <tr>
+    <td>&ldquo;Enters at $I$, leaves at $O$&rdquo; <span class="zh">以 $I$ 流入，以 $O$ 流出</span></td>
+    <td>$\dfrac{dV}{dt} = I - O$</td>
+  </tr>
+  <tr>
+    <td>&ldquo;Moves toward $M$ proportional to $(y - M)$&rdquo; ($k > 0$) <span class="zh">以与 $(y - M)$ 成正比的速度趋向 $M$（$k > 0$）</span></td>
+    <td>$\dfrac{dy}{dt} = -k(y - M)$</td>
+  </tr>
+</table>
+
+<p class="step">Practice 1a · Try first · 练习 1a（先自己想）</p>
+<p>
+  A fish population $P(t)$ grows at a rate proportional to $P$, with proportionality constant $k > 0$. Each year, $40$ fish are removed by fishing. Write a differential equation for $P(t)$.
+</p>
+<p class="zh">一个鱼群的数量 $P(t)$ 的增长速度与 $P$ 成正比，比例常数 $k > 0$。每年通过捕捞移走 $40$ 条鱼。写出 $P(t)$ 的微分方程。</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
-  <p>$\dfrac{dT}{dt} = -k(T - 20)$. The coffee is hotter than the room, so $T - 20 > 0$ and the temperature must fall.</p>
-  <p class="zh">$\dfrac{dT}{dt} = -k(T - 20)$。咖啡比房间热，所以 $T - 20 > 0$，温度必须下降。</p>
+  <summary>Show the standard solution · 显示标准解答</summary>
+  <p><strong>Step 1:</strong> Rate of change of $P$ with respect to $t$ is $\dfrac{dP}{dt}$.</p>
+  <p class="zh"><strong>第 1 步：</strong>$P$ 随 $t$ 的变化率写作 $\dfrac{dP}{dt}$。</p>
+  <p><strong>Step 2:</strong> &ldquo;Grows at a rate proportional to $P$&rdquo; (with $k > 0$) adds $+kP$.</p>
+  <p class="zh"><strong>第 2 步：</strong>“增长速度与 $P$ 成正比（$k > 0$）”贡献 $+kP$。</p>
+  <p><strong>Step 3:</strong> &ldquo;$40$ fish are removed each year&rdquo; subtracts $40$.</p>
+  <p class="zh"><strong>第 3 步：</strong>“每年移走 $40$ 条鱼”减去 $40$。</p>
+  <p><strong>Step 4:</strong> Combine both terms:</p>
+  <p class="zh"><strong>第 4 步：</strong>把两项合在一起：</p>
+  <div class="display">
+  $$\frac{dP}{dt} = kP - 40$$
+  </div>
 </details>
 
-<p class="step">Practice 1b · 练习 1b</p>
+<p class="step">Practice 1b · Try first · 练习 1b（先自己想——小心题目里的写法！）</p>
 <p>
-  A fish population $P$ grows at a rate proportional to $P$, with constant $k > 0$. Each year, 40 fish are removed by fishing. Write the differential equation for $P$.
+  Ice water at $2^\circ\text{C}$ warms up in a $22^\circ\text{C}$ room. Its temperature $T(t)$ increases at a rate proportional to $(22 - T)$, with constant $k > 0$. Write a differential equation for $T(t)$. (Hint: plug in $T = 2$ to check the sign of $(22 - T)$ before deciding $+$ or $-$!)
 </p>
-<p class="zh">一个鱼群数量为 $P$，增长速度与 $P$ 成正比，$k > 0$ 为常数。每年捕捞移走 40 条鱼。写出 $P$ 的微分方程。</p>
+<p class="zh">一杯 $2^\circ\text{C}$ 的冰水在 $22^\circ\text{C}$ 的房间里慢慢回温。它的温度 $T(t)$ 上升的速度与 $(22 - T)$ 成正比，常数 $k > 0$。写出 $T(t)$ 的微分方程。（提示：决定前面写 $+$ 还是 $-$ 之前，先把 $T = 2$ 代进去看看 $(22 - T)$ 是正是负！）</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
-  <p>$\dfrac{dP}{dt} = kP - 40$. Growth adds $kP$; fishing subtracts 40 per year. Read each part of the sentence and make one term for it.</p>
-  <p class="zh">$\dfrac{dP}{dt} = kP - 40$。增长贡献 $kP$，捕捞每年减少 40。逐句读题，每个部分对应一项。</p>
+  <summary>Show the standard solution · 显示标准解答</summary>
+  <p><strong>Step 1:</strong> Left side is $\dfrac{dT}{dt}$.</p>
+  <p class="zh"><strong>第 1 步：</strong>左边是 $\dfrac{dT}{dt}$。</p>
+  <p><strong>Step 2:</strong> &ldquo;Proportional to $(22 - T)$&rdquo; gives $k(22 - T)$.</p>
+  <p class="zh"><strong>第 2 步：</strong>“与 $(22 - T)$ 成正比”给出 $k(22 - T)$。</p>
+  <p><strong>Step 3 (Check the sign!):</strong> At $T = 2$, $(22 - T) = 22 - 2 = 20 > 0$. Since $k > 0$, $k(22 - T)$ is already <strong>positive</strong>. And since the ice water is <em>warming up</em>, $\dfrac{dT}{dt}$ must be <strong>positive</strong>. So we do <strong>not</strong> add a minus sign:</p>
+  <p class="zh"><strong>第 3 步（检查正负号！）：</strong>当 $T = 2$ 时，$(22 - T) = 22 - 2 = 20 > 0$。因为 $k > 0$，所以 $k(22 - T)$ 已经是<strong>正数</strong>了。而冰水在<em>升温</em>，$\dfrac{dT}{dt}$ 也应该是<strong>正数</strong>。所以这次前面<strong>不要</strong>加负号：</p>
+  <div class="display">
+  $$\frac{dT}{dt} = k(22 - T)$$
+  </div>
+  <p>Notice that $k(22 - T)$ is algebraically equal to $-k(T - 22)$. Always check the sign with a concrete number instead of memorizing &ldquo;always put a minus sign.&rdquo;</p>
+  <p class="zh">注意，展开来看 $k(22 - T)$ 和 $-k(T - 22)$ 其实是同一个式子。永远代入一个具体数字检查正负号，不要死背“一定加负号”。</p>
 </details>
 
-<h2 id="part2">Part 2 · Verifying (7.2) <span class="zh-inline">第二部分：验证（7.2）</span></h2>
+<!-- ===================================================================== -->
+<h2 id="part2">4. Part 2 · Verifying Solutions for Differential Equations (Topic 7.2) <span class="zh-inline">第 4 节：第二部分——验证微分方程的解（7.2）</span></h2>
 
-<p>To check whether a function $y$ solves a differential equation, follow three steps.</p>
-<p class="zh">要检查函数 $y$ 是否是某个微分方程的解，按三步做。</p>
-<ol>
-  <li>Find $y'$ from the given $y$. <span class="zh">由给定的 $y$ 求 $y'$。</span></li>
-  <li>Substitute $y$ and $y'$ into the equation, then simplify both sides. <span class="zh">把 $y$ 和 $y'$ 代入方程，化简两边。</span></li>
-  <li>If an initial condition is given, such as $y(0) = 3$, check it too. <span class="zh">如果给出初始条件，例如 $y(0) = 3$，也要检查。</span></li>
-</ol>
-
-<p class="step">Try first · 先自己想</p>
 <p>
-  A classmate says: &ldquo;$y(0) = 3$ matches, so $y = 3 + 2x$ solves $y' = 2y$ with $y(0) = 3$.&rdquo; Is the classmate right?
+  Now let us switch to Topic 7.2. Suppose an exam problem gives you BOTH:
+  <br>(1) a differential equation (and maybe an initial condition), AND
+  <br>(2) a candidate function $y$.
+  <br>And it asks: &ldquo;Verify that $y$ is a solution&rdquo; or &ldquo;Is $y$ a solution?&rdquo;
 </p>
-<p class="zh">同学说：&ldquo;$y(0) = 3$ 符合，所以 $y = 3 + 2x$ 是 $y' = 2y$ 且 $y(0) = 3$ 的解。&rdquo;同学说得对吗？</p>
+<p class="zh">
+  现在进入 7.2 节。假设题目同时给了你两样东西：
+  <br>(1) 一个微分方程（有时还附带一个初始条件），以及
+  <br>(2) 一个候选函数 $y$。
+  <br>题目问你：“验证 $y$ 是这个微分方程的解”，或者“$y$ 是不是它的解？”
+</p>
+
+<p>
+  You do <strong>not</strong> need to solve the differential equation from scratch. Think back to algebra: to check if $x = 4$ solves $2x + 3 = 11$, you simply plug $x = 4$ into the left side ($2(4) + 3 = 11$) and see if it matches the right side ($11$).
+</p>
+<p class="zh">
+  这里你<strong>不需要</strong>从头把微分方程解出来。就像在初中代数里：要检查 $x = 4$ 是不是 $2x + 3 = 11$ 的解，你只要把 $x = 4$ 代进左边（$2(4)+3 = 11$），看看是不是等于右边（$11$）就行了。
+</p>
+
+<p>
+  For a differential equation, the equation contains both $y$ and $y'$. So we follow a <strong>Standard 3-Step Method</strong> every single time:
+</p>
+<p class="zh">对于微分方程，方程里既有 $y$ 又有 $y'$，所以我们每次都严格按照下面这<strong>标准三步</strong>来做：</p>
+
+<div class="callout">
+  <p><strong>Standard 3-Step Method · 标准三步验证法</strong></p>
+  <ol>
+    <li>
+      <strong>Step 1 — Differentiate (求导):</strong> Start from the given function $y$, and compute its derivative $y'$ (and $y''$ if the equation has $y''$).
+      <span class="zh"><strong>第 1 步——求导：</strong>从题目给的候选函数 $y$ 出发，求出它的导数 $y'$（如果方程里出现了 $y''$，就再求二阶导 $y''$）。</span>
+    </li>
+    <li>
+      <strong>Step 2 — Substitute into LHS and RHS (代入左边和右边比较):</strong> Plug $y$ and $y'$ into the Left-Hand Side (LHS) and Right-Hand Side (RHS) of the differential equation, and simplify each side. Check whether $\text{LHS} = \text{RHS}$ for <em>every</em> $x$ (or $t$).
+      <span class="zh"><strong>第 2 步——代入两边比较：</strong>把 $y$ 和 $y'$ 分别代入微分方程的左边（LHS）和右边（RHS），各自化简。检查是否对<em>每一个</em> $x$（或 $t$）都有 $\text{左边} = \text{右边}$。</span>
+    </li>
+    <li>
+      <strong>Step 3 — Check the Initial Condition (检查初始条件，如果有的话):</strong> If an initial condition such as $y(0) = 3$ is given, plug $x = 0$ into $y$ and verify that you get $3$. <strong>Both</strong> Step 2 and Step 3 must pass!
+      <span class="zh"><strong>第 3 步——检查初始条件（如果题目给了）：</strong>如果题目还给了初始条件，比如 $y(0) = 3$，就把 $x = 0$ 代入 $y$，看看算出来是不是等于 $3$。第 2 步和第 3 步必须<strong>同时通过</strong>！</span>
+    </li>
+  </ol>
+</div>
+
+<p class="step">Standard Worked Example 3 · 标准例题 3（纯方程验证，没有初始条件）</p>
+<p>
+  <strong>Problem:</strong> Verify that $y = e^{-3x} + 2x + 3$ is a solution to the differential equation $y' + 3y = 6x + 11$.
+</p>
+<p class="zh">
+  <strong>题目：</strong>验证函数 $y = e^{-3x} + 2x + 3$ 是微分方程 $y' + 3y = 6x + 11$ 的解。
+</p>
+<div class="callout">
+  <p><strong>Standard Solution · 标准解答：</strong></p>
+  <p><strong>Step 1 (Differentiate $y$):</strong> Differentiate $y = e^{-3x} + 2x + 3$ term by term. By the chain rule, the derivative of $e^{-3x}$ is $-3e^{-3x}$:</p>
+  <p class="zh"><strong>第 1 步（对 $y$ 求导）：</strong>对 $y = e^{-3x} + 2x + 3$ 逐项求导。由链式法则，$e^{-3x}$ 的导数是 $-3e^{-3x}$：</p>
+  <div class="display">
+  $$y' = -3e^{-3x} + 2$$
+  </div>
+  <p><strong>Step 2 (Substitute into LHS and compare with RHS):</strong> Plug $y' = -3e^{-3x} + 2$ and $y = e^{-3x} + 2x + 3$ into the Left-Hand Side ($y' + 3y$):</p>
+  <p class="zh"><strong>第 2 步（代入左边，并与右边比较）：</strong>把 $y' = -3e^{-3x} + 2$ 和 $y = e^{-3x} + 2x + 3$ 代入方程左边（$y' + 3y$）：</p>
+  <div class="display">
+  $$\begin{aligned}
+  \text{LHS} &= y' + 3y \\
+  &= (-3e^{-3x} + 2) + 3(e^{-3x} + 2x + 3) \\
+  &= -3e^{-3x} + 2 + 3e^{-3x} + 6x + 9 \\
+  &= (-3e^{-3x} + 3e^{-3x}) + 6x + (2 + 9) \\
+  &= 0 + 6x + 11 \\
+  &= 6x + 11
+  \end{aligned}$$
+  </div>
+  <p>Now look at the Right-Hand Side: $\text{RHS} = 6x + 11$.</p>
+  <p class="zh">再看方程的右边：$\text{RHS} = 6x + 11$。</p>
+  <p>Since $\text{LHS} = \text{RHS}$ for every $x$, $y = e^{-3x} + 2x + 3$ is verified to be a solution. (No initial condition was given, so there is no Step 3.)</p>
+  <p class="zh">因为对所有 $x$ 都有 $\text{左边} = \text{右边}$，所以验证成功：$y = e^{-3x} + 2x + 3$ 是该微分方程的解。（本题没有给初始条件，所以不需要第 3 步。）</p>
+</div>
+
+<p class="step">Standard Worked Example 4 · 标准例题 4（带初始条件的初值问题）</p>
+<p>
+  <strong>Problem:</strong> Verify that $y = 3e^{2x}$ is a solution to the initial-value problem $y' = 2y$ with $y(0) = 3$.
+</p>
+<p class="zh">
+  <strong>题目：</strong>验证 $y = 3e^{2x}$ 是初值问题 $y' = 2y$、$y(0) = 3$ 的解。
+</p>
+<div class="callout">
+  <p><strong>Standard Solution · 标准解答：</strong></p>
+  <p><strong>Step 1 (Differentiate $y$):</strong> Using the chain rule on $e^{2x}$, its derivative is $2e^{2x}$. So:</p>
+  <p class="zh"><strong>第 1 步（求导）：</strong>用链式法则对 $e^{2x}$ 求导，得 $2e^{2x}$，所以：</p>
+  <div class="display">
+  $$y' = 3 \cdot 2e^{2x} = 6e^{2x}$$
+  </div>
+  <p><strong>Step 2 (Compare LHS and RHS of $y' = 2y$):</strong></p>
+  <p class="zh"><strong>第 2 步（比较 $y' = 2y$ 的左边和右边）：</strong></p>
+  <div class="display">
+  $$\begin{aligned}
+  \text{LHS} &= y' = 6e^{2x} \\
+  \text{RHS} &= 2y = 2(3e^{2x}) = 6e^{2x}
+  \end{aligned}$$
+  </div>
+  <p>Since $\text{LHS} = \text{RHS}$ for all $x$, the differential equation is satisfied. &#10003;</p>
+  <p class="zh">对所有 $x$ 都有 $\text{左边} = \text{右边}$，微分方程成立。&#10003;</p>
+  <p><strong>Step 3 (Check the initial condition $y(0) = 3$):</strong> Plug $x = 0$ into $y = 3e^{2x}$:</p>
+  <p class="zh"><strong>第 3 步（检查初始条件 $y(0) = 3$）：</strong>把 $x = 0$ 代入 $y = 3e^{2x}$：</p>
+  <div class="display">
+  $$y(0) = 3e^{2(0)} = 3e^{0} = 3 \cdot 1 = 3 \quad \checkmark$$
+  </div>
+  <p><strong>Conclusion:</strong> Both Step 2 and Step 3 pass, so $y = 3e^{2x}$ is a solution to the initial-value problem.</p>
+  <p class="zh"><strong>结论：</strong>第 2 步和第 3 步都通过，所以 $y = 3e^{2x}$ 是这个初值问题的解。</p>
+</div>
+
+<p class="step">Try first · 先自己想（常见陷阱：只检查初始条件够吗？）</p>
+<p>
+  A classmate tests $y = 3 + 2x$ on the same problem ($y' = 2y$ with $y(0) = 3$). They plug in $x = 0$, see $y(0) = 3 + 2(0) = 3$, and say: &ldquo;It works!&rdquo;
+  <br>Carry out Step 1 and Step 2 on $y = 3 + 2x$ to check if the classmate is right.
+</p>
+<p class="zh">
+  有位同学用 $y = 3 + 2x$ 来试同一道题（$y' = 2y$ 且 $y(0) = 3$）。他把 $x = 0$ 代进去，算得 $y(0) = 3 + 2(0) = 3$，就说：“对啦！”
+  <br>请你对 $y = 3 + 2x$ 完整做一下第 1 步和第 2 步，看看他说得对不对。
+</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
-  <p>
-    Wrong. Checking the starting value is not enough. We have $y' = 2$, but $2y = 6 + 4x$. At $x = 0$, $2 \ne 6$, so the equation fails. A solution must work for every $x$ in an interval.
-  </p>
-  <p class="zh">不对。只检查起始值不够。我们有 $y' = 2$，而 $2y = 6 + 4x$。当 $x = 0$ 时，$2 \ne 6$，所以方程不成立。解必须在一个区间的每个 $x$ 上都成立。</p>
+  <summary>Show the standard solution · 显示标准解答</summary>
+  <p><strong>Step 1 (Differentiate $y = 3 + 2x$):</strong></p>
+  <p class="zh"><strong>第 1 步（求导）：</strong></p>
+  <div class="display">
+  $$y' = 0 + 2 = 2$$
+  </div>
+  <p><strong>Step 2 (Compare LHS and RHS of $y' = 2y$):</strong></p>
+  <p class="zh"><strong>第 2 步（比较左边和右边）：</strong></p>
+  <div class="display">
+  $$\begin{aligned}
+  \text{LHS} &= y' = 2 \\
+  \text{RHS} &= 2y = 2(3 + 2x) = 6 + 4x
+  \end{aligned}$$
+  </div>
+  <p>Is $2$ equal to $6 + 4x$? <strong>No!</strong> (Even at $x = 0$, $2 \ne 6$.) Step 3 passed, but Step 2 failed. Therefore $y = 3 + 2x$ is <strong>not</strong> a solution.</p>
+  <p class="zh">$2$ 和 $6 + 4x$ 相等吗？<strong>不相等！</strong>（甚至在 $x = 0$ 时，$2 \ne 6$。）第 3 步虽然过了，但第 2 步失败了。所以 $y = 3 + 2x$ <strong>不是</strong>解。</p>
 </details>
 
+<h3>Connecting Part 1 and Part 2: General &rarr; Particular Solution · 把第一、二部分串起来</h3>
 <p>
-  Many functions can fit one equation. The family $y = Ce^{2x}$ solves $y' = 2y$ for every constant $C$, because $y' = 2Ce^{2x} = 2y$. This family is the <strong>general solution</strong>. An initial condition picks one member, called a <strong>particular solution</strong>. Setting $y(0) = 3$ gives $C = 3$.
+  Remember the water tank from Worked Example 1? We found the differential equation $\dfrac{dV}{dt} = 5 - 0.1V$. Suppose the tank starts with $20$ liters at $t = 0$, so $V(0) = 20$.
 </p>
-<p class="zh">许多函数都能满足同一个方程。族 $y = Ce^{2x}$ 对每个常数 $C$ 都是 $y' = 2y$ 的解，因为 $y' = 2Ce^{2x} = 2y$。这个族叫<strong>通解</strong>。初始条件会选出其中一个，叫<strong>特解</strong>。令 $y(0) = 3$，得 $C = 3$。</p>
+<p class="zh">
+  还记得标准例题 1 里的水箱吗？我们列出了微分方程 $\dfrac{dV}{dt} = 5 - 0.1V$。假设在 $t = 0$ 时水箱里本来有 $20$ 升水，也就是初始条件 $V(0) = 20$。
+</p>
+<p>
+  Later in Unit 7, you will learn how to derive its general solution $V(t) = 50 + Ce^{-0.1t}$. Right now, let us use our 3-step method to: (A) verify that $V(t) = 50 + Ce^{-0.1t}$ solves the equation for <em>every</em> $C$, and (B) find the exact value of $C$ for $V(0) = 20$.
+</p>
+<p class="zh">
+  到第 7 单元后面，你会学怎么算出它的通解 $V(t) = 50 + Ce^{-0.1t}$。现在，我们先用今天的三步法做两件事：(A) 验证对<em>任意</em>常数 $C$，$V(t) = 50 + Ce^{-0.1t}$ 都满足方程；(B) 用 $V(0) = 20$ 算出 $C$ 到底等于几。
+</p>
 
-<p class="step">Practice 2a · 练习 2a</p>
+<p class="step">Standard Worked Example 5 · 标准例题 5（水箱问题的通解验证与求特解）</p>
+<div class="callout">
+  <p><strong>Part (A) — Verify the general solution $V(t) = 50 + Ce^{-0.1t}$:</strong></p>
+  <p class="zh"><strong>第 (A) 步——验证通解 $V(t) = 50 + Ce^{-0.1t}$：</strong></p>
+  <p><strong>Step 1 (Differentiate with respect to $t$):</strong> The derivative of $50$ is $0$. By the chain rule, the derivative of $Ce^{-0.1t}$ is $C \cdot (-0.1)e^{-0.1t}$. So:</p>
+  <p class="zh"><strong>第 1 步（对 $t$ 求导）：</strong>$50$ 求导是 $0$。由链式法则，$Ce^{-0.1t}$ 求导是 $C \cdot (-0.1)e^{-0.1t}$。所以：</p>
+  <div class="display">
+  $$\text{LHS} = \frac{dV}{dt} = -0.1Ce^{-0.1t}$$
+  </div>
+  <p><strong>Step 2 (Compute RHS $= 5 - 0.1V$):</strong> Substitute $V = 50 + Ce^{-0.1t}$ and distribute $-0.1$ carefully:</p>
+  <p class="zh"><strong>第 2 步（计算右边 $5 - 0.1V$）：</strong>把 $V = 50 + Ce^{-0.1t}$ 代进去，把 $-0.1$ 乘进括号里：</p>
+  <div class="display">
+  $$\begin{aligned}
+  \text{RHS} &= 5 - 0.1(50 + Ce^{-0.1t}) \\
+  &= 5 - 0.1(50) - 0.1(Ce^{-0.1t}) \\
+  &= 5 - 5 - 0.1Ce^{-0.1t} \\
+  &= -0.1Ce^{-0.1t}
+  \end{aligned}$$
+  </div>
+  <p>Since $\text{LHS} = \text{RHS}$ for every $t$ and every constant $C$, $V(t) = 50 + Ce^{-0.1t}$ is verified as the <strong>general solution</strong>. &#10003;</p>
+  <p class="zh">对所有 $t$ 和任意常数 $C$ 都有 $\text{左边} = \text{右边}$，所以 $V(t) = 50 + Ce^{-0.1t}$ 确实是它的<strong>通解</strong>。&#10003;</p>
+
+  <p><strong>Part (B) — Find the particular solution using $V(0) = 20$:</strong></p>
+  <p class="zh"><strong>第 (B) 步——用 $V(0) = 20$ 求出特解：</strong></p>
+  <p>Plug $t = 0$ and $V = 20$ into $V(t) = 50 + Ce^{-0.1t}$:</p>
+  <p class="zh">把 $t = 0$ 和 $V = 20$ 代入 $V(t) = 50 + Ce^{-0.1t}$：</p>
+  <div class="display">
+  $$\begin{aligned}
+  20 &= 50 + Ce^{-0.1(0)} \\
+  20 &= 50 + C \cdot e^0 \\
+  20 &= 50 + C \cdot 1 \\
+  C &= 20 - 50 = -30
+  \end{aligned}$$
+  </div>
+  <p>Substitute $C = -30$ back into $V(t)$: the <strong>particular solution</strong> is $V(t) = 50 - 30e^{-0.1t}$.</p>
+  <p class="zh">把 $C = -30$ 代回 $V(t)$，就得到<strong>特解</strong>：$V(t) = 50 - 30e^{-0.1t}$。</p>
+</div>
+
+<p class="step">Practice 2a · Try first · 练习 2a（先自己想）</p>
 <p>
-  Verify that $V = 50 - 30e^{-0.1t}$ solves $\dfrac{dV}{dt} = 5 - 0.1V$ with $V(0) = 20$. This is the tank from Part 1.
+  Is $y = x^2 + 1$ a solution to the initial-value problem $y' = 2x$ with $y(0) = 0$? Follow all three steps carefully before opening the answer.
 </p>
-<p class="zh">验证 $V = 50 - 30e^{-0.1t}$ 是 $\dfrac{dV}{dt} = 5 - 0.1V$ 且 $V(0) = 20$ 的解。这就是第一部分的水箱。</p>
+<p class="zh">$y = x^2 + 1$ 是初值问题 $y' = 2x$、$y(0) = 0$ 的解吗？请先按三步完整做一遍，再打开答案。</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
-  <p>
-    Initial condition: $V(0) = 50 - 30 = 20$. ✓<br>
-    Derivative: $V' = 3e^{-0.1t}$.<br>
-    Right side: $5 - 0.1V = 5 - 0.1(50 - 30e^{-0.1t}) = 5 - 5 + 3e^{-0.1t} = 3e^{-0.1t}$. ✓<br>
-    Both sides match, so $V$ is the particular solution.
-  </p>
-  <p class="zh">初始条件：$V(0) = 50 - 30 = 20$。✓<br>
-    导数：$V' = 3e^{-0.1t}$。<br>
-    右边：$5 - 0.1V = 5 - 0.1(50 - 30e^{-0.1t}) = 5 - 5 + 3e^{-0.1t} = 3e^{-0.1t}$。✓<br>
-    两边相等，所以 $V$ 是特解。</p>
+  <summary>Show the standard solution · 显示标准解答</summary>
+  <p><strong>Step 1 (Differentiate):</strong> From $y = x^2 + 1$, we get $y' = 2x + 0 = 2x$.</p>
+  <p class="zh"><strong>第 1 步（求导）：</strong>由 $y = x^2 + 1$ 求导，得 $y' = 2x$。</p>
+  <p><strong>Step 2 (Check the equation $y' = 2x$):</strong> $\text{LHS} = y' = 2x$, and $\text{RHS} = 2x$. So $\text{LHS} = \text{RHS}$ &#10003; (it solves the differential equation).</p>
+  <p class="zh"><strong>第 2 步（检查微分方程 $y' = 2x$）：</strong>$\text{左边} = y' = 2x$，$\text{右边} = 2x$，两边相等 &#10003;（它满足微分方程）。</p>
+  <p><strong>Step 3 (Check the initial condition $y(0) = 0$):</strong> Plug $x = 0$ into $y = x^2 + 1$:</p>
+  <p class="zh"><strong>第 3 步（检查初始条件 $y(0) = 0$）：</strong>把 $x = 0$ 代入 $y = x^2 + 1$：</p>
+  <div class="display">
+  $$y(0) = 0^2 + 1 = 1 \ne 0 \quad \times$$
+  </div>
+  <p><strong>Conclusion:</strong> No! Even though $y = x^2 + 1$ satisfies the differential equation, it fails the initial condition $y(0) = 0$. Both checks must pass. (To get $y(0) = 0$, we would need $y = x^2$.)</p>
+  <p class="zh"><strong>结论：</strong>不是！虽然 $y = x^2 + 1$ 满足微分方程，但它不满足初始条件 $y(0) = 0$。两项检查必须都通过才行。（要让 $y(0) = 0$，函数应该是 $y = x^2$。）</p>
 </details>
 
-<p class="step">Practice 2b · 练习 2b</p>
+<p class="step">Practice 2b · Try first · 练习 2b（先自己想——考一点求导和代数化简）</p>
 <p>
-  Is $y = x^2 + 1$ a solution of $y' = 2x$ with $y(0) = 0$? Check both the equation and the initial condition.
+  Verify that $y = \dfrac{1}{1 - x}$ (for $x \ne 1$) is a solution to the differential equation $y' = y^2$.
 </p>
-<p class="zh">$y = x^2 + 1$ 是 $y' = 2x$ 且 $y(0) = 0$ 的解吗？同时检查方程和初始条件。</p>
+<p class="zh">验证 $y = \dfrac{1}{1 - x}$（其中 $x \ne 1$）是微分方程 $y' = y^2$ 的解。</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
-  <p>
-    It solves the equation, since $y' = 2x$. But $y(0) = 1 \ne 0$, so it is not the solution of this initial-value problem. Both checks are needed.
-  </p>
-  <p class="zh">它满足方程，因为 $y' = 2x$。但 $y(0) = 1 \ne 0$，所以它不是这个初值问题的解。两项检查都必须做。</p>
+  <summary>Show the standard solution · 显示标准解答</summary>
+  <p><strong>Step 1 (Differentiate $y$):</strong> Rewrite $y = \dfrac{1}{1 - x}$ as a negative power: $y = (1 - x)^{-1}$. Use the power rule together with the chain rule (the inner function is $1 - x$, whose derivative is $-1$):</p>
+  <p class="zh"><strong>第 1 步（对 $y$ 求导）：</strong>先把 $y = \dfrac{1}{1 - x}$ 改写成负指数形式：$y = (1 - x)^{-1}$。用幂次法则加上链式法则（内层函数 $1 - x$ 的导数是 $-1$）：</p>
+  <div class="display">
+  $$\begin{aligned}
+  y' &= -1(1 - x)^{-2} \cdot \frac{d}{dx}(1 - x) \\
+  &= -(1 - x)^{-2} \cdot (-1) \\
+  &= (1 - x)^{-2} = \frac{1}{(1 - x)^2}
+  \end{aligned}$$
+  </div>
+  <p><strong>Step 2 (Compare LHS and RHS of $y' = y^2$):</strong></p>
+  <p class="zh"><strong>第 2 步（比较 $y' = y^2$ 的左边和右边）：</strong></p>
+  <div class="display">
+  $$\begin{aligned}
+  \text{LHS} &= y' = \frac{1}{(1 - x)^2} \\
+  \text{RHS} &= y^2 = \left(\frac{1}{1 - x}\right)^2 = \frac{1}{(1 - x)^2}
+  \end{aligned}$$
+  </div>
+  <p>Since $\text{LHS} = \text{RHS}$ for all $x \ne 1$, $y = \dfrac{1}{1 - x}$ is verified to be a solution. &#10003;</p>
+  <p class="zh">因为对所有 $x \ne 1$ 都有 $\text{左边} = \text{右边}$，所以验证成功：$y = \dfrac{1}{1 - x}$ 是该微分方程的解。&#10003;</p>
 </details>
 
-<h2 id="quiz">Check yourself <span class="zh-inline">自测</span></h2>
-<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
-<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+<!-- ===================================================================== -->
+<h2 id="quiz">5. Summary &amp; Check yourself <span class="zh-inline">第 5 节：总结与自测</span></h2>
+
+<div class="callout">
+  <p><strong>Three takeaways from today · 今天记住这三件事：</strong></p>
+  <ol>
+    <li>A <strong>differential equation</strong> relates an unknown <em>function</em> $y$ and its derivatives. A solution is a function, not a number. <span class="zh"><strong>微分方程</strong>联系的是未知<em>函数</em> $y$ 和它的导数。它的解是函数，不是单个数字。</span></li>
+    <li>In <strong>7.1 (Modeling)</strong>, translate piece by piece: rate of change $\to \frac{dy}{dt}$, proportional $\to \times k$, net rate $\to \text{in} - \text{out}$, and always test the sign with a real number. <span class="zh"><strong>7.1（建模）</strong>逐段翻译：变化率 $\to \frac{dy}{dt}$，成正比 $\to$ 乘以 $k$，净变化 $\to \text{流入} - \text{流出}$，并用具体数字检查正负号。</span></li>
+    <li>In <strong>7.2 (Verifying)</strong>, follow the 3 steps: (1) find $y'$, (2) plug into LHS and RHS to verify $\text{LHS} = \text{RHS}$ for all $x$, (3) check the initial condition if given. <span class="zh"><strong>7.2（验证）</strong>按三步走：(1) 求 $y'$，(2) 代入左右两边检查是否恒等，(3) 如果有初始条件也要代入检查。</span></li>
+  </ol>
+</div>
+
+<p>Pick an answer for each question below. You will get feedback right away.</p>
+<p class="zh">给下面每道题选一个答案，点完立刻能看到对错和解析。</p>
 
 <div class="quiz">
 
   <div class="q" data-answer="2">
-    <p>1. A bacteria count $P(t)$ grows at a rate proportional to $P$, with constant $k > 0$. Which equation models this?</p>
-    <p class="zh">1. 细菌数 $P(t)$ 的增长速度与 $P$ 成正比，$k > 0$ 为常数。哪个方程是这个模型？</p>
+    <p>1. Why can't we solve $\dfrac{dy}{dt} = 2y$ by writing $y = \int 2y\,dt = 2yt + C$?</p>
+    <p class="zh">1. 为什么不能把 $\dfrac{dy}{dt} = 2y$ 直接积分写成 $y = \int 2y\,dt = 2yt + C$？</p>
     <div class="opts">
+      <button type="button">Because the constant $C$ is always zero</button>
+      <button type="button">Because the power rule only works for $x$</button>
+      <button type="button">Because $y$ is an unknown function of $t$</button>
+      <button type="button">Because derivatives never have integrals</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>In $\int 2y\,dt$, $y$ is not a constant—it is an unknown function of $t$ that changes as $t$ changes, so you cannot pull $y$ out of the integral.
+      <span class="zh">在 $\int 2y\,dt$ 中，$y$ 不是常数，而是随 $t$ 变化的未知函数，所以不能把 $y$ 当常数直接积分。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>2. A bacteria count $P(t)$ grows at a rate proportional to $P$, with constant $k > 0$. Which equation models this?</p>
+    <p class="zh">2. 细菌数量 $P(t)$ 的增长速度与 $P$ 成正比，常数 $k > 0$。哪个方程描述这个模型？</p>
+    <div class="opts">
+      <button type="button">$\dfrac{dP}{dt} = kP$</button>
       <button type="button">$\dfrac{dP}{dt} = k + P$</button>
       <button type="button">$\dfrac{dP}{dt} = kt$</button>
-      <button type="button">$\dfrac{dP}{dt} = kP$</button>
       <button type="button">$\dfrac{dP}{dt} = kP^2$</button>
     </div>
     <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>Proportional to $P$ means $\dfrac{dP}{dt} = kP$. The others add $k$, use $t$, or square $P$.
-      <span class="zh">与 $P$ 成正比，就是 $\dfrac{dP}{dt} = kP$。其他选项是加上 $k$、用了 $t$，或把 $P$ 平方。</span></p>
-  </div>
-
-  <div class="q" data-answer="0">
-    <p>2. Water flows into a tank at 3 L/min. It flows out at 0.2 times the current volume $V$. Which equation models $V$?</p>
-    <p class="zh">2. 水以 3 升/分钟流入水箱，以当前体积 $V$ 的 0.2 倍流出。哪个方程描述 $V$？</p>
-    <div class="opts">
-      <button type="button">$\dfrac{dV}{dt} = 3 - 0.2V$</button>
-      <button type="button">$\dfrac{dV}{dt} = 0.2V - 3$</button>
-      <button type="button">$\dfrac{dV}{dt} = 3 + 0.2V$</button>
-      <button type="button">$\dfrac{dV}{dt} = 3V - 0.2$</button>
-    </div>
-    <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>Rate in minus rate out: $3 - 0.2V$. Option 3 adds the outflow. Option 2 reverses the sign.
-      <span class="zh">流入减流出：$3 - 0.2V$。第三个选项把流出加上了，第二个选项符号反了。</span></p>
+    <p class="explain" hidden>&ldquo;Rate of growth of $P$&rdquo; is $\dfrac{dP}{dt}$, and &ldquo;proportional to $P$&rdquo; means multiply $P$ by $k$, giving $\dfrac{dP}{dt} = kP$.
+      <span class="zh">“$P$ 的增长率”是 $\dfrac{dP}{dt}$，“与 $P$ 成正比”是把 $P$ 乘以 $k$，得到 $\dfrac{dP}{dt} = kP$。</span></p>
   </div>
 
   <div class="q" data-answer="3">
-    <p>3. A drug level $L$ in the blood falls at a rate proportional to $L$, with constant $k > 0$. Which equation models $L$?</p>
-    <p class="zh">3. 血液中药物浓度 $L$ 下降的速度与 $L$ 成正比，$k > 0$ 为常数。哪个方程描述 $L$？</p>
+    <p>3. Water flows into a tank at $3\text{ L/min}$ and flows out at $0.2V\text{ L/min}$. Which equation models the volume $V$?</p>
+    <p class="zh">3. 水以 $3\text{ L/min}$ 流入水箱，同时以 $0.2V\text{ L/min}$ 流出。哪个方程描述体积 $V$？</p>
     <div class="opts">
-      <button type="button">$\dfrac{dL}{dt} = kL$</button>
-      <button type="button">$\dfrac{dL}{dt} = -k + L$</button>
-      <button type="button">$\dfrac{dL}{dt} = -kt$</button>
-      <button type="button">$\dfrac{dL}{dt} = -kL$</button>
+      <button type="button">$\dfrac{dV}{dt} = 0.2V - 3$</button>
+      <button type="button">$\dfrac{dV}{dt} = 3 + 0.2V$</button>
+      <button type="button">$\dfrac{dV}{dt} = 3V - 0.2$</button>
+      <button type="button">$\dfrac{dV}{dt} = 3 - 0.2V$</button>
     </div>
     <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>$L$ falls, so the rate is negative. Proportional to $L$ gives $-kL$.
-      <span class="zh">$L$ 在下降，所以变化率为负。与 $L$ 成正比，得 $-kL$。</span></p>
+    <p class="explain" hidden>Net rate is $\text{rate in} - \text{rate out} = 3 - 0.2V$.
+      <span class="zh">净变化率等于流入速度减去流出速度：$3 - 0.2V$。</span></p>
   </div>
 
   <div class="q" data-answer="1">
-    <p>4. Is $y = 3e^{2x}$ a solution of $y' = 2y$ with $y(0) = 3$?</p>
-    <p class="zh">4. $y = 3e^{2x}$ 是 $y' = 2y$ 且 $y(0) = 3$ 的解吗？</p>
+    <p>4. Hot soup at $85^\circ\text{C}$ cools in a $25^\circ\text{C}$ room at a rate proportional to $(T - 25)$, with $k > 0$. Which equation models $T$?</p>
+    <p class="zh">4. 一碗 $85^\circ\text{C}$ 的热汤放在 $25^\circ\text{C}$ 的房间里冷却，变化率与 $(T - 25)$ 成正比，$k > 0$。哪个方程描述 $T$？</p>
     <div class="opts">
-      <button type="button">No, it fails the equation</button>
-      <button type="button">Yes, it satisfies both</button>
-      <button type="button">No, it misses $y(0) = 3$</button>
-      <button type="button">Yes, it fits the equation only</button>
+      <button type="button">$\dfrac{dT}{dt} = k(T - 25)$</button>
+      <button type="button">$\dfrac{dT}{dt} = -k(T - 25)$</button>
+      <button type="button">$\dfrac{dT}{dt} = kT - 25$</button>
+      <button type="button">$\dfrac{dT}{dt} = -k(T + 25)$</button>
     </div>
     <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>$y' = 6e^{2x} = 2y$, and $y(0) = 3e^0 = 3$. Both checks pass.
-      <span class="zh">$y' = 6e^{2x} = 2y$，且 $y(0) = 3e^0 = 3$。两项检查都通过。</span></p>
+    <p class="explain" hidden>At $T = 85$, $(T - 25) = 60 > 0$. Since the soup is cooling, $\dfrac{dT}{dt}$ must be negative, so we need a minus sign: $-k(T - 25)$.
+      <span class="zh">当 $T = 85$ 时，$(T - 25) = 60 > 0$。因为汤在降温，$\dfrac{dT}{dt}$ 必须是负的，所以前面要加负号：$-k(T - 25)$。</span></p>
   </div>
 
   <div class="q" data-answer="2">
-    <p>5. Is $y = 3 + 2x$ a solution of $y' = 2y$ with $y(0) = 3$?</p>
-    <p class="zh">5. $y = 3 + 2x$ 是 $y' = 2y$ 且 $y(0) = 3$ 的解吗？</p>
+    <p>5. Does $y = x^2 + 1$ solve the initial-value problem $y' = 2x$ with $y(0) = 0$?</p>
+    <p class="zh">5. $y = x^2 + 1$ 是初值问题 $y' = 2x$、$y(0) = 0$ 的解吗？</p>
     <div class="opts">
-      <button type="button">Yes, because $y(0) = 3$</button>
-      <button type="button">No, because $y(0)$ is not $0$</button>
-      <button type="button">No, since $y' = 2$ but $2y = 6 + 4x$</button>
-      <button type="button">Yes, because $y'$ is constant</button>
+      <button type="button">Yes, it satisfies both conditions</button>
+      <button type="button">No, it fails the derivative check</button>
+      <button type="button">No, it fails the initial condition</button>
+      <button type="button">Yes, only at the point $x = 0$</button>
     </div>
     <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>The starting value matches, but the equation fails. Checking only $y(0)$ is not enough.
-      <span class="zh">起始值符合，但方程不成立。只检查 $y(0)$ 不够。</span></p>
+    <p class="explain" hidden>Step 2 passes because $y' = 2x$. But Step 3 fails because $y(0) = 0^2 + 1 = 1 \ne 0$.
+      <span class="zh">第 2 步通过，因为 $y' = 2x$；但第 3 步失败，因为 $y(0) = 0^2 + 1 = 1 \ne 0$。</span></p>
   </div>
 
   <div class="q" data-answer="0">
-    <p>6. Which expression is the general solution of $y' = 2y$?</p>
-    <p class="zh">6. 哪个表达式是 $y' = 2y$ 的通解？</p>
+    <p>6. Given that $y = Ce^{2x}$ is the general solution of $y' = 2y$, what is the particular solution with $y(0) = 5$?</p>
+    <p class="zh">6. 已知 $y' = 2y$ 的通解是 $y = Ce^{2x}$，那么满足初始条件 $y(0) = 5$ 的特解是什么？</p>
     <div class="opts">
-      <button type="button">$y = Ce^{2x}$</button>
-      <button type="button">$y = 2e^{Cx}$</button>
-      <button type="button">$y = Cx^2$</button>
-      <button type="button">$y = e^{2x} + C$</button>
+      <button type="button">$y = 5e^{2x}$</button>
+      <button type="button">$y = e^{2x} + 5$</button>
+      <button type="button">$y = 5e^{x}$</button>
+      <button type="button">$y = Ce^{2x} + 5$</button>
     </div>
     <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>$y = Ce^{2x}$ gives $y' = 2Ce^{2x} = 2y$ for every $C$. The option $e^{2x} + C$ fails: its derivative is $2e^{2x}$, but $2y = 2e^{2x} + 2C$.
-      <span class="zh">$y = Ce^{2x}$ 对每个 $C$ 都有 $y' = 2Ce^{2x} = 2y$。选项 $e^{2x} + C$ 不成立：它的导数是 $2e^{2x}$，但 $2y = 2e^{2x} + 2C$。</span></p>
+    <p class="explain" hidden>Plug $x = 0$ and $y = 5$ into $y = Ce^{2x}$: $5 = Ce^{0} = C(1) \implies C = 5$. So the particular solution is $y = 5e^{2x}$.
+      <span class="zh">把 $x = 0$ 和 $y = 5$ 代入 $y = Ce^{2x}$：得 $5 = Ce^0 = C$，所以特解是 $y = 5e^{2x}$。</span></p>
   </div>
 
 </div>
 
 <h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
 <p class="callout">
-  Read &ldquo;4.1 Basics of Differential Equations&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations">OpenStax Calculus Volume 2</a> (open textbook, CC BY). It defines a solution by substitution and explains general and particular solutions. Part 2 of this lesson follows it. The word-to-equation rules in Part 1 are worked out in this lesson, because that section does not teach them.
-  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations">OpenStax Calculus Volume 2</a> 的 &ldquo;4.1 Basics of Differential Equations&rdquo;（开放教材，CC BY）。它用代入定义解，并解释通解和特解。第二部分依据这一节。第一部分的文字译成方程的规则由本课推导，因为该节没有讲这部分。</span>
+  Read &ldquo;4.1 Basics of Differential Equations&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations">OpenStax Calculus Volume 2</a> (open textbook, CC BY). It defines differential equations, verifies solutions by substitution (including Example 4.1 $y = e^{-3x}+2x+3$ and Exercise 11 $y = \frac{1}{1-x}$), and explains general solutions, particular solutions, and initial-value problems. The Unit 6 bridge and Topic 7.1 word-to-equation steps are built out in this lesson because Section 4.1 focuses on verification and solving simple initial-value problems.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations">OpenStax Calculus Volume 2</a> 的 &ldquo;4.1 Basics of Differential Equations&rdquo;（开放教材，CC BY）。这一节定义了微分方程、用代入法验证解（包含本文例题 $y = e^{-3x}+2x+3$ 和练习 $y = \frac{1}{1-x}$），并讲解通解、特解与初值问题。第 6 单元衔接与 7.1 节的文字建模步骤由本课逐步展开补充。</span>
 </p>
 
 <footer>
-  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
-  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Tell me which step felt unclear or too fast, even if it feels basic.
+  <span class="zh">对这节课有任何问题吗？直接在聊天里问你的老师（也就是我）。告诉我哪一步卡住了或者太快了，哪怕看起来很基础都可以问。</span>
 </footer>
 
 </body>
