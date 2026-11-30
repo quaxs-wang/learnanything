@@ -31,6 +31,9 @@
 - [OpenStax Calculus Volume 1, Section 5.3: The Fundamental Theorem of Calculus](https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus)
   Open textbook. Gives the average value of a function, $f_{\text{avg}} = \frac{1}{b-a}\int_a^b f(x)\,dx$ (formula 5.15), with a worked example. Use for: the average value formula (lesson 0004, part c).
 
+- [OpenStax Calculus Volume 2, Section 4.1: Basics of Differential Equations](https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations)
+  Open textbook (CC BY). Defines a differential equation, a solution (a function that satisfies the equation when substituted), general and particular solutions, and initial-value problems. Use for: the definitions and the verification method. Primary source for lesson 0008 (topic 7.2). It does not teach turning word problems into equations, so lesson 0008 works those out (topic 7.1).
+
 ## Wisdom (Communities)
 
 - None listed yet. Ask the user before adding any.
