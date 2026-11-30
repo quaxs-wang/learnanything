@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Differential Equations / 参考：微分方程</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference / 参考页</p>
+<h1>Differential Equations</h1>
+<p class="zh-sub">微分方程：建模与验证（Topics 7.1 and 7.2）</p>
+<p class="lede">From <a href="../lessons/0008-differential-equations-modeling-and-verifying.html">Lesson 0008</a>. Keep this page next to your work.</p>
+<p class="zh">来自<a href="../lessons/0008-differential-equations-modeling-and-verifying.html">第 0008 课</a>。做题时把它放在旁边。</p>
+
+<h2>Definitions <span class="zh-inline">定义</span></h2>
+<p>
+  A <strong>differential equation</strong> contains an unknown function $y$ and one or more of its derivatives. Its <strong>solution</strong> is a function that makes the equation true when substituted in.
+</p>
+<p class="zh">
+  <strong>微分方程</strong>含有未知函数 $y$ 及其一个或多个导数。它的<strong>解</strong>是一个函数，代入后使方程成立。
+</p>
+<ul>
+  <li>
+    <strong>General solution (通解):</strong> a family with an arbitrary constant $C$, for example $y = Ce^{2x}$ for $y' = 2y$.
+    <span class="zh">通解：含任意常数 $C$ 的一族函数，例如 $y' = 2y$ 的 $y = Ce^{2x}$。</span>
+  </li>
+  <li>
+    <strong>Initial condition (初始条件):</strong> a point such as $y(0) = 3$. It picks out one member of the family.
+    <span class="zh">初始条件：如 $y(0) = 3$ 这样的点，用来从通解中选出一个。</span>
+  </li>
+  <li>
+    <strong>Particular solution (特解):</strong> the member chosen by the initial condition. For $y = Ce^{2x}$ with $y(0) = 3$, $C = 3$, so $y = 3e^{2x}$.
+    <span class="zh">特解：由初始条件选出的那一个。例如 $y = Ce^{2x}$ 且 $y(0) = 3$，得 $C = 3$，所以 $y = 3e^{2x}$。</span>
+  </li>
+  <li>
+    <strong>Initial-value problem (初值问题):</strong> a differential equation together with an initial condition.
+    <span class="zh">初值问题：微分方程加上初始条件。</span>
+  </li>
+</ul>
+
+<h2>Topic 7.1 · Translate words into an equation <span class="zh-inline">7.1：把文字译成方程</span></h2>
+<table>
+  <tr><th>Words <span class="zh-inline">文字</span></th><th>Equation <span class="zh-inline">方程</span></th></tr>
+  <tr><td>Rate of change of $y$ with respect to $t$ <span class="zh-inline">$y$ 随 $t$ 的变化率</span></td><td>$\dfrac{dy}{dt}$ or $y'$</td></tr>
+  <tr><td>Proportional to $y$, constant $k$ <span class="zh-inline">与 $y$ 成正比</span></td><td>multiply by $k$: $ky$</td></tr>
+  <tr><td>Inflow $I$, outflow $O$ <span class="zh-inline">流入 $I$，流出 $O$</span></td><td>$\dfrac{dV}{dt} = I - O$</td></tr>
+  <tr><td>Moves toward $M$ at a rate proportional to $(y - M)$ <span class="zh-inline">以与 $(y - M)$ 成正比的速度趋向 $M$</span></td><td>$\dfrac{dy}{dt} = -k(y - M)$, $k > 0$</td></tr>
+</table>
+
+<h3>Sign rule <span class="zh-inline">正负号规则</span></h3>
+<p>
+  Decide the sign from the <strong>direction</strong> of change, not from $k$. If the quantity is increasing, $\dfrac{dy}{dt}$ is positive. If it is decreasing, $\dfrac{dy}{dt}$ is negative. Check with a real number.
+</p>
+<p class="zh">
+  正负号由变化的<strong>方向</strong>决定，不由 $k$ 决定。量在增加，$\dfrac{dy}{dt}$ 为正；量在减少，$\dfrac{dy}{dt}$ 为负。用一个具体数字检查。
+</p>
+<div class="display">
+$$\text{Cooling: } T > 20 \Rightarrow \frac{dT}{dt} = -k(T - 20) \qquad \text{Warming: } T < 22 \Rightarrow \frac{dT}{dt} = k(22 - T)$$
+</div>
+
+<h2>Topic 7.2 · Verify a solution <span class="zh-inline">7.2：验证解</span></h2>
+<div class="callout">
+  <ol>
+    <li>
+      <strong>Differentiate</strong> the given $y$ to get $y'$ (and $y''$ if needed).
+      <span class="zh">求导：由给定的 $y$ 求出 $y'$（若需要，再求 $y''$）。</span>
+    </li>
+    <li>
+      <strong>Substitute</strong> $y$ and $y'$ into the left side, simplify, and compare with the right side. They must match for every $x$ in the interval where $y$ is defined.
+      <span class="zh">代入：把 $y$ 和 $y'$ 代入左边，化简，与右边比较。在 $y$ 有定义的区间内，每个 $x$ 都必须相等。</span>
+    </li>
+    <li>
+      <strong>Check the initial condition</strong>, if one is given. Both step 2 and step 3 must pass.
+      <span class="zh">检查初始条件（若有）。第 2 步和第 3 步都必须通过。</span>
+    </li>
+  </ol>
+</div>
+
+<h3>Example <span class="zh-inline">例题</span></h3>
+<div class="display">
+$$y = e^{-3x} + 2x + 3 \text{ solves } y' + 3y = 6x + 11$$
+</div>
+<p>
+  $y' = -3e^{-3x} + 2$. Then $y' + 3y = (-3e^{-3x} + 2) + 3(e^{-3x} + 2x + 3) = 6x + 11$. ✓
+</p>
+<p class="zh">
+  $y' = -3e^{-3x} + 2$。于是 $y' + 3y = (-3e^{-3x} + 2) + 3(e^{-3x} + 2x + 3) = 6x + 11$。✓
+</p>
+
+<h2>Checks that catch errors <span class="zh-inline">容易出错的地方</span></h2>
+<ul>
+  <li>
+    Checking only the initial condition. $y = 3 + 2x$ gives $y(0) = 3$, but $y' = 2 \ne 2y = 6 + 4x$.
+    <span class="zh">只检查初始条件。$y = 3 + 2x$ 满足 $y(0) = 3$，但 $y' = 2 \ne 2y = 6 + 4x$。</span>
+  </li>
+  <li>
+    Treating $y$ as a constant when it is a function of $t$. $\int 2y\,dt \ne 2yt + C$.
+    <span class="zh">把 $y$ 当常数。$y$ 是 $t$ 的函数，$\int 2y\,dt \ne 2yt + C$。</span>
+  </li>
+  <li>
+    Forgetting the domain. $y = \dfrac{1}{1 - x}$ is not defined at $x = 1$, so it solves $y' = y^2$ only on $x \neq 1$.
+    <span class="zh">忘了定义域。$y = \dfrac{1}{1 - x}$ 在 $x = 1$ 处无定义，所以它只在 $x \neq 1$ 上是 $y' = y^2$ 的解。</span>
+  </li>
+  <li>
+    Dropping a sign when differentiating $e^{-3x}$. The chain rule gives $-3e^{-3x}$.
+    <span class="zh">求导时漏掉符号。$e^{-3x}$ 的链式法则结果是 $-3e^{-3x}$。</span>
+  </li>
+</ul>
+
+<footer>
+  Primary source: <a href="https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations">OpenStax Calculus Volume 2, Section 4.1</a>. Check results against your course formula sheet.
+  <span class="zh">主要来源：<a href="https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations">OpenStax Calculus Volume 2，第 4.1 节</a>。请与你们课程的公式表核对。</span>
+</footer>
+
+</body>
+</html>
