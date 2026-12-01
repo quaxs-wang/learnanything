@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0009: Sketching Slope Fields / 第 0009 课：绘制斜率场</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0009 &middot; Topic 7.3 (part 1) &middot; about 40 minutes / 大约 40 分钟</p>
+<h1>Sketching Slope Fields</h1>
+<p class="zh-sub">绘制斜率场</p>
+<p class="lede">In Lesson 0008 you checked a function you were given. Now you get only the equation. A slope field lets you see what the solutions do without solving the equation.</p>
+<p class="zh">在第 0008 课里，你检查的是别人给的函数。现在你只拿到方程。斜率场让你不用解方程，也能看出解的走向。</p>
+
+<h2 id="step1">1. The slope is the right side <span class="zh-inline">第 1 节：斜率就是右边的值</span></h2>
+<p>
+  Start with something from Unit 4 and Unit 6: the derivative of $y$ at a point is the slope of the curve at that point.
+</p>
+<p class="zh">先回顾第 4 单元和第 6 单元：$y$ 在某一点的导数，就是曲线在那一点的斜率。</p>
+<p>
+  A differential equation written as $y' = f(x, y)$ tells you that slope directly. Put a point $(x, y)$ into $f$, and you get the slope of any solution curve that passes through that point.
+</p>
+<p class="zh">写成 $y' = f(x, y)$ 的微分方程直接告诉你斜率。把点 $(x, y)$ 代入 $f$，就得到经过这一点的任何解曲线的斜率。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  For $y' = x$, find the slope at the point $(2, 5)$. Then find the slope at $(2, -1)$. Does the answer depend on $y$?
+</p>
+<p class="zh">对于 $y' = x$，求点 $(2, 5)$ 处的斜率。再求点 $(2, -1)$ 处的斜率。答案和 $y$ 有关吗？</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    Substitute $x = 2$. The right side is $x$, so the slope is $2$ at both points. The $y$-value does not matter here.
+  </p>
+  <p class="zh">代入 $x = 2$。右边是 $x$，所以两个点的斜率都是 $2$。这里 $y$ 的值不影响结果。</p>
+</details>
+
+<p>
+  This is the first idea of a slope field. At each point, substitute the coordinates into the right side, and you get a number: the slope there.
+</p>
+<p class="zh">这就是斜率场的第一个想法：在每个点上，把坐标代入右边，得到一个数，就是那一点的斜率。</p>
+
+<h2 id="step2">2. When $y$ is in the equation <span class="zh-inline">第 2 节：方程里有 $y$ 的时候</span></h2>
+<p>
+  Now take the equation from Lesson 0008 in a new role: $y' = 2 - y$. Here the slope depends on $y$. This is a new situation, so go slowly.
+</p>
+<p class="zh">现在把第 0008 课的方程换个角色：$y' = 2 - y$。这里斜率依赖于 $y$。这是新情况，我们慢慢看。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  Fill in the slope of $y' = 2 - y$ at each height $y$. The $x$-value does not appear, so you can use any $x$.
+</p>
+<p class="zh">填出 $y' = 2 - y$ 在每个高度 $y$ 处的斜率。方程里没有 $x$，所以任何 $x$ 都可以。</p>
+<table>
+  <tr><th>$y$</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+  <tr><td>$y'$ <span class="zh-inline">斜率</span></td><td>?</td><td>?</td><td>?</td><td>?</td><td>?</td></tr>
+</table>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    Substitute each $y$ into $2 - y$:
+  </p>
+  <p class="zh">把每个 $y$ 代入 $2 - y$：</p>
+  <div class="display">
+  $$\begin{aligned}
+  y = 0 &: \quad 2 - 0 = 2 \\
+  y = 1 &: \quad 2 - 1 = 1 \\
+  y = 2 &: \quad 2 - 2 = 0 \\
+  y = 3 &: \quad 2 - 3 = -1 \\
+  y = 4 &: \quad 2 - 4 = -2
+  \end{aligned}$$
+  </div>
+  <p>
+    Look at the pattern. Every point at the same height has the same slope, for any $x$. The slope is $0$ at $y = 2$. That is a flat line.
+  </p>
+  <p class="zh">看规律：同一高度的所有点，不管 $x$ 是多少，斜率都一样。在 $y = 2$ 处斜率为 $0$，这是一条水平线。</p>
+</details>
+
+<h2 id="step3">3. Draw the short segments <span class="zh-inline">第 3 节：画短线段</span></h2>
+<p>
+  A slope field puts a short line segment at each grid point. Each segment has the slope you computed for that point. Here is the procedure for one point:
+</p>
+<p class="zh">斜率场在每个格点上画一小段线。每段线的斜率就是你在那个点算出的值。下面是画一个点的步骤：</p>
+<ol>
+  <li>Pick a point $(x, y)$ on the grid. <span class="zh">在网格上选一点 $(x, y)$。</span></li>
+  <li>Compute the slope $m = f(x, y)$. <span class="zh">算出斜率 $m = f(x, y)$。</span></li>
+  <li>Draw a short segment through the point with slope $m$. Keep it short, so it does not reach the next point. <span class="zh">过这个点画一小段斜率为 $m$ 的线。线要短，不要碰到下一个点。</span></li>
+</ol>
+<p>
+  A segment with slope $2$ rises steeply. A segment with slope $0$ is flat. A segment with slope $-1$ falls. Read each slope like a hill: positive means uphill, negative means downhill.
+</p>
+<p class="zh">斜率为 $2$ 的线段陡峭上升。斜率为 $0$ 的线段是平的。斜率为 $-1$ 的线段下降。把斜率想成山坡：正数是上坡，负数是下坡。</p>
+
+<p class="callout">
+  <strong>Important.</strong> A segment is only a tiny piece of a solution at one point. It is not the whole solution curve. You will connect the pieces in Step 4.
+  <span class="zh"><strong>注意。</strong>一段线只是解曲线在一个点上的一小段，不是整条解曲线。我们在第 4 节把这些小段连成曲线。</span>
+</p>
+
+<h2 id="step4">4. Follow the slopes to draw a solution <span class="zh-inline">第 4 节：沿着斜率画出解</span></h2>
+<p>
+  The figure below shows the slope field for $y' = 2 - y$ on a grid. The dashed line at $y = 2$ is where the slope is zero. The green curve is one solution, starting at $(0, 1)$.
+</p>
+<p class="zh">下图是 $y' = 2 - y$ 在网格上的斜率场。虚线 $y = 2$ 处斜率为零。绿色曲线是一个解，从 $(0, 1)$ 出发。</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 410" role="img" aria-label="Slope field for y prime equals 2 minus y, with the solution through (0,1)">
+<rect x="40" y="25" width="280" height="350" fill="none" stroke="#d9d4c7"/>
+<line x1="40" y1="200" x2="320" y2="200" stroke="#8a3b12" stroke-dasharray="5 4" stroke-width="1.5"/>
+<line x1="54.0" y1="382.0" x2="96.0" y2="298.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="124.0" y1="382.0" x2="166.0" y2="298.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="194.0" y1="382.0" x2="236.0" y2="298.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="264.0" y1="382.0" x2="306.0" y2="298.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="54.0" y1="291.0" x2="96.0" y2="249.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="124.0" y1="291.0" x2="166.0" y2="249.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="194.0" y1="291.0" x2="236.0" y2="249.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="264.0" y1="291.0" x2="306.0" y2="249.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="54.0" y1="200.0" x2="96.0" y2="200.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="124.0" y1="200.0" x2="166.0" y2="200.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="194.0" y1="200.0" x2="236.0" y2="200.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="264.0" y1="200.0" x2="306.0" y2="200.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="54.0" y1="109.0" x2="96.0" y2="151.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="124.0" y1="109.0" x2="166.0" y2="151.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="194.0" y1="109.0" x2="236.0" y2="151.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="264.0" y1="109.0" x2="306.0" y2="151.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="54.0" y1="18.0" x2="96.0" y2="102.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="124.0" y1="18.0" x2="166.0" y2="102.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="194.0" y1="18.0" x2="236.0" y2="102.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="264.0" y1="18.0" x2="306.0" y2="102.0" stroke="#1d1d1f" stroke-width="1.6" stroke-linecap="round"/>
+<polyline points="75.0,270.0 78.5,266.6 82.0,263.3 85.5,260.2 89.0,257.3 92.5,254.5 96.0,251.9 99.5,249.3 103.0,246.9 106.5,244.6 110.0,242.5 113.5,240.4 117.0,238.4 120.5,236.5 124.0,234.8 127.5,233.1 131.0,231.5 134.5,229.9 138.0,228.5 141.5,227.1 145.0,225.8 148.5,224.5 152.0,223.3 155.5,222.2 159.0,221.1 162.5,220.1 166.0,219.1 169.5,218.1 173.0,217.3 176.5,216.4 180.0,215.6 183.5,214.9 187.0,214.1 190.5,213.4 194.0,212.8 197.5,212.2 201.0,211.6 204.5,211.0 208.0,210.5 211.5,210.0 215.0,209.5 218.5,209.0 222.0,208.6 225.5,208.2 229.0,207.8 232.5,207.4 236.0,207.0 239.5,206.7 243.0,206.4 246.5,206.0 250.0,205.7 253.5,205.5 257.0,205.2 260.5,204.9 264.0,204.7 267.5,204.5 271.0,204.3 274.5,204.0 278.0,203.9 281.5,203.7 285.0,203.5 288.5,203.3 292.0,203.2 295.5,203.0 299.0,202.9 302.5,202.7 306.0,202.6 309.5,202.5 313.0,202.3" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+<circle cx="75" cy="270" r="4" fill="#2f6b3a"/>
+<text x="83" y="284" font-size="12" fill="#2f6b3a" font-family="system-ui">(0, 1)</text>
+<text x="316" y="194" font-size="12" text-anchor="end" fill="#8a3b12" font-family="system-ui">y = 2</text>
+<text x="75" y="391" font-size="12" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+<text x="145" y="391" font-size="12" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">1</text>
+<text x="215" y="391" font-size="12" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">2</text>
+<text x="285" y="391" font-size="12" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">3</text>
+<text x="32" y="344" font-size="12" text-anchor="end" fill="#6b6b6b" font-family="system-ui">0</text>
+<text x="32" y="274" font-size="12" text-anchor="end" fill="#6b6b6b" font-family="system-ui">1</text>
+<text x="32" y="204" font-size="12" text-anchor="end" fill="#6b6b6b" font-family="system-ui">2</text>
+<text x="32" y="134" font-size="12" text-anchor="end" fill="#6b6b6b" font-family="system-ui">3</text>
+<text x="32" y="64" font-size="12" text-anchor="end" fill="#6b6b6b" font-family="system-ui">4</text>
+<text x="180" y="407" font-size="12" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">x</text>
+<text x="14" y="200" font-size="12" text-anchor="middle" fill="#6b6b6b" font-family="system-ui" transform="rotate(-90 14 200)">y</text>
+</svg>
+<figcaption>Slope field for $y' = 2 - y$. Each segment has slope $2 - y$, so all segments in a row have the same slope. The green curve is the solution $y = 2 - e^{-x}$ through $(0, 1)$. It levels off at the dashed equilibrium $y = 2$. <span class="zh">$y' = 2 - y$ 的斜率场。每条线段斜率为 $2 - y$，所以同一行的线段斜率都相同。绿色曲线是经过 $(0, 1)$ 的解 $y = 2 - e^{-x}$，它趋于虚线平衡解 $y = 2$。</span></figcaption>
+</figure>
+
+<p>
+  To draw this curve, start at $(0, 1)$. Move right a little, and follow the segments. Where the segments are steep, the curve rises fast. As the curve gets close to $y = 2$, the segments flatten, and the curve levels off. It never crosses $y = 2$.
+</p>
+<p class="zh">画这条曲线时，从 $(0, 1)$ 出发，向右移动一点，顺着线段走。线段陡的地方，曲线上升快。曲线靠近 $y = 2$ 时，线段变平，曲线趋于平缓。它不会越过 $y = 2$。</p>
+
+<h2 id="step5">5. Reading the field <span class="zh-inline">第 5 节：读懂斜率场</span></h2>
+<p class="step">Try first · 先自己想</p>
+<p>
+  Without solving, say what a solution starting at $(0, 3)$ does for $y' = 2 - y$ as $x$ grows. Does it go up, go down, or level off?
+</p>
+<p class="zh">不解方程，说出从 $(0, 3)$ 出发的解随 $x$ 增大会怎样。它会上升、下降，还是趋于平缓？</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    At $y = 3$, the slope is $-1$, so the curve goes down. As it falls toward $y = 2$, the slope shrinks to $0$. So it falls and levels off at $y = 2$. It does not cross $y = 2$.
+  </p>
+  <p class="zh">在 $y = 3$ 处斜率是 $-1$，所以曲线下降。当它下降到接近 $y = 2$ 时，斜率趋于 $0$。所以它下降并在 $y = 2$ 处趋于平缓，不会越过 $y = 2$。</p>
+</details>
+
+<p>
+  The horizontal line $y = 2$ is an <strong>equilibrium solution</strong> (平衡解). A solution that starts there stays there. Solutions starting above or below it move toward it.
+</p>
+<p class="zh">水平线 $y = 2$ 是一个<strong>平衡解</strong>。从这里出发的解会一直停在这里。从上方或下方出发的解都会朝它靠近。</p>
+
+<h2 id="step6">6. Practice · 练习</h2>
+<p class="step">Practice 1 · 练习 1</p>
+<p>
+  For $y' = x - y$, find the slope at $(0, 0)$, $(1, 0)$, $(0, 1)$, and $(2, 2)$. Compute each one on paper.
+</p>
+<p class="zh">对于 $y' = x - y$，求 $(0, 0)$、$(1, 0)$、$(0, 1)$、$(2, 2)$ 处的斜率。每个都在纸上算。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    $(0, 0)$: $0 - 0 = 0$. $(1, 0)$: $1 - 0 = 1$. $(0, 1)$: $0 - 1 = -1$. $(2, 2)$: $2 - 2 = 0$.
+  </p>
+  <p class="zh">$(0, 0)$：$0 - 0 = 0$。$(1, 0)$：$1 - 0 = 1$。$(0, 1)$：$0 - 1 = -1$。$(2, 2)$：$2 - 2 = 0$。</p>
+  <p>
+    Notice the slope is $0$ on the line $y = x$. That is a place where a solution would be flat.
+  </p>
+  <p class="zh">注意：在直线 $y = x$ 上斜率都是 $0$。这是解曲线会呈水平的地方。</p>
+</details>
+
+<h2 id="quiz">7. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="3">
+    <p>1. For $y' = 2 - y$, what is the slope at the point $(5, 0)$?</p>
+    <p class="zh">1. 对于 $y' = 2 - y$，点 $(5, 0)$ 处的斜率是多少？</p>
+    <div class="opts">
+      <button type="button">$-2$</button>
+      <button type="button">$0$</button>
+      <button type="button">$1$</button>
+      <button type="button">$2$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Substitute $y = 0$: $2 - 0 = 2$. The $x$-value does not matter.
+      <span class="zh">代入 $y = 0$：$2 - 0 = 2$。$x$ 的值不影响结果。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>2. For $y' = 2 - y$, which horizontal line is an equilibrium solution?</p>
+    <p class="zh">2. 对于 $y' = 2 - y$，哪一条水平线是平衡解？</p>
+    <div class="opts">
+      <button type="button">$y = 0$</button>
+      <button type="button">$y = 1$</button>
+      <button type="button">$y = 2$</button>
+      <button type="button">$y = 3$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The slope is zero where $2 - y = 0$, so $y = 2$.
+      <span class="zh">斜率为零的地方是 $2 - y = 0$，所以 $y = 2$。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>3. For $y' = x$, what is the slope along the vertical line $x = 2$?</p>
+    <p class="zh">3. 对于 $y' = x$，沿竖直线 $x = 2$ 的斜率是多少？</p>
+    <div class="opts">
+      <button type="button">$0$ everywhere</button>
+      <button type="button">$2$ everywhere</button>
+      <button type="button">Depends on $y$</button>
+      <button type="button">$-2$ everywhere</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Substitute $x = 2$: the slope is $2$ at every point on that line.
+      <span class="zh">代入 $x = 2$：该直线上每个点的斜率都是 $2$。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>4. A solution starts at $(0, 1)$ for $y' = 2 - y$. What happens as $x$ grows?</p>
+    <p class="zh">4. 对于 $y' = 2 - y$，从 $(0, 1)$ 出发的解，随 $x$ 增大会怎样？</p>
+    <div class="opts">
+      <button type="button">It approaches $y = 2$</button>
+      <button type="button">It crosses $y = 2$</button>
+      <button type="button">It falls below $0$</button>
+      <button type="button">It stays at $y = 1$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The slope is positive below $y = 2$, so the curve rises and flattens toward $2$. It never crosses.
+      <span class="zh">在 $y = 2$ 下方斜率为正，所以曲线上升并趋于平缓，靠近 $2$。它不会越过。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>5. Which statement about a slope field is true?</p>
+    <p class="zh">5. 关于斜率场，哪一个说法是对的？</p>
+    <div class="opts">
+      <button type="button">It shows one exact solution.</button>
+      <button type="button">It shows slopes at many points.</button>
+      <button type="button">It gives exact values of $y$.</button>
+      <button type="button">It works only for linear equations.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>A slope field shows local directions at many points. It does not give an exact formula for a solution.
+      <span class="zh">斜率场显示许多点上的局部方向，它不给出解的精确公式。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
+<p class="callout">
+  Read &ldquo;4.2 Direction Fields and Numerical Methods&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods">OpenStax Calculus Volume 2</a> (open textbook, CC BY). Its Creating Direction Fields section builds the same segments-on-a-grid method as Step 3 here. Read it after Step 3. This lesson covers only the drawing and reading. Euler's method is in the next lesson.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods">OpenStax Calculus Volume 2</a> 的 &ldquo;4.2 Direction Fields and Numerical Methods&rdquo;（开放教材，CC BY）。其中 &ldquo;Creating Direction Fields&rdquo; 一节使用的网格线段方法，与本课第 3 节相同。建议第 3 节之后再读。本课只讲画图与读图，欧拉方法放在下一课。</span>
+</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Tell me which step felt too fast, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。告诉我哪一步太快了，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>
