@@ -92,6 +92,27 @@ $$y = y_0 + f(x_0, y_0)(x - x_0)$$
   <li>Move up along the tangent line: $y_{n+1} = y_n + h\,f(x_n, y_n)$. <span class="zh">沿切线向上移动：$y_{n+1} = y_n + h\,f(x_n, y_n)$。</span></li>
 </ol>
 
+<figure class="diagram">
+<svg viewBox="0 0 320 270" role="img" aria-label="One Euler step: a tangent segment from the current point reaches the next point, which lies below the true curve">
+<line x1="30" y1="232" x2="300" y2="232" stroke="#9a9a9a"/>
+<line x1="50" y1="200" x2="50" y2="232" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+<line x1="110" y1="176" x2="110" y2="232" stroke="#9a9a9a" stroke-dasharray="3 3"/>
+<path d="M50,200 Q100,180 250,40" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+<line x1="50" y1="200" x2="110" y2="176" stroke="#1d1d1f" stroke-width="2"/>
+<line x1="110" y1="176" x2="110" y2="162" stroke="#8a3b12" stroke-dasharray="4 3"/>
+<circle cx="50" cy="200" r="4" fill="#1d1d1f"/>
+<circle cx="110" cy="176" r="4" fill="#1d1d1f"/>
+<circle cx="110" cy="162" r="3" fill="none" stroke="#2f6b3a" stroke-width="1.5"/>
+<line x1="50" y1="246" x2="110" y2="246" stroke="#6b6b6b"/>
+<text x="80" y="262" font-size="12" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">h</text>
+<text x="44" y="196" font-size="12" text-anchor="end" fill="#1d1d1f" font-family="system-ui">current point</text>
+<text x="118" y="192" font-size="12" fill="#1d1d1f" font-family="system-ui">next point</text>
+<text x="62" y="222" font-size="12" fill="#8a3b12" font-family="system-ui">slope = f(x_n, y_n)</text>
+<text x="70" y="110" font-size="12" fill="#2f6b3a" font-family="system-ui">true curve</text>
+</svg>
+<figcaption>One Euler step. From the current point, follow the tangent slope $f(x_n, y_n)$ for a horizontal distance $h$. You land at the next point. The green curve is the true solution. In practice it is unknown, and in this example the landing point sits below it. <span class="zh">一步欧拉：从当前点出发，沿斜率 $f(x_n, y_n)$ 的切线向右走水平距离 $h$，落在下一个点。绿色曲线是真实解，实际中通常不知道它。在这个例子里，落点在曲线下方。</span></figcaption>
+</figure>
+
 <p>
   <strong>Standard worked solution.</strong> Start at $(0, 2)$ with $h = 0.1$.
 </p>
@@ -183,6 +204,35 @@ $$y = y_0 + f(x_0, y_0)(x - x_0)$$
   </p>
   <p class="zh">$x = 1$ 处的精确值是 $1$，所以欧拉方法误差为 $0.5$。$x = 0.5$ 处的精确值是 $1.75$，这与欧拉方法给出的数值不同。</p>
 </details>
+<figure class="diagram">
+<svg viewBox="0 0 360 290" role="img" aria-label="Euler's method for y prime equals 2x minus 3 with y(0)=3, using step sizes 0.5 and 0.25, compared with the exact curve">
+<line x1="60" y1="250" x2="320" y2="250" stroke="#9a9a9a"/>
+<line x1="60" y1="30" x2="60" y2="250" stroke="#9a9a9a"/>
+<text x="60" y="266" font-size="12" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+<text x="180" y="266" font-size="12" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0.5</text>
+<text x="300" y="266" font-size="12" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">1</text>
+<text x="52" y="47" font-size="12" text-anchor="end" fill="#6b6b6b" font-family="system-ui">3</text>
+<text x="52" y="185" font-size="12" text-anchor="end" fill="#6b6b6b" font-family="system-ui">1</text>
+<polyline points="60,43.8 120,91.0 180,129.7 240,159.8 300,181.3" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+<polyline points="60,43.8 180,146.9 300,215.6" fill="none" stroke="#8a3b12" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="60,43.8 120,95.3 180,138.3 240,172.7 300,198.4" fill="none" stroke="#1d1d1f" stroke-width="1.8"/>
+<circle cx="60" cy="43.8" r="3.5" fill="#8a3b12"/>
+<circle cx="180" cy="146.9" r="3.5" fill="#8a3b12"/>
+<circle cx="300" cy="215.6" r="3.5" fill="#8a3b12"/>
+<circle cx="120" cy="95.3" r="3" fill="#1d1d1f"/>
+<circle cx="180" cy="138.3" r="3" fill="#1d1d1f"/>
+<circle cx="240" cy="172.7" r="3" fill="#1d1d1f"/>
+<circle cx="300" cy="198.4" r="3" fill="#1d1d1f"/>
+<line x1="200" y1="40" x2="222" y2="40" stroke="#2f6b3a" stroke-width="2.5"/>
+<text x="228" y="44" font-size="12" fill="#1d1d1f" font-family="system-ui">exact</text>
+<line x1="200" y1="58" x2="222" y2="58" stroke="#8a3b12" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="228" y="62" font-size="12" fill="#1d1d1f" font-family="system-ui">h = 0.5</text>
+<line x1="200" y1="76" x2="222" y2="76" stroke="#1d1d1f" stroke-width="1.8"/>
+<text x="228" y="80" font-size="12" fill="#1d1d1f" font-family="system-ui">h = 0.25</text>
+</svg>
+<figcaption>Euler's method for $y' = 2x - 3$ with $y(0) = 3$. The exact solution (green) is $y = x^2 - 3x + 3$. At $x = 1$ the exact value is $1$. Step size $0.5$ gives $0.5$, and step size $0.25$ gives $0.75$. Smaller steps move the dots closer to the curve. <span class="zh">$y' = 2x - 3$，$y(0) = 3$ 的欧拉方法。精确解（绿色）是 $y = x^2 - 3x + 3$。在 $x = 1$ 处，精确值是 $1$。步长 $0.5$ 得到 $0.5$，步长 $0.25$ 得到 $0.75$。步长越小，点越接近曲线。</span></figcaption>
+</figure>
+
 <p>
   The trade-off is clear. A smaller $h$ usually gives a better answer, but you need more steps. With $h = 0.1$, reaching $x = 1$ takes ten steps.
 </p>
