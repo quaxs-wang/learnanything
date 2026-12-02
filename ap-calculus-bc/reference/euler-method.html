@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Euler's Method / 参考：欧拉方法</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference &middot; Topic 7.5 (BC only) &middot; from Lesson 0010</p>
+<h1>Euler's Method</h1>
+<p class="zh-sub">欧拉方法</p>
+
+<h2>Formula <span class="zh-inline">公式</span></h2>
+<div class="display">
+$$x_{n+1} = x_n + h, \qquad y_{n+1} = y_n + h\,f(x_n, y_n)$$
+</div>
+<p>Start at $(x_0, y_0)$ from $y' = f(x, y)$ and $y(x_0) = y_0$. Here $h$ is the step size. <span class="zh">从 $y' = f(x, y)$ 与 $y(x_0) = y_0$ 的起点 $(x_0, y_0)$ 出发。$h$ 是步长。</span></p>
+
+<h2>Procedure <span class="zh-inline">步骤</span></h2>
+<ol>
+  <li>Compute the slope at the current point: $f(x_n, y_n)$. <span class="zh">求当前点斜率 $f(x_n, y_n)$。</span></li>
+  <li>Move right: $x_{n+1} = x_n + h$. <span class="zh">向右移动 $h$。</span></li>
+  <li>Move up: $y_{n+1} = y_n + h\,f(x_n, y_n)$. <span class="zh">向上移动 $h\,f(x_n, y_n)$。</span></li>
+  <li>Repeat until $x$ reaches the target. <span class="zh">重复，直到 $x$ 到达目标值。</span></li>
+</ol>
+
+<h2>Worked table <span class="zh-inline">计算表</span></h2>
+<p>$y' = 3x^2 - y^2 + 1$, $y(0) = 2$, $h = 0.1$</p>
+<table>
+  <tr><th>$n$</th><th>$x_n$</th><th>$y_n$</th><th>$f(x_n, y_n)$</th><th>$y_{n+1}$</th></tr>
+  <tr><td>0</td><td>0</td><td>2</td><td>$-3$</td><td>1.7</td></tr>
+  <tr><td>1</td><td>0.1</td><td>1.7</td><td>$-1.86$</td><td>1.514</td></tr>
+  <tr><td>2</td><td>0.2</td><td>1.514</td><td>$-1.1722$</td><td>1.3968</td></tr>
+</table>
+
+<h2>Rules of thumb <span class="zh-inline">要点</span></h2>
+<ul>
+  <li>Smaller $h$ means more steps and usually a better answer. <span class="zh">$h$ 越小，步数越多，结果通常越好。</span></li>
+  <li>Each step uses only the slope at the start of that step. <span class="zh">每一步只使用该步起点的斜率。</span></li>
+  <li>Euler's method gives numbers at chosen $x$-values, not a formula. <span class="zh">欧拉方法在选定的 $x$ 值处给出数字，而不是公式。</span></li>
+  <li>If integration works (Unit 6), use it to check Euler. Example: $y' = 2x - 3$, $y(0) = 3$ has exact $y = x^2 - 3x + 3$. With $h = 0.5$, Euler gives $y(1) = 0.5$, and the exact value is $1$. <span class="zh">如果能用第 6 单元的积分求出精确解，就用它检查欧拉方法。例：$y' = 2x - 3$，$y(0) = 3$，精确解为 $y = x^2 - 3x + 3$。取 $h = 0.5$ 时，欧拉方法给出 $y(1) = 0.5$，精确值为 $1$。</span></li>
+</ul>
+
+<h2>Terms <span class="zh-inline">术语</span></h2>
+<p>欧拉方法 Euler's method · 步长 step size · 线性近似 linear approximation · 斜率场 slope field</p>
+
+<p>Lesson: <a href="../lessons/0010-euler-method.html">0010 Approximating Solutions Using Euler's Method</a>. Source: <a href="https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods">OpenStax Calculus Volume 2, 4.2</a>.</p>
+
+</body>
+</html>

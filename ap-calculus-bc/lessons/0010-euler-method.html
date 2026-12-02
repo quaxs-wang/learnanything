@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0010: Approximating Solutions Using Euler's Method / 第 0010 课：用欧拉方法近似解</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0010 &middot; Topic 7.5 (BC only) &middot; about 40 minutes / 大约 40 分钟</p>
+<h1>Approximating Solutions Using Euler's Method</h1>
+<p class="zh-sub">用欧拉方法近似解</p>
+<p class="lede">A slope field shows directions but no numbers. Euler's method turns the slope into numbers: approximate $y$-values at $x$-values you choose.</p>
+<p class="zh">斜率场只给出方向，不给数字。欧拉方法把斜率变成数字：在你选定的 $x$ 值处，给出 $y$ 的近似值。</p>
+
+<h2 id="step1">1. Review: the tangent line <span class="zh-inline">第 1 节：复习：切线</span></h2>
+<p>
+  Unit 4 taught local linearity. Near a point $(x_0, y_0)$, a curve stays close to its tangent line:
+</p>
+<p class="zh">第 4 单元讲过局部线性化。在点 $(x_0, y_0)$ 附近，曲线与它的切线很接近：</p>
+<div class="display">
+$$L(x) = y_0 + f'(x_0)(x - x_0)$$
+</div>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  Let $f(x) = x^2$. Use the tangent line at $(1, 1)$ to approximate $f(1.1)$. Then compare with the exact value.
+</p>
+<p class="zh">设 $f(x) = x^2$。用点 $(1, 1)$ 处的切线近似 $f(1.1)$。然后与精确值比较。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    The slope is $f'(1) = 2$, so $L(x) = 1 + 2(x - 1)$. Then $L(1.1) = 1 + 2(0.1) = 1.2$. The exact value is $1.1^2 = 1.21$. The tangent line is close, and the error is $0.01$.
+  </p>
+  <p class="zh">斜率是 $f'(1) = 2$，所以 $L(x) = 1 + 2(x - 1)$。于是 $L(1.1) = 1 + 2(0.1) = 1.2$。精确值是 $1.1^2 = 1.21$。切线很接近，误差是 $0.01$。</p>
+</details>
+
+<h2 id="step2">2. Bridge: the slope field gives the slope at each point <span class="zh-inline">第 2 节：衔接：斜率场给出每个点的斜率</span></h2>
+<p>
+  In <a href="0009-slope-fields.html">Lesson 0009</a>, the equation $y' = f(x, y)$ gave a slope at every point. So at $(x_0, y_0)$ you know the slope, even without knowing the whole solution. Draw the tangent line there:
+</p>
+<p class="zh">在<a href="0009-slope-fields.html">第 0009 课</a>里，方程 $y' = f(x, y)$ 给出了每个点的斜率。所以在 $(x_0, y_0)$ 处，即使不知道整条解曲线，你也知道斜率。在那一点画出切线：</p>
+<div class="display">
+$$y = y_0 + f(x_0, y_0)(x - x_0)$$
+</div>
+<p>
+  Then take a small step along that line. Repeat at the new point. This is Euler's method.
+</p>
+<p class="zh">然后沿着这条线走一小步。在新的点上重复这个过程。这就是欧拉方法。</p>
+
+<h2 id="step3">3. Where the old tools fail <span class="zh-inline">第 3 节：旧方法不够用的地方</span></h2>
+<p>
+  Take $y' = 3x^2 - y^2 + 1$ with $y(0) = 2$. Here $y$ appears on the right side.
+</p>
+<p class="zh">考虑 $y' = 3x^2 - y^2 + 1$，且 $y(0) = 2$。这里右边含有 $y$。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  (a) Can you integrate both sides, as in Unit 6? (b) Can the slope field give $y(1)$ to three decimal places?
+</p>
+<p class="zh">(a) 你能像第 6 单元那样两边积分吗？(b) 斜率场能给出 $y(1)$ 精确到小数点后三位吗？</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    (a) No. Integrating $3x^2 - y^2 + 1$ with respect to $x$ needs $y$ as a function of $x$. That is the thing you are trying to find.
+  </p>
+  <p class="zh">(a) 不能。要对 $3x^2 - y^2 + 1$ 关于 $x$ 积分，需要知道 $y$ 作为 $x$ 的函数。而这正是你要找的东西。</p>
+  <p>
+    (b) No. A slope field gives directions by eye, not digits.
+  </p>
+  <p class="zh">(b) 不能。斜率场只能用眼睛看方向，给不出数字。</p>
+</details>
+<p>
+  We need a method that produces numbers from the equation itself.
+</p>
+<p class="zh">我们需要一种方法，能直接从方程算出数字。</p>
+
+<h2 id="step4">4. One Euler step, line by line <span class="zh-inline">第 4 节：一步欧拉，逐行看</span></h2>
+<p>
+  Each step has three moves. Start at the current point $(x_n, y_n)$ with step size $h$:
+</p>
+<p class="zh">每一步有三个动作。从当前点 $(x_n, y_n)$ 出发，步长为 $h$：</p>
+<ol>
+  <li>Find the slope at the current point: $f(x_n, y_n)$. <span class="zh">求当前点的斜率 $f(x_n, y_n)$。</span></li>
+  <li>Move right by $h$: $x_{n+1} = x_n + h$. <span class="zh">向右移动 $h$：$x_{n+1} = x_n + h$。</span></li>
+  <li>Move up along the tangent line: $y_{n+1} = y_n + h\,f(x_n, y_n)$. <span class="zh">沿切线向上移动：$y_{n+1} = y_n + h\,f(x_n, y_n)$。</span></li>
+</ol>
+
+<p>
+  <strong>Standard worked solution.</strong> Start at $(0, 2)$ with $h = 0.1$.
+</p>
+<p class="zh"><strong>标准解法。</strong>从 $(0, 2)$ 出发，取 $h = 0.1$。</p>
+
+<p><strong>Step 1</strong></p>
+<ul>
+  <li>Slope at $(0, 2)$: $f(0, 2) = 3(0)^2 - 2^2 + 1 = 0 - 4 + 1 = -3$.</li>
+  <li>Move right: $x_1 = 0 + 0.1 = 0.1$.</li>
+  <li>Move up: $y_1 = 2 + 0.1(-3) = 2 - 0.3 = 1.7$.</li>
+</ul>
+<p class="zh"><strong>第 1 步</strong></p>
+<ul>
+  <li>$(0, 2)$ 处的斜率：$f(0, 2) = 3(0)^2 - 2^2 + 1 = 0 - 4 + 1 = -3$。</li>
+  <li>向右移动：$x_1 = 0 + 0.1 = 0.1$。</li>
+  <li>向上移动：$y_1 = 2 + 0.1(-3) = 2 - 0.3 = 1.7$。</li>
+</ul>
+
+<p><strong>Step 2</strong></p>
+<ul>
+  <li>Slope at $(0.1, 1.7)$: $f(0.1, 1.7) = 3(0.1)^2 - (1.7)^2 + 1 = 0.03 - 2.89 + 1 = -1.86$.</li>
+  <li>Move right: $x_2 = 0.1 + 0.1 = 0.2$.</li>
+  <li>Move up: $y_2 = 1.7 + 0.1(-1.86) = 1.7 - 0.186 = 1.514$.</li>
+</ul>
+<p class="zh"><strong>第 2 步</strong></p>
+<ul>
+  <li>$(0.1, 1.7)$ 处的斜率：$f(0.1, 1.7) = 3(0.1)^2 - (1.7)^2 + 1 = 0.03 - 2.89 + 1 = -1.86$。</li>
+  <li>向右移动：$x_2 = 0.1 + 0.1 = 0.2$。</li>
+  <li>向上移动：$y_2 = 1.7 + 0.1(-1.86) = 1.7 - 0.186 = 1.514$。</li>
+</ul>
+
+<p>
+  So $y(0.2) \approx 1.514$. Notice that each step uses the slope at the start of that step only.
+</p>
+<p class="zh">所以 $y(0.2) \approx 1.514$。注意：每一步只使用该步开始时的斜率。</p>
+
+<h2 id="step5">5. Practice · 练习</h2>
+<p class="step">Practice 1 · 练习 1</p>
+<p>
+  Continue from $(0.2, 1.514)$ with $h = 0.1$. Find $y_3$. Write each of the three moves on paper.
+</p>
+<p class="zh">从 $(0.2, 1.514)$ 出发，取 $h = 0.1$，求 $y_3$。在纸上写出三个动作。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ul>
+    <li>Slope: $f(0.2, 1.514) = 3(0.2)^2 - (1.514)^2 + 1 = 0.12 - 2.292196 + 1 = -1.172196$.</li>
+    <li>Move right: $x_3 = 0.2 + 0.1 = 0.3$.</li>
+    <li>Move up: $y_3 = 1.514 + 0.1(-1.172196) = 1.396780 \approx 1.3968$.</li>
+  </ul>
+  <p>This matches the table in the primary source.</p>
+  <p class="zh">这与主要来源中的表格一致。</p>
+</details>
+
+<h2 id="step6">6. Put the steps in a table <span class="zh-inline">第 6 节：把步骤整理成表格</span></h2>
+<p>
+  Euler's method repeats the same calculation, so a table keeps the work clear. Each row has one step.
+</p>
+<p class="zh">欧拉方法重复做同样的计算，用表格可以让过程清楚。每一行是一步。</p>
+<table>
+  <tr><th>$n$</th><th>$x_n$</th><th>$y_n$</th><th>$f(x_n, y_n)$</th><th>$y_{n+1} = y_n + h\,f(x_n, y_n)$</th></tr>
+  <tr><td>0</td><td>0</td><td>2</td><td>$-3$</td><td>1.7</td></tr>
+  <tr><td>1</td><td>0.1</td><td>1.7</td><td>$-1.86$</td><td>1.514</td></tr>
+  <tr><td>2</td><td>0.2</td><td>1.514</td><td>$-1.1722$</td><td>1.3968</td></tr>
+</table>
+<p>
+  Read across one row. The last column becomes $y_n$ in the next row.
+</p>
+<p class="zh">从左到右读一行。最后一列会成为下一行的 $y_n$。</p>
+
+<h2 id="step7">7. Step size: smaller steps, better answers <span class="zh-inline">第 7 节：步长：步子小，结果更准</span></h2>
+<p>
+  Take $y' = 2x - 3$ with $y(0) = 3$. Unit 6 integration gives the exact solution $y = x^2 - 3x + 3$, so you can check Euler against it. At $x = 1$, the exact value is $y(1) = 1 - 3 + 3 = 1$.
+</p>
+<p class="zh">考虑 $y' = 2x - 3$，且 $y(0) = 3$。第 6 单元的积分方法给出精确解 $y = x^2 - 3x + 3$，所以可以用它检查欧拉方法。在 $x = 1$ 处，精确值是 $y(1) = 1 - 3 + 3 = 1$。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  Use Euler with $h = 0.5$ to find $y(0.5)$ and $y(1)$.
+</p>
+<p class="zh">取 $h = 0.5$，用欧拉方法求 $y(0.5)$ 和 $y(1)$。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p><strong>Step 1:</strong> $f(0, 3) = 2(0) - 3 = -3$. So $y(0.5) = 3 + 0.5(-3) = 1.5$.</p>
+  <p class="zh"><strong>第 1 步：</strong>$f(0, 3) = 2(0) - 3 = -3$。所以 $y(0.5) = 3 + 0.5(-3) = 1.5$。</p>
+  <p><strong>Step 2:</strong> $f(0.5, 1.5) = 2(0.5) - 3 = -2$. So $y(1) = 1.5 + 0.5(-2) = 0.5$.</p>
+  <p class="zh"><strong>第 2 步：</strong>$f(0.5, 1.5) = 2(0.5) - 3 = -2$。所以 $y(1) = 1.5 + 0.5(-2) = 0.5$。</p>
+  <p>
+    The exact value at $x = 1$ is $1$, so Euler is off by $0.5$. The exact value at $x = 0.5$ is $1.75$, which is not what Euler gave.
+  </p>
+  <p class="zh">$x = 1$ 处的精确值是 $1$，所以欧拉方法误差为 $0.5$。$x = 0.5$ 处的精确值是 $1.75$，这与欧拉方法给出的数值不同。</p>
+</details>
+<p>
+  The trade-off is clear. A smaller $h$ usually gives a better answer, but you need more steps. With $h = 0.1$, reaching $x = 1$ takes ten steps.
+</p>
+<p class="zh">这里有一个取舍：$h$ 越小，结果通常越好，但需要的步数越多。取 $h = 0.1$ 时，到达 $x = 1$ 需要十步。</p>
+
+<h2 id="step8">8. Practice 2 · 练习 2</h2>
+<p class="step">Practice 2 · 练习 2</p>
+<p>
+  For $y' = x + y$ with $y(0) = 1$, use Euler with $h = 0.5$ to estimate $y(1)$.
+</p>
+<p class="zh">对于 $y' = x + y$，且 $y(0) = 1$，取 $h = 0.5$，用欧拉方法估计 $y(1)$。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p><strong>Step 1:</strong> $f(0, 1) = 0 + 1 = 1$. So $y(0.5) = 1 + 0.5(1) = 1.5$.</p>
+  <p class="zh"><strong>第 1 步：</strong>$f(0, 1) = 0 + 1 = 1$。所以 $y(0.5) = 1 + 0.5(1) = 1.5$。</p>
+  <p><strong>Step 2:</strong> $f(0.5, 1.5) = 0.5 + 1.5 = 2$. So $y(1) = 1.5 + 0.5(2) = 2.5$.</p>
+  <p class="zh"><strong>第 2 步：</strong>$f(0.5, 1.5) = 0.5 + 1.5 = 2$。所以 $y(1) = 1.5 + 0.5(2) = 2.5$。</p>
+  <p>
+    The exact value is $2e - 2 \approx 3.44$, so Euler's answer is low. The slope grows as the curve rises, but Euler uses only the slope at the start of each step.
+  </p>
+  <p class="zh">精确值是 $2e - 2 \approx 3.44$，所以欧拉方法的结果偏低。曲线上升时斜率变大，但欧拉方法在每一步只用该步起点的斜率。</p>
+</details>
+
+<h2 id="quiz">9. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. For $y' = x - y$, what is the slope at the point $(2, 1)$?</p>
+    <p class="zh">1. 对于 $y' = x - y$，点 $(2, 1)$ 处的斜率是多少？</p>
+    <div class="opts">
+      <button type="button">$3$</button>
+      <button type="button">$1$</button>
+      <button type="button">$-1$</button>
+      <button type="button">$2$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Substitute $x = 2$ and $y = 1$: $2 - 1 = 1$.
+      <span class="zh">代入 $x = 2$ 和 $y = 1$：$2 - 1 = 1$。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>2. In Euler's method, $y_{n+1} = y_n + h\,f(x_n, y_n)$. What does $h$ multiply?</p>
+    <p class="zh">2. 在欧拉方法中，$h$ 乘的是什么？</p>
+    <div class="opts">
+      <button type="button">the slope at the next point</button>
+      <button type="button">the starting value of y</button>
+      <button type="button">the slope at the current point</button>
+      <button type="button">the total number of steps</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$f(x_n, y_n)$ is the slope at the current point. Euler uses that slope for the whole step.
+      <span class="zh">$f(x_n, y_n)$ 是当前点的斜率。欧拉方法在整一步中使用这个斜率。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. For $y' = 2x - 3$ with $y(0) = 3$, use Euler with $h = 0.5$. What is the approximate $y$ at $x = 0.5$?</p>
+    <p class="zh">3. 对于 $y' = 2x - 3$，且 $y(0) = 3$，取 $h = 0.5$。$x = 0.5$ 处 $y$ 的近似值是多少？</p>
+    <div class="opts">
+      <button type="button">$1.5$</button>
+      <button type="button">$1.75$</button>
+      <button type="button">$2.5$</button>
+      <button type="button">$0.5$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The slope at $(0, 3)$ is $-3$, so $y = 3 + 0.5(-3) = 1.5$. The value $1.75$ is the exact answer, not Euler's.
+      <span class="zh">$(0, 3)$ 处的斜率是 $-3$，所以 $y = 3 + 0.5(-3) = 1.5$。$1.75$ 是精确值，不是欧拉方法的结果。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>4. What usually happens to Euler's answer when the step size $h$ gets smaller?</p>
+    <p class="zh">4. 当步长 $h$ 变小时，欧拉方法的结果通常会怎样？</p>
+    <div class="opts">
+      <button type="button">It becomes less accurate, because it takes longer.</button>
+      <button type="button">It stays the same, no matter how many steps.</button>
+      <button type="button">It gives an exact formula for every solution.</button>
+      <button type="button">It becomes more accurate, but needs more steps.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Smaller steps mean more steps to reach the same $x$, and usually a closer answer.
+      <span class="zh">步长变小，到达同一个 $x$ 需要更多步，结果通常更接近精确值。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>5. Which statement about Euler's method is true?</p>
+    <p class="zh">5. 关于欧拉方法，哪一个说法是对的？</p>
+    <div class="opts">
+      <button type="button">It gives an exact formula for the solution.</button>
+      <button type="button">It works only for linear differential equations.</button>
+      <button type="button">It gives approximate y-values at chosen x-values.</button>
+      <button type="button">It needs the exact solution before it starts.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Euler's method gives numbers at the $x$-values you pick. It gives no formula, and it does not need the exact solution.
+      <span class="zh">欧拉方法在你选定的 $x$ 值处给出数字。它不给出公式，也不需要精确解。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
+<p class="callout">
+  Read the &ldquo;Euler's Method&rdquo; subsection of &ldquo;4.2 Direction Fields and Numerical Methods&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods">OpenStax Calculus Volume 2</a> (open textbook, CC BY). Read it after Practice 1. Its Table 4.3 uses the same method on $y' = 3x^2 - y^2 + 1$, the same example as Section 3 here.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods">OpenStax Calculus Volume 2</a> &ldquo;4.2 Direction Fields and Numerical Methods&rdquo; 中的 &ldquo;Euler's Method&rdquo; 小节（开放教材，CC BY）。建议在练习 1 之后阅读。其中的表 4.3 对 $y' = 3x^2 - y^2 + 1$ 使用同样的方法，与本课第 3 节是同一个例子。</span>
+</p>
+
+<p>
+  One-page summary: <a href="../reference/euler-method.html">Euler's method reference sheet</a>.
+</p>
+<p class="zh">一页摘要：<a href="../reference/euler-method.html">欧拉方法参考表</a>。</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Tell me which step felt too fast, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。告诉我哪一步太快了，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

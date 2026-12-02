@@ -11,6 +11,20 @@
 - Terms for the upcoming units: 部分分式 partial fractions, 广义积分 improper integral, 无穷限 infinite limit, 无界函数 unbounded integrand, 收敛 converges, 发散 diverges.
 - Terms added for lesson 0004: 切线 tangent line, 斜率 slope, 平均值 average value, 正切 tangent function (tan x), 余弦 cosine, 换元 substitution (change of variable), 渐近线 asymptote.
 
+## Teaching method (distilled from lessons 0002 to 0010, 2026-12-02)
+
+Use this order for each new topic. It reflects what the user said worked and what did not.
+
+1. Bridge: name the earlier unit or lesson that the new idea builds on, in one sentence. Example: Euler's method builds on the Unit 4 tangent line and lesson 0009.
+2. Review: a short "Try first" on the old skill. Show the answer after the user commits.
+3. Show the limit: a "Try first" where the old method cannot finish the job. The new method answers that gap. Never present the new method first.
+4. Teach the new method in small steps. One new idea per step. Give a full standard worked solution, line by line, with each arithmetic step written out.
+5. Practice before each answer. Hide answers in details.
+6. Quiz with immediate feedback. Keep options the same length and rotate the correct answer.
+7. End with the primary source, a link to the reference sheet, and the reminder to ask questions in chat.
+
+Pacing: 30 to 45 minutes is fine. If a step needs more time for understanding, take it. Keep each step to one small piece of new information, with no conceptual leaps.
+
 ## Study plan: BC integration techniques (user's plan, set 2026-11-13)
 
 The user chose five sessions. Session length is about 30 minutes (see the session length note below). Order and content:
@@ -43,3 +57,6 @@ Progress:
 - Pacing & scaffolding preference (user, 2026-11-30): time is flexible if needed for understanding; text can be slightly longer as long as each step carries a small amount of new information, with a smooth bridge from prior units, zero conceptual leaps, and full step-by-step standard solutions.
 - Terms added for lesson 0008: 微分方程 differential equation, 解 solution, 通解 general solution, 特解 particular solution, 初始条件 initial condition, 初值问题 initial-value problem, 比例常数 proportionality constant, 成正比 proportional to, 变化率 rate of change, 流入 inflow, 流出 outflow, 代入 substitute (plug in), 导数 derivative, 链式法则 chain rule.
 - Lesson 0009 (topic 7.3, slope fields, part 1): written 2026-12-01. Covers drawing and reading slope fields. Euler's method is deferred to the next lesson. Terms added: 斜率场 slope field, 平衡解 equilibrium solution, 方向场 direction field.
+- Topic 7.4 (Reasoning Using Slope Fields): skipped at the user's request on 2026-12-02. The user studied it alone and feels comfortable. Do not teach it unless the user asks.
+- Lesson 0010 (topic 7.5, Approximating Solutions Using Euler's Method, BC only): written 2026-12-02. Terms added: 欧拉方法 Euler's method, 步长 step size, 线性近似 linear approximation.
+- Reference sheet added: `reference/euler-method.html`.
