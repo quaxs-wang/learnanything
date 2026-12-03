@@ -56,3 +56,17 @@ If `origin` is not set, stop and tell the user. Do not create a remote repositor
 - Commit secrets, `.env` files, or screenshots. Save screenshots to `%TEMP%`, not to the workspace.
 - Change a topic's `MISSION.md` without asking the user first.
 - Use `git push --force` or rewrite published history.
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs for this repo are tracked in GitHub Issues (`quaxs-wang/learnanything`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Uses the five default canonical triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Uses single-context domain docs layout (`GLOSSARY.md` and `docs/adr/` at the repo root). See `docs/agents/domain.md`.
