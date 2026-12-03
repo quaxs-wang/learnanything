@@ -1,4 +1,13 @@
+import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 import defaultCatalog from 'virtual:portal-catalog';
+import { ReaderShell } from './components/ReaderShell';
+import {
+  buildPortalUrl,
+  findCatalogSelection,
+  readPortalRouteFromLocation,
+  resolvePortalPath,
+  type PortalRouteState,
+} from './lib/portal-route';
 import type { PortalCatalog, TopicEntry } from './types/catalog';
 
 export interface AppProps {
@@ -6,14 +15,36 @@ export interface AppProps {
   baseUrl?: string;
 }
 
-export function resolvePortalPath(baseUrl: string, href: string): string {
-  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  const normalizedHref = href.replace(/^\/+/, '');
-  return `${normalizedBase}${normalizedHref}`;
+export { resolvePortalPath };
+
+const DEFAULT_DOCUMENT_TITLE = 'LearnAnything · 双语学习门户';
+
+function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
+  return (
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  );
 }
 
-function TopicSection({ topic, baseUrl }: { topic: TopicEntry; baseUrl: string }) {
+function TopicSection({
+  topic,
+  baseUrl,
+  onOpenItem,
+}: {
+  topic: TopicEntry;
+  baseUrl: string;
+  onOpenItem: (itemHref: string) => void;
+}) {
   const isEmpty = topic.lessons.length === 0 && topic.referenceSheets.length === 0;
+
+  const handleLinkClick = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (isModifiedClick(event)) return;
+    event.preventDefault();
+    onOpenItem(href);
+  };
 
   return (
     <section
@@ -65,6 +96,7 @@ function TopicSection({ topic, baseUrl }: { topic: TopicEntry; baseUrl: string }
                   <li key={lesson.slug}>
                     <a
                       href={resolvePortalPath(baseUrl, lesson.href)}
+                      onClick={handleLinkClick(lesson.href)}
                       className="group flex items-baseline gap-3.5 px-4 py-3 transition-colors hover:bg-[var(--panel-hover)]/65"
                     >
                       <span className="font-code shrink-0 rounded bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-medium text-[var(--accent)] tabular-nums">
@@ -107,6 +139,7 @@ function TopicSection({ topic, baseUrl }: { topic: TopicEntry; baseUrl: string }
                   <li key={sheet.slug}>
                     <a
                       href={resolvePortalPath(baseUrl, sheet.href)}
+                      onClick={handleLinkClick(sheet.href)}
                       className="group flex items-baseline justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--panel-hover)]/65"
                     >
                       <span className="min-w-0">
@@ -141,6 +174,60 @@ export function App({
   catalog = defaultCatalog,
   baseUrl = import.meta.env.BASE_URL,
 }: AppProps) {
+  const [route, setRoute] = useState<PortalRouteState | null>(() =>
+    readPortalRouteFromLocation(window.location.search, window.location.hash),
+  );
+
+  const selection = route
+    ? findCatalogSelection(catalog, route.itemHref, baseUrl)
+    : null;
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setRoute(
+        readPortalRouteFromLocation(window.location.search, window.location.hash),
+      );
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (selection) {
+      document.title = `${selection.item.title} · ${selection.topic.title} — LearnAnything`;
+    } else {
+      document.title = DEFAULT_DOCUMENT_TITLE;
+    }
+  }, [selection]);
+
+  const navigateToItem = useCallback((itemHref: string, hash = '') => {
+    const nextUrl = buildPortalUrl(window.location.href, itemHref, hash);
+    window.history.pushState({ view: itemHref }, '', nextUrl);
+    setRoute({ itemHref, hash });
+  }, []);
+
+  const navigateToPortal = useCallback(() => {
+    const nextUrl = buildPortalUrl(window.location.href, null);
+    window.history.pushState({ view: null }, '', nextUrl);
+    setRoute(null);
+  }, []);
+
+  if (selection) {
+    return (
+      <ReaderShell
+        selection={selection}
+        catalog={catalog}
+        baseUrl={baseUrl}
+        iframeHash={route?.hash ?? ''}
+        onBackToPortal={navigateToPortal}
+        onSelectItem={navigateToItem}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
       <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
@@ -166,7 +253,12 @@ export function App({
             </p>
           ) : (
             catalog.topics.map((topic) => (
-              <TopicSection key={topic.slug} topic={topic} baseUrl={baseUrl} />
+              <TopicSection
+                key={topic.slug}
+                topic={topic}
+                baseUrl={baseUrl}
+                onOpenItem={navigateToItem}
+              />
             ))
           )}
         </main>

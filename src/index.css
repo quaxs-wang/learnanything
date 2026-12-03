@@ -31,3 +31,8 @@ body {
 .font-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
+
+.h-viewport {
+  height: 100vh;
+  height: 100dvh;
+}
