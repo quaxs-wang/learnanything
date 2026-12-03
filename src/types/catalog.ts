@@ -24,6 +24,7 @@ export interface ReferenceSheetEntry {
 export interface TopicEntry {
   slug: string;
   title: string;
+  zhTitle?: string;
   missionSummary?: MissionSummary;
   lessons: LessonEntry[];
   referenceSheets: ReferenceSheetEntry[];
