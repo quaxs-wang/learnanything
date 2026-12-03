@@ -65,7 +65,28 @@ describe('production build smoke test', () => {
       // Verify relative ../../assets/style.css from lesson/reference resolves cleanly
       const resolvedStyle = resolve(builtHtmlPath, '..', '..', '..', 'assets', 'style.css');
       expect(existsSync(resolvedStyle)).toBe(true);
+
+      const builtHtml = readFileSync(builtHtmlPath, 'utf8');
+      expect(builtHtml).toContain('class="portal-top-nav"');
+      expect(builtHtml).toContain('href="/learnanything/"');
+      expect(builtHtml).not.toContain('<iframe');
     }
+
+    const firstLessonHtml = readFileSync(
+      join(outDir, 'ap-calculus-bc/lessons/0001-integration-by-long-division.html'),
+      'utf8',
+    );
+    expect(firstLessonHtml).toContain('Integration by Long Division');
+    expect(firstLessonHtml).toContain(
+      'href="/learnanything/ap-calculus-bc/lessons/0002-integration-by-parts-basics.html"',
+    );
+
+    const firstRefHtml = readFileSync(
+      join(outDir, 'ap-calculus-bc/reference/long-division-integration.html'),
+      'utf8',
+    );
+    expect(firstRefHtml).toContain('Reference · 速查表');
+    expect(firstRefHtml).not.toContain('Next · 下一课');
 
     // Non-content .gitkeep should not be copied
     expect(existsSync(join(outDir, 'ap-statistics/lessons/.gitkeep'))).toBe(false);

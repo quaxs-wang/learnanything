@@ -1,25 +1,16 @@
-import type { MouseEvent } from 'react';
 import { resolvePortalPath } from '../lib/paths';
-import type { CatalogItem, TopicEntry } from '../types/catalog';
-
-export type OnOpenCatalogItem = (
-  item: CatalogItem,
-  topic: TopicEntry,
-  event: MouseEvent<HTMLAnchorElement>,
-) => void;
+import type { TopicEntry } from '../types/catalog';
 
 export interface TopicSectionProps {
   topic: TopicEntry;
   baseUrl: string;
   isFiltering?: boolean;
-  onOpenItem?: OnOpenCatalogItem;
 }
 
 export function TopicSection({
   topic,
   baseUrl,
   isFiltering = false,
-  onOpenItem,
 }: TopicSectionProps) {
   const isEmpty = topic.lessons.length === 0 && topic.referenceSheets.length === 0;
   const sectionId = `topic-${topic.slug}`;
@@ -30,10 +21,6 @@ export function TopicSection({
   const showLessonsColumn = !isFiltering || topic.lessons.length > 0;
   const showRefsColumn = !isFiltering || topic.referenceSheets.length > 0;
   const showSplitGrid = showLessonsColumn && showRefsColumn;
-
-  const handleLinkClick = (item: CatalogItem) => (event: MouseEvent<HTMLAnchorElement>) => {
-    onOpenItem?.(item, topic, event);
-  };
 
   return (
     <section
@@ -106,7 +93,6 @@ export function TopicSection({
                     <li key={lesson.slug}>
                       <a
                         href={resolvePortalPath(baseUrl, lesson.href)}
-                        onClick={handleLinkClick(lesson)}
                         className="group flex items-baseline gap-3.5 px-4 py-3 transition-colors hover:bg-[var(--panel-hover)]/65"
                       >
                         <span className="font-code shrink-0 rounded bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-medium text-[var(--accent)] tabular-nums">
@@ -157,7 +143,6 @@ export function TopicSection({
                     <li key={sheet.slug}>
                       <a
                         href={resolvePortalPath(baseUrl, sheet.href)}
-                        onClick={handleLinkClick(sheet)}
                         className="group flex items-baseline justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--panel-hover)]/65"
                       >
                         <span className="min-w-0">

@@ -1,11 +1,10 @@
 import { useMemo, useRef, useState } from 'react';
 import type { PortalCatalog, TopicEntry } from '../types/catalog';
-import { TopicSection, type OnOpenCatalogItem } from './TopicSection';
+import { TopicSection } from './TopicSection';
 
 export interface HomeViewProps {
   catalog: PortalCatalog;
   baseUrl: string;
-  onOpenItem?: OnOpenCatalogItem;
 }
 
 function matchesQuery(
@@ -37,7 +36,7 @@ function filterTopic(topic: TopicEntry, normalizedQuery: string): TopicEntry | n
   };
 }
 
-export function HomeView({ catalog, baseUrl, onOpenItem }: HomeViewProps) {
+export function HomeView({ catalog, baseUrl }: HomeViewProps) {
   const [query, setQuery] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -193,7 +192,6 @@ export function HomeView({ catalog, baseUrl, onOpenItem }: HomeViewProps) {
                 topic={topic}
                 baseUrl={baseUrl}
                 isFiltering={isFiltering}
-                onOpenItem={onOpenItem}
               />
             ))
           )}
