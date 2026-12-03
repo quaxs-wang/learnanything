@@ -12,3 +12,9 @@ desktop.ini
 # Temporary files
 *.tmp
 *.log
+
+# Node & Vite build
+node_modules/
+dist/
+.vite/
+coverage/
