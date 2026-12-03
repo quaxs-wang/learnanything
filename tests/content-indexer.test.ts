@@ -169,7 +169,7 @@ describe('buildPortalCatalog', () => {
     const catalog = buildPortalCatalog(process.cwd());
     const slugs = catalog.topics.map((topic) => topic.slug);
 
-    expect(slugs).toEqual(['ap-calculus-bc', 'ap-microeconomics', 'ap-statistics']);
+    expect(slugs).toEqual(['ap-calculus-bc', 'ap-microeconomics', 'ap-statistics', 'toefl']);
 
     const calc = catalog.topics.find((t) => t.slug === 'ap-calculus-bc');
     expect(calc?.title).toBe('AP Calculus BC');
@@ -183,5 +183,10 @@ describe('buildPortalCatalog', () => {
     const stats = catalog.topics.find((t) => t.slug === 'ap-statistics');
     expect(stats?.lessons).toHaveLength(1);
     expect(stats?.referenceSheets).toHaveLength(1);
+
+    const toefl = catalog.topics.find((t) => t.slug === 'toefl');
+    expect(toefl?.title).toBe('New TOEFL iBT (1–6 Scale)');
+    expect(toefl?.lessons).toHaveLength(1);
+    expect(toefl?.referenceSheets).toHaveLength(1);
   });
 });
