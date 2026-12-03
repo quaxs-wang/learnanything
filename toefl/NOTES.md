@@ -7,12 +7,16 @@
 - Readiness gate: 2 consecutive full-length mocks with Overall >= 5.5, Speaking >= 5.0, Writing >= 5.0.
 - External materials: User will obtain/use 2026 New TOEFL mock software/question banks (with real audio) and submit wrong answers, timed essays, and speaking audio files (mp3/m4a/wav) here for coaching.
 
-## Teaching Preferences
-- High-intensity, direct, zero-fluff feedback.
-- Bilingual lessons & reference sheets: English block followed by Chinese block (`<p class="zh">`), keeping English terms and exam prompts authentic.
-- Put "Try first · 先自己想" before answers; hide answers in `<details>`.
-- Quizzes give immediate feedback with balanced option lengths and rotated correct answers.
-- Cumulative loop: every graded Speaking audio and Writing essay updates the High-Frequency Error Log and Reusable Corpus below.
+## Teaching Preferences & Daily Workflow (Updated 2026-12-03)
+- **Division of labor with mock software**: External mock software handles full-length mocks, listening sets, and mechanical fill-in-the-blank items (e.g. Complete the Words). Tutor handles targeted vertical drills, deep error analysis, and daily study materials.
+- **Two pages per day**:
+  1. **Printable Study Pack** (`reference/day-NN-study-pack.html`): Intensive 3–4 A4 pages (~45 words including listening high-freq vocab, 2–3 grammar rules, listening & writing tactics, full example sentence bank). Pure study/memorization material, no submitted homework.
+  2. **Interactive Practice Page** (`lessons/NNNN-day-NN-intensive.html`):
+     - **Reading + Grammar Quiz** (`assets/drill-quiz.js`): 8–10 MCQs aligned with that day's grammar & reading. User clicks Check to see score + side-by-side Your Answer vs. Correct Answer comparison, then uses One-Click Copy to send the report to chat for deep error analysis. No `<details>` self-checking!
+     - **Timed Locked Writing** (`assets/timed-writing.js`): Realistic TOEFL Email or Academic Discussion prompt. Editor starts locked; unlocks on Start; auto-locks on timeout (or early submit) so user cannot edit and can only Copy Essay to chat for line-by-line annotation.
+- **Speaking**: Give prompt directly (chat / end of practice page). User records on phone with auto-transcription and sends both transcript + audio file (`mp3`/`m4a`/`wav`) to chat for grammar/content + `media-analysis` pause/fluency analysis.
+- **Consistent bilingual terminology**: Keep English terms and exam prompts authentic; follow English explanations with `<p class="zh">` or `<span class="zh">`.
+- **Cumulative loop**: Every graded Quiz report, Writing essay, Speaking audio, and external mock score updates the High-Frequency Error Log and Reusable Corpus below.
 
 ## Consistent Terminology (Do Not Invent New Terms)
 - 新托福 New TOEFL (2026 redesigned TOEFL iBT)
@@ -61,4 +65,4 @@
 | Time management, stress, work-life balance | Balancing AP coursework, test prep, and extracurriculars | Strict time-boxing and prioritization increase output without burnout |
 
 ## Progress Log
-- 2026-12-03: Topic initialized (`MISSION.md`, `NOTES.md`, `RESOURCES.md`), `reference/new-toefl-playbook.html` and `lessons/0001-diagnostic-drill.html` created. Next: complete Lesson 0001 diagnostic drill & weekend baseline mock.
+- 2026-12-03: Topic initialized (`MISSION.md`, `NOTES.md`, `RESOURCES.md`), `reference/new-toefl-playbook.html` created. Replaced initial diagnostic page with user-aligned Day 1 intensive architecture: `reference/day-01-study-pack.html` (45 words + 3 grammar rules + listening/writing tactics) and `lessons/0001-day-01-intensive.html` (batch Check/Copy Reading+Grammar Quiz + Timed Locked 7-min Email + Speaking prompt). Added reusable `assets/drill-quiz.js` and `assets/timed-writing.js`.

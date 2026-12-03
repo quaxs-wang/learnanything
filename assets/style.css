@@ -274,9 +274,263 @@ footer {
   body {
     margin: 0;
     max-width: none;
+    font-size: 0.96rem;
+    line-height: 1.5;
   }
 
   .quiz button {
     border-color: #999;
+  }
+
+  .portal-top-nav,
+  .portal-pager,
+  .no-print,
+  .dq-actions,
+  .tw-bar,
+  .tw-footer {
+    display: none !important;
+  }
+
+  h2, h3 {
+    break-after: avoid;
+  }
+
+  tr, .callout, .grammar-card {
+    break-inside: avoid;
+  }
+}
+
+/* Batch drill quiz (drill-quiz.js) */
+.drill-quiz .dq-item {
+  margin: 1.35rem 0;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.drill-quiz .dq-prompt {
+  font-weight: bold;
+  margin-bottom: 0.55rem;
+}
+
+.drill-quiz .dq-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.drill-quiz .dq-opts button {
+  font: inherit;
+  text-align: left;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+}
+
+.drill-quiz .dq-opts button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.drill-quiz .dq-opts button.selected {
+  border-color: var(--accent);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.drill-quiz .dq-opts button.correct {
+  border-color: var(--ok);
+  background: #eaf4ec;
+}
+
+.drill-quiz .dq-opts button.wrong {
+  border-color: var(--bad);
+  background: #f8e9e9;
+}
+
+.dq-actions,
+.tw-bar,
+.tw-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  margin: 1rem 0;
+}
+
+.dq-primary-btn,
+.copy-btn,
+.print-btn,
+.tw-secondary-btn {
+  font-family: system-ui, sans-serif;
+  font-size: 0.92rem;
+  border-radius: 4px;
+  padding: 0.5rem 0.95rem;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+}
+
+.dq-primary-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+.dq-primary-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.copy-btn,
+.print-btn {
+  background: #fff;
+  color: var(--accent);
+}
+
+.copy-btn.copied {
+  border-color: var(--ok);
+  color: var(--ok);
+  background: #eaf4ec;
+}
+
+.tw-secondary-btn {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--rule);
+}
+
+.tw-secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dq-score-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  padding: 0.7rem 0.95rem;
+  margin-top: 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.dq-score-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dq-compare-table .dq-tag {
+  font-family: system-ui, sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.dq-badge {
+  font-family: system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.dq-badge.ok {
+  color: var(--ok);
+  background: #eaf4ec;
+}
+
+.dq-badge.bad {
+  color: var(--bad);
+  background: #f8e9e9;
+}
+
+/* Timed locked writing (timed-writing.js) */
+.timed-writing .tw-prompt {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.tw-timer {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 1.05rem;
+  font-weight: bold;
+  padding: 0.3rem 0.65rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.tw-timer.urgent {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: #f8e9e9;
+}
+
+.tw-words {
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.tw-editor {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  resize: vertical;
+}
+
+.tw-editor:disabled {
+  background: #f3f0e8;
+  color: var(--ink);
+  cursor: not-allowed;
+}
+
+.tw-editor.tw-locked {
+  border-color: var(--accent);
+  background: #f8f5ec;
+}
+
+.tw-status {
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.tw-status.locked {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Grammar & reading study cards */
+.grammar-card {
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  padding: 0.85rem 1rem;
+  margin: 1rem 0;
+}
+
+.reading-passage {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 1rem 1.15rem;
+  margin: 1rem 0 1.4rem;
+}
+
+@media (max-width: 600px) {
+  .drill-quiz .dq-opts {
+    grid-template-columns: 1fr;
   }
 }

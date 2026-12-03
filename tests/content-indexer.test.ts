@@ -187,6 +187,6 @@ describe('buildPortalCatalog', () => {
     const toefl = catalog.topics.find((t) => t.slug === 'toefl');
     expect(toefl?.title).toBe('New TOEFL iBT (1–6 Scale)');
     expect(toefl?.lessons).toHaveLength(1);
-    expect(toefl?.referenceSheets).toHaveLength(1);
+    expect(toefl?.referenceSheets).toHaveLength(2);
   });
 });
