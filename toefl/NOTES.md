@@ -9,8 +9,8 @@
 
 ## Teaching Preferences & Daily Workflow (Updated 2026-12-03)
 - **Division of labor with mock software**: External mock software handles full-length mocks, listening sets, and mechanical fill-in-the-blank items (e.g. Complete the Words). Tutor handles targeted vertical drills, deep error analysis, and daily study materials.
-- **Two pages per day**:
-  1. **Printable Study Pack** (`reference/day-NN-study-pack.html`): Intensive 3–4 A4 pages (~45 words including listening high-freq vocab, 2–3 grammar rules, listening & writing tactics, full example sentence bank). Pure study/memorization material, no submitted homework.
+- **Two deliverables per day**:
+  1. **Printable Study Pack (PDF + Online Reference)** (`toefl/pdf/day-NN-study-pack.pdf` + `toefl/reference/day-NN-study-pack.html`): Intensive 4–5 A4 pages (~45 words including listening high-freq vocab, each with **General American IPA**, **one English definition for the primary TOEFL part of speech**, Chinese meaning, and collocations; plus 2–3 grammar rules, listening & writing tactics, and full example sentence bank). Pure study/memorization material, no submitted homework. Render PDF via `kimi-pdf` (Paged.js + system Chrome fallback if Playwright Chromium download fails).
   2. **Interactive Practice Page** (`lessons/NNNN-day-NN-intensive.html`):
      - **Reading + Grammar Quiz** (`assets/drill-quiz.js`): 8–10 MCQs aligned with that day's grammar & reading. User clicks Check to see score + side-by-side Your Answer vs. Correct Answer comparison, then uses One-Click Copy to send the report to chat for deep error analysis. No `<details>` self-checking!
      - **Timed Locked Writing** (`assets/timed-writing.js`): Realistic TOEFL Email or Academic Discussion prompt. Editor starts locked; unlocks on Start; auto-locks on timeout (or early submit) so user cannot edit and can only Copy Essay to chat for line-by-line annotation.
@@ -65,4 +65,4 @@
 | Time management, stress, work-life balance | Balancing AP coursework, test prep, and extracurriculars | Strict time-boxing and prioritization increase output without burnout |
 
 ## Progress Log
-- 2026-12-03: Topic initialized (`MISSION.md`, `NOTES.md`, `RESOURCES.md`), `reference/new-toefl-playbook.html` created. Replaced initial diagnostic page with user-aligned Day 1 intensive architecture: `reference/day-01-study-pack.html` (45 words + 3 grammar rules + listening/writing tactics) and `lessons/0001-day-01-intensive.html` (batch Check/Copy Reading+Grammar Quiz + Timed Locked 7-min Email + Speaking prompt). Added reusable `assets/drill-quiz.js` and `assets/timed-writing.js`.
+- 2026-12-03: Topic initialized (`MISSION.md`, `NOTES.md`, `RESOURCES.md`), `reference/new-toefl-playbook.html` created. Built Day 1 intensive architecture: `pdf/day-01-study-pack.pdf` (5-page A4 PDF with General American IPA + English/Chinese definitions for all 45 words, 3 grammar rules, listening/writing tactics, 12 example sentences), `reference/day-01-study-pack.html` (synced online version), and `lessons/0001-day-01-intensive.html` (batch Check/Copy Reading+Grammar Quiz + Timed Locked 7-min Email + Speaking prompt). Added reusable `assets/drill-quiz.js` and `assets/timed-writing.js`.
