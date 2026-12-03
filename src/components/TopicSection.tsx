@@ -1,8 +1,6 @@
 import type { MouseEvent } from 'react';
 import { resolvePortalPath } from '../lib/paths';
-import type { LessonEntry, ReferenceSheetEntry, TopicEntry } from '../types/catalog';
-
-export type CatalogItem = LessonEntry | ReferenceSheetEntry;
+import type { CatalogItem, TopicEntry } from '../types/catalog';
 
 export type OnOpenCatalogItem = (
   item: CatalogItem,
@@ -45,17 +43,12 @@ export function TopicSection({
     >
       <header className="border-b border-[var(--rule)] pb-5">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2
-              id={titleId}
-              className="text-2xl font-normal tracking-tight text-[var(--ink)] sm:text-[1.65rem]"
-            >
-              {topic.title}
-            </h2>
-            {topic.zhTitle && (
-              <span className="font-ui text-base text-[var(--muted)]">{topic.zhTitle}</span>
-            )}
-          </div>
+          <h2
+            id={titleId}
+            className="text-2xl font-normal tracking-tight text-[var(--ink)] sm:text-[1.65rem]"
+          >
+            {topic.title}
+          </h2>
 
           <span className="font-ui text-xs tracking-wider text-[var(--muted)] uppercase">
             {topic.lessons.length} {topic.lessons.length === 1 ? 'lesson' : 'lessons'} ·{' '}

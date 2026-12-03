@@ -1,11 +1,29 @@
 import type {
+  CatalogItem,
   LessonEntry,
   PortalCatalog,
-  ReferenceSheetEntry,
   TopicEntry,
 } from '../types/catalog';
 
-export type CatalogItem = LessonEntry | ReferenceSheetEntry;
+export interface PrimaryClickEvent {
+  defaultPrevented: boolean;
+  button: number;
+  metaKey: boolean;
+  ctrlKey: boolean;
+  shiftKey: boolean;
+  altKey: boolean;
+}
+
+export function isUnmodifiedPrimaryClick(event: PrimaryClickEvent): boolean {
+  return (
+    !event.defaultPrevented &&
+    event.button === 0 &&
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey
+  );
+}
 
 export interface CatalogSelection {
   topic: TopicEntry;
@@ -17,12 +35,6 @@ export interface CatalogSelection {
 export interface PortalRouteState {
   itemHref: string;
   hash: string;
-}
-
-export function resolvePortalPath(baseUrl: string, href: string): string {
-  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  const normalizedHref = href.replace(/^\/+/, '');
-  return `${normalizedBase}${normalizedHref}`;
 }
 
 function normalizeCatalogPath(rawPath: string, baseUrl: string): string {
@@ -126,7 +138,7 @@ export function readPortalRouteFromLocation(
   hash = '',
 ): PortalRouteState | null {
   const params = new URLSearchParams(search);
-  const rawView = params.get('view') ?? params.get('item');
+  const rawView = params.get('view');
   if (!rawView) return null;
 
   const [itemPath, inlineHash] = rawView.split('#');
@@ -145,7 +157,6 @@ export function buildPortalUrl(
 ): string {
   const url = new URL(currentUrl, 'http://localhost');
   url.searchParams.delete('view');
-  url.searchParams.delete('item');
 
   if (itemHref === null) {
     url.hash = '';

@@ -21,10 +21,11 @@ export interface ReferenceSheetEntry {
   href: string;
 }
 
+export type CatalogItem = LessonEntry | ReferenceSheetEntry;
+
 export interface TopicEntry {
   slug: string;
   title: string;
-  zhTitle?: string;
   missionSummary?: MissionSummary;
   lessons: LessonEntry[];
   referenceSheets: ReferenceSheetEntry[];

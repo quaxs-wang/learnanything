@@ -1,44 +1,28 @@
-import { useCallback, useEffect, useState, type MouseEvent } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import defaultCatalog from 'virtual:portal-catalog';
 import { HomeView } from './components/HomeView';
 import { ReaderShell } from './components/ReaderShell';
 import type { OnOpenCatalogItem } from './components/TopicSection';
-import { resolvePortalPath } from './lib/paths';
 import {
   buildPortalUrl,
   findCatalogSelection,
+  isUnmodifiedPrimaryClick,
   readPortalRouteFromLocation,
   type PortalRouteState,
 } from './lib/portal-route';
 import type { PortalCatalog } from './types/catalog';
 
-export { resolvePortalPath };
-export type { CatalogItem, OnOpenCatalogItem } from './components/TopicSection';
-
-export interface AppProps {
+export interface PortalProps {
   catalog?: PortalCatalog;
   baseUrl?: string;
-  onOpenItem?: OnOpenCatalogItem;
 }
 
 const DEFAULT_DOCUMENT_TITLE = 'LearnAnything · 双语学习门户';
 
-function isModifiedClick(event: MouseEvent<HTMLAnchorElement>): boolean {
-  return (
-    event.defaultPrevented ||
-    event.button !== 0 ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.shiftKey ||
-    event.altKey
-  );
-}
-
-export function App({
+export function Portal({
   catalog = defaultCatalog,
   baseUrl = import.meta.env.BASE_URL,
-  onOpenItem,
-}: AppProps) {
+}: PortalProps) {
   const [route, setRoute] = useState<PortalRouteState | null>(() =>
     readPortalRouteFromLocation(window.location.search, window.location.hash),
   );
@@ -81,13 +65,12 @@ export function App({
   }, []);
 
   const handleOpenHomeItem: OnOpenCatalogItem = useCallback(
-    (item, topic, event) => {
-      onOpenItem?.(item, topic, event);
-      if (isModifiedClick(event)) return;
+    (item, _topic, event) => {
+      if (!isUnmodifiedPrimaryClick(event)) return;
       event.preventDefault();
       navigateToItem(item.href);
     },
-    [navigateToItem, onOpenItem],
+    [navigateToItem],
   );
 
   if (selection) {
@@ -112,4 +95,4 @@ export function App({
   );
 }
 
-export default App;
+export default Portal;

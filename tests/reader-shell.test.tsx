@@ -2,7 +2,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { App } from '../src/App';
+import { Portal } from '../src/Portal';
 import type { PortalCatalog } from '../src/types/catalog';
 
 const FIXTURE_CATALOG: PortalCatalog = {
@@ -85,7 +85,7 @@ describe('Portal URL-synced reader shell', () => {
   it('opens a Lesson in the reading shell, syncs the URL without localStorage, and returns to the Portal', () => {
     const setItemSpy = vi.spyOn(Storage.prototype, 'setItem');
 
-    render(<App catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
 
     const lessonLink = screen.getByRole('link', {
       name: /0001.*Integration by Long Division/i,
@@ -119,7 +119,7 @@ describe('Portal URL-synced reader shell', () => {
   });
 
   it('navigates Previous and Next Lessons sequentially within a Topic and omits Lesson controls on a Reference Sheet', () => {
-    render(<App catalog={FIXTURE_CATALOG} baseUrl="/" />);
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/" />);
 
     fireEvent.click(screen.getByRole('link', { name: /0001.*Integration by Long Division/i }));
 
@@ -170,7 +170,7 @@ describe('Portal URL-synced reader shell', () => {
       '/learnanything/?view=ap-calculus-bc/lessons/0002-integration-by-parts-basics.html',
     );
 
-    render(<App catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
 
     expect(screen.getByText(/Integration by Parts, Part 1/)).toBeInTheDocument();
     const frame = screen.getByTitle(/AP Calculus BC.*Integration by Parts, Part 1/i);
@@ -187,11 +187,11 @@ describe('Portal URL-synced reader shell', () => {
 
     expect(screen.getByRole('heading', { name: 'Bilingual Study Portal' })).toBeInTheDocument();
 
-    // Simulate browser Forward to a Reference Sheet via popstate (also accepts ?item= alias)
+    // Simulate browser Forward to a Reference Sheet via popstate
     window.history.replaceState(
       null,
       '',
-      '/learnanything/?item=ap-calculus-bc/reference/long-division-integration.html',
+      '/learnanything/?view=ap-calculus-bc/reference/long-division-integration.html',
     );
     fireEvent(window, new PopStateEvent('popstate'));
 
@@ -211,7 +211,7 @@ describe('Portal URL-synced reader shell', () => {
       '/learnanything/?view=ap-calculus-bc/lessons/0001-integration-by-long-division.html',
     );
 
-    render(<App catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
 
     const frame = screen.getByTitle(
       /AP Calculus BC.*Integration by Long Division/i,
@@ -296,10 +296,15 @@ describe('Portal URL-synced reader shell', () => {
     expect(screen.getByRole('button', { name: /Next/i })).toBeDisabled();
   });
 
-  it('ignores modified clicks and falls back to Portal index when ?view= does not match any catalog item', () => {
+  it('ignores modified clicks and falls back to Portal index when ?view= is missing or unknown', () => {
+    window.history.replaceState(null, '', '/learnanything/?item=ap-calculus-bc/lessons/0001-integration-by-long-division.html');
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
+    expect(screen.getByRole('heading', { name: 'Bilingual Study Portal' })).toBeInTheDocument();
+    cleanup();
+
     window.history.replaceState(null, '', '/learnanything/?view=nonexistent/lessons/9999.html');
 
-    render(<App catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
 
     expect(screen.getByRole('heading', { name: 'Bilingual Study Portal' })).toBeInTheDocument();
 

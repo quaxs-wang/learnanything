@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { resolvePortalPath } from '../lib/paths';
 import {
   findCatalogSelection,
+  isUnmodifiedPrimaryClick,
   resolveFrameLink,
-  resolvePortalPath,
   type CatalogSelection,
 } from '../lib/portal-route';
 import type { PortalCatalog } from '../types/catalog';
@@ -31,6 +32,23 @@ function mergeExternalRel(existingRel: string | null): string {
 function markExternalLink(anchor: HTMLAnchorElement): void {
   anchor.setAttribute('target', '_blank');
   anchor.setAttribute('rel', mergeExternalRel(anchor.getAttribute('rel')));
+}
+
+function resolveFrameLocationUrl(
+  frame: HTMLIFrameElement,
+  baseUrl: string,
+  activeHref: string,
+): URL {
+  try {
+    const frameHref = frame.contentWindow?.location?.href;
+    if (frameHref && frameHref !== 'about:blank') {
+      return new URL(frameHref, window.location.origin);
+    }
+  } catch {
+    // Cross-origin frame access is safely ignored.
+  }
+
+  return new URL(resolvePortalPath(baseUrl, activeHref), window.location.origin);
 }
 
 export function ReaderShell({
@@ -81,31 +99,18 @@ export function ReaderShell({
       onSelectItem: selectItem,
     } = latestPropsRef.current;
 
-    const fallbackDocBase = new URL(
-      resolvePortalPath(currentBaseUrl, activeHref),
-      window.location.origin,
-    ).href;
+    const frameUrl = resolveFrameLocationUrl(frame, currentBaseUrl, activeHref);
+    const docBaseHref = frameUrl.href;
 
-    let docBaseHref = fallbackDocBase;
-    try {
-      const frameHref = frame.contentWindow?.location?.href;
-      if (frameHref && frameHref !== 'about:blank') {
-        const frameUrl = new URL(frameHref, window.location.origin);
-        docBaseHref = frameUrl.href;
-
-        if (frameUrl.origin === window.location.origin) {
-          const loadedSelection = findCatalogSelection(
-            currentCatalog,
-            frameUrl.pathname,
-            currentBaseUrl,
-          );
-          if (loadedSelection && loadedSelection.item.href !== activeHref) {
-            selectItem(loadedSelection.item.href, frameUrl.hash);
-          }
-        }
+    if (frameUrl.origin === window.location.origin) {
+      const loadedSelection = findCatalogSelection(
+        currentCatalog,
+        frameUrl.pathname,
+        currentBaseUrl,
+      );
+      if (loadedSelection && loadedSelection.item.href !== activeHref) {
+        selectItem(loadedSelection.item.href, frameUrl.hash);
       }
-    } catch {
-      // Cross-origin frame access is safely ignored.
     }
 
     let doc: Document | null = null;
@@ -134,14 +139,7 @@ export function ReaderShell({
     }
 
     const handleDocClick = (event: MouseEvent) => {
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      ) {
+      if (!isUnmodifiedPrimaryClick(event)) {
         return;
       }
 
@@ -162,18 +160,11 @@ export function ReaderShell({
       if (!rawHref) return;
 
       const latest = latestPropsRef.current;
-      const effectiveBase = (() => {
-        try {
-          const href = frame.contentWindow?.location?.href;
-          if (href && href !== 'about:blank') return href;
-        } catch {
-          // Ignore cross-origin error.
-        }
-        return new URL(
-          resolvePortalPath(latest.baseUrl, latest.activeHref),
-          window.location.origin,
-        ).href;
-      })();
+      const effectiveBase = resolveFrameLocationUrl(
+        frame,
+        latest.baseUrl,
+        latest.activeHref,
+      ).href;
 
       const resolved = resolveFrameLink(
         rawHref,

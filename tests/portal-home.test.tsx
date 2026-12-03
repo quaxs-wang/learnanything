@@ -2,7 +2,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { App } from '../src/App';
+import { Portal } from '../src/Portal';
 import type { PortalCatalog } from '../src/types/catalog';
 
 afterEach(() => {
@@ -14,7 +14,6 @@ const FIXTURE_CATALOG: PortalCatalog = {
     {
       slug: 'ap-calculus-bc',
       title: 'AP Calculus BC',
-      zhTitle: 'AP 微积分 BC',
       missionSummary: {
         en: 'Prepare for the May 2027 exam.',
         zh: '目标：备考 2027 年 5 月考试。',
@@ -88,7 +87,7 @@ const FIXTURE_CATALOG: PortalCatalog = {
 
 describe('Portal home view', () => {
   it('renders discovered topics, lessons, and reference sheets with GitHub Pages base path links', () => {
-    render(<App catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
 
     expect(screen.getByRole('heading', { name: /AP Calculus BC/i })).toBeInTheDocument();
     expect(screen.getByText('Prepare for the May 2027 exam.')).toBeInTheDocument();
@@ -111,10 +110,9 @@ describe('Portal home view', () => {
   });
 
   it('groups bilingual topic title, mission summary, numbered lessons, reference sheets, and empty state within each topic region', () => {
-    render(<App catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
 
     const calcSection = screen.getByRole('region', { name: /AP Calculus BC/i });
-    expect(within(calcSection).getByText('AP 微积分 BC')).toBeInTheDocument();
     expect(within(calcSection).getByText('Prepare for the May 2027 exam.')).toBeInTheDocument();
     expect(within(calcSection).getByText('目标：备考 2027 年 5 月考试。')).toBeInTheDocument();
 
@@ -143,7 +141,7 @@ describe('Portal home view', () => {
   });
 
   it('filters lessons and reference sheets by keyword across topics and hides non-matching topics', () => {
-    render(<App catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
 
     const searchInput = screen.getByRole('searchbox', { name: /filter|search/i });
     fireEvent.change(searchInput, { target: { value: 'partial' } });
@@ -170,7 +168,7 @@ describe('Portal home view', () => {
   });
 
   it('supports Chinese keyword filtering and shows a clear empty-filter state with reset action', () => {
-    render(<App catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
 
     const searchInput = screen.getByRole('searchbox', { name: /filter|search/i });
 
@@ -196,7 +194,7 @@ describe('Portal home view', () => {
   });
 
   it('provides topic quick-jump navigation, filters by lesson code, and handles empty catalogs gracefully', () => {
-    render(<App catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
+    render(<Portal catalog={FIXTURE_CATALOG} baseUrl="/learnanything/" />);
 
     const topicNav = screen.getByRole('navigation', { name: /topics|主题/i });
     const calcJump = within(topicNav).getByRole('link', { name: /AP Calculus BC/i });
@@ -214,7 +212,7 @@ describe('Portal home view', () => {
     expect(screen.queryByRole('navigation', { name: /topics|主题/i })).not.toBeInTheDocument();
 
     cleanup();
-    render(<App catalog={{ topics: [] }} baseUrl="/learnanything/" />);
+    render(<Portal catalog={{ topics: [] }} baseUrl="/learnanything/" />);
     expect(screen.getByText(/No topics discovered yet/i)).toBeInTheDocument();
     expect(screen.getByText(/暂未发现任何学习主题/)).toBeInTheDocument();
   });

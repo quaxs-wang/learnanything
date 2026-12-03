@@ -49,7 +49,7 @@ describe('production build smoke test', () => {
     }
 
     // Topic lessons and reference sheets preserved at matching relative depths
-    const sampleStaticPages = [
+    const sampleStaticHtmlFiles = [
       'ap-calculus-bc/lessons/0001-integration-by-long-division.html',
       'ap-calculus-bc/lessons/0010-euler-method.html',
       'ap-calculus-bc/reference/long-division-integration.html',
@@ -59,11 +59,11 @@ describe('production build smoke test', () => {
       'ap-statistics/reference/unit-3-glossary.html',
     ];
 
-    for (const pageRel of sampleStaticPages) {
-      const builtPage = join(outDir, pageRel);
-      expect(existsSync(builtPage), `Missing ${pageRel}`).toBe(true);
+    for (const relativeHtmlPath of sampleStaticHtmlFiles) {
+      const builtHtmlPath = join(outDir, relativeHtmlPath);
+      expect(existsSync(builtHtmlPath), `Missing ${relativeHtmlPath}`).toBe(true);
       // Verify relative ../../assets/style.css from lesson/reference resolves cleanly
-      const resolvedStyle = resolve(builtPage, '..', '..', '..', 'assets', 'style.css');
+      const resolvedStyle = resolve(builtHtmlPath, '..', '..', '..', 'assets', 'style.css');
       expect(existsSync(resolvedStyle)).toBe(true);
     }
 
