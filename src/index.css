@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1d1d1f;
+  --muted: #6b6b6b;
+  --rule: #d9d4c7;
+  --paper: #fffdf8;
+  --panel: #f5f1e6;
+  --panel-hover: #efe9d9;
+  --accent: #8a3b12;
+  --accent-soft: #f4e6db;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.font-ui {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.font-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
