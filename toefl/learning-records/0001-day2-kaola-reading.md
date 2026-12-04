@@ -12,7 +12,18 @@
   4. `Barometric Weather Forecasting` (Task 1, Complete the Words, 11:57): **5 / 10**
   5. `Mental Well-Being Workshops` (Task 2, Read in Daily Life, 12:05): **2 / 2**
 
+## Detailed Task 1 Item-Level Audit (via DOM + Copy)
+Inspected all 4 Task 1 sets (40 blanks total, 13 missed):
+- **10 / 13 missed items were left BLANK** (unfinished / skipped):
+  - *Barometric Weather Forecasting (5/10)*: `precip_______` (`precipitation`), `Varia_____` (`Variations`), `fore_____` (`forecasts`), `rap__` (`rapid`)
+  - *The Erie Canal (6/10)*: `remar_____` (`remarkable`), `fe__` (`feat`), `pion_____` (`pioneered`), `a__` (`and`)
+  - *Artistic Pigments (8/10)*: `com___` (`common`), `art____` (`artists`)
+- **Only 3 / 13 were actual wrong answers** (all part-of-speech / exact-length slot errors):
+  - *Barometric Weather Forecasting*: `appropriate` → `approaching`
+  - *Cosmic Evolution (8/10)*: `modern` → `models` (adj vs. plural noun), `evenly` → `events` (adv vs. plural noun)
+
 ## Diagnostic Takeaways
-- **Task 1 (`Complete the Words`)**: **27 / 40 (67.5%)** across 4 passages, with sharp drops on history/science vocabulary (`Barometric Weather Forecasting` 5/10, `The Erie Canal` 6/10). To hit 5.5 overall, Reading needs to be pushed toward 5.5–6.0 (~90%+ on Task 1).
+- **Real accuracy on attempted blanks is 27/30 (90.0%)!** The 67.5% headline score is mostly caused by leaving 10 blanks empty (`and`, `common`, `rapid`, `artists`, `forecasts`, etc.).
+- **Rule for Task 1 going forward**: Never submit with empty blanks; check exact letter count and part-of-speech slot (noun plural `-s` vs. adj/adv, `-ing` participle vs. adj).
 - **Task 2 (`Read in Daily Life`)**: **2 / 2 (100%)** — strong baseline on everyday comprehension.
 - **Unassessed areas**: Academic Passage (Reading Task 3), all Listening tasks, all Writing tasks (especially Build a Sentence), and all Speaking tasks.

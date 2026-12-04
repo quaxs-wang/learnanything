@@ -25,7 +25,7 @@
   - *Note*: Kaola VIP expires `2026-12-06`.
 
 ## Daily Training Log & High-Frequency Error Patterns
-- **2026-12-04 (Day 2)**: Switched to Kaola-centered workflow (`learning-records/0001-day2-kaola-reading.md`). Diagnosed Task 1 `Complete the Words` gap (67.5%, especially science/history terms). Prescribed Day 2 Kaola plan: 3× Task 1 drills (with wrong-word morphology check), 2× Task 3 Academic Passages, 1× Build a Sentence + 1× Email, and 1× Listen & Repeat + Interview baseline (or 1 full mock before VIP expires Dec 6).
+- **2026-12-04 (Day 2)**: Switched to Kaola-centered workflow (`learning-records/0001-day2-kaola-reading.md`). Audited all 40 Task 1 blanks: **10/13 misses were unfilled blanks** (including `and`, `common`, `rapid`, `artists`, `forecasts`); **actual attempted accuracy is 27/30 (90%)**, with 3 part-of-speech/length errors (`appropriate`→`approaching`, `modern`→`models`, `evenly`→`events`). Prescribed Day 2 Kaola plan: 3× Task 1 drills (zero empty blanks + check POS/letter count), 2× Task 3 Academic Passages, 1× Build a Sentence + 1× Email, and 1× Listen & Repeat + Interview baseline (or 1 full mock before VIP expires Dec 6).
 
 ## Kaola DOM / CDP Notes
 - `app.koalakoala.xyz` is a Flutter Web canvas app; call `document.querySelector('flt-semantics-placeholder')?.click()` to populate `<flt-semantics>` nodes for screenshot-free DOM reading.
