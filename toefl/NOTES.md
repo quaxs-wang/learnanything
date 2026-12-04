@@ -21,11 +21,14 @@
 - **2026-12-04 (Kaola Practice Records)**:
   - Reading Task 1 (`Complete the Words`): 27/40 (67.5%) across 4 sets — *Artistic Pigments* 8/10, *The Erie Canal* 6/10, *Cosmic Evolution* 8/10, *Barometric Weather Forecasting* 5/10; plus *Price Elasticity of Demand* **9/10 (5.4 band, 2m 33s)** — 0 blanks left, only miss `reflection` → `reflecting` (noun vs. `-ing` participle after comma + object).
   - Reading Task 2 (`Read in Daily Life`): 2/2 (100%) — *Mental Well-Being Workshops*.
-  - Reading Task 3 (`Academic Passage`), Listening, Writing, Speaking: 0 records yet (Writing vocab briefly viewed).
+  - Reading Task 3 (`Academic Passage`): **10/10 (100%)** across 2 sets (`2026-12-04`) — *Health Informatics* **5/5** (`19:55`), *Parallel Computing Tradeoffs* **5/5** (`19:59`).
+  - Listening, Writing, Speaking: 0 records yet (Writing vocab briefly viewed).
   - *Note*: Kaola VIP expires `2026-12-06`.
 
 ## Daily Training Log & High-Frequency Error Patterns
-- **2026-12-04 (Day 2)**: Switched to Kaola-centered workflow (`learning-records/0001-day2-kaola-reading.md`). Audited all 40 Task 1 blanks: **10/13 misses were unfilled blanks** (including `and`, `common`, `rapid`, `artists`, `forecasts`); **actual attempted accuracy is 27/30 (90%)**, with 3 part-of-speech/length errors (`appropriate`→`approaching`, `modern`→`models`, `evenly`→`events`). Prescribed Day 2 Kaola plan: 3× Task 1 drills (zero empty blanks + check POS/letter count), 2× Task 3 Academic Passages, 1× Build a Sentence + 1× Email, and 1× Listen & Repeat + Interview baseline (or 1 full mock before VIP expires Dec 6).
+- **2026-12-04 (Day 2)**:
+  - Morning/Afternoon (`learning-records/0001-day2-kaola-reading.md`): Audited all 40 Task 1 blanks (**10/13 misses were unfilled blanks**; actual attempted accuracy **27/30 = 90%**; 3 POS/length errors: `appropriate`→`approaching`, `modern`→`models`, `evenly`→`events`), then *Price Elasticity of Demand* hit **9/10 (5.4 band, 2m 33s)** with 0 blanks left (only miss `reflection`→`reflecting`).
+  - Evening (`learning-records/0002-day2-kaola-academic-reading.md`): Completed Reading Task 3 baseline (**10/10** on *Health Informatics* + *Parallel Computing Tradeoffs* in ~4 min). Reading baseline complete across all 3 task types; shift focus immediately to Writing and Speaking baselines.
 
 ## Kaola DOM / CDP Notes
 - `app.koalakoala.xyz` is a Flutter Web canvas app; call `document.querySelector('flt-semantics-placeholder')?.click()` to populate `<flt-semantics>` nodes for screenshot-free DOM reading.
