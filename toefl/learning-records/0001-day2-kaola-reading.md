@@ -21,6 +21,7 @@ Inspected all 4 Task 1 sets (40 blanks total, 13 missed):
 - **Only 3 / 13 were actual wrong answers** (all part-of-speech / exact-length slot errors):
   - *Barometric Weather Forecasting*: `appropriate` → `approaching`
   - *Cosmic Evolution (8/10)*: `modern` → `models` (adj vs. plural noun), `evenly` → `events` (adv vs. plural noun)
+- **Follow-up Task 1 set (`Price Elasticity of Demand`, 16:27)**: **9 / 10 (5.4 band, 2m 33s)** — zero empty blanks; only miss Q8 `reflection` → `reflecting` (comma + object noun phrase `consumers' willingness` requires `-ing` participle, not noun `-tion`).
 
 ## Diagnostic Takeaways
 - **Real accuracy on attempted blanks is 27/30 (90.0%)!** The 67.5% headline score is mostly caused by leaving 10 blanks empty (`and`, `common`, `rapid`, `artists`, `forecasts`, etc.).

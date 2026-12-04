@@ -19,7 +19,7 @@
 
 ## Baseline & Mock Score Log
 - **2026-12-04 (Kaola Practice Records)**:
-  - Reading Task 1 (`Complete the Words`): 27/40 (67.5%) across 4 sets — *Artistic Pigments* 8/10, *The Erie Canal* 6/10, *Cosmic Evolution* 8/10, *Barometric Weather Forecasting* 5/10.
+  - Reading Task 1 (`Complete the Words`): 27/40 (67.5%) across 4 sets — *Artistic Pigments* 8/10, *The Erie Canal* 6/10, *Cosmic Evolution* 8/10, *Barometric Weather Forecasting* 5/10; plus *Price Elasticity of Demand* **9/10 (5.4 band, 2m 33s)** — 0 blanks left, only miss `reflection` → `reflecting` (noun vs. `-ing` participle after comma + object).
   - Reading Task 2 (`Read in Daily Life`): 2/2 (100%) — *Mental Well-Being Workshops*.
   - Reading Task 3 (`Academic Passage`), Listening, Writing, Speaking: 0 records yet (Writing vocab briefly viewed).
   - *Note*: Kaola VIP expires `2026-12-06`.
