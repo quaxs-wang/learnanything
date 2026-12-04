@@ -18,7 +18,11 @@
 - 听后复述 Listen and Repeat · 模拟面试 Take an Interview
 
 ## Baseline & Mock Score Log
-*(Pending user's first Kaola submission)*
+- **2026-12-04 (Kaola Practice Records)**:
+  - Reading Task 1 (`Complete the Words`): 27/40 (67.5%) across 4 sets — *Artistic Pigments* 8/10, *The Erie Canal* 6/10, *Cosmic Evolution* 8/10, *Barometric Weather Forecasting* 5/10.
+  - Reading Task 2 (`Read in Daily Life`): 2/2 (100%) — *Mental Well-Being Workshops*.
+  - Reading Task 3 (`Academic Passage`), Listening, Writing, Speaking: 0 records yet (Writing vocab briefly viewed).
+  - *Note*: Kaola VIP expires `2026-12-06`.
 
 ## Daily Training Log & High-Frequency Error Patterns
-- **2026-12-04 (Day 2 reset)**: Switched to Kaola-centered workflow. Lightweight archive initialized; awaiting user's existing Kaola mock/section results to log baseline and prescribe today's training.
+- **2026-12-04 (Day 2)**: Switched to Kaola-centered workflow (`learning-records/0001-day2-kaola-reading.md`). Diagnosed Task 1 `Complete the Words` gap (67.5%, especially science/history terms). Prescribed Day 2 Kaola plan: 3× Task 1 drills (with wrong-word morphology check), 2× Task 3 Academic Passages, 1× Build a Sentence + 1× Email, and 1× Listen & Repeat + Interview baseline (or 1 full mock before VIP expires Dec 6).
