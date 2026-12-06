@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0011: Finding General Solutions Using Separation of Variables / 第 0011 课：用分离变量法求通解</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0011 &middot; Topic 7.6 &middot; about 40 minutes / 大约 40 分钟</p>
+<h1>Finding General Solutions Using Separation of Variables</h1>
+<p class="zh-sub">用分离变量法求通解</p>
+<p class="lede">Slope fields show shapes and Euler's method gives numbers. Separation of variables gives an exact formula for the general solution—when the $x$ and $y$ parts can be pulled onto opposite sides.</p>
+<p class="zh">斜率场给出曲线的大致形状，欧拉方法给出近似数值。分离变量法则能给出通解的精确公式——只要方程里的 $x$ 和 $y$ 可以拆到等号两边。</p>
+
+<h2 id="step1">1. Review: direct integration from Unit 6 <span class="zh-inline">第 1 节：复习：第 6 单元的直接积分</span></h2>
+<p>
+  This lesson builds on Unit 6 antiderivatives, <a href="0008-differential-equations-modeling-and-verifying.html">Lesson 0008</a> (general solutions), and <a href="0010-euler-method.html">Lesson 0010</a> (Euler's method). When $\dfrac{dy}{dx}$ depends only on $x$, integrating both sides with respect to $x$ immediately gives the general solution.
+</p>
+<p class="zh">本课衔接第 6 单元的原函数、<a href="0008-differential-equations-modeling-and-verifying.html">第 0008 课</a>（通解）和<a href="0010-euler-method.html">第 0010 课</a>（欧拉方法）。当 $\dfrac{dy}{dx}$ 只含 $x$ 时，两边直接对 $x$ 积分就能得到通解。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  Find the general solution of $\dfrac{dy}{dx} = 3x^2 - 4$.
+</p>
+<p class="zh">求微分方程 $\dfrac{dy}{dx} = 3x^2 - 4$ 的通解。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    Integrate both sides with respect to $x$:
+  </p>
+  <p class="zh">两边同时对 $x$ 积分：</p>
+  <div class="display">
+  $$y = \int (3x^2 - 4)\,dx = x^3 - 4x + C$$
+  </div>
+  <p>
+    Here $C$ is an arbitrary constant, so this formula describes an entire family of curves.
+  </p>
+  <p class="zh">这里 $C$ 是任意常数，所以这个公式表示一整族曲线。</p>
+</details>
+
+<h2 id="step2">2. Where the old methods fall short <span class="zh-inline">第 2 节：旧方法不够用的地方</span></h2>
+<p>
+  Now look at a slightly different equation:
+</p>
+<p class="zh">现在看一个稍微不同的方程：</p>
+<div class="display">
+$$\frac{dy}{dx} = 2xy$$
+</div>
+<p>
+  Both $x$ and $y$ appear on the right-hand side.
+</p>
+<p class="zh">等号右边同时出现了 $x$ 和 $y$。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  (a) Can you integrate both sides with respect to $x$ directly and write $y = \int 2xy\,dx = x^2 y + C$? Check by differentiating $x^2 y + C$.<br>
+  (b) Can Euler's method from <a href="0010-euler-method.html">Lesson 0010</a> give you an exact formula for the general solution?
+</p>
+<p class="zh">(a) 能像第 6 单元那样直接对 $x$ 积分，写成 $y = \int 2xy\,dx = x^2 y + C$ 吗？试着对 $x^2 y + C$ 求导验算。<br>(b) <a href="0010-euler-method.html">第 0010 课</a>的欧拉方法能给出通解的精确公式吗？</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    (a) <strong>No.</strong> Remember from <a href="../reference/differential-equations.html">Lesson 0008</a>: $y$ is an unknown function of $x$, not a constant! You cannot pull $y$ outside $\int \cdots\,dx$. If you differentiate $x^2 y + C$ using the product rule, you get $2xy + x^2 y'$, which is not $2xy$.
+  </p>
+  <p class="zh">(a) <strong>不能。</strong>回想<a href="../reference/differential-equations.html">第 0008 课</a>：$y$ 是关于 $x$ 的未知函数，不是常数，不能把它提出 $\int \cdots\,dx$ 之外。对 $x^2 y + C$ 用乘积法则求导会得到 $2xy + x^2 y'$，并不是 $2xy$。</p>
+  <p>
+    (b) <strong>No.</strong> Euler's method needs a starting point and only produces approximate numbers, never an exact formula for $y$.
+  </p>
+  <p class="zh">(b) <strong>不能。</strong>欧拉方法需要起点，而且只能算出近似数字，给不出 $y$ 的精确公式。</p>
+</details>
+<p>
+  To integrate without getting stuck, we need to move every $y$ to the $dy$ side and every $x$ to the $dx$ side <strong>before</strong> integrating. That is <strong>separation of variables</strong>.
+</p>
+<p class="zh">为了能顺利积分，我们需要在积分<strong>之前</strong>，把所有 $y$ 移到 $dy$ 那一边，把所有 $x$ 移到 $dx$ 那一边。这就是<strong>分离变量法</strong>。</p>
+
+<h2 id="step3">3. Which equations are separable? <span class="zh-inline">第 3 节：哪些微分方程可以分离变量？</span></h2>
+<p>
+  A first-order differential equation is <strong>separable</strong> if it can be written as a product of a function of $x$ alone and a function of $y$ alone:
+</p>
+<p class="zh">如果一个一阶微分方程可以写成“纯 $x$ 函数”与“纯 $y$ 函数”的乘积，它就是<strong>可分离微分方程</strong>：</p>
+<div class="display">
+$$\frac{dy}{dx} = f(x)\,g(y)$$
+</div>
+<p>
+  A quotient like $\dfrac{f(x)}{h(y)}$ is also separable, because $\dfrac{f(x)}{h(y)} = f(x)\cdot\dfrac{1}{h(y)}$. Sometimes you must factor first to see the product.
+</p>
+<p class="zh">像 $\dfrac{f(x)}{h(y)}$ 这样的商也是可分离的，因为它可以写成 $f(x)\cdot\dfrac{1}{h(y)}$。有时需要先提取公因式，才能看出这个乘积结构。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  Decide whether each equation is separable. If it is, name $f(x)$ and $g(y)$:
+</p>
+<p class="zh">判断下面每个方程是否可分离；如果可分离，写出 $f(x)$ 和 $g(y)$：</p>
+<ol>
+  <li>$\dfrac{dy}{dx} = 2xy$</li>
+  <li>$\dfrac{dy}{dx} = x + y$</li>
+  <li>$\dfrac{dy}{dx} = x^2 y + y$</li>
+</ol>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ol>
+    <li><strong>Separable.</strong> $f(x) = 2x$ and $g(y) = y$. <span class="zh"><strong>可分离。</strong>$f(x) = 2x$，$g(y) = y$。</span></li>
+    <li><strong>Not separable.</strong> $x + y$ is a sum that cannot be factored into $f(x)\,g(y)$. (That is why we used Euler's method on $y' = x + y$ in Lesson 0010 Practice 2.) <span class="zh"><strong>不可分离。</strong>$x + y$ 是加法，无法因式分解成 $f(x)\,g(y)$。（这就是第 0010 课练习 2 对 $y' = x + y$ 用欧拉方法的原因。）</span></li>
+    <li><strong>Separable.</strong> Factor out $y$: $x^2 y + y = (x^2 + 1)y$, so $f(x) = x^2 + 1$ and $g(y) = y$. <span class="zh"><strong>可分离。</strong>先提取公因式 $y$：$x^2 y + y = (x^2 + 1)y$，所以 $f(x) = x^2 + 1$，$g(y) = y$。</span></li>
+  </ol>
+</details>
+
+<h2 id="step4">4. Separation of variables, line by line <span class="zh-inline">第 4 节：分离变量法，逐行看</span></h2>
+<p>
+  The whole method follows four moves. One crucial habit: <strong>check $g(y) = 0$ before you divide by $g(y)$</strong>, because dividing assumes $g(y) \neq 0$ and can silently drop constant (equilibrium) solutions.
+</p>
+<p class="zh">整个方法分四步。有一个关键习惯：<strong>在两边除以 $g(y)$ 之前，先检查 $g(y) = 0$</strong>，因为做除法默认了 $g(y) \neq 0$，可能会悄悄漏掉常数解（平衡解）。</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 560 225" role="img" aria-label="Flowchart for separation of variables: check g(y)=0 for equilibrium solutions before dividing, then separate dy/g(y)=f(x)dx, integrate both sides, solve for y, and check whether C recovers the equilibrium solutions.">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6b6b6b"/>
+    </marker>
+    <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8a3b12"/>
+    </marker>
+  </defs>
+
+  <!-- Start box -->
+  <rect x="195" y="10" width="170" height="36" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="1.5"/>
+  <text x="280" y="33" font-size="13" text-anchor="middle" fill="#1d1d1f" font-family="Georgia, serif" font-weight="bold">dy/dx = f(x) · g(y)</text>
+
+  <!-- Branch arrows -->
+  <path d="M 230 46 L 120 76" fill="none" stroke="#8a3b12" stroke-width="1.5" marker-end="url(#arr-acc)"/>
+  <path d="M 330 46 L 420 76" fill="none" stroke="#6b6b6b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Left branch: g(y)=0 -->
+  <rect x="20" y="78" width="195" height="52" rx="4" fill="#fffdf8" stroke="#8a3b12" stroke-width="1.5"/>
+  <text x="117" y="99" font-size="12" text-anchor="middle" fill="#8a3b12" font-family="system-ui" font-weight="bold">1. Check g(y) = 0</text>
+  <text x="117" y="118" font-size="11.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">Save equilibrium solutions</text>
+
+  <!-- Right branch: separate -->
+  <rect x="275" y="78" width="265" height="52" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="1.4"/>
+  <text x="407" y="99" font-size="12" text-anchor="middle" fill="#1d1d1f" font-family="system-ui" font-weight="bold">2. Separate (for g(y) ≠ 0)</text>
+  <text x="407" y="118" font-size="12" text-anchor="middle" fill="#1d1d1f" font-family="Georgia, serif">dy / g(y) = f(x) dx</text>
+
+  <!-- Arrow down to step 3 & 4 -->
+  <path d="M 407 130 L 407 156" fill="none" stroke="#6b6b6b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="275" y="158" width="265" height="56" rx="4" fill="#fff" stroke="#1d1d1f" stroke-width="1.4"/>
+  <text x="407" y="179" font-size="12" text-anchor="middle" fill="#1d1d1f" font-family="system-ui" font-weight="bold">3. Integrate &amp; 4. Solve for y</text>
+  <text x="407" y="199" font-size="11.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">Add one +C, isolate y if possible</text>
+
+  <!-- Merge arrow from equilibrium box -->
+  <path d="M 117 130 L 117 186 L 270 186" fill="none" stroke="#8a3b12" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-acc)"/>
+  <text x="194" y="179" font-size="11" text-anchor="middle" fill="#8a3b12" font-family="system-ui">Include in C or list?</text>
+</svg>
+<figcaption>The four-step separation workflow. Always inspect $g(y) = 0$ before dividing, then check at the end whether the constant $C$ already covers those equilibrium solutions. <span class="zh">分离变量法的四步流程：除法前先检查 $g(y) = 0$，最后再确认常数 $C$ 是否已经包含这些平衡解。</span></figcaption>
+</figure>
+
+<p>
+  <strong>Standard worked solution 1.</strong> Find the general solution of $\dfrac{dy}{dx} = 2xy$.
+</p>
+<p class="zh"><strong>标准解法 1。</strong>求 $\dfrac{dy}{dx} = 2xy$ 的通解。</p>
+
+<p><strong>Step 1: Check $g(y) = 0$ before dividing.</strong></p>
+<p>
+  Here $g(y) = y$. Setting $y = 0$ gives $\dfrac{dy}{dx} = 0$ on the left and $2x(0) = 0$ on the right. So $y = 0$ is an <strong>equilibrium solution</strong>. Keep it aside for Step 4.
+</p>
+<p class="zh"><strong>第 1 步：除法前先检查 $g(y) = 0$。</strong>这里 $g(y) = y$。令 $y = 0$，左边 $\dfrac{dy}{dx} = 0$，右边 $2x(0) = 0$，两边相等。所以 $y = 0$ 是一个<strong>平衡解</strong>，先记下来，第 4 步再检查。</p>
+
+<p><strong>Step 2: Separate the variables (assuming $y \neq 0$).</strong></p>
+<p>
+  Divide both sides by $y$ and multiply by $dx$ so all $y$'s stay on the left and all $x$'s stay on the right:
+</p>
+<p class="zh"><strong>第 2 步：分离变量（假设 $y \neq 0$）。</strong>两边除以 $y$、乘以 $dx$，让左边只留 $y$，右边只留 $x$：</p>
+<div class="display">
+$$\frac{1}{y}\,dy = 2x\,dx$$
+</div>
+<p class="callout">
+  Why is moving $dx$ allowed? Think of the chain rule in reverse: starting from $\dfrac{1}{y}\dfrac{dy}{dx} = 2x$ and integrating both sides with respect to $x$ gives $\int \dfrac{1}{y}\dfrac{dy}{dx}\,dx = \int 2x\,dx$, and substitution turns the left side into $\int \dfrac{1}{y}\,dy$. Moving $dx$ is a clean shorthand for that exact step.
+  <span class="zh">为什么可以把 $dx$ 移到右边？这是链式法则的逆过程：从 $\dfrac{1}{y}\dfrac{dy}{dx} = 2x$ 两边对 $x$ 积分得 $\int \dfrac{1}{y}\dfrac{dy}{dx}\,dx = \int 2x\,dx$，换元后左边就是 $\int \dfrac{1}{y}\,dy$。把 $dx$ 移过去只是这一步的简洁写法。</span>
+</p>
+
+<p><strong>Step 3: Integrate both sides.</strong></p>
+<div class="display">
+$$\int \frac{1}{y}\,dy = \int 2x\,dx$$
+$$\ln|y| = x^2 + C_1$$
+</div>
+<p>
+  Notice we write only <strong>one</strong> arbitrary constant $+C_1$ (on the $x$ side). Writing $+C_L$ on the left and $+C_R$ on the right just gives $C_R - C_L$, which is still one arbitrary constant.
+</p>
+<p class="zh"><strong>第 3 步：两边分别积分。</strong>注意只需要写<strong>一个</strong>任意常数 $+C_1$（通常写在 $x$ 这一边）。如果两边各写 $+C_L$ 和 $+C_R$，移项后 $C_R - C_L$ 依然只是一个任意常数。</p>
+
+<p><strong>Step 4: Solve for $y$ and rename the constant.</strong></p>
+<p>
+  Do every algebra move one line at a time:
+</p>
+<p class="zh"><strong>第 4 步：解出 $y$ 并化简常数。</strong>把每一步代数变形逐行写清：</p>
+<ul>
+  <li>Exponentiate both sides (raise $e$ to each side): $|y| = e^{x^2 + C_1}$. <span class="zh">两边取指数（以 $e$ 为底）：$|y| = e^{x^2 + C_1}$。</span></li>
+  <li>Split the sum in the exponent using $e^{a+b} = e^a \cdot e^b$: $|y| = e^{C_1}\,e^{x^2}$. (Careful: it is a <em>product</em>, NOT $e^{x^2} + e^{C_1}$!) <span class="zh">用指数法则 $e^{a+b} = e^a \cdot e^b$ 拆开：$|y| = e^{C_1}\,e^{x^2}$。（注意：这里是<em>乘积</em>，绝对不是 $e^{x^2} + e^{C_1}$！）</span></li>
+  <li>Drop the absolute value: $y = \pm e^{C_1}\,e^{x^2}$. <span class="zh">去掉绝对值：$y = \pm e^{C_1}\,e^{x^2}$。</span></li>
+  <li>Because $e^{C_1}$ takes every positive value, $\pm e^{C_1}$ takes every <strong>nonzero</strong> real value. Rename it $C$: $y = Ce^{x^2}$ ($C \neq 0$). <span class="zh">因为 $e^{C_1}$ 可以取遍所有正实数，所以 $\pm e^{C_1}$ 可以取遍所有<strong>非零</strong>实数。把它改记为 $C$：$y = Ce^{x^2}$（$C \neq 0$）。</span></li>
+  <li>Bring back Step 1: setting $C = 0$ in $y = Ce^{x^2}$ gives $y = 0$, which is our equilibrium solution! So allowing $C$ to be <strong>any real number</strong> covers every solution at once: <span class="zh">把第 1 步接回来：在 $y = Ce^{x^2}$ 里令 $C = 0$ 恰好得到平衡解 $y = 0$！所以只要允许 $C$ 取<strong>任意实数</strong>，就能统一写出全部通解：</span></li>
+</ul>
+<div class="display">
+$$y = Ce^{x^2} \qquad (C \in \mathbb{R})$$
+</div>
+
+<p>
+  <strong>Check (验算):</strong> Differentiate $y = Ce^{x^2}$ with the chain rule: $y' = C e^{x^2}\cdot 2x = 2x(Ce^{x^2}) = 2xy$. Matches! ✓
+</p>
+<p class="zh"><strong>验算：</strong>用链式法则对 $y = Ce^{x^2}$ 求导：$y' = Ce^{x^2}\cdot 2x = 2x(Ce^{x^2}) = 2xy$。完全一致！✓</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 250" role="img" aria-label="Family of solution curves y = C e^(x^2) for C = 1, 0.5, 0, -0.5, -1, showing positive curves above the x-axis, negative curves below, and the equilibrium solution y = 0 along the x-axis">
+  <!-- Axes -->
+  <line x1="36" y1="125" x2="330" y2="125" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="180" y1="22" x2="180" y2="228" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="334" y="129" font-size="12" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">x</text>
+  <text x="186" y="26" font-size="12" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">y</text>
+
+  <!-- Tick labels -->
+  <text x="70" y="142" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">−1</text>
+  <text x="290" y="142" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">1</text>
+  <text x="173" y="99" font-size="11" text-anchor="end" fill="#6b6b6b" font-family="system-ui">1</text>
+  <text x="173" y="159" font-size="11" text-anchor="end" fill="#6b6b6b" font-family="system-ui">−1</text>
+
+  <!-- C = 1 -->
+  <polyline points="70,43.5 92,68.1 114,82.0 136,89.8 158,93.8 180,95.0 202,93.8 224,89.8 246,82.0 268,68.1 290,43.5" fill="none" stroke="#2f6b3a" stroke-width="2"/>
+  <text x="296" y="45" font-size="11.5" fill="#2f6b3a" font-family="system-ui">C = 1</text>
+
+  <!-- C = 0.5 -->
+  <polyline points="70,84.2 92,96.6 114,103.5 136,107.4 158,109.4 180,110.0 202,109.4 224,107.4 246,103.5 268,96.6 290,84.2" fill="none" stroke="#2f6b3a" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="296" y="88" font-size="11.5" fill="#2f6b3a" font-family="system-ui">C = 0.5</text>
+
+  <!-- C = 0 (equilibrium) -->
+  <line x1="56" y1="125" x2="304" y2="125" stroke="#8a3b12" stroke-width="2.5"/>
+  <text x="242" y="119" font-size="11" fill="#8a3b12" font-family="system-ui" font-weight="bold">C = 0 (y = 0)</text>
+
+  <!-- C = -0.5 -->
+  <polyline points="70,165.8 92,153.4 114,146.5 136,142.6 158,140.6 180,140.0 202,140.6 224,142.6 246,146.5 268,153.4 290,165.8" fill="none" stroke="#1d1d1f" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="296" y="170" font-size="11.5" fill="#1d1d1f" font-family="system-ui">C = −0.5</text>
+
+  <!-- C = -1 -->
+  <polyline points="70,206.5 92,181.9 114,168.0 136,160.2 158,156.2 180,155.0 202,156.2 224,160.2 246,168.0 268,181.9 290,206.5" fill="none" stroke="#1d1d1f" stroke-width="2"/>
+  <text x="296" y="210" font-size="11.5" fill="#1d1d1f" font-family="system-ui">C = −1</text>
+</svg>
+<figcaption>The general solution $y = Ce^{x^2}$ is a family of curves: $C &gt; 0$ sits above the $x$-axis (green), $C &lt; 0$ sits below (black), and the equilibrium solution $y = 0$ (rust) is the member $C = 0$. <span class="zh">通解 $y = Ce^{x^2}$ 是一族曲线：$C &gt; 0$ 在 $x$ 轴上方（绿色），$C &lt; 0$ 在下方（黑色），平衡解 $y = 0$（红棕色）正好对应 $C = 0$。</span></figcaption>
+</figure>
+
+<p class="step">Practice 1 · 练习 1</p>
+<p>
+  Find the general solution of $\dfrac{dy}{dx} = (x^2 - 4)(3y + 2)$. Write out all four steps on paper before opening the answer. (Hint: on the left side, use substitution $u = 3y + 2$.)
+</p>
+<p class="zh">求 $\dfrac{dy}{dx} = (x^2 - 4)(3y + 2)$ 的通解。打开答案前先在纸上写出全部四步。（提示：左边积分用换元 $u = 3y + 2$。）</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p><strong>Step 1 (equilibrium):</strong> Set $3y + 2 = 0 \implies y = -\dfrac{2}{3}$. Check: $y' = 0$ and $(x^2 - 4)(0) = 0$, so $y = -\dfrac{2}{3}$ is an equilibrium solution.</p>
+  <p class="zh"><strong>第 1 步（平衡解）：</strong>令 $3y + 2 = 0 \implies y = -\dfrac{2}{3}$。检验：$y' = 0$，右边为 $0$，所以 $y = -\dfrac{2}{3}$ 是平衡解。</p>
+  <p><strong>Step 2 (separate, for $y \neq -\frac{2}{3}$):</strong></p>
+  <div class="display">
+  $$\frac{1}{3y + 2}\,dy = (x^2 - 4)\,dx$$
+  </div>
+  <p><strong>Step 3 (integrate):</strong> On the left, let $u = 3y + 2$, so $du = 3\,dy$ and $dy = \frac{1}{3}\,du$.</p>
+  <p class="zh"><strong>第 3 步（积分）：</strong>左边令 $u = 3y + 2$，得 $du = 3\,dy$，即 $dy = \frac{1}{3}\,du$。</p>
+  <div class="display">
+  $$\frac{1}{3}\ln|3y + 2| = \frac{x^3}{3} - 4x + C_1$$
+  </div>
+  <p><strong>Step 4 (solve for $y$):</strong></p>
+  <ul>
+    <li>Multiply both sides by $3$ (let $C_2 = 3C_1$): $\ln|3y + 2| = x^3 - 12x + C_2$.</li>
+    <li>Exponentiate: $|3y + 2| = e^{C_2} e^{x^3 - 12x}$.</li>
+    <li>Drop absolute value (let $C_3 = \pm e^{C_2} \neq 0$): $3y + 2 = C_3 e^{x^3 - 12x}$.</li>
+    <li>Isolate $y$: $y = \dfrac{C_3}{3} e^{x^3 - 12x} - \dfrac{2}{3}$.</li>
+    <li>Let $C = \dfrac{C_3}{3}$. Setting $C = 0$ gives the equilibrium $y = -\dfrac{2}{3}$, so for any real $C$:</li>
+  </ul>
+  <div class="display">
+  $$y = Ce^{x^3 - 12x} - \frac{2}{3}$$
+  </div>
+  <p>This is Example 4.10 in the primary source.</p>
+  <p class="zh">这正是主要来源里的例 4.10。</p>
+</details>
+
+<h2 id="step5">5. Other integral forms: arctan and implicit solutions <span class="zh-inline">第 5 节：其他积分形式：反正切与隐式通解</span></h2>
+<p>
+  Not every separable equation gives $\ln|y|$. Whatever antiderivative appears on the $y$-side, the same four steps still work—just be careful about where $C$ ends up when you solve for $y$.
+</p>
+<p class="zh">并不是每道可分离方程都会出现 $\ln|y|$。不管 $y$ 那一边积出什么原函数，同样的四步依然有效——只是解出 $y$ 时，要格外留意常数 $C$ 落在什么位置。</p>
+
+<p>
+  <strong>Standard worked solution 2.</strong> Find the general solution of $\dfrac{dy}{dx} = x(1 + y^2)$.
+</p>
+<p class="zh"><strong>标准解法 2。</strong>求 $\dfrac{dy}{dx} = x(1 + y^2)$ 的通解。</p>
+<ol>
+  <li><strong>Check $g(y) = 0$:</strong> Since $y^2 \ge 0$, we have $1 + y^2 \ge 1 &gt; 0$ for every real $y$. There are <strong>no</strong> equilibrium solutions. <span class="zh"><strong>检查 $g(y) = 0$：</strong>因为 $y^2 \ge 0$，所以对任意实数 $y$ 都有 $1 + y^2 \ge 1 &gt; 0$，<strong>没有</strong>平衡解。</span></li>
+  <li><strong>Separate:</strong> $\dfrac{1}{1 + y^2}\,dy = x\,dx$. <span class="zh"><strong>分离变量：</strong>$\dfrac{1}{1 + y^2}\,dy = x\,dx$。</span></li>
+  <li><strong>Integrate both sides:</strong> Recall $\int \dfrac{1}{1 + y^2}\,dy = \arctan y$ from Unit 6: <span class="zh"><strong>两边积分：</strong>回想第 6 单元公式 $\int \dfrac{1}{1 + y^2}\,dy = \arctan y$：</span>
+    <div class="display">
+    $$\arctan y = \frac{1}{2}x^2 + C$$
+    </div>
+  </li>
+  <li><strong>Solve for $y$:</strong> Apply $\tan$ to both sides: <span class="zh"><strong>解出 $y$：</strong>两边同时取正切 $\tan$：</span>
+    <div class="display">
+    $$y = \tan\!\left(\frac{1}{2}x^2 + C\right)$$
+    </div>
+  </li>
+</ol>
+<p class="callout">
+  <strong>Common trap:</strong> $C$ stays <em>inside</em> the parentheses! $\tan\!\left(\frac{1}{2}x^2 + C\right)$ is <strong>not</strong> the same as $\tan\!\left(\frac{1}{2}x^2\right) + C$.
+  <span class="zh"><strong>常见陷阱：</strong>$C$ 必须留在括号<em>里面</em>！$\tan\!\left(\frac{1}{2}x^2 + C\right)$ 与 $\tan\!\left(\frac{1}{2}x^2\right) + C$ 完全不同。</span>
+</p>
+<p>
+  <strong>Check (验算):</strong> $y' = \sec^2\!\left(\frac{1}{2}x^2 + C\right)\cdot x = \left(1 + \tan^2\!\left(\frac{1}{2}x^2 + C\right)\right)x = x(1 + y^2)$. ✓
+</p>
+<p class="zh"><strong>验算：</strong>$y' = \sec^2\!\left(\frac{1}{2}x^2 + C\right)\cdot x = \left(1 + \tan^2\!\left(\frac{1}{2}x^2 + C\right)\right)x = x(1 + y^2)$。✓</p>
+
+<p class="step">Practice 2 · 练习 2</p>
+<p>
+  Find the general solution of $\dfrac{dy}{dx} = \dfrac{x}{y}$ ($y \neq 0$). Write the <strong>implicit general solution</strong> (without square roots) first, then write the <strong>explicit general solution</strong> solved for $y$.
+</p>
+<p class="zh">求 $\dfrac{dy}{dx} = \dfrac{x}{y}$（$y \neq 0$）的通解。先写出不含根号的<strong>隐式通解</strong>，再解出 $y$ 写成<strong>显式通解</strong>。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ol>
+    <li><strong>Check domain:</strong> $y$ is already in the denominator, so $y \neq 0$ (no equilibrium solution $y = 0$). <span class="zh"><strong>检查定义域：</strong>$y$ 已在分母中，故 $y \neq 0$（无平衡解 $y = 0$）。</span></li>
+    <li><strong>Separate:</strong> $y\,dy = x\,dx$. <span class="zh"><strong>分离变量：</strong>$y\,dy = x\,dx$。</span></li>
+    <li><strong>Integrate:</strong> $\dfrac{1}{2}y^2 = \dfrac{1}{2}x^2 + C_1$. <span class="zh"><strong>积分：</strong>$\dfrac{1}{2}y^2 = \dfrac{1}{2}x^2 + C_1$。</span></li>
+    <li><strong>Simplify:</strong> Multiply both sides by $2$ and set $C = 2C_1$:
+      <div class="display">
+      $$y^2 = x^2 + C \quad (\text{implicit general solution / 隐式通解})$$
+      $$y = \pm\sqrt{x^2 + C} \quad (\text{explicit general solution / 显式通解})$$
+      </div>
+    </li>
+  </ol>
+  <p>In Topic 7.7, an initial condition like $y(0) = -3$ will pick one sign (here the minus sign) and one value of $C$.</p>
+  <p class="zh">在 7.7 节里，初始条件（如 $y(0) = -3$）会帮我们确定取正号还是负号，并算出 $C$。</p>
+</details>
+
+<h2 id="step6">6. Equilibrium solutions that $C$ cannot recover <span class="zh-inline">第 6 节：常数 $C$ 覆盖不到的平衡解</span></h2>
+<p>
+  In Worked Solution 1 and Practice 1, setting $C = 0$ magically brought back the equilibrium solution we had set aside in Step 1. Does that always happen? Test it yourself.
+</p>
+<p class="zh">在标准解法 1 和练习 1 里，令 $C = 0$ 刚好把第 1 步记下的平衡解收了回来。每次都会这样吗？自己试一道看看。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  Find the general solution of $\dfrac{dy}{dx} = y^2$. Check $g(y) = 0$ first, then separate and solve for $y \neq 0$. Can any real number $C$ turn your formula into the equilibrium solution?
+</p>
+<p class="zh">求 $\dfrac{dy}{dx} = y^2$ 的通解。先检查 $g(y) = 0$，再在 $y \neq 0$ 时分离变量求解。有没有某个实数 $C$ 能把你的公式变成那个平衡解？</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ol>
+    <li><strong>Check $g(y) = 0$:</strong> $y^2 = 0 \implies y = 0$. Since $y' = 0 = 0^2$, $y = 0$ is an equilibrium solution. <span class="zh"><strong>检查 $g(y) = 0$：</strong>$y^2 = 0 \implies y = 0$。代入得 $y' = 0 = 0^2$，所以 $y = 0$ 是平衡解。</span></li>
+    <li><strong>Separate ($y \neq 0$):</strong> $\dfrac{1}{y^2}\,dy = 1\,dx$, which is $y^{-2}\,dy = dx$. <span class="zh"><strong>分离变量（$y \neq 0$）：</strong>$\dfrac{1}{y^2}\,dy = 1\,dx$，即 $y^{-2}\,dy = dx$。</span></li>
+    <li><strong>Integrate (power rule):</strong> $\dfrac{y^{-1}}{-1} = x + C \implies -\dfrac{1}{y} = x + C$. <span class="zh"><strong>积分（幂次法则）：</strong>$\dfrac{y^{-1}}{-1} = x + C \implies -\dfrac{1}{y} = x + C$。</span></li>
+    <li><strong>Solve for $y$:</strong>
+      <div class="display">
+      $$y = -\frac{1}{x + C}$$
+      </div>
+    </li>
+    <li><strong>Check the equilibrium solution:</strong> No real value of $C$ can ever make $-\dfrac{1}{x + C}$ equal to $0$, because the numerator is $-1 \neq 0$! So we must list $y = 0$ separately:
+      <div class="display">
+      $$y = -\frac{1}{x + C} \quad \text{or} \quad y = 0$$
+      </div>
+      <span class="zh"><strong>核对平衡解：</strong>无论 $C$ 取什么实数，$-\dfrac{1}{x + C}$ 的分子都是 $-1 \neq 0$，永远不可能等于 $0$！所以必须把 $y = 0$ 单独列出来：$y = -\dfrac{1}{x + C}$ 或 $y = 0$。</span>
+    </li>
+  </ol>
+</details>
+
+<h2 id="quiz">7. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="2">
+    <p>1. Which of these differential equations is <em>not</em> separable?</p>
+    <p class="zh">1. 下面哪一个微分方程<em>不可</em>分离变量？</p>
+    <div class="opts">
+      <button type="button">$\dfrac{dy}{dx} = x^2 y + y$</button>
+      <button type="button">$\dfrac{dy}{dx} = \dfrac{e^x}{y^2}$</button>
+      <button type="button">$\dfrac{dy}{dx} = x^2 + y^2$</button>
+      <button type="button">$\dfrac{dy}{dx} = \sin(x)\cos(y)$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$x^2 + y^2$ cannot be factored into a product $f(x)\,g(y)$. By contrast, $x^2 y + y = (x^2 + 1)y$ factors cleanly.
+      <span class="zh">$x^2 + y^2$ 无法因式分解为 $f(x)\,g(y)$ 的乘积；而 $x^2 y + y = (x^2 + 1)y$ 可以提取公因式。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>2. Integrating a separated equation gives $\ln|y| = x^3 + C_1$. Which form correctly solves for $y$ (with $y = 0$ included)?</p>
+    <p class="zh">2. 分离变量并积分后得到 $\ln|y| = x^3 + C_1$。哪一个正确解出了 $y$（包含 $y = 0$）？</p>
+    <div class="opts">
+      <button type="button">$y = Ce^{x^3}$ for any real $C$</button>
+      <button type="button">$y = e^{x^3} + C$ for any real $C$</button>
+      <button type="button">$y = e^{Cx^3}$ for any real $C$</button>
+      <button type="button">$y = Cx^3 + e$ for any real $C$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Exponentiating gives $|y| = e^{x^3 + C_1} = e^{C_1}e^{x^3}$, so $y = Ce^{x^3}$ with $C = \pm e^{C_1}$ (and $C = 0$ for $y = 0$). Remember $e^{a+b} = e^a e^b$, not $e^a + e^b$.
+      <span class="zh">两边取指数得 $|y| = e^{x^3 + C_1} = e^{C_1}e^{x^3}$，令 $C = \pm e^{C_1}$（并允许 $C = 0$ 包含 $y = 0$）得 $y = Ce^{x^3}$。切记 $e^{a+b} = e^a e^b$，不是 $e^a + e^b$。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>3. What is the general solution of $\dfrac{dy}{dx} = x(1 + y^2)$?</p>
+    <p class="zh">3. $\dfrac{dy}{dx} = x(1 + y^2)$ 的通解是什么？</p>
+    <div class="opts">
+      <button type="button">$y = \tan\!\left(\frac{1}{2}x^2\right) + C$</button>
+      <button type="button">$y = C\tan\!\left(\frac{1}{2}x^2\right)$</button>
+      <button type="button">$y = \arctan\!\left(\frac{1}{2}x^2 + C\right)$</button>
+      <button type="button">$y = \tan\!\left(\frac{1}{2}x^2 + C\right)$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Integrating gives $\arctan y = \frac{1}{2}x^2 + C$. Applying $\tan$ to the entire right side puts $+C$ inside the parentheses: $y = \tan\!\left(\frac{1}{2}x^2 + C\right)$.
+      <span class="zh">积分得 $\arctan y = \frac{1}{2}x^2 + C$。两边对整个式子取 $\tan$，所以 $+C$ 留在括号里面：$y = \tan\!\left(\frac{1}{2}x^2 + C\right)$。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>4. Before dividing $\dfrac{dy}{dx} = x(y - 5)$ by $(y - 5)$, which equilibrium solution must you check?</p>
+    <p class="zh">4. 在将 $\dfrac{dy}{dx} = x(y - 5)$ 两边除以 $(y - 5)$ 之前，必须先检查哪一个平衡解？</p>
+    <div class="opts">
+      <button type="button">$y = 0$, since $x = 0$ makes the slope zero</button>
+      <button type="button">$y = 5$, since $y - 5 = 0$ makes $y' = 0$</button>
+      <button type="button">$y = -5$, since moving $5$ changes its sign</button>
+      <button type="button">None, since $x(y - 5)$ has no constant roots</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Set $g(y) = y - 5 = 0$ to get $y = 5$. For the constant function $y(x) = 5$, both sides equal $0$, so $y = 5$ is an equilibrium solution.
+      <span class="zh">令 $g(y) = y - 5 = 0$ 得 $y = 5$。对常数函数 $y(x) = 5$，方程两边都等于 $0$，所以 $y = 5$ 是平衡解。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>5. For $\dfrac{dy}{dx} = y^2$, separating gives $y = -\dfrac{1}{x + C}$. Why must the general solution also list $y = 0$?</p>
+    <p class="zh">5. 对 $\dfrac{dy}{dx} = y^2$，分离变量得到 $y = -\dfrac{1}{x + C}$。为什么通解还必须单独写出 $y = 0$？</p>
+    <div class="opts">
+      <button type="button">Because setting $C = 0$ always yields $y = 0$</button>
+      <button type="button">Because $y = 0$ fails to satisfy $y' = y^2$</button>
+      <button type="button">Because no value of $C$ makes $-\frac{1}{x+C}$ zero</button>
+      <button type="button">Because every differential equation includes $y = 0$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$y = 0$ solves $y' = y^2$, was excluded when we divided by $y^2$, and cannot be obtained from $-\frac{1}{x+C}$ for any finite constant $C$.
+      <span class="zh">$y = 0$ 满足 $y' = y^2$，在除以 $y^2$ 时被排除了，而且任何有限常数 $C$ 都无法让 $-\frac{1}{x+C}$ 等于 $0$。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source &amp; next step <span class="zh-inline">主要来源与下一步</span></h2>
+<p class="callout">
+  Read the &ldquo;Separation of Variables&rdquo; subsection of &ldquo;4.3 Separable Equations&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2</a> (open textbook, CC BY). Read it after Practice 1—its Example 4.10 works through $\dfrac{dy}{dx} = (x^2 - 4)(3y + 2)$ using the same steps.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2</a> &ldquo;4.3 Separable Equations&rdquo; 中的 &ldquo;Separation of Variables&rdquo; 小节（开放教材，CC BY）。建议在练习 1 之后阅读——其中的例 4.10 用同样的步骤解了 $\dfrac{dy}{dx} = (x^2 - 4)(3y + 2)$。</span>
+</p>
+
+<p>
+  One-page summary: <a href="../reference/separation-of-variables.html">Separation of variables reference sheet</a>. Next up: Topic 7.7 will add an initial condition $(x_0, y_0)$ to pin down $C$ and find the <strong>particular solution</strong> and its domain.
+</p>
+<p class="zh">一页摘要：<a href="../reference/separation-of-variables.html">分离变量法参考表</a>。下一课（7.7 节）会加入初始条件 $(x_0, y_0)$ 来确定 $C$，求出<strong>特解</strong>及其定义域。</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Tell me which step felt too fast, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。告诉我哪一步太快了，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

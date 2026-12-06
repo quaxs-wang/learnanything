@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Separation of Variables / 参考：分离变量法</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference &middot; Topic 7.6 &middot; from Lesson 0011</p>
+<h1>Separation of Variables (General Solutions)</h1>
+<p class="zh-sub">分离变量法（求通解）</p>
+
+<h2>Recognize a separable equation <span class="zh-inline">识别可分离微分方程</span></h2>
+<div class="display">
+$$\frac{dy}{dx} = f(x)\,g(y)$$
+</div>
+<p>
+  Product or quotient of a pure-$x$ factor and a pure-$y$ factor. Factor first if needed: $x^2 y + y = (x^2 + 1)y$ is separable, while $x + y$ and $x^2 + y^2$ are not.
+  <span class="zh">能写成纯 $x$ 因式与纯 $y$ 因式的乘积或商即可分离。必要时先提取公因式：$x^2 y + y = (x^2 + 1)y$ 可分离，$x + y$ 和 $x^2 + y^2$ 不可分离。</span>
+</p>
+
+<h2>4-step procedure <span class="zh-inline">四步流程</span></h2>
+<ol>
+  <li><strong>Check $g(y) = 0$ first:</strong> record any constant (equilibrium) solutions before dividing. <span class="zh">先检查 $g(y) = 0$：除法前先记下常数解（平衡解）。</span></li>
+  <li><strong>Separate ($g(y) \neq 0$):</strong> put all $y$ with $dy$ on the left and all $x$ with $dx$ on the right: $\dfrac{1}{g(y)}\,dy = f(x)\,dx$. <span class="zh">分离变量（$g(y) \neq 0$）：左边只留 $y$ 和 $dy$，右边只留 $x$ 和 $dx$。</span></li>
+  <li><strong>Integrate both sides:</strong> $\displaystyle\int \frac{1}{g(y)}\,dy = \int f(x)\,dx$, adding <strong>one</strong> arbitrary constant $+C_1$. <span class="zh">两边分别积分，只需加<strong>一个</strong>任意常数 $+C_1$。</span></li>
+  <li><strong>Solve for $y$ &amp; check equilibrium solutions:</strong> simplify the constant and check whether $C$ covers the Step 1 solutions; if not, list them separately. <span class="zh">解出 $y$ 并核对平衡解：化简常数，检查 $C$ 是否已包含第 1 步的平衡解；若不包含，单独列出。</span></li>
+</ol>
+
+<h2>Three core patterns <span class="zh-inline">三种常见题型</span></h2>
+<table>
+  <tr><th>Equation <span class="zh-inline">方程</span></th><th>After integrating <span class="zh-inline">积分后</span></th><th>General solution <span class="zh-inline">通解</span></th><th>Equilibrium check <span class="zh-inline">平衡解核对</span></th></tr>
+  <tr>
+    <td>$y' = 2xy$</td>
+    <td>$\ln|y| = x^2 + C_1$</td>
+    <td>$y = Ce^{x^2}$</td>
+    <td>$y = 0$ included at $C = 0$</td>
+  </tr>
+  <tr>
+    <td>$y' = x(1 + y^2)$</td>
+    <td>$\arctan y = \frac{1}{2}x^2 + C$</td>
+    <td>$y = \tan\!\left(\frac{1}{2}x^2 + C\right)$</td>
+    <td>None ($1 + y^2 &gt; 0$)</td>
+  </tr>
+  <tr>
+    <td>$y' = y^2$</td>
+    <td>$-\dfrac{1}{y} = x + C$</td>
+    <td>$y = -\dfrac{1}{x + C}$ or $y = 0$</td>
+    <td>$y = 0$ not in formula &rarr; list separately</td>
+  </tr>
+</table>
+
+<h2>Common traps <span class="zh-inline">常见易错点</span></h2>
+<ul>
+  <li><strong>Exponential constant rule:</strong> $e^{x^2 + C_1} = e^{C_1}e^{x^2} = Ce^{x^2}$, <em>never</em> $e^{x^2} + C$. <span class="zh"><strong>指数合并常数：</strong>$e^{x^2 + C_1} = e^{C_1}e^{x^2} = Ce^{x^2}$，<em>绝不是</em> $e^{x^2} + C$。</span></li>
+  <li><strong>Keep $C$ inside outer functions:</strong> $\arctan y = \frac{1}{2}x^2 + C \implies y = \tan\!\left(\frac{1}{2}x^2 + C\right)$, <em>never</em> $\tan\!\left(\frac{1}{2}x^2\right) + C$. <span class="zh"><strong>常数留在外层函数内：</strong>$\arctan y = \frac{1}{2}x^2 + C \implies y = \tan\!\left(\frac{1}{2}x^2 + C\right)$，<em>绝不是</em> $\tan\!\left(\frac{1}{2}x^2\right) + C$。</span></li>
+  <li><strong>Never treat $y$ as a constant in an $x$-integral:</strong> $\int 2xy\,dx \neq x^2 y + C$. <span class="zh"><strong>不能把 $y$ 当常数提出 $x$ 的积分：</strong>$\int 2xy\,dx \neq x^2 y + C$。</span></li>
+  <li><strong>Always check (验算):</strong> differentiate your general solution and verify it equals the original right-hand side. <span class="zh"><strong>养成验算习惯：</strong>对通解求导，确认代回原方程两边相等。</span></li>
+</ul>
+
+<h2>Terms <span class="zh-inline">术语</span></h2>
+<p>分离变量法 separation of variables &middot; 可分离微分方程 separable differential equation &middot; 通解 general solution &middot; 隐式通解 implicit general solution &middot; 显式通解 explicit general solution &middot; 平衡解 equilibrium solution &middot; 任意常数 arbitrary constant &middot; 指数化 exponentiate</p>
+
+<p>Lesson: <a href="../lessons/0011-separation-of-variables-general.html">0011 Finding General Solutions Using Separation of Variables</a>. Source: <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2, 4.3</a>.</p>
+
+</body>
+</html>

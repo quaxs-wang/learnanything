@@ -60,3 +60,5 @@ Progress:
 - Topic 7.4 (Reasoning Using Slope Fields): skipped at the user's request on 2026-12-02. The user studied it alone and feels comfortable. Do not teach it unless the user asks.
 - Lesson 0010 (topic 7.5, Approximating Solutions Using Euler's Method, BC only): written 2026-12-02. Terms added: 欧拉方法 Euler's method, 步长 step size, 线性近似 linear approximation.
 - Reference sheet added: `reference/euler-method.html`.
+- Lesson 0011 (topic 7.6, Finding General Solutions Using Separation of Variables): written 2026-12-06. Covers identifying separable equations, checking equilibrium solutions $g(y)=0$ before dividing, separating/integrating/solving (including $e^{C_1}$ absorption, $\arctan$, implicit vs explicit form, and equilibrium solutions not covered by $C$). Terms added: 分离变量法 separation of variables, 可分离微分方程 separable differential equation, 隐式通解 implicit general solution, 显式通解 explicit general solution, 任意常数 arbitrary constant, 指数化 exponentiate.
+- Reference sheet added: `reference/separation-of-variables.html`.

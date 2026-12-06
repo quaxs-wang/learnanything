@@ -35,6 +35,8 @@
   Open textbook (CC BY). Defines a differential equation, a solution (a function that satisfies the equation when substituted), general and particular solutions, and initial-value problems. Use for: the definitions and the verification method. Primary source for lesson 0008 (topic 7.2). It does not teach turning word problems into equations, so lesson 0008 works those out (topic 7.1).
 - [OpenStax Calculus Volume 2, Section 4.2: Direction Fields and Numerical Methods](https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods)
   Open textbook (CC BY). The "Creating Direction Fields" part draws segments on a grid, the same method as lesson 0009. Its worked example is $T' = -0.4(T-72)$. Use for: drawing and reading slope fields. Primary source for lesson 0009 (topic 7.3, part 1). The Euler's Method subsection is the primary source for lesson 0010 (topic 7.5).
+- [OpenStax Calculus Volume 2, Section 4.3: Separable Equations](https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations)
+  Open textbook (CC BY). Defines a separable differential equation $y' = f(x)g(y)$, explains the method of separation of variables, and works through Example 4.10 ($y' = (x^2 - 4)(3y + 2)$) including checking $g(y) = 0$ and absorbing constants. Primary source for lesson 0011 (topic 7.6).
 
 ## Wisdom (Communities)
 
