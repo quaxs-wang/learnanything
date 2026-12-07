@@ -36,7 +36,9 @@
 - [OpenStax Calculus Volume 2, Section 4.2: Direction Fields and Numerical Methods](https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods)
   Open textbook (CC BY). The "Creating Direction Fields" part draws segments on a grid, the same method as lesson 0009. Its worked example is $T' = -0.4(T-72)$. Use for: drawing and reading slope fields. Primary source for lesson 0009 (topic 7.3, part 1). The Euler's Method subsection is the primary source for lesson 0010 (topic 7.5).
 - [OpenStax Calculus Volume 2, Section 4.3: Separable Equations](https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations)
-  Open textbook (CC BY). Defines a separable differential equation $y' = f(x)g(y)$, explains the method of separation of variables, and works through Example 4.10 ($y' = (x^2 - 4)(3y + 2)$) for general solutions and Example 4.11 ($y' = (2x + 3)(y^2 - 4),\ y(0) = -1$) for initial-value problems. Primary source for lessons 0011 (topic 7.6) and 0012 (topic 7.7).
+  Open textbook (CC BY). Defines a separable differential equation $y' = f(x)g(y)$, explains the method of separation of variables, and works through Example 4.10 ($y' = (x^2 - 4)(3y + 2)$) for general solutions and Example 4.11 ($y' = (2x + 3)(y^2 - 4),\ y(0) = -1$) for initial-value problems. Primary source for lessons 0011 (topic 7.6) and 0012 (topic 7.7), and secondary source for Newton's Law of Cooling in lesson 0013 (topic 7.8).
+- [OpenStax Calculus Volume 1, Section 6.8: Exponential Growth and Decay](https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay)
+  Open textbook (CC BY-NC-SA). Covers exponential growth ($y = y_0 e^{kt}$), doubling time ($\ln 2 / k$), exponential decay, half-life ($\ln 2 / |k|$), and Newton's Law of Cooling. Primary source for lesson 0013 (topic 7.8).
 
 ## Wisdom (Communities)
 

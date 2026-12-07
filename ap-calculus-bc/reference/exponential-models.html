@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Exponential Models / 参考：指数模型</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference &middot; Topic 7.8 &middot; from Lesson 0013</p>
+<h1>Exponential Models with Differential Equations</h1>
+<p class="zh-sub">用微分方程建立指数模型</p>
+
+<h2>Core model (CED FUN-7.F &amp; 7.G) <span class="zh-inline">核心模型</span></h2>
+<div class="display">
+$$\frac{dy}{dt} = ky,\quad y(0) = y_0 \quad\Longleftrightarrow\quad y(t) = y_0 e^{kt}$$
+</div>
+<ul>
+  <li><strong>Verbal cue:</strong> &ldquo;The rate of change of $y$ is proportional to $y$.&rdquo; <span class="zh"><strong>文字信号：</strong>“$y$ 的变化率与 $y$ 成正比。”</span></li>
+  <li><strong>Sign of $k$:</strong> $k &gt; 0$ = exponential growth (指数增长); $k &lt; 0$ = exponential decay (指数衰减). <span class="zh"><strong>$k$ 的符号：</strong>$k &gt; 0$ 增长，$k &lt; 0$ 衰减。</span></li>
+  <li><strong>Units of $k$:</strong> $\dfrac{1}{\text{time}}$ (for example $\text{hr}^{-1}$, $\text{min}^{-1}$, $\text{day}^{-1}$). <span class="zh"><strong>$k$ 的单位：</strong>$1/\text{时间}$。</span></li>
+</ul>
+
+<h2>Finding $k$, doubling time, and half-life <span class="zh-inline">求 $k$、倍增时间与半衰期</span></h2>
+<table>
+  <tr><th>Goal <span class="zh-inline">目标</span></th><th>Formula <span class="zh-inline">公式</span></th><th>Note <span class="zh-inline">说明</span></th></tr>
+  <tr>
+    <td>Find $k$ from $y(0) = y_0$ and $y(T) = M$ <span class="zh-inline">由两点求 $k$</span></td>
+    <td>$k = \dfrac{\ln(M / y_0)}{T}$</td>
+    <td>Keep $k$ exact before plugging into $y(t)$. <span class="zh-inline">代入 $y(t)$ 前保持精确值。</span></td>
+  </tr>
+  <tr>
+    <td>Doubling time ($k &gt; 0$) <span class="zh-inline">倍增时间</span></td>
+    <td>$t_d = \dfrac{\ln 2}{k}$</td>
+    <td>Independent of $y_0$. <span class="zh-inline">与 $y_0$ 无关。</span></td>
+  </tr>
+  <tr>
+    <td>Half-life ($k &lt; 0$) <span class="zh-inline">半衰期</span></td>
+    <td>$t_{1/2} = \dfrac{\ln 2}{|k|} = -\dfrac{\ln 2}{k}$</td>
+    <td>Independent of $y_0$. <span class="zh-inline">与 $y_0$ 无关。</span></td>
+  </tr>
+</table>
+
+<h2>Shifted exponential: Newton's Law of Cooling <span class="zh-inline">平移指数模型：牛顿冷却定律</span></h2>
+<div class="display">
+$$\frac{dT}{dt} = -k(T - T_s),\quad T(0) = T_0 \quad\Longrightarrow\quad T(t) = T_s + (T_0 - T_s)e^{-kt}$$
+</div>
+<p>
+  Here $k &gt; 0$ and $T_s$ is the surrounding (equilibrium) temperature. Whether cooling ($T_0 &gt; T_s$) or warming ($T_0 &lt; T_s$), $\lim_{t \to \infty} T(t) = T_s$.
+  <span class="zh">这里 $k &gt; 0$，$T_s$ 是环境（平衡）温度。无论是冷却（$T_0 &gt; T_s$）还是回温（$T_0 &lt; T_s$），都有 $\lim_{t \to \infty} T(t) = T_s$。</span>
+</p>
+
+<h2>Common traps <span class="zh-inline">常见易错点</span></h2>
+<ul>
+  <li><strong>Rounding $k$ too early:</strong> for $P(0)=100,\ P(3)=200$, use $k = \frac{\ln 2}{3}$ directly so $P(6) = 100e^{2\ln 2} = 400$ exactly. <span class="zh"><strong>过早四舍五入 $k$：</strong>保留 $k = \frac{\ln 2}{3}$，算 $P(6) = 100e^{2\ln 2} = 400$ 精确无误差。</span></li>
+  <li><strong>Forgetting the sign in cooling/warming:</strong> $T' = -0.2(T - 20),\ T(0) = 80$ gives $T(t) = 20 + 60e^{-0.2t}$, <em>not</em> $20 + 80e^{-0.2t}$ (check $T(0)$!). <span class="zh"><strong>忘记减掉环境温度：</strong>$T(0)=80, T_s=20$ 时系数是 $80 - 20 = 60$，不是 $80$（务必代 $t=0$ 验算！）。</span></li>
+  <li><strong>Motion with drag:</strong> $\dfrac{dv}{dt} = -kv,\ v(0) = v_0 \implies v(t) = v_0 e^{-kt}$. <span class="zh"><strong>带阻力的直线运动：</strong>$\dfrac{dv}{dt} = -kv,\ v(0) = v_0 \implies v(t) = v_0 e^{-kt}$。</span></li>
+</ul>
+
+<h2>Terms <span class="zh-inline">术语</span></h2>
+<p>指数增长 exponential growth &middot; 指数衰减 exponential decay &middot; 倍增时间 doubling time &middot; 半衰期 half-life &middot; 牛顿冷却定律 Newton's Law of Cooling &middot; 环境温度 surrounding temperature &middot; 极限温度 limiting temperature</p>
+
+<p>Lesson: <a href="../lessons/0013-exponential-models.html">0013 Exponential Models with Differential Equations</a>. Sources: <a href="https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay">OpenStax Vol. 1, 6.8</a> &middot; <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Vol. 2, 4.3</a>.</p>
+
+</body>
+</html>

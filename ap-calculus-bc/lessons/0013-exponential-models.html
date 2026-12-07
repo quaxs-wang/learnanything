@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0013: Exponential Models with Differential Equations / 第 0013 课：用微分方程建立指数模型</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0013 &middot; Topic 7.8 &middot; about 40 minutes / 大约 40 分钟</p>
+<h1>Exponential Models with Differential Equations</h1>
+<p class="zh-sub">用微分方程建立指数模型</p>
+<p class="lede">Whenever a quantity changes at a rate proportional to its own size, separation of variables produces an exponential function—the backbone of population growth, radioactive decay, cooling, and drag.</p>
+<p class="zh">只要某个量的变化率与它自身的大小成正比，用分离变量法就会解出指数函数——这是人口增长、放射性衰减、冷却和阻力运动的核心模型。</p>
+
+<h2 id="step1">1. Review &amp; bridge: derive the exponential model yourself <span class="zh-inline">第 1 节：复习与衔接：自己推导指数模型</span></h2>
+<p>
+  This lesson applies <a href="0008-differential-equations-modeling-and-verifying.html">Lesson 0008</a> (translating &ldquo;proportional to&rdquo; into an equation) and <a href="0011-separation-of-variables-general.html">Lessons 0011</a>&ndash;<a href="0012-separation-of-variables-particular.html">0012</a> (separation of variables with initial conditions) to real-world contexts.
+</p>
+<p class="zh">本课把<a href="0008-differential-equations-modeling-and-verifying.html">第 0008 课</a>（把“成正比”译成方程）与<a href="0011-separation-of-variables-general.html">第 0011</a>&ndash;<a href="0012-separation-of-variables-particular.html">0012 课</a>（分离变量法与初始条件）直接用到实际情境中。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  A positive quantity $y(t)$ changes at a rate proportional to its current size, with proportionality constant $k$, and starts at $y(0) = y_0 &gt; 0$.<br>
+  (a) Write the differential equation.<br>
+  (b) Use separation of variables to find the particular solution $y(t)$.
+</p>
+<p class="zh">一个正的量 $y(t)$ 的变化率与它当前的大小成正比（比例常数为 $k$），初始值为 $y(0) = y_0 &gt; 0$。<br>(a) 写出微分方程。<br>(b) 用分离变量法求出特解 $y(t)$。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>(a) &ldquo;Rate of change of $y$ is proportional to $y$&rdquo; translates directly to:</p>
+  <p class="zh">(a) “$y$ 的变化率与 $y$ 成正比”直接译为：</p>
+  <div class="display">
+  $$\frac{dy}{dt} = ky$$
+  </div>
+  <p>(b) Separate and integrate (since $y &gt; 0$, $|y| = y$):</p>
+  <p class="zh">(b) 分离变量并积分（因为 $y &gt; 0$，所以 $|y| = y$）：</p>
+  <div class="display">
+  $$\frac{1}{y}\,dy = k\,dt \implies \ln y = kt + C_1 \implies y = Ce^{kt}$$
+  </div>
+  <p>Substitute $t = 0, y = y_0$: $y_0 = Ce^0 = C$. So the particular solution is:</p>
+  <p class="zh">代入 $t = 0, y = y_0$ 得 $C = y_0$，因此特解为：</p>
+  <div class="display">
+  $$y(t) = y_0 e^{kt}$$
+  </div>
+</details>
+
+<div class="callout">
+  <p><strong>Read $k$ in context:</strong></p>
+  <ul>
+    <li>$k &gt; 0$: <strong>exponential growth</strong> ($y$ increases faster as $y$ gets larger). <span class="zh">$k &gt; 0$：<strong>指数增长</strong>（$y$ 越大，增长越快）。</span></li>
+    <li>$k &lt; 0$: <strong>exponential decay</strong> ($y$ decreases toward $0$, slowing down as $y$ shrinks). <span class="zh">$k &lt; 0$：<strong>指数衰减</strong>（$y$ 趋向 $0$，且越接近 $0$ 衰减越慢）。</span></li>
+    <li><strong>Units of $k$:</strong> Since $\dfrac{dy}{dt}$ has units $\frac{\text{quantity}}{\text{time}}$ and $y$ has units $\text{quantity}$, $k$ always has units $\dfrac{1}{\text{time}}$ (for example $\text{hr}^{-1}$ or $\text{day}^{-1}$). <span class="zh"><strong>$k$ 的单位：</strong>因为 $\dfrac{dy}{dt}$ 的单位是“量/时间”，$y$ 的单位是“量”，所以 $k$ 的单位一定是 $1/\text{时间}$（如 $\text{hr}^{-1}$ 或 $\text{day}^{-1}$）。</span></li>
+  </ul>
+</div>
+
+<h2 id="step2">2. Where one initial point is not enough <span class="zh-inline">第 2 节：只有一个初始点不够的地方</span></h2>
+<p>
+  Suppose a bacterial population grows proportionally to its size: $\dfrac{dP}{dt} = kP$, and starts at $P(0) = 100$. That gives $P(t) = 100e^{kt}$, but $k$ is still unknown.
+</p>
+<p class="zh">假设一个菌群按 $\dfrac{dP}{dt} = kP$ 增长，且初始数量为 $P(0) = 100$。我们得到 $P(t) = 100e^{kt}$，但 $k$ 仍然未知。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  Can $P(0) = 100$ alone determine $k$ or predict $P(6)$? Why not? What extra information do you need?
+</p>
+<p class="zh">单靠 $P(0) = 100$ 能算出 $k$ 或预测 $P(6)$ 吗？为什么不能？还需要什么信息？</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    <strong>No.</strong> At $t = 0$, $e^{k \cdot 0} = e^0 = 1$, so $k$ disappears completely. Because the model has <strong>two</strong> unknowns ($y_0$ and $k$), you need a <strong>second measurement</strong> at another time $t = T &gt; 0$ (or the doubling time / half-life) to solve for $k$.
+  </p>
+  <p class="zh"><strong>不能。</strong>在 $t = 0$ 时，$e^{k \cdot 0} = e^0 = 1$，$k$ 会直接消失。因为模型里有两个参数（$y_0$ 和 $k$），你还需要另一个时刻 $t = T &gt; 0$ 的<strong>第二个观测值</strong>（或者倍增时间 / 半衰期）才能求出 $k$。</p>
+</details>
+
+<h2 id="step3">3. Finding $k$ from two data points <span class="zh-inline">第 3 节：用两个数据点求出 $k$</span></h2>
+<p>
+  If $y(0) = y_0$ and a later measurement gives $y(T) = M$, plug $(T, M)$ into $y(t) = y_0 e^{kt}$ and take the natural log:
+</p>
+<p class="zh">如果已知 $y(0) = y_0$ 和后面某个时刻的观测值 $y(T) = M$，把 $(T, M)$ 代入 $y(t) = y_0 e^{kt}$ 再两边取自然对数：</p>
+<div class="display">
+$$M = y_0 e^{kT} \implies \frac{M}{y_0} = e^{kT} \implies k = \frac{\ln(M / y_0)}{T}$$
+</div>
+
+<p>
+  <strong>Standard worked solution 1.</strong> A population follows $\dfrac{dP}{dt} = kP$ with $P(0) = 100$ and $P(3) = 200$, where $t$ is in hours. Find $k$ and $P(6)$.
+</p>
+<p class="zh"><strong>标准解法 1。</strong>某种群满足 $\dfrac{dP}{dt} = kP$，$P(0) = 100$，$P(3) = 200$（$t$ 的单位为小时）。求 $k$ 和 $P(6)$。</p>
+<ol>
+  <li><strong>Start from the exponential model:</strong> Since $P(0) = 100$, we have $P(t) = 100e^{kt}$. <span class="zh"><strong>写出模型：</strong>由 $P(0) = 100$ 得 $P(t) = 100e^{kt}$。</span></li>
+  <li><strong>Plug in $t = 3, P = 200$ to find $k$:</strong>
+    <div class="display">
+    $$200 = 100e^{3k} \implies 2 = e^{3k} \implies \ln 2 = 3k \implies k = \frac{\ln 2}{3} \approx 0.2310\text{ hr}^{-1}$$
+    </div>
+  </li>
+  <li><strong>Keep exact $k$ when finding $P(6)$:</strong>
+    <div class="display">
+    $$P(6) = 100e^{6 \cdot \frac{\ln 2}{3}} = 100e^{2\ln 2} = 100\left(e^{\ln 2}\right)^2 = 100 \cdot 2^2 = 400$$
+    </div>
+    <span class="zh"><strong>保留精确的 $k$ 来算 $P(6)$：</strong>用 $e^{2\ln 2} = (e^{\ln 2})^2 = 4$ 直接得精确结果 $400$，避免提前四舍五入产生误差。</span>
+  </li>
+  <li><strong>Sanity check (验算):</strong> From $t = 0$ to $t = 3$ (3 hours), $P$ doubled from $100$ to $200$. Over the next $3$ hours ($t = 3$ to $t = 6$), an exponential function doubles again: $200 \to 400$. ✓ <span class="zh"><strong>直觉验算：</strong>从 $t = 0$ 到 $t = 3$ 经过 3 小时，数量翻倍（$100 \to 200$）；再过 3 小时（$t = 3$ 到 $t = 6$），指数函数会再次翻倍（$200 \to 400$）。✓</span></li>
+</ol>
+
+<h2 id="step4">4. Doubling time and half-life <span class="zh-inline">第 4 节：倍增时间与半衰期</span></h2>
+<p>
+  That constant doubling interval is the signature property of exponential functions. Setting $y = 2y_0$ (growth, $k &gt; 0$) or $y = \frac{1}{2}y_0$ (decay, $k &lt; 0$) cancels $y_0$ completely:
+</p>
+<p class="zh">每隔相同时间翻倍或减半，是指数函数的标志性特征。令 $y = 2y_0$（增长，$k &gt; 0$）或 $y = \frac{1}{2}y_0$（衰减，$k &lt; 0$），$y_0$ 会直接消掉：</p>
+<div class="display">
+$$\text{Doubling time (倍增时间, } k &gt; 0\text{): } t_d = \frac{\ln 2}{k} \qquad \text{Half-life (半衰期, } k &lt; 0\text{): } t_{1/2} = \frac{\ln 2}{|k|} = -\frac{\ln 2}{k}$$
+</div>
+<p>
+  Notice: neither doubling time nor half-life depends on the starting amount $y_0$!
+</p>
+<p class="zh">注意：倍增时间和半衰期都<strong>与初始量 $y_0$ 无关</strong>！</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 560 225" role="img" aria-label="Two side-by-side graphs: on the left, exponential growth P(t) = 100 * 2^(t/3) doubling every 3 hours from 100 to 200 to 400; on the right, exponential decay m(t) = 80 * 2^(-t/4) halving every 4 days from 80 to 40 to 20 to 10.">
+  <!-- Left panel: Growth -->
+  <text x="148" y="18" font-size="12.5" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">Growth (k &gt; 0): doubles every 3 hr</text>
+  <line x1="48" y1="190" x2="252" y2="190" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="48" y1="30" x2="48" y2="190" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="256" y="194" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">t</text>
+  <text x="44" y="28" font-size="11.5" text-anchor="end" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P</text>
+
+  <!-- Left ticks & guides -->
+  <line x1="138" y1="118" x2="138" y2="190" stroke="#d9d4c7" stroke-dasharray="3 3"/>
+  <line x1="228" y1="46" x2="228" y2="190" stroke="#d9d4c7" stroke-dasharray="3 3"/>
+  <text x="48" y="206" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="138" y="206" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">3</text>
+  <text x="228" y="206" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">6</text>
+  <text x="42" y="158" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">100</text>
+  <text x="42" y="122" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">200</text>
+  <text x="42" y="50" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">400</text>
+
+  <!-- Growth curve -->
+  <polyline points="48,154.0 78,144.6 108,132.9 138,118.0 168,99.3 198,75.7 228,46.0" fill="none" stroke="#2f6b3a" stroke-width="2.4"/>
+  <circle cx="48" cy="154" r="3.8" fill="#2f6b3a"/>
+  <circle cx="138" cy="118" r="3.8" fill="#2f6b3a"/>
+  <circle cx="228" cy="46" r="3.8" fill="#2f6b3a"/>
+  <text x="144" y="113" font-size="10.5" fill="#2f6b3a" font-family="system-ui">(3, 200)</text>
+  <text x="180" y="44" font-size="10.5" fill="#2f6b3a" font-family="system-ui">(6, 400)</text>
+
+  <!-- Divider -->
+  <line x1="286" y1="22" x2="286" y2="208" stroke="#d9d4c7" stroke-width="1"/>
+
+  <!-- Right panel: Decay -->
+  <text x="430" y="18" font-size="12.5" text-anchor="middle" fill="#8a3b12" font-family="system-ui" font-weight="bold">Decay (k &lt; 0): halves every 4 days</text>
+  <line x1="330" y1="190" x2="534" y2="190" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="330" y1="30" x2="330" y2="190" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="538" y="194" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">t</text>
+  <text x="326" y="28" font-size="11.5" text-anchor="end" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">m</text>
+
+  <!-- Right ticks & guides -->
+  <line x1="390" y1="118" x2="390" y2="190" stroke="#d9d4c7" stroke-dasharray="3 3"/>
+  <line x1="450" y1="154" x2="450" y2="190" stroke="#d9d4c7" stroke-dasharray="3 3"/>
+  <line x1="510" y1="172" x2="510" y2="190" stroke="#d9d4c7" stroke-dasharray="3 3"/>
+  <text x="330" y="206" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="390" y="206" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">4</text>
+  <text x="450" y="206" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">8</text>
+  <text x="510" y="206" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">12</text>
+  <text x="324" y="50" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">80</text>
+  <text x="324" y="122" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">40</text>
+  <text x="324" y="158" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">20</text>
+
+  <!-- Decay curve -->
+  <polyline points="330,46.0 360,88.2 390,118.0 420,139.1 450,154.0 480,164.5 510,172.0" fill="none" stroke="#8a3b12" stroke-width="2.4"/>
+  <circle cx="330" cy="46" r="3.8" fill="#8a3b12"/>
+  <circle cx="390" cy="118" r="3.8" fill="#8a3b12"/>
+  <circle cx="450" cy="154" r="3.8" fill="#8a3b12"/>
+  <circle cx="510" cy="172" r="3.8" fill="#8a3b12"/>
+  <text x="396" y="114" font-size="10.5" fill="#8a3b12" font-family="system-ui">(4, 40)</text>
+  <text x="455" y="149" font-size="10.5" fill="#8a3b12" font-family="system-ui">(8, 20)</text>
+  <text x="492" y="164" font-size="10.5" fill="#8a3b12" font-family="system-ui">(12, 10)</text>
+</svg>
+<figcaption>Equal time steps multiply an exponential function by equal ratios. Left: $P(t) = 100e^{(\ln 2/3)t}$ doubles every $3$ hours. Right: $m(t) = 80e^{-(\ln 2/4)t}$ halves every $4$ days. <span class="zh">相同的时间间隔对应相同的倍数变化。左图：$P(t) = 100e^{(\ln 2/3)t}$ 每 3 小时翻一倍；右图：$m(t) = 80e^{-(\ln 2/4)t}$ 每 4 天减半。</span></figcaption>
+</figure>
+
+<p class="step">Practice 1 · 练习 1</p>
+<p>
+  A substance has a half-life of $4$ days and starts at $80\text{ g}$.<br>
+  (a) Find $k$ and write its differential equation $\dfrac{dm}{dt} = km$.<br>
+  (b) Find the amount remaining after $12$ days.
+</p>
+<p class="zh">某物质的半衰期是 $4$ 天，初始质量为 $80\text{ g}$。<br>(a) 求 $k$ 并写出微分方程 $\dfrac{dm}{dt} = km$。<br>(b) 求 $12$ 天后剩余的质量。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ol>
+    <li>(a) Because the substance decays, $k &lt; 0$. From $t_{1/2} = \dfrac{\ln 2}{|k|} = 4$, we get:
+      <div class="display">
+      $$k = -\frac{\ln 2}{4} \approx -0.1733\text{ day}^{-1} \implies \frac{dm}{dt} = -\frac{\ln 2}{4}m$$
+      </div>
+    </li>
+    <li>(b) With $m(0) = 80$, the particular solution is $m(t) = 80e^{-\frac{\ln 2}{4}t}$. At $t = 12$:
+      <div class="display">
+      $$m(12) = 80e^{-3\ln 2} = 80\left(e^{\ln 2}\right)^{-3} = 80 \cdot \frac{1}{8} = 10\text{ g}$$
+      </div>
+      <span class="zh">核对：$12$ 天正好是 $3$ 个半衰期，$80 \to 40 \to 20 \to 10\text{ g}$。✓</span>
+    </li>
+  </ol>
+</details>
+
+<h2 id="step5">5. Shifted exponentials: Newton's Law of Cooling &amp; motion <span class="zh-inline">第 5 节：平移指数模型：牛顿冷却定律与直线运动</span></h2>
+<p>
+  Not every exponential model decays toward $0$. A hot mug cools toward room temperature $T_s$, following <strong>Newton's Law of Cooling</strong>: $\dfrac{dT}{dt} = -k(T - T_s)$ ($k &gt; 0$). You already know how to solve this by separation of variables!
+</p>
+<p class="zh">并不是所有指数模型都衰减到 $0$。一杯热茶会冷却到室温 $T_s$，服从<strong>牛顿冷却定律</strong>：$\dfrac{dT}{dt} = -k(T - T_s)$（$k &gt; 0$）。用我们刚学过的分离变量法就能直接解出来！</p>
+
+<p>
+  <strong>Standard worked solution 2.</strong> A cooling model is $\dfrac{dT}{dt} = -0.2(T - 20)$ with $T(0) = 80$, where $T$ is in $^\circ\text{C}$ and $t$ is in minutes. Find $T(t)$ and its limiting temperature.
+</p>
+<p class="zh"><strong>标准解法 2。</strong>某冷却模型为 $\dfrac{dT}{dt} = -0.2(T - 20)$，$T(0) = 80$（$T$ 单位为 $^\circ\text{C}$，$t$ 单位为分钟）。求 $T(t)$ 和极限温度。</p>
+<ol>
+  <li><strong>Check equilibrium:</strong> $T - 20 = 0 \implies T = 20$. Since $T(0) = 80 \neq 20$, we separate (and $T = 20^\circ\text{C}$ is already a clue to the limiting temperature). <span class="zh"><strong>检查平衡解：</strong>$T = 20$ 不经过 $T(0) = 80$，但 $20^\circ\text{C}$ 正是室温平衡值。</span></li>
+  <li><strong>Separate &amp; integrate:</strong>
+    <div class="display">
+    $$\frac{1}{T - 20}\,dT = -0.2\,dt \implies \ln|T - 20| = -0.2t + C_1$$
+    </div>
+  </li>
+  <li><strong>Plug in $t = 0, T = 80$:</strong>
+    $$\ln|80 - 20| = 0 + C_1 \implies C_1 = \ln 60$$
+    Since $T - 20 = 60 &gt; 0$ at $t = 0$, we drop the absolute value as $|T - 20| = T - 20$. <span class="zh">因为 $t = 0$ 时 $T - 20 = 60 &gt; 0$，所以 $|T - 20| = T - 20$。</span>
+  </li>
+  <li><strong>Solve for $T(t)$:</strong>
+    <div class="display">
+    $$T - 20 = e^{-0.2t + \ln 60} = 60e^{-0.2t} \implies T(t) = 20 + 60e^{-0.2t}$$
+    </div>
+  </li>
+  <li><strong>Limiting temperature:</strong> As $t \to \infty$, $e^{-0.2t} \to 0$, so:
+    <div class="display">
+    $$\lim_{t \to \infty} T(t) = 20 + 60(0) = 20^\circ\text{C}$$
+    </div>
+    <span class="zh"><strong>极限温度：</strong>当 $t \to \infty$ 时 $e^{-0.2t} \to 0$，所以温度趋近室温 $20^\circ\text{C}$。</span>
+  </li>
+</ol>
+
+<p class="callout">
+  <strong>Also watch for motion along a line (CED FUN-7.F.1):</strong> The same differential equation appears when an object slows down with drag proportional to its velocity: $\dfrac{dv}{dt} = -kv$ with $v(0) = v_0$ gives $v(t) = v_0 e^{-kt}$. (And if you also need position $s(t)$, integrate $v(t)$ one more time!)
+  <span class="zh"><strong>直线运动中的同样模型（大纲 FUN-7.F.1）：</strong>当物体受到与速度成正比的阻力时，$\dfrac{dv}{dt} = -kv$ 且 $v(0) = v_0$，解出的速度同样是 $v(t) = v_0 e^{-kt}$。（若还要求位移 $s(t)$，再对 $v(t)$ 积分一次即可！）</span>
+</p>
+
+<p class="step">Practice 2 · 练习 2</p>
+<p>
+  A cold drink at $5^\circ\text{C}$ warms in a $25^\circ\text{C}$ room according to $\dfrac{dT}{dt} = -0.1(T - 25)$. Find $T(t)$ and $\lim_{t \to \infty} T(t)$. (Careful with the sign of $T - 25$ at $t = 0$!)
+</p>
+<p class="zh">一杯 $5^\circ\text{C}$ 的冷饮放在 $25^\circ\text{C}$ 的房间里回温，满足 $\dfrac{dT}{dt} = -0.1(T - 25)$。求 $T(t)$ 和 $\lim_{t \to \infty} T(t)$。（小心 $t = 0$ 时 $T - 25$ 的正负号！）</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ol>
+    <li><strong>Separate &amp; integrate:</strong> $\ln|T - 25| = -0.1t + C_1$. <span class="zh"><strong>分离并积分：</strong>$\ln|T - 25| = -0.1t + C_1$。</span></li>
+    <li><strong>Plug in $t = 0, T = 5$:</strong> $\ln|5 - 25| = \ln|-20| = \ln 20 = C_1$. <span class="zh"><strong>代入 $t = 0, T = 5$：</strong>$C_1 = \ln|-20| = \ln 20$。</span></li>
+    <li><strong>Match the sign:</strong> Since $T - 25 = -20 &lt; 0$ at $t = 0$, we have $|T - 25| = -(T - 25)$, so $T - 25 = -20e^{-0.1t}$:
+      <div class="display">
+      $$T(t) = 25 - 20e^{-0.1t}$$
+      </div>
+    </li>
+    <li><strong>Check &amp; limit (验算与极限):</strong> $T(0) = 25 - 20 = 5^\circ\text{C}$ ✓; $T'(t) = 2e^{-0.1t} = -0.1(-20e^{-0.1t}) = -0.1(T - 25)$ ✓; and $\lim_{t \to \infty} T(t) = 25^\circ\text{C}$.</li>
+  </ol>
+</details>
+
+<h2 id="quiz">6. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="2">
+    <p>1. A quantity $y(t)$ satisfies $\dfrac{dy}{dt} = ky$ with $y(0) = 50$ and $k = -0.04\text{ min}^{-1}$. Which statement is true?</p>
+    <p class="zh">1. 量 $y(t)$ 满足 $\dfrac{dy}{dt} = ky$，$y(0) = 50$，$k = -0.04\text{ min}^{-1}$。哪一项正确？</p>
+    <div class="opts">
+      <button type="button">It grows exponentially starting from $50$.</button>
+      <button type="button">It stays constant at $50$ for all $t$.</button>
+      <button type="button">It decays exponentially starting from $50$.</button>
+      <button type="button">It approaches $50$ as $t \to \infty$.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Since $y(0) = 50 &gt; 0$ and $k = -0.04 &lt; 0$, the solution $y(t) = 50e^{-0.04t}$ decays exponentially toward $0$.
+      <span class="zh">因为 $y(0) = 50 &gt; 0$ 且 $k = -0.04 &lt; 0$，所以 $y(t) = 50e^{-0.04t}$ 从 $50$ 开始指数衰减到 $0$。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>2. A population follows $P' = kP$ with $P(0) = 100$ and $P(3) = 200$. What is $k$?</p>
+    <p class="zh">2. 某种群满足 $P' = kP$，$P(0) = 100$，$P(3) = 200$。$k$ 是多少？</p>
+    <div class="opts">
+      <button type="button">$\dfrac{\ln 2}{3}$</button>
+      <button type="button">$\dfrac{2}{3}$</button>
+      <button type="button">$3\ln 2$</button>
+      <button type="button">$\dfrac{\ln 200}{3}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>From $200 = 100e^{3k}$, divide by $100$ first to get $2 = e^{3k}$, then take $\ln$: $3k = \ln 2 \implies k = \frac{\ln 2}{3}$.
+      <span class="zh">由 $200 = 100e^{3k}$，先除以 $100$ 得 $2 = e^{3k}$，再取自然对数得 $k = \frac{\ln 2}{3}$。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>3. A radioactive isotope decays according to $\dfrac{dm}{dt} = -0.05m$. What is its half-life?</p>
+    <p class="zh">3. 某放射性同位素按 $\dfrac{dm}{dt} = -0.05m$ 衰减。它的半衰期是多少？</p>
+    <div class="opts">
+      <button type="button">$\dfrac{1}{2(0.05)}$</button>
+      <button type="button">$0.05\ln 2$</button>
+      <button type="button">$\dfrac{\ln(0.05)}{2}$</button>
+      <button type="button">$\dfrac{\ln 2}{0.05}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Half-life is $t_{1/2} = \frac{\ln 2}{|k|} = \frac{\ln 2}{0.05}$. Notice it is positive and does not depend on the initial mass.
+      <span class="zh">半衰期公式是 $t_{1/2} = \frac{\ln 2}{|k|} = \frac{\ln 2}{0.05}$，为正数且与初始质量无关。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>4. Coffee cools according to $T' = -0.2(T - 20)$ with $T(0) = 80$. What is $T(t)$?</p>
+    <p class="zh">4. 咖啡按 $T' = -0.2(T - 20)$ 冷却，$T(0) = 80$。$T(t)$ 是多少？</p>
+    <div class="opts">
+      <button type="button">$T(t) = 80e^{-0.2t} + 20$</button>
+      <button type="button">$T(t) = 20 + 60e^{-0.2t}$</button>
+      <button type="button">$T(t) = 60 + 20e^{-0.2t}$</button>
+      <button type="button">$T(t) = 80 - 20e^{-0.2t}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Quick check: $T(t) = 20 + 60e^{-0.2t}$ gives $T(0) = 20 + 60 = 80$ and $\lim_{t\to\infty} T(t) = 20$. The option $80e^{-0.2t} + 20$ gives $T(0) = 100$, not $80$.
+      <span class="zh">快速检验：$T(t) = 20 + 60e^{-0.2t}$ 满足 $T(0) = 80$ 且极限为 $20$。选项 $80e^{-0.2t}+20$ 算出的 $T(0) = 100$，不满足初始条件。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>5. An object moves along a line with velocity satisfying $\dfrac{dv}{dt} = -0.5v$ and $v(0) = 12\text{ m/s}$. What is $v(t)$?</p>
+    <p class="zh">5. 一物体沿直线运动，速度满足 $\dfrac{dv}{dt} = -0.5v$ 且 $v(0) = 12\text{ m/s}$。$v(t)$ 是多少？</p>
+    <div class="opts">
+      <button type="button">$v(t) = 12 - 0.5t$</button>
+      <button type="button">$v(t) = 12e^{0.5t}$</button>
+      <button type="button">$v(t) = 12e^{-0.5t}$</button>
+      <button type="button">$v(t) = -6e^{-0.5t}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>This is the exponential decay model with $v_0 = 12$ and $k = -0.5$, giving $v(t) = 12e^{-0.5t}$.
+      <span class="zh">这就是 $v_0 = 12, k = -0.5$ 的指数衰减模型，直接得 $v(t) = 12e^{-0.5t}$。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source &amp; next step <span class="zh-inline">主要来源与下一步</span></h2>
+<p class="callout">
+  Read &ldquo;6.8 Exponential Growth and Decay&rdquo; in <a href="https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay">OpenStax Calculus Volume 1</a> (open textbook, CC BY-NC-SA) for doubling time, half-life, and Newton's Law of Cooling, and &ldquo;4.3 Separable Equations&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2</a> for the cooling derivation via separation of variables.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay">OpenStax Calculus Volume 1 第 6.8 节</a>（倍增时间、半衰期与牛顿冷却定律）以及 <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2 第 4.3 节</a>（用分离变量法推导冷却方程）。</span>
+</p>
+
+<p>
+  One-page summary: <a href="../reference/exponential-models.html">Exponential models reference sheet</a>. Next up: Topic 7.9 (<strong>BC only</strong>) finishes Unit 7 with <strong>Logistic Models</strong>—what happens when a population cannot grow forever and hits a carrying capacity!
+</p>
+<p class="zh">一页摘要：<a href="../reference/exponential-models.html">指数模型参考表</a>。下一课（7.9 节，<strong>BC 专属</strong>）将用<strong>逻辑斯蒂模型（Logistic Models）</strong>收官第 7 单元——看看当种群不能无限增长、遇到环境承载力时会发生什么！</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Tell me which step felt too fast, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。告诉我哪一步太快了，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>
