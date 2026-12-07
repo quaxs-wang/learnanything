@@ -16,66 +16,131 @@
 <h1>Logistic Models with Differential Equations</h1>
 <p class="zh-sub">逻辑斯蒂微分方程模型（BC 专属）</p>
 
-<h2>Three equivalent forms (CED FUN-7.H.1) <span class="zh-inline">三种等价写法</span></h2>
+<nav class="lesson-nav" aria-label="Reference navigation">
+  <span>&larr; <a href="../lessons/0014-logistic-models.html">Lesson 0014 (Topic 7.9)</a></span>
+  <span>
+    <a href="#kp-ref-forms">Three Forms</a> &middot;
+    <a href="#kp-ref-behavior">Behavior &amp; Limits</a> &middot;
+    <a href="#kp-ref-concavity">Concavity &amp; K/2</a> &middot;
+    <a href="#kp-ref-traps">Common Traps</a> &middot;
+    <a href="knowledge-point-index.html">KP Index</a>
+  </span>
+</nav>
+
+<h2 id="kp-ref-forms">Three equivalent forms &amp; units (CED FUN-7.H.1) <span class="zh-inline">三种等价写法与单位</span></h2>
 <div class="display">
-$$\frac{dP}{dt} = kP(K - P) \quad=\quad rP\left(1 - \frac{P}{K}\right) \quad=\quad rP - kP^2 \qquad (k &gt; 0,\ K &gt; 0,\ r = kK)$$
+$$\frac{dP}{dt} = kP(K - P) \quad=\quad rP\left(1 - \frac{P}{K}\right) \quad=\quad rP - kP^2 \qquad (k &gt; 0,\ K &gt; 0,\ r = kK,\ K = \frac{r}{k})$$
 </div>
 <ul>
-  <li><strong>Verbal cue:</strong> &ldquo;Rate of change of $P$ is jointly proportional to $P$ and $(K - P)$.&rdquo; <span class="zh"><strong>文字信号：</strong>“$P$ 的变化率与 $P$ 和 $(K - P)$ 成联合正比。”</span></li>
-  <li><strong>Carrying capacity $K$:</strong> Nonzero root of $P' = 0$. From expanded form $rP - kP^2$, $K = \dfrac{r}{k}$. <span class="zh"><strong>环境承载力 $K$：</strong>令 $P' = 0$ 的非零根；展开式下 $K = \frac{r}{k}$。</span></li>
-  <li><strong>Units:</strong> $k$ has units $\dfrac{1}{\text{units} \cdot \text{time}}$; $r = kK$ has units $\dfrac{1}{\text{time}}$. <span class="zh"><strong>单位：</strong>$k$ 是 $1/(\text{量}\cdot\text{时间})$，$r = kK$ 是 $1/\text{时间}$。</span></li>
+  <li>
+    <strong>Verbal cue:</strong> &ldquo;The rate of change of $P$ is <strong>jointly proportional</strong> to $P$ and $(K - P)$.&rdquo; <a class="kp-link" href="../lessons/0014-logistic-models.html#step3">Lesson 0014 &sect;3</a>
+    <span class="zh"><strong>文字信号：</strong>“$P$ 的变化率与 $P$ 以及 $(K - P)$ 成<strong>联合正比</strong>。”</span>
+  </li>
+  <li>
+    <strong>Carrying capacity $K$:</strong> Nonzero equilibrium root of $P' = 0$. In $kP(K - P)$ or $rP(1 - P/K)$, read $K$ directly; in expanded $rP - kP^2$, factor out $kP$ to get $kP\!\left(\frac{r}{k} - P\right)$, so $K = \dfrac{r}{k}$.
+    <span class="zh"><strong>环境承载力 $K$：</strong>令 $P' = 0$ 的非零平衡解。前两种形式可直接读出 $K$；展开式 $rP - kP^2$ 提公因式得 $kP\!\left(\frac{r}{k} - P\right)$，因此 $K = \dfrac{r}{k}$。</span>
+  </li>
+  <li>
+    <strong>Units of $k$ vs. $r$:</strong> $\dfrac{dP}{dt}$ has units $\frac{\text{units}}{\text{time}}$, while $P(K - P)$ has units $\text{units}^2$, so $k$ has units $\dfrac{1}{\text{units} \cdot \text{time}}$. By contrast, $r = kK$ multiplies by $\text{units}$, so $r$ has units $\dfrac{1}{\text{time}}$.
+    <span class="zh"><strong>$k$ 与 $r$ 的单位区别：</strong>$\dfrac{dP}{dt}$ 的单位是 $\frac{\text{量}}{\text{时间}}$，$P(K - P)$ 的单位是 $\text{量}^2$，故 $k$ 的单位是 $\dfrac{1}{\text{量}\cdot\text{时间}}$；而 $r = kK$ 乘上了“量”，单位是 $\dfrac{1}{\text{时间}}$。</span>
+  </li>
 </ul>
 
-<h2>Read everything without solving (FUN-7.H.2 &ndash; 7.H.4) <span class="zh-inline">不解方程直接读性质</span></h2>
-<table>
-  <tr><th>Initial / current $P$ <span class="zh-inline">$P$ 的位置</span></th><th>$P'$ (direction) <span class="zh-inline">增减</span></th><th>$P'' = k(K - 2P)P'$ (concavity) <span class="zh-inline">凹凸性</span></th><th>$\lim_{t \to \infty} P(t)$</th></tr>
+<h2 id="kp-ref-behavior">Reading equilibria, direction &amp; limits without solving (FUN-7.H.2 &ndash; 7.H.3) <span class="zh-inline">不解方程直接读趋势与极限</span></h2>
+<p>
+  On the slope field of $\dfrac{dP}{dt} = kP(K - P)$, every segment along $P = 0$ and $P = K$ is horizontal ($P' = 0$). Those two equilibrium lines trap trajectories inside $(0, K)$ or $(K, \infty)$: slopes inside $(0, K)$ point upward ($P' &gt; 0$) toward $K$ and never overshoot into the $P' &lt; 0$ zone above $K$; slopes above $K$ point downward ($P' &lt; 0$) toward $K$ and never drop below into the $P' &gt; 0$ zone. <a class="kp-link" href="../lessons/0014-logistic-models.html#step4">Lesson 0014 &sect;4</a> <a class="kp-link" href="knowledge-point-index.html#kp-continuity-ivt">Continuity &amp; IVT</a>
+  <span class="zh">在 $\dfrac{dP}{dt} = kP(K - P)$ 的斜率场上，$P = 0$ 与 $P = K$ 两处的斜率线段全为水平（$P' = 0$）。这两条平衡线把解曲线分别锁在 $(0, K)$ 或 $(K, \infty)$ 区间内：在 $(0, K)$ 内斜率为正、向上逼近 $K$，不会冲进上方 $P' &lt; 0$ 的区域；在 $P &gt; K$ 内斜率为负、向下逼近 $K$，也不会跌进下方 $P' &gt; 0$ 的区域。</span>
+</p>
+<table class="kp-table">
+  <tr>
+    <th>Region / Value of $P$ <span class="zh-inline">$P$ 的位置</span></th>
+    <th>$P' = kP(K - P)$ (direction) <span class="zh-inline">增减方向</span></th>
+    <th>$P'' = k(K - 2P)P'$ (concavity) <span class="zh-inline">凹凸性</span></th>
+    <th>$\lim_{t \to \infty} P(t)$</th>
+  </tr>
   <tr>
     <td>$P = 0$</td>
-    <td>$0$ (unstable equilibrium)</td>
+    <td>$0$ (unstable equilibrium <span class="zh-inline">不稳定平衡解</span>)</td>
     <td>$0$</td>
     <td>$0$</td>
   </tr>
   <tr>
     <td>$0 &lt; P &lt; \dfrac{K}{2}$</td>
-    <td>$&gt; 0$ (increasing)</td>
+    <td>$&gt; 0$ (increasing <span class="zh-inline">递增</span>)</td>
     <td>$&gt; 0$ (concave up <span class="zh-inline">凹向上</span>)</td>
     <td>$K$</td>
   </tr>
   <tr>
     <td>$P = \dfrac{K}{2}$</td>
-    <td><strong>Maximum rate</strong> $\dfrac{kK^2}{4} = \dfrac{rK}{4}$</td>
+    <td><strong>Maximum rate</strong> <span class="zh-inline">最大增长率</span> $\dfrac{kK^2}{4} = \dfrac{rK}{4}$</td>
     <td>$0$ (<strong>inflection point / 拐点</strong>)</td>
     <td>$K$</td>
   </tr>
   <tr>
     <td>$\dfrac{K}{2} &lt; P &lt; K$</td>
-    <td>$&gt; 0$ (increasing)</td>
+    <td>$&gt; 0$ (increasing <span class="zh-inline">递增</span>)</td>
     <td>$&lt; 0$ (concave down <span class="zh-inline">凹向下</span>)</td>
     <td>$K$</td>
   </tr>
   <tr>
     <td>$P = K$</td>
-    <td>$0$ (stable equilibrium)</td>
+    <td>$0$ (stable equilibrium <span class="zh-inline">稳定平衡解</span>)</td>
     <td>$0$</td>
     <td>$K$</td>
   </tr>
   <tr>
     <td>$P &gt; K$</td>
-    <td>$&lt; 0$ (decreasing)</td>
+    <td>$&lt; 0$ (decreasing <span class="zh-inline">递减</span>)</td>
     <td>$&gt; 0$ (concave up <span class="zh-inline">凹向上</span>)</td>
     <td>$K$</td>
   </tr>
 </table>
 
-<h2>Fastest-growth check &amp; common traps <span class="zh-inline">最快增长检查与常见陷阱</span></h2>
+<h2 id="kp-ref-concavity">Fastest growth, second derivative $P''$ &amp; 3 regimes (FUN-7.H.4) <span class="zh-inline">最快增长、二阶导数与三种起始情形</span></h2>
+<div class="display">
+$$\frac{d^2P}{dt^2} = \frac{d}{dt}\!\left(kKP - kP^2\right) = kK\frac{dP}{dt} - 2kP\frac{dP}{dt} = k(K - 2P)\frac{dP}{dt}$$
+</div>
 <ul>
-  <li><strong>Check $P(0)$ vs $K/2$ first:</strong> If $0 &lt; P(0) &lt; K/2$, fastest growth happens at <strong>$P = K/2$</strong>. If $P(0) \ge K/2$ (including $P(0) &gt; K$), $P(t)$ never visits $K/2$ for $t \ge 0$, so it changes fastest right at $t = 0$ (<strong>$P = P(0)$</strong>). <span class="zh"><strong>先比 $P(0)$ 和 $K/2$：</strong>起点小于 $K/2$ 时在 $P = K/2$ 增长最快；起点 $\ge K/2$ 时在 $t \ge 0$ 不会再经过 $K/2$，变化最快就在 $t = 0$（$P = P(0)$）。</span></li>
-  <li><strong>Forgetting $P(0) &gt; K$ still goes to $K$:</strong> Overcrowded populations decrease toward $K$ (never below $K$). <span class="zh"><strong>超载时极限仍是 $K$：</strong>$P(0) &gt; K$ 会从上方递减趋近 $K$，不会跌破 $K$。</span></li>
-  <li><strong>Optional explicit form:</strong> $P(t) = \dfrac{K}{1 + Ae^{-rt}}$ where $r = kK$ and $A = \dfrac{K - P_0}{P_0}$ (gives $\lim_{t \to \infty} P(t) = K$ directly). <span class="zh"><strong>选读显式解：</strong>$P(t) = \dfrac{K}{1 + Ae^{-rt}}$，令 $t \to \infty$ 得极限 $K$。</span></li>
+  <li>
+    <strong>Rate parabola $R(P) = kP(K - P)$:</strong> Opens downward with roots at $0$ and $K$, so its vertex is at $P = \dfrac{K}{2}$ with peak rate $\left(\dfrac{dP}{dt}\right)_{\max} = k\left(\dfrac{K}{2}\right)\left(\dfrac{K}{2}\right) = \dfrac{kK^2}{4} = \dfrac{rK}{4}$. <a class="kp-link" href="../lessons/0014-logistic-models.html#step5">Lesson 0014 &sect;5</a> <a class="kp-link" href="knowledge-point-index.html#kp-chain-rule">Chain rule</a>
+    <span class="zh"><strong>变化率抛物线 $R(P) = kP(K - P)$：</strong>开口向下，零点为 $0$ 和 $K$，顶点在 $P = \dfrac{K}{2}$，最大增长率为 $\dfrac{kK^2}{4} = \dfrac{rK}{4}$。</span>
+  </li>
+  <li>
+    <strong>Regime 1 ($0 &lt; P(0) &lt; K/2$):</strong> S-shaped curve. Concave up for $0 &lt; P &lt; K/2$, inflection point (fastest growth) at <strong>$P = K/2$</strong>, then concave down for $K/2 &lt; P &lt; K$.
+    <span class="zh"><strong>情形 1（$0 &lt; P(0) &lt; K/2$）：</strong>S 形曲线。在 $(0, K/2)$ 凹向上，经过拐点 <strong>$P = K/2$</strong>（增长最快），之后在 $(K/2, K)$ 凹向下。</span>
+  </li>
+  <li>
+    <strong>Regime 2 ($K/2 \le P(0) &lt; K$):</strong> Increasing and concave down for all $t \ge 0$; never visits $K/2$ for $t \ge 0$, so fastest growth occurs at $t = 0$ (<strong>$P = P(0)$</strong>).
+    <span class="zh"><strong>情形 2（$K/2 \le P(0) &lt; K$）：</strong>对所有 $t \ge 0$ 单调递增且凹向下，在 $t \ge 0$ 内不再经过 $K/2$，增长最快在 $t = 0$（<strong>$P = P(0)$</strong>）。</span>
+  </li>
+  <li>
+    <strong>Regime 3 ($P(0) &gt; K$):</strong> Decreasing and concave up for all $t \ge 0$; approaches $K$ from above, changing fastest at $t = 0$ (<strong>$P = P(0)$</strong>).
+    <span class="zh"><strong>情形 3（$P(0) &gt; K$）：</strong>对所有 $t \ge 0$ 单调递减且凹向上，从上方趋近 $K$，变化最快在 $t = 0$（<strong>$P = P(0)$</strong>）。</span>
+  </li>
+</ul>
+
+<h2 id="kp-ref-traps">Common traps &amp; optional explicit formula <span class="zh-inline">常见易错点与选读显式公式</span></h2>
+<ul>
+  <li>
+    <strong>Check $P(0)$ vs. $K/2$ before answering &ldquo;when is it growing fastest?&rdquo;:</strong> Never blindly answer $K/2$ without checking $P(0) &lt; K/2$. <a class="kp-link" href="../lessons/0014-logistic-models.html#step5">Lesson 0014 &sect;5</a>
+    <span class="zh"><strong>回答“何时增长最快”前先比 $P(0)$ 与 $K/2$：</strong>切忌不看初始条件就盲写 $K/2$。</span>
+  </li>
+  <li>
+    <strong>Forgetting $P(0) &gt; K$ still goes to $K$:</strong> Overcrowded populations decrease toward $K$ (and never drop below $K$).
+    <span class="zh"><strong>超载时极限仍是 $K$：</strong>$P(0) &gt; K$ 会从上方递减趋近 $K$，不会跌破 $K$。</span>
+  </li>
+  <li>
+    <strong>Confusing $k$ and $r$ in $rP - kP^2$:</strong> Always factor out $kP$ (or set $rP - kP^2 = 0$) to get $K = \dfrac{r}{k}$—never treat $r$ or $k$ alone as $K$.
+    <span class="zh"><strong>在 $rP - kP^2$ 中混淆 $k$ 与 $r$：</strong>一定要提公因式 $kP$（或解 $r - kP = 0$）得 $K = \dfrac{r}{k}$，不要把 $r$ 或 $k$ 直接当成 $K$。</span>
+  </li>
+  <li>
+    <strong>Optional explicit formula (beyond required BC derivation):</strong> Separating variables with <a class="kp-link" href="../lessons/0005-partial-fractions-linear.html#kp-partial-fractions">partial fractions</a> yields $P(t) = \dfrac{K}{1 + Ae^{-rt}}$ where $r = kK &gt; 0$ and $A = \dfrac{K - P_0}{P_0}$. Letting $t \to \infty$ sends $e^{-rt} \to 0$, confirming $\lim_{t \to \infty} P(t) = K$ and non-crossing of $0$ and $K$.
+    <span class="zh"><strong>选读显式解：</strong>若用分离变量法结合<a class="kp-link" href="../lessons/0005-partial-fractions-linear.html#kp-partial-fractions">部分分式</a>求解，可得 $P(t) = \dfrac{K}{1 + Ae^{-rt}}$（$r = kK &gt; 0$，$A = \frac{K - P_0}{P_0}$），令 $t \to \infty$ 得极限 $K$，也从代数上印证了不穿过 $0$ 与 $K$。</span>
+  </li>
 </ul>
 
 <h2>Terms <span class="zh-inline">术语</span></h2>
-<p>逻辑斯蒂模型 logistic model &middot; 逻辑斯蒂微分方程 logistic differential equation &middot; 环境承载力 carrying capacity &middot; 联合正比 jointly proportional &middot; S 形曲线 S-shaped curve &middot; 拐点 inflection point &middot; 凹向上 concave up &middot; 凹向下 concave down &middot; 稳定平衡解 stable equilibrium &middot; 不稳定平衡解 unstable equilibrium</p>
+<p>逻辑斯蒂模型 logistic model &middot; 逻辑斯蒂微分方程 logistic differential equation &middot; 环境承载力 carrying capacity &middot; 联合正比 jointly proportional &middot; S 形曲线 S-shaped curve &middot; 拐点 inflection point &middot; 凹向上 concave up &middot; 凹向下 concave down &middot; 稳定平衡解 stable equilibrium &middot; 不稳定平衡解 unstable equilibrium &middot; 二阶导数 second derivative &middot; 抛物线 parabola</p>
 
 <p>Lesson: <a href="../lessons/0014-logistic-models.html">0014 Logistic Models with Differential Equations</a> &middot; <a class="kp-link" href="knowledge-point-index.html">Knowledge-Point Index 知识点索引</a>. Primary source: <a href="https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation">OpenStax Calculus Volume 2, Section 4.4</a>.</p>
 

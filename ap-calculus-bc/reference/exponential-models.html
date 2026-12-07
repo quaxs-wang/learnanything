@@ -16,56 +16,82 @@
 <h1>Exponential Models with Differential Equations</h1>
 <p class="zh-sub">用微分方程建立指数模型</p>
 
-<h2>Core model (CED FUN-7.F &amp; 7.G) <span class="zh-inline">核心模型</span></h2>
+<h2 id="kp-ref-core">Core model (CED FUN-7.F &amp; 7.G) <span class="zh-inline">核心模型</span></h2>
 <div class="display">
 $$\frac{dy}{dt} = ky,\quad y(0) = y_0 \quad\Longleftrightarrow\quad y(t) = y_0 e^{kt}$$
 </div>
 <ul>
-  <li><strong>Verbal cue:</strong> &ldquo;The rate of change of $y$ is proportional to $y$.&rdquo; <span class="zh"><strong>文字信号：</strong>“$y$ 的变化率与 $y$ 成正比。”</span></li>
-  <li><strong>Sign of $k$:</strong> $k &gt; 0$ = exponential growth (指数增长); $k &lt; 0$ = exponential decay (指数衰减). <span class="zh"><strong>$k$ 的符号：</strong>$k &gt; 0$ 增长，$k &lt; 0$ 衰减。</span></li>
-  <li><strong>Units of $k$:</strong> $\dfrac{1}{\text{time}}$ (for example $\text{hr}^{-1}$, $\text{min}^{-1}$, $\text{day}^{-1}$). <span class="zh"><strong>$k$ 的单位：</strong>$1/\text{时间}$。</span></li>
+  <li><strong>Verbal cue:</strong> &ldquo;The rate of change of $y$ is proportional to $y$.&rdquo; <a class="kp-link" href="../lessons/0013-exponential-models.html#step3">Lesson 0013 &sect;3</a> <span class="zh"><strong>文字信号：</strong>“$y$ 的变化率与 $y$ 成正比。”</span></li>
+  <li><strong>Equilibrium &amp; sign justification:</strong> $y = 0$ is an equilibrium solution. If $y_0 &gt; 0$, continuity + IVT guarantee $y(t) &gt; 0$ for all $t$, so $|y| = y$ everywhere <a class="kp-link" href="knowledge-point-index.html#kp-continuity-ivt">Continuity &amp; IVT &middot; 连续性与介值定理</a>. <span class="zh"><strong>平衡解与符号说明：</strong>$y = 0$ 是平衡解；若 $y_0 &gt; 0$，连续性与介值定理保证 $y(t)$ 恒为正，从而处处有 $|y| = y$。</span></li>
+  <li><strong>Sign of $k$:</strong> $k &gt; 0$ = exponential growth (指数增长); $k &lt; 0$ = exponential decay (指数衰减); $k = 0$ = constant $y(t) = y_0$. <span class="zh"><strong>$k$ 的符号：</strong>$k &gt; 0$ 为指数增长，$k &lt; 0$ 为指数衰减，$k = 0$ 为常数。</span></li>
+  <li><strong>Units of $k$:</strong> $\dfrac{1}{\text{time}}$ (for example $\text{hr}^{-1}$, $\text{min}^{-1}$, $\text{day}^{-1}$, $\text{s}^{-1}$). <span class="zh"><strong>$k$ 的单位：</strong>$1/\text{时间}$（如 $\text{hr}^{-1}$、$\text{day}^{-1}$）。</span></li>
 </ul>
 
-<h2>Finding $k$, doubling time, and half-life <span class="zh-inline">求 $k$、倍增时间与半衰期</span></h2>
-<table>
+<h2 id="kp-ref-two-points">Finding $k$ from two points <span class="zh-inline">由两点求比例常数 $k$</span></h2>
+<p>
+  Because $y(t) = y_0 e^{kt}$ has <strong>two</strong> parameters ($y_0$ and $k$), one point $(0, y_0)$ leaves infinitely many curves; a second measurement $y(T) = M$ ($T \neq 0$) pins down $k$ <a class="kp-link" href="../lessons/0013-exponential-models.html#step2">Lesson 0013 &sect;2</a>:
+  <span class="zh">因为 $y(t) = y_0 e^{kt}$ 含有<strong>两个</strong>参数（$y_0$ 与 $k$），只给 $(0, y_0)$ 会留下一整族曲线；还需要第二个观测点 $y(T) = M$（$T \neq 0$）才能锁定 $k$：</span>
+</p>
+<div class="display">
+$$M = y_0 e^{kT} \quad\Longrightarrow\quad \frac{M}{y_0} = e^{kT} \quad\Longrightarrow\quad kT = \ln\!\left(\frac{M}{y_0}\right) \quad\Longrightarrow\quad k = \frac{\ln(M / y_0)}{T}$$
+</div>
+
+<h2 id="kp-ref-half-life">Doubling time &amp; half-life <span class="zh-inline">倍增时间与半衰期</span></h2>
+<p>
+  Setting $y(t_d) = 2y_0$ ($k &gt; 0$) or $y(t_{1/2}) = \frac{1}{2}y_0$ ($k &lt; 0$) cancels $y_0$ completely, so neither depends on the starting amount <a class="kp-link" href="../lessons/0013-exponential-models.html#step4">Lesson 0013 &sect;4</a>:
+  <span class="zh">分别令 $y(t_d) = 2y_0$（$k &gt; 0$）或 $y(t_{1/2}) = \frac{1}{2}y_0$（$k &lt; 0$），$y_0$ 会直接消掉，因此倍增时间与半衰期都与初始量无关：</span>
+</p>
+<table class="kp-table">
   <tr><th>Goal <span class="zh-inline">目标</span></th><th>Formula <span class="zh-inline">公式</span></th><th>Note <span class="zh-inline">说明</span></th></tr>
-  <tr>
-    <td>Find $k$ from $y(0) = y_0$ and $y(T) = M$ <span class="zh-inline">由两点求 $k$</span></td>
-    <td>$k = \dfrac{\ln(M / y_0)}{T}$</td>
-    <td>Keep $k$ exact before plugging into $y(t)$. <span class="zh-inline">代入 $y(t)$ 前保持精确值。</span></td>
-  </tr>
   <tr>
     <td>Doubling time ($k &gt; 0$) <span class="zh-inline">倍增时间</span></td>
     <td>$t_d = \dfrac{\ln 2}{k}$</td>
-    <td>Independent of $y_0$. <span class="zh-inline">与 $y_0$ 无关。</span></td>
+    <td>Equal time steps multiply $y$ by $2$. <span class="zh-inline">每过一个 $t_d$，数值乘 $2$。</span></td>
   </tr>
   <tr>
     <td>Half-life ($k &lt; 0$) <span class="zh-inline">半衰期</span></td>
     <td>$t_{1/2} = \dfrac{\ln 2}{|k|} = -\dfrac{\ln 2}{k}$</td>
-    <td>Independent of $y_0$. <span class="zh-inline">与 $y_0$ 无关。</span></td>
+    <td>$t_{1/2} &gt; 0$ even though $k &lt; 0$. <span class="zh-inline">虽然 $k &lt; 0$，但半衰期 $t_{1/2} &gt; 0$。</span></td>
   </tr>
 </table>
 
-<h2>Shifted exponential: Newton's Law of Cooling <span class="zh-inline">平移指数模型：牛顿冷却定律</span></h2>
+<h2 id="kp-ref-cooling">Shifted exponential: Newton's Law of Cooling &amp; Warming <span class="zh-inline">平移指数模型：牛顿冷却与回温定律</span></h2>
 <div class="display">
-$$\frac{dT}{dt} = -k(T - T_s),\quad T(0) = T_0 \quad\Longrightarrow\quad T(t) = T_s + (T_0 - T_s)e^{-kt}$$
+$$\frac{dT}{dt} = -k(T - T_s),\quad T(0) = T_0 \quad\Longrightarrow\quad T(t) = T_s + (T_0 - T_s)e^{-kt} \qquad (k &gt; 0)$$
 </div>
-<p>
-  Here $k &gt; 0$ and $T_s$ is the surrounding (equilibrium) temperature. Whether cooling ($T_0 &gt; T_s$) or warming ($T_0 &lt; T_s$), $\lim_{t \to \infty} T(t) = T_s$.
-  <span class="zh">这里 $k &gt; 0$，$T_s$ 是环境（平衡）温度。无论是冷却（$T_0 &gt; T_s$）还是回温（$T_0 &lt; T_s$），都有 $\lim_{t \to \infty} T(t) = T_s$。</span>
-</p>
-
-<h2>Common traps <span class="zh-inline">常见易错点</span></h2>
 <ul>
-  <li><strong>Rounding $k$ too early:</strong> for $P(0)=100,\ P(3)=200$, use $k = \frac{\ln 2}{3}$ directly so $P(6) = 100e^{2\ln 2} = 400$ exactly. <span class="zh"><strong>过早四舍五入 $k$：</strong>保留 $k = \frac{\ln 2}{3}$，算 $P(6) = 100e^{2\ln 2} = 400$ 精确无误差。</span></li>
-  <li><strong>Forgetting the sign in cooling/warming:</strong> $T' = -0.2(T - 20),\ T(0) = 80$ gives $T(t) = 20 + 60e^{-0.2t}$, <em>not</em> $20 + 80e^{-0.2t}$ (check $T(0)$!). <span class="zh"><strong>忘记减掉环境温度：</strong>$T(0)=80, T_s=20$ 时系数是 $80 - 20 = 60$，不是 $80$（务必代 $t=0$ 验算！）。</span></li>
-  <li><strong>Motion with drag:</strong> $\dfrac{dv}{dt} = -kv,\ v(0) = v_0 \implies v(t) = v_0 e^{-kt}$. <span class="zh"><strong>带阻力的直线运动：</strong>$\dfrac{dv}{dt} = -kv,\ v(0) = v_0 \implies v(t) = v_0 e^{-kt}$。</span></li>
+  <li><strong>Equilibrium barrier &amp; sign:</strong> $T = T_s$ is the horizontal asymptote (equilibrium). If $T_0 &gt; T_s$ (cooling), $T(t) &gt; T_s$ everywhere so $|T - T_s| = T - T_s$. If $T_0 &lt; T_s$ (warming), $T(t) &lt; T_s$ everywhere so $|T - T_s| = -(T - T_s)$ <a class="kp-link" href="knowledge-point-index.html#kp-abs-def">Abs value &middot; 绝对值</a> <a class="kp-link" href="../lessons/0013-exponential-models.html#step5">Lesson 0013 &sect;5</a>. <span class="zh"><strong>平衡解屏障与符号：</strong>$T = T_s$ 是平衡解（水平渐近线）。冷却时（$T_0 &gt; T_s$）恒有 $|T - T_s| = T - T_s$；回温时（$T_0 &lt; T_s$）恒有 $|T - T_s| = -(T - T_s)$。</span></li>
+  <li><strong>Limiting temperature:</strong> Since $k &gt; 0$, $\lim_{t \to \infty} e^{-kt} = 0$, so $\lim_{t \to \infty} T(t) = T_s$. <span class="zh"><strong>极限温度：</strong>因 $k &gt; 0$，当 $t \to \infty$ 时 $e^{-kt} \to 0$，故 $\lim_{t \to \infty} T(t) = T_s$。</span></li>
+</ul>
+
+<h2 id="kp-ref-motion">Motion along a line with linear drag (CED FUN-7.F.1) <span class="zh-inline">带线性阻力的直线运动</span></h2>
+<div class="display">
+$$\frac{dv}{dt} = -kv,\quad v(0) = v_0 \quad\Longrightarrow\quad v(t) = v_0 e^{-kt}$$
+</div>
+<ul>
+  <li><strong>Velocity (速度) $v(t)$:</strong> Solving the separable equation $\frac{1}{v}\,dv = -k\,dt$ with $v(0) = v_0$ gives $v(t) = v_0 e^{-kt}$ ($k &gt; 0$). <span class="zh"><strong>速度 $v(t)$：</strong>对 $\frac{1}{v}\,dv = -k\,dt$ 分离变量并代入 $v(0)=v_0$，得 $v(t) = v_0 e^{-kt}$（$k &gt; 0$）。</span></li>
+  <li><strong>Displacement (位移) vs. Position (位置):</strong> <a class="kp-link" href="knowledge-point-index.html#kp-ftc-part1">FTC &middot; 微积分基本定理</a> <a class="kp-link" href="../lessons/0013-exponential-models.html#step6">Lesson 0013 &sect;6</a>
+    <div class="display">
+    $$\text{Displacement (位移): } s(t) - s(0) = \int_0^t v(\tau)\,d\tau = \frac{v_0}{k}\left(1 - e^{-kt}\right)$$
+    $$\text{Position (位置): } s(t) = s(0) + \int_0^t v(\tau)\,d\tau = s(0) + \frac{v_0}{k}\left(1 - e^{-kt}\right)$$
+    </div>
+    <span class="zh"><strong>位移与位置的区别：</strong><strong>位移</strong>是位置的变化量 $s(t) - s(0) = \int_0^t v(\tau)\,d\tau$；<strong>位置</strong>则是加上初始位置 $s(0)$ 后的坐标 $s(t) = s(0) + \int_0^t v(\tau)\,d\tau$。</span>
+  </li>
+  <li><strong>Limiting position &amp; total displacement:</strong> As $t \to \infty$, $e^{-kt} \to 0$, so total displacement is $\dfrac{v_0}{k}$ and limiting position is $\lim_{t \to \infty} s(t) = s(0) + \dfrac{v_0}{k}$. <span class="zh"><strong>极限位置与总位移：</strong>当 $t \to \infty$ 时 $e^{-kt} \to 0$，总位移趋近 $\dfrac{v_0}{k}$，极限位置为 $\lim_{t \to \infty} s(t) = s(0) + \dfrac{v_0}{k}$。</span></li>
+</ul>
+
+<h2 id="kp-ref-traps">Common traps <span class="zh-inline">常见易错点</span></h2>
+<ul>
+  <li><strong>Rounding $k$ too early:</strong> for $P(0)=100,\ P(3)=200$, keep exact $k = \frac{\ln 2}{3}$ so $P(6) = 100e^{2\ln 2} = 100(e^{\ln 2})^2 = 400$ with zero rounding error <a class="kp-link" href="knowledge-point-index.html#kp-exp-laws">Exp laws &middot; 指数法则</a>. <span class="zh"><strong>过早四舍五入 $k$：</strong>对 $P(0)=100,\ P(3)=200$，保留精确值 $k = \frac{\ln 2}{3}$，算 $P(6) = 100e^{2\ln 2} = 100(e^{\ln 2})^2 = 400$ 才不会出现舍入误差。</span></li>
+  <li><strong>Forgetting $(T_0 - T_s)$ in cooling/warming:</strong> $T' = -0.2(T - 20),\ T(0) = 80$ gives $T(t) = 20 + 60e^{-0.2t}$, <em>not</em> $20 + 80e^{-0.2t}$ (always check $T(0)$!). <span class="zh"><strong>忘记减掉环境温度：</strong>$T' = -0.2(T - 20),\ T(0) = 80$ 时，指数前系数是 $80 - 20 = 60$，故 $T(t) = 20 + 60e^{-0.2t}$，<em>不是</em> $20 + 80e^{-0.2t}$（务必代入 $t=0$ 验算！）。</span></li>
+  <li><strong>Dropping $|T - T_s|$ with the wrong sign when warming ($T_0 &lt; T_s$):</strong> if $T(0)=5$ and $T_s=25$, then $T - 25 &lt; 0$, so $|T - 25| = -(T - 25)$, yielding $T(t) = 25 - 20e^{-kt}$. <span class="zh"><strong>回温时去绝对值符号出错：</strong>当 $T(0) = 5 &lt; T_s = 25$ 时，$T - 25 &lt; 0$，所以 $|T - 25| = -(T - 25)$，解出 $T(t) = 25 - 20e^{-kt}$。</span></li>
+  <li><strong>Confusing position $s(t)$ and displacement $s(t) - s(0)$:</strong> when $s(0) \neq 0$, don't forget $+s(0)$ in $s(t)$! <span class="zh"><strong>混淆位置 $s(t)$ 与位移 $s(t) - s(0)$：</strong>当 $s(0) \neq 0$ 时，求位置 $s(t)$ 千万别漏加初始位置 $s(0)$！</span></li>
 </ul>
 
 <h2>Terms <span class="zh-inline">术语</span></h2>
-<p>指数增长 exponential growth &middot; 指数衰减 exponential decay &middot; 倍增时间 doubling time &middot; 半衰期 half-life &middot; 牛顿冷却定律 Newton's Law of Cooling &middot; 环境温度 surrounding temperature &middot; 极限温度 limiting temperature</p>
+<p>指数增长 exponential growth &middot; 指数衰减 exponential decay &middot; 倍增时间 doubling time &middot; 半衰期 half-life &middot; 牛顿冷却定律 Newton's Law of Cooling &middot; 环境温度 surrounding temperature &middot; 极限温度 limiting temperature &middot; 直线运动 motion along a line &middot; 阻力 drag &middot; 速度 velocity &middot; 位置 position &middot; 位移 displacement</p>
 
-<p>Lesson: <a href="../lessons/0013-exponential-models.html">0013 Exponential Models with Differential Equations</a> &middot; <a class="kp-link" href="knowledge-point-index.html#kp-exp-laws">Exp laws · 指数法则</a> &middot; <a class="kp-link" href="knowledge-point-index.html">Knowledge-Point Index 知识点索引</a>. Sources: <a href="https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay">OpenStax Vol. 1, 6.8</a> &middot; <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Vol. 2, 4.3</a>.</p>
+<p>Lesson: <a href="../lessons/0013-exponential-models.html">0013 Exponential Models with Differential Equations</a> &middot; <a class="kp-link" href="knowledge-point-index.html">Knowledge-Point Index 知识点索引</a>. Sources: <a href="https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay">OpenStax Vol. 1, 6.8</a> &middot; <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Vol. 2, 4.3</a>.</p>
 
 </body>
 </html>

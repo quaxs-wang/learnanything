@@ -15,8 +15,8 @@
 <p class="kicker">AP Calculus BC &middot; Reference Hub / 知识索引总表 &middot; Units 1&ndash;7</p>
 <h1>AP Calculus BC Knowledge-Point Index</h1>
 <p class="zh-sub">AP 微积分 BC 核心知识点分类索引（第 1–7 单元前置基础与微积分规则）</p>
-<p class="lede">Every algebra, limit, continuity, derivative, integration, and differential-equation rule used across AP Calculus BC—especially Topic 7.7—explained step by step with mini worked examples.</p>
-<p class="zh">汇总 AP 微积分 BC（尤其是第 7.7 节分离变量法求特解）中用到的全部代数、极限、连续性、求导、积分与微分方程规则，每条都配有简明讲解与小例题。</p>
+<p class="lede">Every algebra, limit, continuity, derivative, integration, and differential-equation rule used across AP Calculus BC (Units 1&ndash;7, through Topics 7.6&ndash;7.9)&mdash;explained step by step with mini worked examples and direct links to every lesson and reference sheet.</p>
+<p class="zh">汇总 AP 微积分 BC（第 1–7 单元，涵盖第 7.6–7.9 节）中用到的全部代数、极限、连续性、求导、积分与微分方程规则，每条都配有简明讲解、小例题以及各课与参考页的直达链接。</p>
 
 <nav class="lesson-nav" aria-label="Knowledge-point categories">
   <span>
@@ -27,8 +27,9 @@
     <a href="#cat-e">E. Master Directory 总目录</a>
   </span>
   <span>
-    <a href="../lessons/0012-separation-of-variables-particular.html">Lesson 0012 (Topic 7.7)</a> &middot;
-    <a href="separation-of-variables.html">Separation Ref</a>
+    <a href="../lessons/0012-separation-of-variables-particular.html">Lesson 0012 (7.7)</a> &middot;
+    <a href="../lessons/0013-exponential-models.html">Lesson 0013 (7.8)</a> &middot;
+    <a href="../lessons/0014-logistic-models.html">Lesson 0014 (7.9)</a>
   </span>
 </nav>
 
@@ -54,7 +55,7 @@
     <p>2. Substitute $|y| = -y$: $\ln(-y) = \frac{1}{2}x^2 + \ln 2 \implies -y = 2e^{x^2/2} \implies y = -2e^{x^2/2}$.</p>
     <p class="zh">2. 代入 $|y| = -y$：$\ln(-y) = \frac{1}{2}x^2 + \ln 2 \implies -y = 2e^{x^2/2} \implies y = -2e^{x^2/2}$。</p>
   </div>
-  <p>Used in: <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-exp-constant">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a> &middot; <a class="kp-link" href="../lessons/0001-integration-by-long-division.html#kp-int-reciprocal-ln">Lesson 0001</a></p>
+  <p>Used in: <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-exp-constant">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step3">Lesson 0013 &sect;3</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step5">Lesson 0013 &sect;5</a> &middot; <a class="kp-link" href="exponential-models.html#kp-ref-cooling">Exponential Ref</a> &middot; <a class="kp-link" href="../lessons/0001-integration-by-long-division.html#kp-int-reciprocal-ln">Lesson 0001</a></p>
 </section>
 
 <section class="kp-category" id="kp-exp-laws">
@@ -74,7 +75,7 @@
     <p>$y = e^{\frac{1}{2}x^2 + \ln 2} = e^{\ln 2} \cdot e^{\frac{1}{2}x^2} = 2e^{x^2/2}$.</p>
     <p class="zh">$y = e^{\frac{1}{2}x^2 + \ln 2} = e^{\ln 2} \cdot e^{\frac{1}{2}x^2} = 2e^{x^2/2}$（因为 $e^{a+b} = e^a e^b$ 且 $e^{\ln 2} = 2$）。</p>
   </div>
-  <p>Used in: <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-exp-constant">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-traps">Separation Ref</a></p>
+  <p>Used in: <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-exp-constant">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step3">Lesson 0013 &sect;3 &amp; &sect;5</a> &middot; <a class="kp-link" href="../lessons/0014-logistic-models.html#step1">Lesson 0014 &sect;1 &amp; &sect;5</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-traps">Separation Ref</a> &middot; <a class="kp-link" href="exponential-models.html#kp-ref-traps">Exponential Ref</a></p>
 </section>
 
 <section class="kp-category" id="kp-even-root">
@@ -195,7 +196,7 @@
     <p>2. Could $y(x)$ ever reach $0$ at some finite $x = a$? By continuity, $|y(a)| = \lim_{x \to a} |y(x)| = 2e^{a^2/2} \ge 2 \neq 0$—impossible! Since $y(x)$ never hits $0$ and starts at $y(0) = 2 > 0$, IVT guarantees $y(x) > 0$ for all $x \in (-\infty, \infty)$.</p>
     <p class="zh">2. $y(x)$ 能在某个有限点 $x = a$ 降到 $0$ 吗？由连续性，$|y(a)| = \lim_{x\to a}|y(x)| = 2e^{a^2/2} \ge 2 \neq 0$，不可能！既然 $y(x)$ 从 $y(0)=2>0$ 出发且永远到不了 $0$，介值定理保证对一切 $x \in (-\infty, \infty)$ 都有 $y(x) > 0$。</p>
   </div>
-  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-particular">Separation Ref</a></p>
+  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step3">Lesson 0013 &sect;3</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step5">Lesson 0013 &sect;5</a> &middot; <a class="kp-link" href="../lessons/0014-logistic-models.html#step4">Lesson 0014 &sect;4</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-particular">Separation Ref</a> &middot; <a class="kp-link" href="exponential-models.html#kp-ref-core">Exponential Ref</a> &middot; <a class="kp-link" href="logistic-models.html#kp-ref-behavior">Logistic Ref</a></p>
 </section>
 
 <!-- ===================================================================== -->
@@ -215,7 +216,7 @@
     <p>Because $y'(0) = 0 \cdot 2 = 0$ exists, $y(x)$ is differentiable—and therefore continuous—at $x = 0$. Since $y(0) = 2 > 0$, $\lim_{x \to 0} y(x) = 2$, so $y(x) > 0$ on an open interval around $0$.</p>
     <p class="zh">因为 $y'(0) = 0\cdot 2 = 0$ 存在，所以 $y(x)$ 在 $x = 0$ 可导从而连续。又因为 $y(0) = 2 > 0$，极限 $\lim_{x\to 0} y(x) = 2$，故在 $x = 0$ 附近的某个开区间上 $y(x) > 0$。</p>
   </div>
-  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3 &amp; &sect;5</a></p>
+  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3 &amp; &sect;5</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step1">Lesson 0013 &sect;1 &amp; &sect;3</a></p>
 </section>
 
 <section class="kp-category" id="kp-power-rule-diff">
@@ -235,7 +236,7 @@
     <p>$g'(u) = \frac{1}{2}u^{-1/2} = \frac{1}{2\sqrt{u}}$. For $y$, apply power rule + chain rule: $y' = -1(1-x)^{-2}\cdot(-1) = (1-x)^{-2} = \dfrac{1}{(1-x)^2}$.</p>
     <p class="zh">$g'(u) = \frac{1}{2}u^{-1/2} = \frac{1}{2\sqrt{u}}$；对 $y$ 结合链式法则：$y' = -1(1-x)^{-2}\cdot(-1) = (1-x)^{-2} = \dfrac{1}{(1-x)^2}$。</p>
   </div>
-  <p>Used in: <a class="kp-link" href="../lessons/0008-differential-equations-modeling-and-verifying.html#kp-verify-ivp">Lesson 0008</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step4">Lesson 0012 &sect;4 &amp; &sect;5</a></p>
+  <p>Used in: <a class="kp-link" href="../lessons/0008-differential-equations-modeling-and-verifying.html#kp-verify-ivp">Lesson 0008</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step4">Lesson 0012 &sect;4 &amp; &sect;5</a> &middot; <a class="kp-link" href="../lessons/0014-logistic-models.html#step5">Lesson 0014 &sect;5</a></p>
 </section>
 
 <section class="kp-category" id="kp-chain-rule">
@@ -255,7 +256,7 @@
     <p>Outer function $2e^u \to 2e^u$; inner function $u = \frac{1}{2}x^2 \to u' = x$. Thus $y' = 2e^{x^2/2} \cdot \frac{d}{dx}\!\left(\frac{1}{2}x^2\right) = 2e^{x^2/2} \cdot x = x(2e^{x^2/2}) = xy$.</p>
     <p class="zh">外层 $2e^u$ 求导仍为 $2e^u$，内层 $u = \frac{1}{2}x^2$ 求导为 $x$。于是 $y' = 2e^{x^2/2}\cdot x = x(2e^{x^2/2}) = xy$。</p>
   </div>
-  <p>Used in: <a class="kp-link" href="../lessons/0004-tangent-area-average-value.html#tangent">Lesson 0004</a> &middot; <a class="kp-link" href="../lessons/0008-differential-equations-modeling-and-verifying.html#kp-verify-ivp">Lesson 0008</a> &middot; <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#step4">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3&ndash;&sect;5</a></p>
+  <p>Used in: <a class="kp-link" href="../lessons/0004-tangent-area-average-value.html#tangent">Lesson 0004</a> &middot; <a class="kp-link" href="../lessons/0008-differential-equations-modeling-and-verifying.html#kp-verify-ivp">Lesson 0008</a> &middot; <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#step4">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3&ndash;&sect;5</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step3">Lesson 0013 &sect;3 &amp; &sect;6</a> &middot; <a class="kp-link" href="../lessons/0014-logistic-models.html#step5">Lesson 0014 &sect;5</a> &middot; <a class="kp-link" href="logistic-models.html#kp-ref-concavity">Logistic Ref</a></p>
 </section>
 
 <section class="kp-category" id="kp-tangent-line">
@@ -318,7 +319,7 @@
     <p>$F'(x) = \frac{d}{dx}(3) + \frac{d}{dx}\!\left(\int_1^x e^{-t^2}\,dt\right) = 0 + e^{-x^2} = e^{-x^2}$.</p>
     <p class="zh">$F'(x) = \frac{d}{dx}(3) + \frac{d}{dx}\!\left(\int_1^x e^{-t^2}\,dt\right) = 0 + e^{-x^2} = e^{-x^2}$。</p>
   </div>
-  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step6">Lesson 0012 &sect;6</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-ftc">Separation Ref</a></p>
+  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step6">Lesson 0012 &sect;6</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step6">Lesson 0013 &sect;6</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-ftc">Separation Ref</a> &middot; <a class="kp-link" href="exponential-models.html#kp-ref-motion">Exponential Ref</a></p>
 </section>
 
 <section class="kp-category" id="kp-ftc-zero-width">
@@ -338,7 +339,7 @@
     <p>$F(1) = 3 + \displaystyle\int_1^1 e^{-t^2}\,dt = 3 + 0 = 3$. ✓</p>
     <p class="zh">$F(1) = 3 + \displaystyle\int_1^1 e^{-t^2}\,dt = 3 + 0 = 3$。✓</p>
   </div>
-  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step6">Lesson 0012 &sect;6</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-ftc">Separation Ref</a></p>
+  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step6">Lesson 0012 &sect;6</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step6">Lesson 0013 &sect;6</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-ftc">Separation Ref</a></p>
 </section>
 
 <!-- ===================================================================== -->
@@ -436,13 +437,13 @@
       </tr>
       <tr>
         <td><a href="../lessons/0013-exponential-models.html">Lesson 0013</a></td>
-        <td>Topic 7.8: Exponential Models ($y' = ky$, cooling, drag)</td>
-        <td><a href="exponential-models.html">Exponential Models</a></td>
+        <td>Topic 7.8: Exponential Models &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step3">$y = y_0 e^{kt}$ &amp; 2-point $k$</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step4">Doubling &amp; half-life</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step5">Cooling &amp; warming</a> &middot; <a class="kp-link" href="../lessons/0013-exponential-models.html#step6">Drag motion ($v, s$)</a></td>
+        <td><a href="exponential-models.html#kp-ref-core">Exponential Ref</a> &middot; <a class="kp-link" href="exponential-models.html#kp-ref-two-points">Two-point $k$</a> &middot; <a class="kp-link" href="exponential-models.html#kp-ref-half-life">Half-life</a> &middot; <a class="kp-link" href="exponential-models.html#kp-ref-cooling">Cooling</a> &middot; <a class="kp-link" href="exponential-models.html#kp-ref-motion">Motion</a> &middot; <a class="kp-link" href="exponential-models.html#kp-ref-traps">Traps</a></td>
       </tr>
       <tr>
         <td><a href="../lessons/0014-logistic-models.html">Lesson 0014</a></td>
-        <td>Topic 7.9 (BC): Logistic Models ($K$, $K/2$, concavity)</td>
-        <td><a href="logistic-models.html">Logistic Models</a></td>
+        <td>Topic 7.9 (BC): Logistic Models &middot; <a class="kp-link" href="../lessons/0014-logistic-models.html#step3">3 forms &amp; units</a> &middot; <a class="kp-link" href="../lessons/0014-logistic-models.html#step4">Equilibria &amp; $\lim_{t\to\infty} P$</a> &middot; <a class="kp-link" href="../lessons/0014-logistic-models.html#step5">$K/2$, $P''$ &amp; traps</a></td>
+        <td><a href="logistic-models.html#kp-ref-forms">Logistic Ref</a> &middot; <a class="kp-link" href="logistic-models.html#kp-ref-behavior">Behavior</a> &middot; <a class="kp-link" href="logistic-models.html#kp-ref-concavity">Concavity &amp; $K/2$</a> &middot; <a class="kp-link" href="logistic-models.html#kp-ref-traps">Traps</a></td>
       </tr>
     </tbody>
   </table>
@@ -454,8 +455,8 @@
 </p>
 
 <footer>
-  Got a question about any prerequisite or step? Ask your teacher (the agent) in the chat, or jump back to <a href="../lessons/0012-separation-of-variables-particular.html">Lesson 0012</a>.
-  <span class="zh">对任何前置知识或推导步骤有疑问吗？在聊天里问你的老师（也就是我），或返回<a href="../lessons/0012-separation-of-variables-particular.html">第 0012 课</a>继续学习。</span>
+  Got a question about any prerequisite or step? Ask your teacher (the agent) in the chat, or jump back to <a href="../lessons/0012-separation-of-variables-particular.html">Lesson 0012</a>, <a href="../lessons/0013-exponential-models.html">Lesson 0013</a>, or <a href="../lessons/0014-logistic-models.html">Lesson 0014</a>.
+  <span class="zh">对任何前置知识或推导步骤有疑问吗？在聊天里问你的老师（也就是我），或返回<a href="../lessons/0012-separation-of-variables-particular.html">第 0012 课</a>、<a href="../lessons/0013-exponential-models.html">第 0013 课</a>或<a href="../lessons/0014-logistic-models.html">第 0014 课</a>继续学习。</span>
 </footer>
 
 </body>

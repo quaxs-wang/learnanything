@@ -9,6 +9,10 @@ const LESSONS_DIR = join(CALC_DIR, 'lessons');
 const REFERENCE_DIR = join(CALC_DIR, 'reference');
 
 const LESSON_0012_PATH = join(LESSONS_DIR, '0012-separation-of-variables-particular.html');
+const LESSON_0013_PATH = join(LESSONS_DIR, '0013-exponential-models.html');
+const LESSON_0014_PATH = join(LESSONS_DIR, '0014-logistic-models.html');
+const REF_EXP_PATH = join(REFERENCE_DIR, 'exponential-models.html');
+const REF_LOG_PATH = join(REFERENCE_DIR, 'logistic-models.html');
 const KP_INDEX_PATH = join(REFERENCE_DIR, 'knowledge-point-index.html');
 
 interface ParsedHtml {
@@ -104,7 +108,7 @@ const REQUIRED_KP_INDEX_ANCHORS = [
   'kp-ftc-zero-width',
 ];
 
-describe('AP Calculus BC integrity & Topic 7.7 acceptance suite', () => {
+describe('AP Calculus BC integrity & Topics 7.7–7.9 acceptance suite', () => {
   it('verifies no duplicate id attributes exist in any ap-calculus-bc HTML file', () => {
     const files = getCalculusHtmlFiles();
     expect(files.length).toBeGreaterThan(0);
@@ -171,12 +175,21 @@ describe('AP Calculus BC integrity & Topic 7.7 acceptance suite', () => {
     expect(broken).toEqual([]);
   });
 
-  it('enforces strict AP Calculus BC scope (no forbidden university ODE terms) in Lesson 0012 and Knowledge-Point Index', () => {
-    expect(existsSync(KP_INDEX_PATH), `Missing ${KP_INDEX_PATH}`).toBe(true);
-    expect(existsSync(LESSON_0012_PATH), `Missing ${LESSON_0012_PATH}`).toBe(true);
+  it('enforces strict AP Calculus BC scope (no forbidden university ODE terms) across Lessons 0012–0014 and reference sheets', () => {
+    const scopedFiles = [
+      LESSON_0012_PATH,
+      LESSON_0013_PATH,
+      LESSON_0014_PATH,
+      REF_EXP_PATH,
+      REF_LOG_PATH,
+      KP_INDEX_PATH,
+    ];
+    for (const file of scopedFiles) {
+      expect(existsSync(file), `Missing ${file}`).toBe(true);
+    }
 
     const violations: string[] = [];
-    for (const file of [LESSON_0012_PATH, KP_INDEX_PATH]) {
+    for (const file of scopedFiles) {
       const { raw } = parseHtmlFile(file);
       for (const { label, pattern } of FORBIDDEN_BC_SCOPE_PATTERNS) {
         if (pattern.test(raw)) {
@@ -188,9 +201,15 @@ describe('AP Calculus BC integrity & Topic 7.7 acceptance suite', () => {
     expect(violations).toEqual([]);
   });
 
-  it('verifies Lesson 0012 structural, SVG, bilingual, quiz, and knowledge-point index requirements', () => {
-    expect(existsSync(LESSON_0012_PATH), `Missing ${LESSON_0012_PATH}`).toBe(true);
-    const { raw, doc } = parseHtmlFile(LESSON_0012_PATH);
+  function assertLessonInvariants(opts: {
+    filePath: string;
+    label: string;
+    minDiagramSvgs: number;
+    expectedRefHref: string;
+  }) {
+    const { filePath, label, minDiagramSvgs, expectedRefHref } = opts;
+    expect(existsSync(filePath), `Missing ${filePath}`).toBe(true);
+    const { raw, doc } = parseHtmlFile(filePath);
 
     // Required shared ../../assets/ references
     for (const assetRel of [
@@ -201,58 +220,168 @@ describe('AP Calculus BC integrity & Topic 7.7 acceptance suite', () => {
       '../../assets/math.js',
       '../../assets/quiz.js',
     ]) {
-      expect(raw, `Lesson 0012 must reference ${assetRel}`).toContain(assetRel);
+      expect(raw, `${label} must reference ${assetRel}`).toContain(assetRel);
     }
 
-    // At least 6 embedded static SVGs inside <figure class="diagram">, with no $ delimiters inside <svg>
-    const diagramSvgs = Array.from(doc.querySelectorAll('figure.diagram svg'));
-    expect(diagramSvgs.length).toBeGreaterThanOrEqual(6);
+    // Top lesson navigation bar with link to reference sheet
+    const nav = doc.querySelector('nav.lesson-nav');
+    expect(nav, `${label} must include <nav class="lesson-nav">`).not.toBeNull();
+    expect(
+      nav!.querySelector(`a[href="${expectedRefHref}"]`),
+      `${label} nav must link to ${expectedRefHref}`,
+    ).not.toBeNull();
+
+    // Step-by-step worked solution boxes
+    const stepBoxes = doc.querySelectorAll('div.step-box');
+    expect(stepBoxes.length, `${label} must include <div class="step-box"> worked solutions`).toBeGreaterThanOrEqual(3);
+
+    // Embedded static SVGs inside <figure class="diagram">, with no $ delimiters inside <svg>
+    const diagramSvgs = Array.from(doc.querySelectorAll('figure.diagram > svg'));
+    expect(diagramSvgs.length, `${label} must have >= ${minDiagramSvgs} diagram SVGs`).toBeGreaterThanOrEqual(
+      minDiagramSvgs,
+    );
 
     for (const [index, svg] of diagramSvgs.entries()) {
       expect(
         svg.textContent ?? '',
-        `SVG #${index + 1} textContent must not contain "$" KaTeX delimiters`,
+        `${label} SVG #${index + 1} textContent must not contain "$" KaTeX delimiters`,
       ).not.toContain('$');
       expect(
         svg.innerHTML,
-        `SVG #${index + 1} innerHTML must not contain "$" KaTeX delimiters`,
+        `${label} SVG #${index + 1} innerHTML must not contain "$" KaTeX delimiters`,
       ).not.toContain('$');
-      expect(svg.getAttribute('viewBox')).toBeTruthy();
+      const viewBox = svg.getAttribute('viewBox') ?? '';
+      expect(viewBox, `${label} SVG #${index + 1} missing viewBox`).toBeTruthy();
+      const parts = viewBox.trim().split(/[\s,]+/).map(Number);
+      expect(parts, `${label} SVG #${index + 1} viewBox must have 4 numbers`).toHaveLength(4);
+      expect(parts.every(Number.isFinite), `${label} SVG #${index + 1} viewBox numbers must be finite`).toBe(true);
+      expect(parts[2], `${label} SVG #${index + 1} viewBox width > 0`).toBeGreaterThan(0);
+      expect(parts[3], `${label} SVG #${index + 1} viewBox height > 0`).toBeGreaterThan(0);
+
+      expect(svg.getAttribute('id') ?? '', `${label} SVG #${index + 1} must have id="fig-..."`).toMatch(/^fig-/);
+      expect(svg.getAttribute('role'), `${label} SVG #${index + 1} must have role="img"`).toBe('img');
+      expect(
+        (svg.getAttribute('aria-label') ?? '').trim().length,
+        `${label} SVG #${index + 1} must have non-empty aria-label`,
+      ).toBeGreaterThan(0);
     }
 
-    // Knowledge-point section and .kp-link badges
-    expect(doc.querySelector('h2#kp-index')).not.toBeNull();
+    // Knowledge-point section, .kp-table inside .kp-category, and .kp-link badges
+    expect(doc.querySelector('h2#kp-index'), `${label} must have <h2 id="kp-index">`).not.toBeNull();
+    const kpTables = doc.querySelectorAll('.kp-category table.kp-table');
+    expect(kpTables.length, `${label} must include .kp-category table.kp-table`).toBeGreaterThan(0);
     const kpLinks = doc.querySelectorAll('a.kp-link');
-    expect(kpLinks.length).toBeGreaterThan(0);
+    expect(kpLinks.length, `${label} must include inline .kp-link badges`).toBeGreaterThan(0);
 
     // Bilingual + pedagogical elements
-    expect(raw).toContain('Try first');
-    expect(doc.querySelectorAll('details').length).toBeGreaterThanOrEqual(3);
-    expect(doc.querySelectorAll('p.zh').length).toBeGreaterThanOrEqual(5);
-    expect(doc.querySelector('footer')).not.toBeNull();
+    expect(raw, `${label} must contain "Try first"`).toContain('Try first');
+    expect(doc.querySelectorAll('details').length, `${label} must have >= 3 <details>`).toBeGreaterThanOrEqual(3);
+    expect(doc.querySelectorAll('p.zh').length, `${label} must have >= 5 <p class="zh">`).toBeGreaterThanOrEqual(5);
+    expect(doc.querySelector('footer'), `${label} must include <footer>`).not.toBeNull();
 
     // Quiz with 5 .q questions and rotated data-answer
     const quiz = doc.querySelector('div.quiz');
-    expect(quiz).not.toBeNull();
+    expect(quiz, `${label} must include <div class="quiz">`).not.toBeNull();
     const questions = Array.from(quiz!.querySelectorAll('.q[data-answer]'));
-    expect(questions).toHaveLength(5);
+    expect(questions, `${label} must have 5 quiz questions`).toHaveLength(5);
 
     const answerIndices: number[] = [];
     for (const [qi, q] of questions.entries()) {
       const answerRaw = q.getAttribute('data-answer');
       const answerNum = Number(answerRaw);
       const buttons = q.querySelectorAll('.opts button');
-      expect(buttons.length, `Quiz Q${qi + 1} must have 4 options`).toBe(4);
+      expect(buttons.length, `${label} Quiz Q${qi + 1} must have 4 options`).toBe(4);
       expect(Number.isInteger(answerNum) && answerNum >= 0 && answerNum < buttons.length).toBe(true);
-      expect(q.querySelector('.feedback'), `Quiz Q${qi + 1} missing .feedback`).not.toBeNull();
-      expect(q.querySelector('.explain'), `Quiz Q${qi + 1} missing .explain`).not.toBeNull();
+      expect(q.querySelector('.feedback'), `${label} Quiz Q${qi + 1} missing .feedback`).not.toBeNull();
+      expect(q.querySelector('.explain'), `${label} Quiz Q${qi + 1} missing .explain`).not.toBeNull();
       answerIndices.push(answerNum);
     }
 
-    expect(new Set(answerIndices).size, 'Quiz data-answer values must be rotated').toBeGreaterThanOrEqual(3);
+    expect(new Set(answerIndices).size, `${label} Quiz data-answer values must be rotated`).toBeGreaterThanOrEqual(3);
+  }
+
+  it.each([
+    {
+      filePath: LESSON_0012_PATH,
+      label: 'Lesson 0012',
+      minDiagramSvgs: 6,
+      expectedRefHref: '../reference/separation-of-variables.html',
+    },
+    {
+      filePath: LESSON_0013_PATH,
+      label: 'Lesson 0013',
+      minDiagramSvgs: 4,
+      expectedRefHref: '../reference/exponential-models.html',
+    },
+    {
+      filePath: LESSON_0014_PATH,
+      label: 'Lesson 0014',
+      minDiagramSvgs: 4,
+      expectedRefHref: '../reference/logistic-models.html',
+    },
+  ])(
+    'verifies $label structural, SVG, .step-box, #kp-index, bilingual, and quiz requirements',
+    (opts) => {
+      assertLessonInvariants(opts);
+    },
+  );
+
+  it('verifies reference/exponential-models.html and reference/logistic-models.html anchors, assets, and cross-links', () => {
+    const refSpecs = [
+      {
+        filePath: REF_EXP_PATH,
+        label: 'reference/exponential-models.html',
+        requiredAnchors: [
+          'kp-ref-core',
+          'kp-ref-two-points',
+          'kp-ref-half-life',
+          'kp-ref-cooling',
+          'kp-ref-motion',
+          'kp-ref-traps',
+        ],
+        expectedLessonLinkPrefix: '../lessons/0013-exponential-models.html',
+      },
+      {
+        filePath: REF_LOG_PATH,
+        label: 'reference/logistic-models.html',
+        requiredAnchors: ['kp-ref-forms', 'kp-ref-behavior', 'kp-ref-concavity', 'kp-ref-traps'],
+        expectedLessonLinkPrefix: '../lessons/0014-logistic-models.html',
+      },
+    ];
+
+    for (const spec of refSpecs) {
+      expect(existsSync(spec.filePath), `Missing ${spec.filePath}`).toBe(true);
+      const { raw, doc, ids } = parseHtmlFile(spec.filePath);
+
+      expect(doc.querySelector('h1')?.textContent?.trim().length).toBeGreaterThan(0);
+      expect(doc.querySelector('p.zh-sub')?.textContent?.trim().length).toBeGreaterThan(0);
+
+      for (const assetRel of [
+        '../../assets/style.css',
+        '../../assets/katex/katex.min.css',
+        '../../assets/katex/katex.min.js',
+        '../../assets/katex/contrib/auto-render.min.js',
+        '../../assets/math.js',
+      ]) {
+        expect(raw, `${spec.label} must reference ${assetRel}`).toContain(assetRel);
+      }
+
+      const missingAnchors = spec.requiredAnchors.filter((id) => !ids.has(id));
+      expect(missingAnchors, `${spec.label} missing anchors`).toEqual([]);
+
+      const kpLinks = Array.from(doc.querySelectorAll('a.kp-link')).map((a) => a.getAttribute('href') ?? '');
+      expect(
+        kpLinks.some((href) => href.startsWith(spec.expectedLessonLinkPrefix)),
+        `${spec.label} must have .kp-link pointing to ${spec.expectedLessonLinkPrefix}`,
+      ).toBe(true);
+      expect(
+        kpLinks.some((href) => href.startsWith('knowledge-point-index.html')),
+        `${spec.label} must have .kp-link pointing to knowledge-point-index.html`,
+      ).toBe(true);
+    }
   });
 
-  it('verifies knowledge-point-index.html exists with Portal metadata and all required #kp-* anchors', () => {
+  it('verifies knowledge-point-index.html exists with Portal metadata, required #kp-* anchors, and Topics 7.8–7.9 links', () => {
     expect(existsSync(KP_INDEX_PATH), `Missing ${KP_INDEX_PATH}`).toBe(true);
     const { raw, doc, ids } = parseHtmlFile(KP_INDEX_PATH);
 
@@ -271,5 +400,19 @@ describe('AP Calculus BC integrity & Topic 7.7 acceptance suite', () => {
 
     const missingAnchors = REQUIRED_KP_INDEX_ANCHORS.filter((id) => !ids.has(id));
     expect(missingAnchors).toEqual([]);
+
+    expect(doc.querySelectorAll('.kp-category table.kp-table').length).toBeGreaterThan(0);
+    const hrefs = Array.from(doc.querySelectorAll('a[href]')).map((a) => a.getAttribute('href') ?? '');
+    for (const expectedTarget of [
+      '0013-exponential-models.html',
+      '0014-logistic-models.html',
+      'exponential-models.html',
+      'logistic-models.html',
+    ]) {
+      expect(
+        hrefs.some((href) => href.includes(expectedTarget)),
+        `knowledge-point-index.html must link to ${expectedTarget}`,
+      ).toBe(true);
+    }
   });
 });

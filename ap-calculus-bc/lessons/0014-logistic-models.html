@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lesson 0014: Logistic Models with Differential Equations / 第 0014 课：逻辑斯蒂微分方程模型</title>
+  <title>Lesson 0014: Logistic Models with Differential Equations / 第 0014 课：逻辑斯蒂微分方程模型（BC 专属）</title>
   <link rel="stylesheet" href="../../assets/style.css">
   <link rel="stylesheet" href="../../assets/katex/katex.min.css">
   <script src="../../assets/katex/katex.min.js" defer></script>
@@ -13,281 +13,800 @@
 </head>
 <body>
 
-<p class="kicker">AP Calculus BC &middot; Lesson 0014 &middot; Topic 7.9 (BC only) &middot; about 40 minutes / 大约 40 分钟</p>
+<p class="kicker">AP Calculus BC &middot; Lesson 0014 &middot; Topic 7.9 (BC only) &middot; about 45 minutes / 大约 45 分钟</p>
 <h1>Logistic Models with Differential Equations</h1>
 <p class="zh-sub">逻辑斯蒂微分方程模型（BC 专属）</p>
-<p class="lede">Real populations cannot grow forever: limited food and space cap them at a carrying capacity. On the BC exam, you read almost everything about a logistic model—carrying capacity, limits, concavity, and fastest growth—straight from the differential equation without ever solving it.</p>
-<p class="zh">现实中的种群不可能无限增长：有限的食物和空间会给它设一个环境承载力上限。在 BC 考试中，你几乎不需要解出方程，就能直接从逻辑斯蒂微分方程里读出环境承载力、极限、凹凸性和增长最快的时刻。</p>
+<p class="lede">Real populations cannot grow forever: limited food and space cap them at a carrying capacity. On the AP Calculus BC exam, you read almost everything about a logistic model&mdash;carrying capacity, equilibria, forward limits, concavity, and fastest growth&mdash;straight from the differential equation without ever solving it.</p>
+<p class="zh">现实中的种群不可能无限增长：有限的食物和空间会给它设一个环境承载力上限。在 AP 微积分 BC 考试中，你几乎不需要解出方程，就能直接从逻辑斯蒂微分方程里读出环境承载力、平衡解、趋向无穷时的极限、凹凸性以及增长最快的时刻。</p>
 
-<h2 id="step1">1. Review &amp; bridge: what the exponential model predicts <span class="zh-inline">第 1 节：复习与衔接：指数模型会预测什么</span></h2>
+<nav class="lesson-nav" aria-label="Lesson navigation">
+  <span>&larr; <a href="0013-exponential-models.html">Lesson 0013 (Topic 7.8)</a></span>
+  <span>
+    <a href="#step1">1. Review</a> &middot;
+    <a href="#step2">2. Why Exp Fails</a> &middot;
+    <a href="#step3">3. Three Forms</a> &middot;
+    <a href="#step4">4. Limits &amp; Sign</a> &middot;
+    <a href="#step5">5. Fastest Growth &amp; P''</a> &middot;
+    <a href="#kp-index">KP Index</a> &middot;
+    <a href="#quiz">Quiz</a> &middot;
+    <a href="#source">Source</a> &middot;
+    <a href="../reference/logistic-models.html">Ref Sheet</a>
+  </span>
+</nav>
+
+<!-- ===================================================================== -->
+<h2 id="step1">1. Bridge &amp; Review: What the exponential model predicts <span class="zh-inline">第 1 节：衔接与复习：指数模型会预测什么</span></h2>
 <p>
-  This lesson builds directly on <a href="0013-exponential-models.html">Lesson 0013</a> (exponential growth $\frac{dP}{dt} = kP$) and <a href="0009-slope-fields.html">Lesson 0009</a> (equilibrium solutions where $P' = 0$).
+  This lesson builds directly on <a href="0013-exponential-models.html#step1">Lesson 0013</a> (exponential models $\frac{dP}{dt} = kP$), <a href="0009-slope-fields.html#kp-equilibrium-slope">Lesson 0009</a> (slope fields and equilibrium solutions where $P' = 0$), and <a class="kp-link" href="../reference/knowledge-point-index.html#kp-continuity-ivt">continuity &amp; the Intermediate Value Theorem</a>.
 </p>
-<p class="zh">本课直接承接<a href="0013-exponential-models.html">第 0013 课</a>（指数增长 $\frac{dP}{dt} = kP$）和<a href="0009-slope-fields.html">第 0009 课</a>（令 $P' = 0$ 找平衡解）。</p>
+<p class="zh">本课直接衔接<a href="0013-exponential-models.html#step1">第 0013 课</a>（指数模型 $\frac{dP}{dt} = kP$）、<a href="0009-slope-fields.html#kp-equilibrium-slope">第 0009 课</a>（斜率场与令 $P' = 0$ 的平衡解），以及第 1 单元的<a class="kp-link" href="../reference/knowledge-point-index.html#kp-continuity-ivt">连续性与介值定理</a>。</p>
 
-<p class="step">Try first · 先自己想</p>
+<p class="step">Try first &middot; 先自己想</p>
 <p>
-  A fish population starts at $P(0) = 20$ and follows the exponential model $\dfrac{dP}{dt} = 0.2P$ ($t$ in months).<br>
-  (a) Write the particular solution $P(t)$.<br>
+  A fish population starts at $P(0) = 20$ and follows the exponential differential equation $\dfrac{dP}{dt} = 0.2P$ ($t$ in months).<br>
+  (a) Use separation of variables (from Lessons 0011&ndash;0013) to write the particular solution $P(t)$ step by step.<br>
   (b) Find $\lim_{t \to \infty} P(t)$.
 </p>
-<p class="zh">一个鱼群初始数量为 $P(0) = 20$，按指数模型 $\dfrac{dP}{dt} = 0.2P$ 增长（$t$ 单位为月）。<br>(a) 写出特解 $P(t)$。<br>(b) 求 $\lim_{t \to \infty} P(t)$。</p>
+<p class="zh">一个鱼群初始数量为 $P(0) = 20$，满足指数微分方程 $\dfrac{dP}{dt} = 0.2P$（$t$ 单位为月）。<br>(a) 用第 0011&ndash;0013 课的分离变量法一步步写出特解 $P(t)$。<br>(b) 求 $\lim_{t \to \infty} P(t)$。</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
-  <p>(a) From Lesson 0013, $P(t) = P_0 e^{kt} = 20e^{0.2t}$.</p>
-  <p class="zh">(a) 由第 0013 课直接得 $P(t) = 20e^{0.2t}$。</p>
-  <p>(b) Since $0.2 &gt; 0$, $\lim_{t \to \infty} 20e^{0.2t} = \infty$.</p>
-  <p class="zh">(b) 因为 $0.2 &gt; 0$，所以 $\lim_{t \to \infty} 20e^{0.2t} = \infty$。</p>
+  <summary>Show the line-by-line review solution &middot; 显示逐行复习解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        <strong>Check equilibrium:</strong> <a class="kp-link" href="0011-separation-of-variables-general.html#kp-equilibrium-check">$g(P) = 0$ check</a> Setting $0.2P = 0$ gives $P = 0$. Since $P(0) = 20 \neq 0$, the constant $P = 0$ is not our solution.
+        <span class="zh"><strong>检查平衡解：</strong>令 $0.2P = 0$ 得 $P = 0$，它不经过 $(0, 20)$。</span>
+      </li>
+      <li>
+        <strong>Separate &amp; integrate ($P \neq 0$):</strong> Divide by $P$ and multiply by $dt$:
+        <div class="display">
+        $$\int \frac{1}{P}\,dP = \int 0.2\,dt \quad\Longrightarrow\quad \ln|P| = 0.2t + C_1$$
+        </div>
+        <span class="zh"><strong>分离变量并积分：</strong>两边积分得 $\ln|P| = 0.2t + C_1$。</span>
+      </li>
+      <li>
+        <strong>Substitute $(0, 20)$ and justify $|P| = P$:</strong> Plugging $t = 0, P = 20$ gives $\ln|20| = 0 + C_1 \implies C_1 = \ln 20$. Because $P(0) = 20 &gt; 0$ and the horizontal equilibrium line $P = 0$ acts as a slope-field barrier, $P(t) &gt; 0$ for all $t$, so $|P| = P$:
+        <div class="display">
+        $$\ln P = 0.2t + \ln 20$$
+        </div>
+        <span class="zh"><strong>代入 $(0, 20)$ 并去掉绝对值：</strong>算得 $C_1 = \ln 20$。因为 $P(0) = 20 &gt; 0$ 且平衡解 $P = 0$ 隔开正负区域，恒有 $P(t) &gt; 0$，故 $|P| = P$。</span>
+      </li>
+      <li>
+        <strong>Exponentiate to solve part (a):</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-exp-laws">Exponential laws</a>
+        <div class="display">
+        $$P(t) = e^{0.2t + \ln 20} = e^{\ln 20}\cdot e^{0.2t} = 20e^{0.2t}$$
+        </div>
+        <span class="zh"><strong>两边指数化得出第 (a) 问：</strong>由 $e^{a+b} = e^a e^b$ 和 $e^{\ln 20} = 20$ 得 $P(t) = 20e^{0.2t}$。</span>
+      </li>
+      <li>
+        <strong>Forward limit for part (b):</strong> Since the exponent $0.2t \to +\infty$ as $t \to \infty$:
+        <div class="display">
+        $$\lim_{t \to \infty} P(t) = \lim_{t \to \infty} 20e^{0.2t} = \infty$$
+        </div>
+        <span class="zh"><strong>求第 (b) 问的极限：</strong>当 $t \to \infty$ 时 $0.2t \to +\infty$，所以 $\lim_{t \to \infty} P(t) = \infty$。</span>
+      </li>
+    </ol>
+  </div>
 </details>
 
+<!-- ===================================================================== -->
 <h2 id="step2">2. Where exponential growth breaks down <span class="zh-inline">第 2 节：指数模型不够用的地方</span></h2>
 <p>
-  Now suppose that fish pond can support at most $100$ fish. If $P$ grows without bound to $\infty$, the exponential equation $\dfrac{dP}{dt} = 0.2P$ stops making sense once the pond gets crowded.
+  Now suppose that fish pond only has enough food and oxygen to support at most $100$ fish. If the exponential model predicts $P(t) \to \infty$, it stops making physical sense as soon as the pond fills up. Before seeing the official formula, test how a simple <strong>crowding factor</strong> fixes the growth rate.
 </p>
-<p class="zh">现在假设这个池塘最多只能养活 $100$ 条鱼。如果 $P$ 趋向无穷大，那么池塘一拥挤，$\dfrac{dP}{dt} = 0.2P$ 就不再符合现实了。</p>
+<p class="zh">现在假设这个池塘里的食物与氧气最多只能养活 $100$ 条鱼。既然指数模型预测 $P(t) \to \infty$，一旦池塘变挤，它就不再符合现实了。在直接给出公式之前，先亲手算几个数，看看一个简单的<strong>拥挤修正因子</strong>是怎么把增长率改合理的。</p>
 
-<p class="step">Try first · 先自己想</p>
+<p class="step">Try first &middot; 先自己想 (Show the limit)</p>
 <p>
-  We want a new differential equation for $P(t)$ such that:<br>
-  &bull; When $P$ is very small (near $0$), growth still looks roughly proportional to $P$.<br>
-  &bull; When $P = 100$, the growth rate drops to $0$.<br>
-  &bull; When $P &gt; 100$ (overcrowded), $\dfrac{dP}{dt} &lt; 0$ so the population shrinks back toward $100$.<br>
-  What simple factor involving $100$ and $P$ can we multiply $kP$ by to get all three behaviors?
+  Answer these three guided questions before opening the explanation:<br>
+  (a) What growth rate does the old model $\dfrac{dP}{dt} = 0.2P$ predict when the pond is already at capacity $P = 100$? Why is that physically impossible?<br>
+  (b) Now test multiplying $0.2P$ by the factor $\left(1 - \dfrac{P}{100}\right)$, so $\dfrac{dP}{dt} = 0.2P\left(1 - \dfrac{P}{100}\right)$. Plug in $P = 0.1$, $P = 50$, $P = 100$, and $P = 140$ to see the new rate.<br>
+  (c) Compare the sign and size of $\dfrac{dP}{dt}$ in each case: what happens to the fish population when $0 &lt; P &lt; 100$, when $P = 100$, and when $P &gt; 100$?
 </p>
-<p class="zh">我们想写一个新的微分方程，使它同时满足：<br>&bull; $P$ 很小时（接近 $0$），增长率大致仍与 $P$ 成正比；<br>&bull; $P = 100$ 时，增长率降为 $0$；<br>&bull; $P &gt; 100$（超载）时，$\dfrac{dP}{dt} &lt; 0$，鱼群数量往回降向 $100$。<br>在 $kP$ 后面乘上一个含 $100$ 和 $P$ 的什么简单因式，就能一次满足这三条？</p>
+<p class="zh">打开解答前，按这三小步自己算一算：<br>(a) 当池塘已经满员（$P = 100$）时，旧模型 $\dfrac{dP}{dt} = 0.2P$ 算出的增长率是多少？为什么这在现实中不可能？<br>(b) 现在试试在 $0.2P$ 后面乘上因子 $\left(1 - \dfrac{P}{100}\right)$，得到 $\dfrac{dP}{dt} = 0.2P\left(1 - \dfrac{P}{100}\right)$。分别代入 $P = 0.1$、$P = 50$、$P = 100$ 和 $P = 140$ 算出新变化率。<br>(c) 对比这四种情况的正负与大小：在 $0 &lt; P &lt; 100$、$P = 100$、$P &gt; 100$ 时，鱼群分别会怎样变化？</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
-  <p>
-    Multiply by $(100 - P)$ (or equivalently by $1 - \dfrac{P}{100}$):
-  </p>
-  <p class="zh">乘上 $(100 - P)$（或等价地乘上 $1 - \dfrac{P}{100}$）：</p>
-  <div class="display">
-  $$\frac{dP}{dt} = kP(100 - P) \quad \text{or} \quad \frac{dP}{dt} = rP\left(1 - \frac{P}{100}\right)$$
+  <summary>Show the calculations &amp; answers &middot; 显示计算过程与答案</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        <strong>(a) Old model at $P = 100$:</strong> $\dfrac{dP}{dt} = 0.2(100) = +20\text{ fish/month}$. Even when the pond is completely full, the exponential model insists the pond is adding $20$ fish per month (and growing even faster after that)!
+        <span class="zh"><strong>(a) 旧模型在 $P = 100$ 时：</strong>$\dfrac{dP}{dt} = 0.2(100) = +20\text{ 条/月}$。池塘明明已经满了，指数模型却还预测每月再增加 $20$ 条鱼，而且越往后越快——这显然不合理。</span>
+      </li>
+      <li>
+        <strong>(b) Testing $\dfrac{dP}{dt} = 0.2P\left(1 - \dfrac{P}{100}\right)$ at four values:</strong>
+        <ul>
+          <li>At $P = 0.1$ (nearly empty): $0.2(0.1)\left(1 - \frac{0.1}{100}\right) = 0.02(0.999) = 0.01998 \approx 0.02 = 0.2P$. Almost identical to exponential growth! <span class="zh">$P = 0.1$（池塘很空）：因子 $1 - 0.001 = 0.999 \approx 1$，变化率几乎和指数模型 $0.2P$ 一样。</span></li>
+          <li>At $P = 50$ (half full): $0.2(50)\left(1 - \frac{50}{100}\right) = 10(0.5) = +5\text{ fish/month}$ (positive, still growing). <span class="zh">$P = 50$（一半满）：增长率为 $+5\text{ 条/月}$（仍为正，继续增长）。</span></li>
+          <li>At $P = 100$ (at capacity): $0.2(100)\left(1 - \frac{100}{100}\right) = 20(0) = 0\text{ fish/month}$ (growth stops right at the cap!). <span class="zh">$P = 100$（达到上限）：增长率为 $0$，刚好停在上限处。</span></li>
+          <li>At $P = 140$ (overcrowded): $0.2(140)\left(1 - \frac{140}{100}\right) = 28(-0.4) = -11.2\text{ fish/month}$ (negative, population shrinks back toward $100$). <span class="zh">$P = 140$（超载）：增长率为 $-11.2\text{ 条/月}$（负值，数量往回降向 $100$）。</span></li>
+        </ul>
+      </li>
+      <li>
+        <strong>(c) Summary of the three regimes:</strong> For $0 &lt; P &lt; 100$, $\frac{dP}{dt} &gt; 0$ (population increases); at $P = 100$, $\frac{dP}{dt} = 0$ (equilibrium); for $P &gt; 100$, $\frac{dP}{dt} &lt; 0$ (population decreases back down toward $100$).
+        <span class="zh"><strong>(c) 三种情形总结：</strong>$0 &lt; P &lt; 100$ 时 $\frac{dP}{dt} &gt; 0$（数量递增）；$P = 100$ 时 $\frac{dP}{dt} = 0$（平衡解）；$P &gt; 100$ 时 $\frac{dP}{dt} &lt; 0$（数量递减回落到 $100$）。</span>
+      </li>
+    </ol>
   </div>
-  <p>
-    Check all three requirements (for $k &gt; 0$): when $P = 100$, $100 - P = 0$ so $P' = 0$; when $0 &lt; P &lt; 100$, both factors are positive so $P' &gt; 0$; when $P &gt; 100$, $100 - P &lt; 0$ so $P' &lt; 0$.
-  </p>
-  <p class="zh">核对三条（$k &gt; 0$）：$P = 100$ 时 $P' = 0$；$0 &lt; P &lt; 100$ 时两个因式都为正所以 $P' &gt; 0$；$P &gt; 100$ 时 $100 - P &lt; 0$ 所以 $P' &lt; 0$。</p>
 </details>
-
-<h2 id="step3">3. The logistic differential equation &amp; its three forms <span class="zh-inline">第 3 节：逻辑斯蒂微分方程及其三种写法</span></h2>
-<p>
-  In words (CED <strong>FUN-7.H.1</strong>): <em>&ldquo;The rate of change of $P$ is <strong>jointly proportional</strong> to $P$ and to the difference between the carrying capacity $K$ and $P$.&rdquo;</em> Here $K &gt; 0$ is the <strong>carrying capacity</strong> (the maximum sustainable population), and $k &gt; 0$.
-</p>
-<p class="zh">用文字表述（大纲 <strong>FUN-7.H.1</strong>）：“$P$ 的变化率与 $P$ 以及 $(K - P)$ 成<strong>联合正比</strong>。”其中 $K &gt; 0$ 叫做<strong>环境承载力</strong>（环境能长期维持的最大数量），$k &gt; 0$。</p>
-
-<div class="callout">
-  <p><strong>Three equivalent ways the AP exam writes the same logistic equation:</strong></p>
-  <p class="zh"><strong>AP 考试中同一个逻辑斯蒂方程的三种等价写法：</strong></p>
-  <table>
-    <tr><th>Form <span class="zh-inline">形式</span></th><th>Equation <span class="zh-inline">方程</span></th><th>How to read $K$ <span class="zh-inline">如何读出 $K$</span></th></tr>
-    <tr>
-      <td>Factored difference <span class="zh-inline">差式因式形式</span></td>
-      <td>$\dfrac{dP}{dt} = kP(K - P)$</td>
-      <td>Read $K$ directly inside $(K - P)$. <span class="zh-inline">直接读 $(K - P)$ 里的 $K$。</span></td>
-    </tr>
-    <tr>
-      <td>Normalized fraction <span class="zh-inline">归一化分数形式</span></td>
-      <td>$\dfrac{dP}{dt} = rP\left(1 - \dfrac{P}{K}\right)$</td>
-      <td>Read $K$ under $P$; here $r = kK$. <span class="zh-inline">直接读分母 $K$；这里 $r = kK$。</span></td>
-    </tr>
-    <tr>
-      <td>Expanded quadratic <span class="zh-inline">展开二次式</span></td>
-      <td>$\dfrac{dP}{dt} = rP - kP^2$</td>
-      <td>Factor out $kP$: $kP\!\left(\frac{r}{k} - P\right)$, so $K = \dfrac{r}{k}$ (or set $P' = 0$). <span class="zh-inline">提公因式 $kP$ 或令 $P' = 0$，得非零根 $K = \frac{r}{k}$。</span></td>
-    </tr>
-  </table>
-  <p>
-    <strong>Units check:</strong> Since $\dfrac{dP}{dt}$ has units $\frac{\text{units}}{\text{time}}$ and $P(K - P)$ has units $\text{units}^2$, $k$ has units $\dfrac{1}{\text{units} \cdot \text{time}}$, whereas $r = kK$ has units $\dfrac{1}{\text{time}}$.
-    <span class="zh"><strong>单位核对：</strong>$\dfrac{dP}{dt}$ 单位是“量/时间”，$P(K - P)$ 单位是“$\text{量}^2$”，所以 $k$ 的单位是 $\dfrac{1}{\text{量}\cdot\text{时间}}$，而 $r = kK$ 的单位是 $\dfrac{1}{\text{时间}}$。</span>
-  </p>
-</div>
-
-<p class="step">Practice 1 · 练习 1</p>
-<p>
-  (a) Find the carrying capacity $K$ for each logistic equation:<br>
-  &nbsp;&nbsp;&nbsp;&nbsp;(i) $\dfrac{dP}{dt} = 0.4P\left(1 - \dfrac{P}{800}\right)$ &nbsp;&nbsp;&nbsp;&nbsp;(ii) $\dfrac{dy}{dt} = 3y - 0.006y^2$<br>
-  (b) A culture has carrying capacity $1000$ organisms and grows logistically: $\dfrac{dP}{dt} = kP(1000 - P)$. When $P = 200$, the growth rate is $32\text{ organisms/hr}$. Find $k$ (with units) and write the equation.
-</p>
-<p class="zh">(a) 求出下面两个逻辑斯蒂方程的环境承载力 $K$：<br>&nbsp;&nbsp;&nbsp;&nbsp;(i) $\dfrac{dP}{dt} = 0.4P\left(1 - \dfrac{P}{800}\right)$ &nbsp;&nbsp;&nbsp;&nbsp;(ii) $\dfrac{dy}{dt} = 3y - 0.006y^2$<br>(b) 某培养物的环境承载力是 $1000$ 个生物体，满足 $\dfrac{dP}{dt} = kP(1000 - P)$。当 $P = 200$ 时，增长率为 $32\text{ 个/小时}$。求 $k$（带单位）并写出方程。</p>
-<details>
-  <summary>Show the answer · 显示答案</summary>
-  <ol>
-    <li>(a)(i) Already in $rP(1 - P/K)$ form, so $K = 800$ (and $r = 0.4$). <span class="zh">已是归一化形式，直接读出 $K = 800$。</span></li>
-    <li>(a)(ii) Factor out $0.006y$ (or set $3y - 0.006y^2 = 0$):
-      <div class="display">
-      $$\frac{dy}{dt} = 0.006y\left(\frac{3}{0.006} - y\right) = 0.006y(500 - y) \implies K = 500$$
-      </div>
-      <span class="zh">提取 $0.006y$（或解 $3 - 0.006y = 0$），得 $K = 500$。</span>
-    </li>
-    <li>(b) Substitute $P = 200$ and $\dfrac{dP}{dt} = 32$:
-      <div class="display">
-      $$32 = k(200)(1000 - 200) = 160{,}000k \implies k = \frac{32}{160{,}000} = 0.0002\text{ (organism}\cdot\text{hr})^{-1}$$
-      </div>
-      So $\dfrac{dP}{dt} = 0.0002P(1000 - P)$, or equivalently $\dfrac{dP}{dt} = 0.2P\left(1 - \dfrac{P}{1000}\right)$. <span class="zh">代入得 $k = 0.0002\ (\text{个}\cdot\text{小时})^{-1}$，方程为 $\dfrac{dP}{dt} = 0.0002P(1000 - P)$。</span>
-    </li>
-  </ol>
-</details>
-
-<h2 id="step4">4. Reading behavior &amp; limits without solving <span class="zh-inline">第 4 节：不解方程，直接读懂变化趋势与极限</span></h2>
-<p>
-  This is the heart of CED <strong>FUN-7.H.2 &amp; FUN-7.H.3</strong>: you do <em>not</em> need to solve $\dfrac{dP}{dt} = kP(K - P)$ to know where $P(t)$ is headed! Just check the sign of $P' = kP(K - P)$:
-</p>
-<p class="zh">这是大纲 <strong>FUN-7.H.2 与 FUN-7.H.3</strong> 的核心：根本不需要解出 $\dfrac{dP}{dt} = kP(K - P)$，只要看 $P' = kP(K - P)$ 的正负号，就能知道 $P(t)$ 怎么走、最终趋向哪里：</p>
-<ul>
-  <li><strong>Equilibrium solutions (平衡解):</strong> Set $P' = 0 \implies P = 0$ (<strong>unstable equilibrium / 不稳定平衡解</strong>) and $P = K$ (<strong>stable equilibrium / 稳定平衡解</strong>).</li>
-  <li><strong>If $0 &lt; P(0) &lt; K$:</strong> $P' &gt; 0$, so $P(t)$ increases steadily toward $K$ from below: $\lim_{t \to \infty} P(t) = K$. <span class="zh">若 $0 &lt; P(0) &lt; K$：$P' &gt; 0$，从下方单调递增趋近 $K$，极限为 $K$。</span></li>
-  <li><strong>If $P(0) &gt; K$:</strong> $P' &lt; 0$, so $P(t)$ decreases steadily toward $K$ from above: $\lim_{t \to \infty} P(t) = K$. <span class="zh">若 $P(0) &gt; K$：$P' &lt; 0$，从上方单调递减趋近 $K$，极限仍为 $K$！</span></li>
-  <li><strong>If $P(0) = 0$ (or $P(0) = K$):</strong> $P' = 0$ forever, so $P(t)$ stays constant at $0$ (or $K$). <span class="zh">若 $P(0) = 0$（或 $K$）：$P'$ 恒为 $0$，种群永远停在 $0$（或 $K$）。</span></li>
-</ul>
-
-<p>
-  <strong>Standard worked solution 1.</strong> A fish population follows $\dfrac{dP}{dt} = 0.01P(100 - P)$. Analyze the equilibrium solutions, initial rate $P'(0)$, direction of change, and $\lim_{t \to \infty} P(t)$ for (a) $P(0) = 20$ and (b) $P(0) = 140$.
-</p>
-<p class="zh"><strong>标准解法 1。</strong>某鱼群满足 $\dfrac{dP}{dt} = 0.01P(100 - P)$。分别在 (a) $P(0) = 20$ 和 (b) $P(0) = 140$ 时，分析平衡解、初始变化率 $P'(0)$、增减方向与 $\lim_{t \to \infty} P(t)$。</p>
-<ol>
-  <li><strong>Equilibrium solutions &amp; carrying capacity:</strong> Set $0.01P(100 - P) = 0 \implies P = 0$ and $P = 100$. Carrying capacity is $K = 100$. <span class="zh"><strong>平衡解与环境承载力：</strong>令 $P' = 0$ 得 $P = 0$ 和 $P = 100$，环境承载力 $K = 100$。</span></li>
-  <li><strong>Case (a) $P(0) = 20$:</strong>
-    $$P'(0) = 0.01(20)(100 - 20) = 0.01(20)(80) = 16 &gt; 0$$
-    Since $0 &lt; 20 &lt; 100$, $P(t)$ increases toward $100$, so $\lim_{t \to \infty} P(t) = 100$. <span class="zh"><strong>情形 (a)：</strong>初始增长率为 $16 &gt; 0$，且 $0 &lt; 20 &lt; 100$，故 $P(t)$ 递增趋向 $100$，$\lim_{t \to \infty} P(t) = 100$。</span>
-  </li>
-  <li><strong>Case (b) $P(0) = 140$:</strong>
-    $$P'(0) = 0.01(140)(100 - 140) = 0.01(140)(-40) = -56 &lt; 0$$
-    Since $140 &gt; 100$, $P(t)$ decreases toward $100$ from above, so $\lim_{t \to \infty} P(t) = 100$. <span class="zh"><strong>情形 (b)：</strong>初始变化率为 $-56 &lt; 0$，因为 $140 &gt; 100$，种群从上方递减趋向 $100$，极限同样是 $100$。</span>
-  </li>
-</ol>
-
-<h2 id="step5">5. Fastest growth, concavity, and the $P = K/2$ trap <span class="zh-inline">第 5 节：增长最快点、凹凸性与 $P = K/2$ 陷阱</span></h2>
-<p>
-  Now ask the classic BC exam question (CED <strong>FUN-7.H.4</strong>): <em>At what population $P$ is the population growing fastest?</em>
-</p>
-<p class="zh">来看 BC 考试最经典的问题（大纲 <strong>FUN-7.H.4</strong>）：<em>当种群数量 $P$ 是多少时，它增长得最快？</em></p>
-
-<p>
-  Look at the rate as a function of $P$: $R(P) = \dfrac{dP}{dt} = kP(K - P) = kKP - kP^2$. Because the coefficient of $P^2$ is $-k &lt; 0$, the graph of $R(P)$ versus $P$ is a <strong>downward-opening parabola</strong> with zeros at $P = 0$ and $P = K$. By symmetry, its vertex (maximum growth rate) is exactly halfway between $0$ and $K$:
-</p>
-<p class="zh">把变化率看成 $P$ 的函数：$R(P) = \dfrac{dP}{dt} = kP(K - P) = kKP - kP^2$。因为 $P^2$ 的系数 $-k &lt; 0$，所以 $R(P)$ 关于 $P$ 是一条<strong>开口向下的抛物线</strong>，零点是 $0$ 和 $K$。由对称性，它的顶点（最大增长率）恰好在正中间：</p>
-<div class="display">
-$$P = \frac{K}{2}, \qquad \left(\frac{dP}{dt}\right)_{\max} = k\left(\frac{K}{2}\right)\left(K - \frac{K}{2}\right) = \frac{kK^2}{4} = \frac{rK}{4}$$
-</div>
-
-<p>
-  We can also check concavity by differentiating $\dfrac{dP}{dt} = kKP - kP^2$ implicitly with respect to $t$ (using the chain rule from Unit 3):
-</p>
-<p class="zh">用第 3 单元的链式法则对 $\dfrac{dP}{dt} = kKP - kP^2$ 关于 $t$ 求二阶导，就能立刻看出解曲线的凹凸性：</p>
-<div class="display">
-$$\frac{d^2P}{dt^2} = k(K - 2P)\frac{dP}{dt}$$
-</div>
-<ul>
-  <li><strong>$0 &lt; P &lt; \frac{K}{2}$:</strong> $K - 2P &gt; 0$ and $P' &gt; 0 \implies P'' &gt; 0$ (<strong>concave up / 凹向上</strong>: growth speeds up).</li>
-  <li><strong>$P = \frac{K}{2}$:</strong> $P'' = 0$ and concavity switches from up to down (<strong>inflection point / 拐点</strong>: fastest growth!).</li>
-  <li><strong>$\frac{K}{2} &lt; P &lt; K$:</strong> $K - 2P &lt; 0$ and $P' &gt; 0 \implies P'' &lt; 0$ (<strong>concave down / 凹向下</strong>: growth slows down toward $K$).</li>
-  <li><strong>$P &gt; K$:</strong> $K - 2P &lt; 0$ and $P' &lt; 0 \implies P'' &gt; 0$ (<strong>concave up / 凹向上</strong>: decrease slows down toward $K$).</li>
-</ul>
 
 <figure class="diagram">
-<svg viewBox="0 0 560 235" role="img" aria-label="Two side-by-side graphs for P' = 0.01 P (100 - P). Left: downward-opening parabola of rate R(P) vs P with zeros at 0 and 100 and vertex at (50, 25). Right: solution curves P(t) vs t showing an S-shaped curve starting at P(0)=20 with inflection point at P=50, a concave-down curve starting at P(0)=70, and a decreasing concave-up curve starting at P(0)=140, all approaching the carrying capacity P=100.">
-  <!-- Left panel: Rate R(P) vs P -->
-  <text x="144" y="18" font-size="12" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">Rate parabola: R(P) = 0.01P(100 - P)</text>
-  <line x1="46" y1="155" x2="252" y2="155" stroke="#9a9a9a" stroke-width="1"/>
-  <line x1="46" y1="32" x2="46" y2="210" stroke="#9a9a9a" stroke-width="1"/>
-  <text x="256" y="159" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P</text>
-  <text x="42" y="30" font-size="11.5" text-anchor="end" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P'</text>
+<svg id="fig-exp-vs-logistic" viewBox="0 0 430 250" role="img" aria-label="Comparison of exponential model P' = 0.2P and logistic model P' = 0.2P(1 - P/100) starting at (0, 20). The dashed gray exponential curve shoots past P = 100 toward infinity. The solid green logistic curve rises into an S-shape and levels off below the dashed rust carrying capacity line K = 100.">
+  <!-- Plot frame -->
+  <rect x="50" y="30" width="240" height="190" fill="none" stroke="#d9d4c7" stroke-width="1"/>
+  <!-- Axes -->
+  <line x1="50" y1="220" x2="296" y2="220" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="50" y1="24" x2="50" y2="220" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="301" y="224" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">t</text>
+  <text x="45" y="21" font-size="11.5" text-anchor="end" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P</text>
 
-  <!-- Left guides & labels -->
-  <line x1="131" y1="55" x2="131" y2="155" stroke="#d9d4c7" stroke-dasharray="3 3"/>
-  <line x1="46" y1="55" x2="131" y2="55" stroke="#d9d4c7" stroke-dasharray="3 3"/>
-  <text x="42" y="170" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">0</text>
-  <text x="131" y="170" font-size="10.5" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">50 (K/2)</text>
-  <text x="216" y="170" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">100 (K)</text>
-  <text x="40" y="59" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">25</text>
+  <!-- Carrying capacity K = 100 -->
+  <line x1="50" y1="84.3" x2="290" y2="84.3" stroke="#8a3b12" stroke-width="1.6" stroke-dasharray="5 4"/>
 
-  <!-- Parabola curve -->
-  <polyline points="46,155 63,119 80,91 97,71 114,59 131,55 148,59 165,71 182,91 199,119 216,155 233,199" fill="none" stroke="#2f6b3a" stroke-width="2.4"/>
-  <circle cx="46" cy="155" r="3.4" fill="#6b6b6b"/>
-  <circle cx="131" cy="55" r="4" fill="#8a3b12"/>
-  <circle cx="216" cy="155" r="3.8" fill="#2f6b3a"/>
-  <text x="137" y="47" font-size="10.5" fill="#8a3b12" font-family="system-ui" font-weight="bold">max rate (50, 25)</text>
-  <text x="234" y="213" font-size="10" text-anchor="end" fill="#8a3b12" font-family="system-ui">P' &lt; 0</text>
+  <!-- Exponential curve P = 20 e^(0.2t) (dashed gray) -->
+  <polyline points="50.0,192.9 54.0,190.6 58.0,188.1 62.0,185.5 66.0,182.6 70.0,179.5 74.0,176.1 78.0,172.5 82.0,168.5 86.0,164.2 90.0,159.6 94.0,154.6 98.0,149.1 102.0,143.2 106.0,136.8 110.0,129.9 114.0,122.4 118.0,114.2 122.0,105.4 126.0,95.9 130.0,85.6 134.0,74.4 138.0,62.2 142.0,49.1 146.0,34.9 147.3,30.0" fill="none" stroke="#9a9a9a" stroke-width="1.9" stroke-dasharray="5 3"/>
 
-  <!-- Divider -->
-  <line x1="280" y1="22" x2="280" y2="218" stroke="#d9d4c7" stroke-width="1"/>
+  <!-- Logistic curve P' = 0.2P(1 - P/100) from P(0) = 20 (solid green) -->
+  <polyline points="50.0,192.9 60.0,188.3 70.0,183.1 80.0,177.5 90.0,171.5 100.0,165.1 110.0,158.4 120.0,151.7 130.0,144.9 140.0,138.3 150.0,132.0 160.0,126.0 170.0,120.4 180.0,115.4 190.0,110.8 200.0,106.8 210.0,103.3 220.0,100.3 230.0,97.7 240.0,95.4 250.0,93.5 260.0,92.0 270.0,90.6 280.0,89.5 290.0,88.6" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
 
-  <!-- Right panel: Solution curves P(t) vs t -->
-  <text x="424" y="18" font-size="12" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">Solution curves P(t) vs t</text>
-  <line x1="326" y1="195" x2="534" y2="195" stroke="#9a9a9a" stroke-width="1"/>
-  <line x1="326" y1="35" x2="326" y2="195" stroke="#9a9a9a" stroke-width="1"/>
-  <text x="538" y="199" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">t</text>
-  <text x="322" y="33" font-size="11.5" text-anchor="end" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P</text>
+  <!-- Initial point (0, 20) -->
+  <circle cx="50" cy="192.9" r="4.2" fill="#2f6b3a"/>
+  <text x="58" y="205" font-size="10.5" fill="#2f6b3a" font-family="system-ui" font-weight="bold">(0, 20)</text>
 
-  <!-- Carrying capacity K=100 and midpoint K/2=50 -->
-  <line x1="326" y1="95" x2="530" y2="95" stroke="#2f6b3a" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="326" y1="145" x2="530" y2="145" stroke="#d9d4c7" stroke-width="1" stroke-dasharray="3 3"/>
-  <text x="320" y="99" font-size="10.5" text-anchor="end" fill="#2f6b3a" font-family="system-ui" font-weight="bold">100</text>
-  <text x="320" y="149" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">50</text>
-  <text x="320" y="199" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">0</text>
-  <text x="320" y="59" font-size="10.5" text-anchor="end" fill="#8a3b12" font-family="system-ui">140</text>
-  <text x="326" y="211" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+  <!-- Axis ticks -->
+  <text x="44" y="224" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="44" y="196" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">20</text>
+  <text x="44" y="88" font-size="10.5" text-anchor="end" fill="#8a3b12" font-family="system-ui" font-weight="bold">100</text>
+  <text x="44" y="34" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">140</text>
+  <text x="50" y="236" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="150" y="236" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">10</text>
+  <text x="250" y="236" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">20</text>
 
-  <!-- Curve 1: S-curve P(0)=20 -->
-  <polyline points="326,175.0 346,165.8 366,154.5 381.4,145.0 406,130.1 426,119.7 446,111.6 486,101.8 526,97.6" fill="none" stroke="#2f6b3a" stroke-width="2.4"/>
-  <circle cx="326" cy="175" r="3.4" fill="#2f6b3a"/>
-  <circle cx="381.4" cy="145" r="4" fill="#8a3b12"/>
-  <text x="390" y="159" font-size="10" fill="#8a3b12" font-family="system-ui" font-weight="bold">inflection (P = 50)</text>
-  <text x="332" y="185" font-size="9.5" fill="#2f6b3a" font-family="system-ui">P(0) = 20</text>
+  <!-- Right-side legend & labels (outside plot frame x > 296) -->
+  <text x="302" y="42" font-size="11" fill="#6b6b6b" font-family="system-ui" font-weight="bold">Exponential: P' = 0.2P</text>
+  <text x="302" y="57" font-size="10" fill="#6b6b6b" font-family="system-ui">(grows to ∞, no ceiling)</text>
 
-  <!-- Curve 2: P(0)=70 (above K/2, concave down) -->
-  <polyline points="326,125.0 346,115.6 366,108.6 406,100.5 446,97.1 486,95.8 526,95.3" fill="none" stroke="#4a6fa5" stroke-width="2"/>
-  <circle cx="326" cy="125" r="3.2" fill="#4a6fa5"/>
-  <text x="334" y="131" font-size="9.5" fill="#4a6fa5" font-family="system-ui">P(0) = 70</text>
+  <text x="302" y="84" font-size="11" fill="#8a3b12" font-family="system-ui" font-weight="bold">K = 100 ceiling</text>
+  <text x="302" y="99" font-size="10" fill="#8a3b12" font-family="system-ui">(carrying capacity)</text>
 
-  <!-- Curve 3: P(0)=140 (above K, decreasing concave up) -->
-  <polyline points="326,55.0 346,74.0 366,83.3 406,91.0 446,93.6 486,94.5 526,94.8" fill="none" stroke="#8a3b12" stroke-width="2.2"/>
-  <circle cx="326" cy="55" r="3.4" fill="#8a3b12"/>
-  <text x="366" y="72" font-size="9.5" fill="#8a3b12" font-family="system-ui">P(0) = 140 (decreases to K)</text>
+  <text x="302" y="132" font-size="11" fill="#2f6b3a" font-family="system-ui" font-weight="bold">Logistic model</text>
+  <text x="302" y="148" font-size="10" fill="#2f6b3a" font-family="system-ui">P' = 0.2P(1 − P/100)</text>
+  <text x="302" y="164" font-size="10" fill="#2f6b3a" font-family="system-ui">(levels off toward 100)</text>
 </svg>
-<figcaption>Left: the rate parabola $R(P) = 0.01P(100 - P)$ peaks at $P = K/2 = 50$. Right: an <strong>S-shaped curve</strong> starting below $K/2$ has an inflection point at $P = 50$; a curve starting at $P(0) = 70$ is already past $50$ (concave down from the start); a curve starting at $P(0) = 140$ decreases toward $K = 100$. <span class="zh">左图：变化率抛物线 $R(P) = 0.01P(100 - P)$ 在 $P = K/2 = 50$ 取最大值。右图：从 $K/2$ 下方出发的 <strong>S 形曲线</strong>在 $P = 50$ 处有拐点；从 $70$ 出发的曲线一开始就凹向下；从 $140$ 出发的曲线递减趋近 $K = 100$。</span></figcaption>
+<figcaption>Starting at $(0, 20)$ with the same initial rate constant $0.2$, the exponential model $P = 20e^{0.2t}$ (dashed gray) ignores the pond limit and shoots to $\infty$. Multiplying by $(1 - P/100)$ gives the <strong>logistic model</strong> (solid green), which slows down and approaches the carrying capacity $K = 100$ (dashed rust). <span class="zh">从同一点 $(0, 20)$ 出发且初始速率常数同为 $0.2$，指数模型（灰色虚线）无视上限冲向 $\infty$；乘上拥挤因子 $(1 - P/100)$ 后得到的<strong>逻辑斯蒂模型</strong>（绿色实线）会在逼近环境承载力 $K = 100$（红棕色虚线）时逐渐趋于平缓。</span></figcaption>
 </figure>
 
 <div class="callout">
-  <p><strong>Classic AP BC trap — check $P(0)$ against $K/2$!</strong></p>
+  <p><strong>Topic 7.9 Checklist (CED FUN-7.H.1&ndash;4, BC only) &middot; 本课四项核心任务：</strong></p>
+  <ol>
+    <li>Recognize the verbal cue &ldquo;jointly proportional to $P$ and $(K - P)$&rdquo; and convert freely among all <strong>three equivalent forms</strong> of the logistic differential equation, tracking units of $k$ and $r$. <span class="zh">识别“与 $P$ 和 $(K - P)$ 成联合正比”的文字信号，并在逻辑斯蒂方程的<strong>三种等价写法</strong>之间熟练转换，分清 $k$ 与 $r$ 的单位。</span></li>
+    <li>Find the carrying capacity $K$ and equilibrium solutions ($P = 0$ and $P = K$) directly from the differential equation. <span class="zh">不解方程，直接从微分方程读出环境承载力 $K$ 与两个平衡解（$P = 0$ 与 $P = K$）。</span></li>
+    <li>Predict monotonicity ($P'$ sign) and $\lim_{t \to \infty} P(t)$ for any positive initial population $P(0)$, including $P(0) &gt; K$. <span class="zh">根据 $P'$ 的正负判断任意正初始值 $P(0)$（包括 $P(0) &gt; K$）的增减趋势与 $\lim_{t \to \infty} P(t)$。</span></li>
+    <li>Compute $\dfrac{d^2P}{dt^2} = k(K - 2P)\dfrac{dP}{dt}$ to analyze concavity and identify where $P(t)$ grows fastest&mdash;checking $P(0)$ vs. $\dfrac{K}{2}$! <span class="zh">利用 $\dfrac{d^2P}{dt^2} = k(K - 2P)\dfrac{dP}{dt}$ 判断凹凸性，并在先比较 $P(0)$ 与 $\dfrac{K}{2}$ 后找出增长最快点。</span></li>
+  </ol>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="step3">3. The logistic differential equation, three equivalent forms &amp; units <span class="zh-inline">第 3 节：逻辑斯蒂微分方程、三种等价写法与单位</span></h2>
+<p>
+  In words (CED <strong>FUN-7.H.1</strong>): <em>&ldquo;The rate of change of $P$ with respect to $t$ is <strong>jointly proportional</strong> to $P$ and to $(K - P)$.&rdquo;</em> Here $K &gt; 0$ is the <strong>carrying capacity</strong> (环境承载力&mdash;the maximum population the environment can sustain) and $k &gt; 0$ is the <a class="kp-link" href="0008-differential-equations-modeling-and-verifying.html#kp-general-vs-particular">proportionality constant</a> (比例常数).
+</p>
+<p class="zh">用文字表述（大纲 <strong>FUN-7.H.1</strong>）：“$P$ 关于 $t$ 的变化率与 $P$ 以及 $(K - P)$ 成<strong>联合正比</strong>（jointly proportional）。”其中 $K &gt; 0$ 叫做<strong>环境承载力</strong>（环境能长期维持的最大数量），$k &gt; 0$ 是比例常数。</p>
+
+<p>
+  On the AP Calculus BC exam, the exact same <strong>logistic differential equation</strong> (逻辑斯蒂微分方程) appears in <strong>three algebraic disguises</strong>. Let us derive every conversion step by step without skipping any algebra:
+</p>
+<p class="zh">在 AP 微积分 BC 考试中，同一个<strong>逻辑斯蒂微分方程</strong>会出现<strong>三种代数写法</strong>。下面我们把它们之间的每一步等价变形都写清楚：</p>
+
+<div class="step-box">
+  <ol>
+    <li>
+      <strong>Form 1 (Factored difference form · 差式因式形式):</strong> Translate &ldquo;jointly proportional to $P$ and $(K - P)$&rdquo; directly:
+      <div class="display">
+      $$\frac{dP}{dt} = kP(K - P) \qquad (k &gt; 0,\ K &gt; 0)$$
+      </div>
+      <span class="zh"><strong>形式 1（差式因式形式）：</strong>直接把“与 $P$ 和 $(K - P)$ 成联合正比”翻译成公式 $\dfrac{dP}{dt} = kP(K - P)$。</span>
+    </li>
+    <li>
+      <strong>Convert Form 1 $\to$ Form 2 (Normalized fraction form · 归一化分数形式):</strong> Factor $K$ out of $(K - P)$ by writing $K - P = K\!\left(1 - \dfrac{P}{K}\right)$:
+      <div class="display">
+      $$\frac{dP}{dt} = kP \cdot K\!\left(1 - \frac{P}{K}\right) = (kK)\,P\!\left(1 - \frac{P}{K}\right)$$
+      </div>
+      Define the combined constant $r = kK &gt; 0$ (which means $k = \dfrac{r}{K}$ and $K = \dfrac{r}{k}$):
+      <div class="display">
+      $$\frac{dP}{dt} = rP\!\left(1 - \frac{P}{K}\right)$$
+      </div>
+      <span class="zh"><strong>形式 1 $\to$ 形式 2（归一化分数形式）：</strong>从 $(K - P)$ 里提出公因子 $K$，改写成 $K\!\left(1 - \dfrac{P}{K}\right)$，再令 $r = kK$（等价地 $K = \dfrac{r}{k}$），即得 $\dfrac{dP}{dt} = rP\!\left(1 - \dfrac{P}{K}\right)$。</span>
+    </li>
+    <li>
+      <strong>Convert Form 1 $\to$ Form 3 (Expanded quadratic form · 展开二次式):</strong> Distribute $kP$ across $(K - P)$:
+      <div class="display">
+      $$\frac{dP}{dt} = kP(K - P) = (kK)P - kP^2 = rP - kP^2$$
+      </div>
+      To go <strong>backwards</strong> from $rP - kP^2$ to Form 1, factor out $kP$ (the coefficient of $P^2$ times $P$):
+      <div class="display">
+      $$rP - kP^2 = kP\!\left(\frac{r}{k} - P\right) \quad\Longrightarrow\quad K = \frac{r}{k}$$
+      </div>
+      (Equivalently, set $rP - kP^2 = P(r - kP) = 0$; the nonzero root is $K = \dfrac{r}{k}$.)
+      <span class="zh"><strong>形式 1 $\to$ 形式 3（展开二次式）：</strong>把 $kP(K - P)$ 展开得 $kKP - kP^2 = rP - kP^2$。反过来从 $rP - kP^2$ 找 $K$ 时，提出公因式 $kP$ 得 $kP\!\left(\frac{r}{k} - P\right)$（或令 $r - kP = 0$），立刻读出 $K = \dfrac{r}{k}$。</span>
+    </li>
+    <li>
+      <strong>Units of $k$ vs. $r$:</strong> Let $P$ be measured in $\text{units}$ (e.g., fish) and $t$ in $\text{time}$ (e.g., months). Then $\dfrac{dP}{dt}$ has units $\dfrac{\text{units}}{\text{time}}$, while $P(K - P)$ has units $\text{units}^2$. Solving $\dfrac{\text{units}}{\text{time}} = (\text{units of } k)\cdot \text{units}^2$ gives:
+      <div class="display">
+      $$\text{units of } k = \frac{1}{\text{units}\cdot\text{time}}, \qquad \text{units of } r = kK = \frac{1}{\text{units}\cdot\text{time}}\cdot\text{units} = \frac{1}{\text{time}}$$
+      </div>
+      <span class="zh"><strong>区分 $k$ 与 $r$ 的单位：</strong>设 $P$ 的单位是“量”（如条），$t$ 的单位是“时间”（如月），则 $\dfrac{dP}{dt}$ 单位是 $\frac{\text{量}}{\text{时间}}$，$P(K - P)$ 单位是 $\text{量}^2$。因此 $k$ 的单位是 $\dfrac{1}{\text{量}\cdot\text{时间}}$，而 $r = kK$ 多乘了一个“量”，单位是 $\dfrac{1}{\text{时间}}$。</span>
+    </li>
+  </ol>
+</div>
+
+<table class="kp-table">
+  <tr>
+    <th>Form <span class="zh-inline">形式</span></th>
+    <th>Equation <span class="zh-inline">方程</span></th>
+    <th>How to read $K$ <span class="zh-inline">如何读出 $K$</span></th>
+  </tr>
+  <tr>
+    <td>1. Factored difference <span class="zh">差式因式形式</span></td>
+    <td>$\dfrac{dP}{dt} = kP(K - P)$</td>
+    <td>Read $K$ directly inside $(K - P)$. <span class="zh">直接读出 $(K - P)$ 中的 $K$。</span></td>
+  </tr>
+  <tr>
+    <td>2. Normalized fraction <span class="zh">归一化分数形式</span></td>
+    <td>$\dfrac{dP}{dt} = rP\!\left(1 - \dfrac{P}{K}\right)$</td>
+    <td>Read $K$ in the denominator under $P$; $r = kK$. <span class="zh">直接读出分母中的 $K$；其中 $r = kK$。</span></td>
+  </tr>
+  <tr>
+    <td>3. Expanded quadratic <span class="zh">展开二次式</span></td>
+    <td>$\dfrac{dP}{dt} = rP - kP^2$</td>
+    <td>Factor out $kP$: $kP\!\left(\frac{r}{k} - P\right)$, so $K = \dfrac{r}{k}$. <span class="zh">提公因式 $kP$（或令 $P' = 0$），得 $K = \dfrac{r}{k}$。</span></td>
+  </tr>
+</table>
+
+<p><strong>Standard Worked Solution 1:</strong> A lake can support at most $K = 12{,}000$ fish, and its fish population $P(t)$ grows at a rate jointly proportional to $P$ and $(12{,}000 - P)$ ($t$ in days). When $P = 3{,}000$ fish, the population is increasing at $270\text{ fish/day}$. Find $k$ (with units), write the logistic equation in all three forms, and state the value of $r = kK$ (with units).</p>
+<p class="zh"><strong>标准解法 1：</strong>某湖泊最多能容纳 $K = 12{,}000$ 条鱼，鱼群数量 $P(t)$ 的变化率与 $P$ 和 $(12{,}000 - P)$ 成联合正比（$t$ 单位为天）。当 $P = 3{,}000$ 条时，增长率为 $270\text{ 条/天}$。求 $k$（带单位）、写出逻辑斯蒂方程的三种形式，并写出 $r = kK$（带单位）。</p>
+
+<div class="step-box">
+  <ol>
+    <li>
+      <strong>Set up Form 1 with $K = 12{,}000$:</strong>
+      <div class="display">
+      $$\frac{dP}{dt} = kP(12{,}000 - P)$$
+      </div>
+      <span class="zh"><strong>用 $K = 12{,}000$ 写出形式 1：</strong>$\dfrac{dP}{dt} = kP(12{,}000 - P)$。</span>
+    </li>
+    <li>
+      <strong>Substitute $P = 3{,}000$ and $\dfrac{dP}{dt} = 270$ to find $k$:</strong>
+      <div class="display">
+      $$270 = k(3{,}000)(12{,}000 - 3{,}000) = k(3{,}000)(9{,}000) = 27{,}000{,}000k$$
+      </div>
+      Divide both sides by $27{,}000{,}000$:
+      <div class="display">
+      $$k = \frac{270}{27{,}000{,}000} = \frac{1}{100{,}000} = 0.00001 = 10^{-5}\ \frac{1}{\text{fish}\cdot\text{day}}$$
+      </div>
+      <span class="zh"><strong>代入 $P = 3{,}000$ 和 $\dfrac{dP}{dt} = 270$ 求 $k$：</strong>$270 = 27{,}000{,}000k$，两边同除得 $k = 10^{-5}\ (\text{条}\cdot\text{天})^{-1}$。</span>
+    </li>
+    <li>
+      <strong>Compute $r = kK$ (with units):</strong>
+      <div class="display">
+      $$r = kK = \left(10^{-5}\ \frac{1}{\text{fish}\cdot\text{day}}\right)(12{,}000\text{ fish}) = 0.12\ \text{day}^{-1}$$
+      </div>
+      <span class="zh"><strong>计算 $r = kK$（带单位）：</strong>$r = 10^{-5} \times 12{,}000 = 0.12\ \text{天}^{-1}$。</span>
+    </li>
+    <li>
+      <strong>Write all three equivalent forms:</strong>
+      <ul>
+        <li>Form 1: $\dfrac{dP}{dt} = 0.00001P(12{,}000 - P)$</li>
+        <li>Form 2: $\dfrac{dP}{dt} = 0.12P\!\left(1 - \dfrac{P}{12{,}000}\right)$</li>
+        <li>Form 3: $\dfrac{dP}{dt} = 0.12P - 0.00001P^2$</li>
+      </ul>
+      <span class="zh"><strong>写出三种等价写法：</strong>差式形式 $0.00001P(12{,}000 - P)$；归一化形式 $0.12P(1 - P/12{,}000)$；展开式 $0.12P - 0.00001P^2$。</span>
+    </li>
+  </ol>
+</div>
+
+<p class="step">Practice 1 &middot; 练习 1</p>
+<p>
+  (a) Find the carrying capacity $K$ for each logistic differential equation:<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;(i) $\dfrac{dP}{dt} = 0.4P\!\left(1 - \dfrac{P}{800}\right)$ &nbsp;&nbsp;&nbsp;&nbsp;(ii) $\dfrac{dy}{dt} = 3y - 0.006y^2$<br>
+  (b) A bacteria culture has carrying capacity $K = 1{,}000$ organisms and satisfies $\dfrac{dP}{dt} = kP(1{,}000 - P)$ ($t$ in hours). When $P = 200$, the growth rate is $32\text{ organisms/hr}$. Find $k$ (with units), compute $r = kK$, and write the equation in all three forms.
+</p>
+<p class="zh">(a) 求出下面两个逻辑斯蒂方程的环境承载力 $K$：<br>&nbsp;&nbsp;&nbsp;&nbsp;(i) $\dfrac{dP}{dt} = 0.4P\!\left(1 - \dfrac{P}{800}\right)$ &nbsp;&nbsp;&nbsp;&nbsp;(ii) $\dfrac{dy}{dt} = 3y - 0.006y^2$<br>(b) 某细菌培养物的环境承载力是 $K = 1{,}000$ 个生物体，满足 $\dfrac{dP}{dt} = kP(1{,}000 - P)$（$t$ 单位为小时）。当 $P = 200$ 时，增长率为 $32\text{ 个/小时}$。求 $k$（带单位），计算 $r = kK$，并写出方程的三种形式。</p>
+<details>
+  <summary>Show the line-by-line solution &middot; 显示逐行解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        <strong>(a)(i) Read $K$ from Form 2:</strong> $\dfrac{dP}{dt} = 0.4P\!\left(1 - \dfrac{P}{800}\right)$ is already in $rP(1 - P/K)$ form, so $K = 800$ (and $r = 0.4$).
+        <span class="zh"><strong>(a)(i) 从归一化形式直接读出：</strong>$K = 800$（且 $r = 0.4$）。</span>
+      </li>
+      <li>
+        <strong>(a)(ii) Factor Form 3:</strong> Factor out $0.006y$ from $3y - 0.006y^2$:
+        <div class="display">
+        $$\frac{dy}{dt} = 0.006y\!\left(\frac{3}{0.006} - y\right) = 0.006y(500 - y) \quad\Longrightarrow\quad K = 500$$
+        </div>
+        <span class="zh"><strong>(a)(ii) 对展开式提公因式：</strong>提取 $0.006y$，算出 $\frac{3}{0.006} = 500$，得 $K = 500$。</span>
+      </li>
+      <li>
+        <strong>(b) Substitute $P = 200$ and $\dfrac{dP}{dt} = 32$:</strong>
+        <div class="display">
+        $$32 = k(200)(1{,}000 - 200) = k(200)(800) = 160{,}000k \quad\Longrightarrow\quad k = \frac{32}{160{,}000} = 0.0002\ \frac{1}{\text{organism}\cdot\text{hr}}$$
+        </div>
+        Then $r = kK = (0.0002)(1{,}000) = 0.2\ \text{hr}^{-1}$. All three forms are:
+        <ul>
+          <li>$\dfrac{dP}{dt} = 0.0002P(1{,}000 - P)$</li>
+          <li>$\dfrac{dP}{dt} = 0.2P\!\left(1 - \dfrac{P}{1{,}000}\right)$</li>
+          <li>$\dfrac{dP}{dt} = 0.2P - 0.0002P^2$</li>
+        </ul>
+        <span class="zh"><strong>(b) 代入数据求 $k$ 与 $r$：</strong>$32 = 160{,}000k \implies k = 0.0002\ (\text{个}\cdot\text{小时})^{-1}$，$r = kK = 0.2\ \text{小时}^{-1}$。三种等价形式如上所示。</span>
+      </li>
+    </ol>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step4">4. Reading equilibria, direction &amp; limits without solving <span class="zh-inline">第 4 节：不解方程，直接读出平衡解、增减与极限</span></h2>
+<p>
+  This is the heart of CED <strong>FUN-7.H.2 &amp; FUN-7.H.3</strong>: you do <em>not</em> need to solve $\dfrac{dP}{dt} = kP(K - P)$ to know where $P(t)$ goes as $t \to \infty$. Just combine two tools we already have: <strong>equilibrium barriers on the slope field</strong> and the <strong>sign of $P'$</strong>.
+</p>
+<p class="zh">这是大纲 <strong>FUN-7.H.2 与 FUN-7.H.3</strong> 的核心：根本不需要解出 $\dfrac{dP}{dt} = kP(K - P)$，只靠两个工具就能知道 $t \to \infty$ 时 $P(t)$ 会走向哪里——<strong>斜率场上的平衡解屏障</strong>与 <strong>$P'$ 的正负号分析</strong>。</p>
+
+<ul>
+  <li>
+    <strong>Equilibrium solutions (平衡解):</strong> Setting $\dfrac{dP}{dt} = kP(K - P) = 0$ gives two constant solutions:
+    $P = 0$ (<strong>unstable equilibrium / 不稳定平衡解</strong>: nearby trajectories move away from $0$) and $P = K$ (<strong>stable equilibrium / 稳定平衡解</strong>: nearby trajectories both below and above move toward $K$).
+    <span class="zh"><strong>平衡解：</strong>令 $\dfrac{dP}{dt} = kP(K - P) = 0$ 得到两条常数解：$P = 0$（<strong>不稳定平衡解</strong>：附近的曲线都会远离 $0$）和 $P = K$（<strong>稳定平衡解</strong>：上下两侧的曲线都会逼近 $K$）。</span>
+  </li>
+  <li>
+    <strong>Why trajectories stay trapped in $(0, K)$ or $(K, \infty)$:</strong>
+    Along the two horizontal lines $P = 0$ and $P = K$, every slope segment in the <a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">slope field</a> is flat ($P' = 0$). Inside the strip $0 &lt; P &lt; K$, $P' &gt; 0$ pushes any curve upward away from $0$ and toward $K$, and it cannot overshoot into $P &gt; K$ because slopes above $K$ point downward ($P' &lt; 0$). Similarly, for $P(0) &gt; K$, $P' &lt; 0$ pushes the curve downward toward $K$, and it cannot cross into the $P' &gt; 0$ strip below $K$. (The optional explicit formula in <a href="#step5">Section 5</a> also confirms algebraically that $P(t)$ never reaches $0$ or $K$ in finite time and converges to $K$ as $t \to \infty$.)
+    <span class="zh"><strong>为什么解曲线会被锁在 $(0, K)$ 或 $(K, \infty)$ 内：</strong>在<a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">斜率场</a>中，$P = 0$ 与 $P = K$ 两条水平线上的斜率线段全都是平的（$P' = 0$）。在 $(0, K)$ 区间内，$P' &gt; 0$ 把曲线向上推向 $K$，曲线不可能冲进上方 $P' &lt; 0$（斜率向下压）的区域；同理，从 $P(0) &gt; K$ 出发的曲线因 $P' &lt; 0$ 向下逼近 $K$，也不会穿过 $P = K$ 跌进下方 $P' &gt; 0$ 的区域。（第 5 节末尾选读的显式解也会从代数上印证曲线永不穿过 $0$ 或 $K$，且 $\lim_{t \to \infty} P(t) = K$。）</span>
+  </li>
+</ul>
+
+<table class="kp-table">
+  <tr>
+    <th>Region / Value of $P$ <span class="zh-inline">$P$ 的位置</span></th>
+    <th>Sign of $kP$ <span class="zh-inline">$kP$ 符号</span></th>
+    <th>Sign of $(K - P)$ <span class="zh-inline">$(K - P)$ 符号</span></th>
+    <th>Sign of $P' = kP(K - P)$ <span class="zh-inline">$P'$ 符号</span></th>
+    <th>Behavior &amp; $\lim_{t \to \infty} P(t)$ <span class="zh-inline">趋势与极限</span></th>
+  </tr>
+  <tr>
+    <td>$P = 0$</td>
+    <td>$0$</td>
+    <td>$+K$</td>
+    <td>$0$</td>
+    <td>Constant at $0$ (unstable equilibrium) <span class="zh">恒为 $0$（不稳定平衡解）</span></td>
+  </tr>
+  <tr>
+    <td>$0 &lt; P &lt; K$</td>
+    <td>$+$</td>
+    <td>$+$</td>
+    <td>$+$ ($P' &gt; 0$)</td>
+    <td>Strictly increasing toward $K$; $\lim_{t \to \infty} P(t) = K$ <span class="zh">单调递增趋近 $K$；极限为 $K$</span></td>
+  </tr>
+  <tr>
+    <td>$P = K$</td>
+    <td>$+kK$</td>
+    <td>$0$</td>
+    <td>$0$</td>
+    <td>Constant at $K$ (stable equilibrium) <span class="zh">恒为 $K$（稳定平衡解）</span></td>
+  </tr>
+  <tr>
+    <td>$P &gt; K$</td>
+    <td>$+$</td>
+    <td>$-$</td>
+    <td>$-$ ($P' &lt; 0$)</td>
+    <td>Strictly decreasing toward $K$; $\lim_{t \to \infty} P(t) = K$ <span class="zh">单调递减趋近 $K$；极限仍为 $K$</span></td>
+  </tr>
+</table>
+
+<figure class="diagram">
+<svg id="fig-logistic-slope-field" viewBox="0 0 445 250" role="img" aria-label="Slope field for P' = 0.01P(100 - P) on t from 0 to 6 and P from 0 to 150. Rust horizontal segments lie along the equilibrium lines P = 0 and P = 100. Slopes between 0 and 100 point upward, and trajectories starting at P(0)=20 (green) and P(0)=70 (blue) rise toward P = 100. Slopes above 100 point downward, and the trajectory starting at P(0)=140 (rust) decreases toward P = 100.">
+  <!-- Plot frame -->
+  <rect x="50" y="25" width="240" height="195" fill="none" stroke="#d9d4c7" stroke-width="1"/>
+  <!-- Equilibrium lines P = 100 and P = 0 -->
+  <line x1="50" y1="90" x2="290" y2="90" stroke="#8a3b12" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="50" y1="220" x2="290" y2="220" stroke="#8a3b12" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+  <!-- Slope field segments for P' = 0.01P(100 - P) -->
+  <line x1="42.5" y1="220.0" x2="57.5" y2="220.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="43.3" y1="197.5" x2="56.7" y2="190.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="44.1" y1="172.6" x2="55.9" y2="163.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="44.1" y1="146.6" x2="55.9" y2="137.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="43.3" y1="119.5" x2="56.7" y2="112.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="42.5" y1="90.0" x2="57.5" y2="90.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="44.1" y1="59.4" x2="55.9" y2="68.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="46.4" y1="31.4" x2="53.6" y2="44.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.5" y1="220.0" x2="97.5" y2="220.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="83.3" y1="197.5" x2="96.7" y2="190.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="84.1" y1="172.6" x2="95.9" y2="163.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="84.1" y1="146.6" x2="95.9" y2="137.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="83.3" y1="119.5" x2="96.7" y2="112.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="82.5" y1="90.0" x2="97.5" y2="90.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="84.1" y1="59.4" x2="95.9" y2="68.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="86.4" y1="31.4" x2="93.6" y2="44.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="122.5" y1="220.0" x2="137.5" y2="220.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="123.3" y1="197.5" x2="136.7" y2="190.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="124.1" y1="172.6" x2="135.9" y2="163.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="124.1" y1="146.6" x2="135.9" y2="137.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="123.3" y1="119.5" x2="136.7" y2="112.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="122.5" y1="90.0" x2="137.5" y2="90.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="124.1" y1="59.4" x2="135.9" y2="68.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="126.4" y1="31.4" x2="133.6" y2="44.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="162.5" y1="220.0" x2="177.5" y2="220.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="163.3" y1="197.5" x2="176.7" y2="190.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="164.1" y1="172.6" x2="175.9" y2="163.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="164.1" y1="146.6" x2="175.9" y2="137.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="163.3" y1="119.5" x2="176.7" y2="112.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="162.5" y1="90.0" x2="177.5" y2="90.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="164.1" y1="59.4" x2="175.9" y2="68.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="166.4" y1="31.4" x2="173.6" y2="44.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="202.5" y1="220.0" x2="217.5" y2="220.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="203.3" y1="197.5" x2="216.7" y2="190.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="204.1" y1="172.6" x2="215.9" y2="163.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="204.1" y1="146.6" x2="215.9" y2="137.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="203.3" y1="119.5" x2="216.7" y2="112.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="202.5" y1="90.0" x2="217.5" y2="90.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="204.1" y1="59.4" x2="215.9" y2="68.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="206.4" y1="31.4" x2="213.6" y2="44.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="242.5" y1="220.0" x2="257.5" y2="220.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="243.3" y1="197.5" x2="256.7" y2="190.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="244.1" y1="172.6" x2="255.9" y2="163.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="244.1" y1="146.6" x2="255.9" y2="137.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="243.3" y1="119.5" x2="256.7" y2="112.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="242.5" y1="90.0" x2="257.5" y2="90.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="244.1" y1="59.4" x2="255.9" y2="68.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="246.4" y1="31.4" x2="253.6" y2="44.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="282.5" y1="220.0" x2="297.5" y2="220.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="283.3" y1="197.5" x2="296.7" y2="190.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="284.1" y1="172.6" x2="295.9" y2="163.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="284.1" y1="146.6" x2="295.9" y2="137.4" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="283.3" y1="119.5" x2="296.7" y2="112.5" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="282.5" y1="90.0" x2="297.5" y2="90.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="284.1" y1="59.4" x2="295.9" y2="68.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+  <line x1="286.4" y1="31.4" x2="293.6" y2="44.6" stroke="#1d1d1f" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Trajectories -->
+  <polyline points="50.0,194.0 60.0,188.4 70.0,182.1 80.0,175.0 90.0,167.4 100.0,159.4 110.0,151.3 120.0,143.3 130.0,135.7 140.0,128.6 150.0,122.1 160.0,116.5 170.0,111.6 180.0,107.5 190.0,104.0 200.0,101.2 210.0,98.9 220.0,97.0 230.0,95.5 240.0,94.3 250.0,93.4 260.0,92.7 270.0,92.1 280.0,91.6 290.0,91.3" fill="none" stroke="#2f6b3a" stroke-width="2.4"/>
+  <polyline points="50.0,129.0 60.0,122.5 70.0,116.8 80.0,111.9 90.0,107.7 100.0,104.2 110.0,101.3 120.0,99.0 130.0,97.1 140.0,95.6 150.0,94.4 160.0,93.5 170.0,92.7 180.0,92.1 190.0,91.7 200.0,91.3 210.0,91.0 220.0,90.8 230.0,90.6 240.0,90.5 250.0,90.4 260.0,90.3 270.0,90.2 280.0,90.2 290.0,90.1" fill="none" stroke="#4a6fa5" stroke-width="2.0"/>
+  <polyline points="50.0,38.0 60.0,52.8 70.0,62.7 80.0,69.7 90.0,74.7 100.0,78.4 110.0,81.1 120.0,83.2 130.0,84.8 140.0,86.0 150.0,86.9 160.0,87.6 170.0,88.1 180.0,88.5 190.0,88.9 200.0,89.1 210.0,89.3 220.0,89.5 230.0,89.6 240.0,89.7 250.0,89.7 260.0,89.8 270.0,89.8 280.0,89.9 290.0,89.9" fill="none" stroke="#8a3b12" stroke-width="2.2"/>
+
+  <circle cx="50" cy="194" r="3.8" fill="#2f6b3a"/>
+  <circle cx="50" cy="129" r="3.5" fill="#4a6fa5"/>
+  <circle cx="50" cy="38" r="3.8" fill="#8a3b12"/>
+
+  <!-- Axis ticks -->
+  <text x="41" y="224" font-size="10.5" text-anchor="end" fill="#8a3b12" font-family="system-ui" font-weight="bold">0</text>
+  <text x="41" y="198" font-size="10.5" text-anchor="end" fill="#2f6b3a" font-family="system-ui">20</text>
+  <text x="41" y="133" font-size="10.5" text-anchor="end" fill="#4a6fa5" font-family="system-ui">70</text>
+  <text x="41" y="94" font-size="10.5" text-anchor="end" fill="#8a3b12" font-family="system-ui" font-weight="bold">100</text>
+  <text x="41" y="42" font-size="10.5" text-anchor="end" fill="#8a3b12" font-family="system-ui">140</text>
+  <text x="45" y="17" font-size="11" text-anchor="end" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P</text>
+  <text x="301" y="224" font-size="11" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">t</text>
+  <text x="50" y="238" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="170" y="238" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">3</text>
+  <text x="290" y="238" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">6</text>
+
+  <!-- Right-side labels -->
+  <text x="312" y="48" font-size="10.5" fill="#8a3b12" font-family="system-ui" font-weight="bold">P &gt; 100: P' &lt; 0</text>
+  <text x="312" y="63" font-size="10" fill="#8a3b12" font-family="system-ui">decreases to 100</text>
+
+  <text x="312" y="92" font-size="10.5" fill="#8a3b12" font-family="system-ui" font-weight="bold">P = 100 (stable)</text>
+  <text x="312" y="106" font-size="10" fill="#8a3b12" font-family="system-ui">flat barrier (P' = 0)</text>
+
+  <text x="312" y="144" font-size="10.5" fill="#2f6b3a" font-family="system-ui" font-weight="bold">0 &lt; P &lt; 100: P' &gt; 0</text>
+  <text x="312" y="159" font-size="10" fill="#2f6b3a" font-family="system-ui">increases to 100</text>
+
+  <text x="312" y="218" font-size="10.5" fill="#8a3b12" font-family="system-ui" font-weight="bold">P = 0 (unstable)</text>
+  <text x="312" y="232" font-size="10" fill="#8a3b12" font-family="system-ui">flat barrier (P' = 0)</text>
+</svg>
+<figcaption>Slope field for $\frac{dP}{dt} = 0.01P(100 - P)$. Flat rust segments along $P = 0$ and $P = 100$ mark the equilibrium solutions. Inside $(0, 100)$ slopes point upward toward $100$; above $100$ slopes point downward toward $100$. Every positive solution approaches the stable equilibrium $K = 100$. <span class="zh">$\frac{dP}{dt} = 0.01P(100 - P)$ 的斜率场。沿 $P = 0$ 与 $P = 100$ 的水平红棕色线段表示平衡解屏障。$(0, 100)$ 内斜率向上逼近 $100$，$P &gt; 100$ 时斜率向下逼近 $100$；所有正初始值的解都会趋向稳定平衡解 $K = 100$。</span></figcaption>
+</figure>
+
+<p><strong>Standard Worked Solution 2:</strong> A fish population follows $\dfrac{dP}{dt} = 0.01P(100 - P)$. Find the equilibrium solutions, $P'(0)$, monotonicity, barrier behavior, and $\lim_{t \to \infty} P(t)$ for (a) $P(0) = 20$ and (b) $P(0) = 140$.</p>
+<p class="zh"><strong>标准解法 2：</strong>某鱼群满足 $\dfrac{dP}{dt} = 0.01P(100 - P)$。分别在 (a) $P(0) = 20$ 和 (b) $P(0) = 140$ 时，求出平衡解、$P'(0)$、单调性、屏障区间以及 $\lim_{t \to \infty} P(t)$。</p>
+
+<div class="step-box">
+  <ol>
+    <li>
+      <strong>Equilibrium solutions &amp; carrying capacity:</strong> Set $0.01P(100 - P) = 0$:
+      <div class="display">
+      $$P = 0 \quad (\text{unstable equilibrium}) \qquad \text{and} \qquad P = 100 \quad (\text{stable equilibrium},\ K = 100)$$
+      </div>
+      <span class="zh"><strong>求平衡解与环境承载力：</strong>令 $0.01P(100 - P) = 0$ 得 $P = 0$（不稳定平衡解）和 $P = 100$（稳定平衡解，$K = 100$）。</span>
+    </li>
+    <li>
+      <strong>Case (a) $P(0) = 20$:</strong> Plug $P = 20$ into the differential equation:
+      <div class="display">
+      $$P'(0) = 0.01(20)(100 - 20) = 0.01(20)(80) = +16 &gt; 0$$
+      </div>
+      Since $0 &lt; 20 &lt; 100$ and $P = 0, 100$ are equilibrium barriers, $P(t)$ stays inside $(0, 100)$ with $P'(t) &gt; 0$: it is strictly increasing for all $t \ge 0$, and $\lim_{t \to \infty} P(t) = 100$.
+      <span class="zh"><strong>情形 (a) $P(0) = 20$：</strong>代入得 $P'(0) = 16 &gt; 0$。因为 $0 &lt; 20 &lt; 100$ 且被两个平衡解挡住，$P(t)$ 一直留在 $(0, 100)$ 内且单调递增，$\lim_{t \to \infty} P(t) = 100$。</span>
+    </li>
+    <li>
+      <strong>Case (b) $P(0) = 140$:</strong> Plug $P = 140$ into the differential equation:
+      <div class="display">
+      $$P'(0) = 0.01(140)(100 - 140) = 0.01(140)(-40) = -56 &lt; 0$$
+      </div>
+      Since $140 &gt; 100$, $P(t)$ stays in $(100, \infty)$ with $P'(t) &lt; 0$: it is strictly decreasing toward $100$ from above, so $\lim_{t \to \infty} P(t) = 100$.
+      <span class="zh"><strong>情形 (b) $P(0) = 140$：</strong>代入得 $P'(0) = -56 &lt; 0$。因为 $140 &gt; 100$，$P(t)$ 一直留在 $(100, \infty)$ 内从上方单调递减趋近 $100$，极限同样是 $\lim_{t \to \infty} P(t) = 100$。</span>
+    </li>
+  </ol>
+</div>
+
+<p class="step">Practice 2 &middot; 练习 2</p>
+<p>
+  A population satisfies $\dfrac{dP}{dt} = 0.2P\!\left(1 - \dfrac{P}{500}\right)$ with initial condition $P(0) = 600$.<br>
+  (a) Find the carrying capacity $K$ and the equilibrium solutions.<br>
+  (b) Compute $P'(0)$ and state whether $P(t)$ is increasing or decreasing for $t \ge 0$.<br>
+  (c) Find $\lim_{t \to \infty} P(t)$, and explain whether $P(t)$ will ever equal $250$.
+</p>
+<p class="zh">某种群满足 $\dfrac{dP}{dt} = 0.2P\!\left(1 - \dfrac{P}{500}\right)$，初始条件为 $P(0) = 600$。<br>(a) 求环境承载力 $K$ 与平衡解。<br>(b) 计算 $P'(0)$，说明在 $t \ge 0$ 时 $P(t)$ 是递增还是递减。<br>(c) 求 $\lim_{t \to \infty} P(t)$，并说明 $P(t)$ 是否会等于 $250$。</p>
+<details>
+  <summary>Show the line-by-line solution &middot; 显示逐行解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        <strong>(a) Carrying capacity &amp; equilibria:</strong> In Form 2 $rP(1 - P/K)$, $K = 500$. Setting $P' = 0$ gives equilibria $P = 0$ (unstable) and $P = 500$ (stable).
+        <span class="zh"><strong>(a) 环境承载力与平衡解：</strong>直接读出 $K = 500$，平衡解为 $P = 0$（不稳定）与 $P = 500$（稳定）。</span>
+      </li>
+      <li>
+        <strong>(b) Initial rate &amp; monotonicity:</strong>
+        <div class="display">
+        $$P'(0) = 0.2(600)\!\left(1 - \frac{600}{500}\right) = 120(1 - 1.2) = 120(-0.2) = -24 &lt; 0$$
+        </div>
+        Because $P(0) = 600 &gt; 500$, $P(t)$ stays in $(500, \infty)$ where $P'(t) &lt; 0$, so $P(t)$ is <strong>decreasing</strong> for all $t \ge 0$.
+        <span class="zh"><strong>(b) 初始变化率与单调性：</strong>算出 $P'(0) = -24 &lt; 0$。由于 $600 &gt; 500$，整个 $t \ge 0$ 区间 $P'(t) &lt; 0$，$P(t)$ 单调<strong>递减</strong>。</span>
+      </li>
+      <li>
+        <strong>(c) Limit &amp; barrier check:</strong> As $t \to \infty$, $P(t)$ decreases toward the stable equilibrium, so $\lim_{t \to \infty} P(t) = 500$. Since $P = 500$ is an equilibrium barrier ($P' = 0$ along $P = 500$, with $P' &gt; 0$ below $500$), $P(t) &gt; 500$ for all $t \ge 0$ and <strong>never</strong> drops to $250$.
+        <span class="zh"><strong>(c) 极限与屏障判断：</strong>$\lim_{t \to \infty} P(t) = 500$。由于 $P = 500$ 是平衡解屏障（其下方斜率为正），对所有 $t \ge 0$ 都有 $P(t) &gt; 500$，因此<strong>永远不会</strong>降到 $250$。</span>
+      </li>
+    </ol>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step5">5. Fastest growth, concavity ($P''$) &amp; the $P(0) \ge K/2$ trap <span class="zh-inline">第 5 节：增长最快点、二阶导数凹凸性与 $P(0) \ge K/2$ 陷阱</span></h2>
+<p>
+  Now let us answer the single most popular BC exam question on logistic models (CED <strong>FUN-7.H.4</strong>): <em>at what population $P$ is a logistic population growing fastest, and how does concavity change?</em>
+</p>
+<p class="zh">现在来看 AP 微积分 BC 最爱考的逻辑斯蒂问题（大纲 <strong>FUN-7.H.4</strong>）：<em>种群数量 $P$ 为多少时增长最快？解曲线的凹凸性是如何变化的？</em></p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  Using $\dfrac{dP}{dt} = 0.01P(100 - P)$ (where $K = 100$), plug in three populations inside $(0, 100)$: $P = 20$, $P = 50$, and $P = 80$. At which of the three is the growth rate largest, and why are the rates at $20$ and $80$ equal?
+</p>
+<p class="zh">用 $\dfrac{dP}{dt} = 0.01P(100 - P)$（其中 $K = 100$），分别代入 $(0, 100)$ 内的三个数：$P = 20$、$P = 50$ 和 $P = 80$。哪一个处的增长率最大？为什么 $20$ 和 $80$ 算出来完全一样？</p>
+<details>
+  <summary>Show the test values &middot; 显示试算结果</summary>
+  <p>
+    &bull; $P = 20$: $P' = 0.01(20)(80) = 16$.<br>
+    &bull; $P = 50$: $P' = 0.01(50)(50) = 25$ (<strong>largest!</strong>).<br>
+    &bull; $P = 80$: $P' = 0.01(80)(20) = 16$.<br>
+    Notice that $20$ and $80$ are equally far from the midpoint $50 = K/2$, so $P(100 - P)$ simply swaps the two factors!
+  </p>
+  <p class="zh">
+    &bull; $P = 20$：$P' = 0.01(20)(80) = 16$；<br>
+    &bull; $P = 50$：$P' = 0.01(50)(50) = 25$（<strong>最大！</strong>）；<br>
+    &bull; $P = 80$：$P' = 0.01(80)(20) = 16$。<br>
+    因为 $20$ 和 $80$ 到中点 $50 = K/2$ 的距离相等，$P(100 - P)$ 只是把两个因数交换了位置！
+  </p>
+</details>
+
+<h3>Step 1: The rate parabola $R(P)$ peaks at $P = K/2$ <span class="zh-inline">第一步：变化率抛物线 $R(P)$ 在 $P = K/2$ 取最大值</span></h3>
+<p>
+  View the growth rate as a function of $P$: $R(P) = \dfrac{dP}{dt} = kP(K - P) = kKP - kP^2$. Because the coefficient of $P^2$ is $-k &lt; 0$, the graph of $R(P)$ versus $P$ is a <strong>downward-opening parabola</strong> (开口向下的抛物线) with roots at $P = 0$ and $P = K$. By symmetry, its vertex lies halfway between $0$ and $K$:
+</p>
+<p class="zh">把变化率看作关于 $P$ 的函数：$R(P) = \dfrac{dP}{dt} = kP(K - P) = kKP - kP^2$。因为 $P^2$ 的系数 $-k &lt; 0$，所以 $R(P)$ 关于 $P$ 是一条<strong>开口向下的抛物线</strong>，零点在 $P = 0$ 与 $P = K$。由对称性，它的顶点恰好在正中间 $P = \dfrac{K}{2}$：</p>
+<div class="display">
+$$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right)\left(K - \frac{K}{2}\right) = k\left(\frac{K}{2}\right)\left(\frac{K}{2}\right) = \frac{kK^2}{4} = \frac{(kK)K}{4} = \frac{rK}{4}$$
+</div>
+
+<figure class="diagram">
+<svg id="fig-rate-parabola" viewBox="0 0 420 245" role="img" aria-label="Graph of the rate parabola R(P) = 0.01P(100 - P) versus P. Roots are at (0, 0) and (100, 0), and the maximum rate vertex is at (50, 25) = (K/2, kK^2/4). For 0 &lt; P &lt; 100, P' &gt; 0; for P &gt; 100, P' &lt; 0.">
+  <!-- Axes -->
+  <line x1="40" y1="155" x2="345" y2="155" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="52" y1="24" x2="52" y2="230" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="350" y="159" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P</text>
+  <text x="58" y="21" font-size="11.5" text-anchor="start" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P' = R(P)</text>
+
+  <!-- Guides to vertex (50, 25) -> (172, 55) -->
+  <line x1="172" y1="55" x2="172" y2="155" stroke="#d9d4c7" stroke-dasharray="3 3"/>
+  <line x1="52" y1="55" x2="172" y2="55" stroke="#d9d4c7" stroke-dasharray="3 3"/>
+
+  <!-- Parabola curve -->
+  <polyline points="52.0,155.0 64.0,136.0 76.0,119.0 88.0,104.0 100.0,91.0 112.0,80.0 124.0,71.0 136.0,64.0 148.0,59.0 160.0,56.0 172.0,55.0 184.0,56.0 196.0,59.0 208.0,64.0 220.0,71.0 232.0,80.0 244.0,91.0 256.0,104.0 268.0,119.0 280.0,136.0 292.0,155.0 304.0,176.0 316.0,199.0 328.0,224.0" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+
+  <!-- Key points -->
+  <circle cx="52" cy="155" r="3.6" fill="#6b6b6b"/>
+  <circle cx="172" cy="55" r="4.4" fill="#8a3b12"/>
+  <circle cx="292" cy="155" r="4.0" fill="#8a3b12"/>
+
+  <!-- Tick & vertex labels -->
+  <text x="45" y="170" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="45" y="59" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">25</text>
+  <text x="172" y="171" font-size="10.5" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">50 (K/2)</text>
+  <text x="299" y="144" font-size="10.5" text-anchor="start" fill="#8a3b12" font-family="system-ui" font-weight="bold">100 (K)</text>
+
+  <text x="172" y="42" font-size="11" text-anchor="middle" fill="#8a3b12" font-family="system-ui" font-weight="bold">vertex (50, 25): max rate = kK²/4</text>
+  <text x="172" y="112" font-size="10.5" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">P' &gt; 0 (increasing)</text>
+  <text x="334" y="205" font-size="10.5" text-anchor="start" fill="#8a3b12" font-family="system-ui" font-weight="bold">P' &lt; 0</text>
+  <text x="334" y="220" font-size="10" text-anchor="start" fill="#8a3b12" font-family="system-ui">(decreasing)</text>
+</svg>
+<figcaption>The rate parabola $R(P) = 0.01P(100 - P)$ versus $P$. Because $R(P)$ is symmetric around its zeros $P = 0$ and $P = 100$, the maximum growth rate occurs at the vertex $P = K/2 = 50$, giving $R(50) = 25$. <span class="zh">变化率抛物线 $R(P) = 0.01P(100 - P)$ 随 $P$ 变化的图像。由于抛物线关于两个零点 $0$ 和 $100$ 对称，顶点就在 $P = K/2 = 50$，最大增长率为 $R(50) = 25$。</span></figcaption>
+</figure>
+
+<h3>Step 2: Zero-skip derivation of $P''$ and the 4 concavity regimes <span class="zh-inline">第二步：零跳步推导二阶导数 $P''$ 与四个凹凸区间</span></h3>
+<p>
+  To find the <strong>second derivative</strong> (二阶导数) $\dfrac{d^2P}{dt^2}$ and see where the solution curve $P(t)$ is <strong>concave up</strong> (凹向上) or <strong>concave down</strong> (凹向下), differentiate $\dfrac{dP}{dt} = kKP - kP^2$ with respect to $t$ using the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">chain rule</a> (since $P$ is a function of $t$, $\frac{d}{dt}(P^2) = 2P\frac{dP}{dt}$):
+</p>
+<p class="zh">要求<strong>二阶导数</strong> $\dfrac{d^2P}{dt^2}$ 来判断解曲线 $P(t)$ 在哪里<strong>凹向上</strong>或<strong>凹向下</strong>，可以对 $\dfrac{dP}{dt} = kKP - kP^2$ 两边关于 $t$ 求导；因为 $P$ 是 $t$ 的函数，由<a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">链式法则</a>得 $\frac{d}{dt}(P^2) = 2P\frac{dP}{dt}$：</p>
+
+<div class="step-box">
+  <ol>
+    <li>
+      <strong>Start from the expanded form (Form 3):</strong>
+      <div class="display">
+      $$\frac{dP}{dt} = kKP - kP^2$$
+      </div>
+      <span class="zh"><strong>从展开式（形式 3）出发：</strong>$\dfrac{dP}{dt} = kKP - kP^2$。</span>
+    </li>
+    <li>
+      <strong>Differentiate both sides with respect to $t$:</strong> Remember $k$ and $K$ are constants, while $P = P(t)$ depends on $t$:
+      <div class="display">
+      $$\frac{d^2P}{dt^2} = \frac{d}{dt}\!\left(kKP - kP^2\right) = kK\,\frac{d}{dt}(P) - k\,\frac{d}{dt}(P^2)$$
+      </div>
+      <span class="zh"><strong>两边对 $t$ 逐项求导：</strong>$k$ 和 $K$ 都是常数，$P$ 是关于 $t$ 的函数。</span>
+    </li>
+    <li>
+      <strong>Apply the power rule + chain rule to $\dfrac{d}{dt}(P^2)$:</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-diff">Power rule</a> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">Chain rule</a>
+      <div class="display">
+      $$\frac{d}{dt}(P^2) = 2P \cdot \frac{dP}{dt} \quad\Longrightarrow\quad \frac{d^2P}{dt^2} = kK\frac{dP}{dt} - k\left(2P\frac{dP}{dt}\right) = kK\frac{dP}{dt} - 2kP\frac{dP}{dt}$$
+      </div>
+      <span class="zh"><strong>对 $P^2$ 用幂次法则与链式法则：</strong>$\dfrac{d}{dt}(P^2) = 2P\dfrac{dP}{dt}$，代回得到 $kK\dfrac{dP}{dt} - 2kP\dfrac{dP}{dt}$。</span>
+    </li>
+    <li>
+      <strong>Factor out the common factor $k\dfrac{dP}{dt}$:</strong>
+      <div class="display">
+      $$\frac{d^2P}{dt^2} = k(K - 2P)\frac{dP}{dt}$$
+      </div>
+      <span class="zh"><strong>提取公因式 $k\dfrac{dP}{dt}$：</strong>得到最关键的二阶导公式 $\dfrac{d^2P}{dt^2} = k(K - 2P)\dfrac{dP}{dt}$。</span>
+    </li>
+  </ol>
+</div>
+
+<table class="kp-table">
+  <tr>
+    <th>$P$ interval <span class="zh-inline">$P$ 所在区间</span></th>
+    <th>$k(K - 2P)$</th>
+    <th>$P' = \frac{dP}{dt}$</th>
+    <th>$P'' = k(K - 2P)P'$</th>
+    <th>Concavity &amp; speed <span class="zh-inline">凹凸性与速率变化</span></th>
+  </tr>
+  <tr>
+    <td>$0 &lt; P &lt; \dfrac{K}{2}$</td>
+    <td>$+$</td>
+    <td>$+$</td>
+    <td>$(+)(+) = +$</td>
+    <td><strong>Concave up</strong>: $P$ increases faster and faster <span class="zh"><strong>凹向上</strong>：越长越快</span></td>
+  </tr>
+  <tr>
+    <td>$P = \dfrac{K}{2}$</td>
+    <td>$0$</td>
+    <td>$+$</td>
+    <td>$0$ (sign switches $+ \to -$ <span class="zh-inline">符号由正变负</span>)</td>
+    <td><strong>Inflection point</strong>: fastest growth! <span class="zh"><strong>拐点</strong>：增长最快！</span></td>
+  </tr>
+  <tr>
+    <td>$\dfrac{K}{2} &lt; P &lt; K$</td>
+    <td>$-$</td>
+    <td>$+$</td>
+    <td>$(-)(+) = -$</td>
+    <td><strong>Concave down</strong>: $P$ increases slower toward $K$ <span class="zh"><strong>凹向下</strong>：越长越慢，趋向 $K$</span></td>
+  </tr>
+  <tr>
+    <td>$P &gt; K$</td>
+    <td>$-$</td>
+    <td>$-$</td>
+    <td>$(-)(-) = +$</td>
+    <td><strong>Concave up</strong>: $P$ decreases slower toward $K$ <span class="zh"><strong>凹向上</strong>：负负得正，降得越来越慢</span></td>
+  </tr>
+</table>
+
+<figure class="diagram">
+<svg id="fig-logistic-concavity-regimes" viewBox="0 0 465 250" role="img" aria-label="Three logistic solution regimes for P' = 0.01P(100 - P). Green S-curve starts at P(0)=20 below K/2=50, has an inflection point at (ln 4, 50), and switches from concave up to concave down. Blue curve starts at P(0)=70 above K/2=50 and is concave down for all t >= 0. Rust curve starts at P(0)=140 above K=100 and is decreasing and concave up toward K=100.">
+  <!-- Plot frame -->
+  <rect x="50" y="25" width="240" height="195" fill="none" stroke="#d9d4c7" stroke-width="1"/>
+  <!-- Guides K = 100 and K/2 = 50 -->
+  <line x1="50" y1="90" x2="290" y2="90" stroke="#8a3b12" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <line x1="50" y1="155" x2="290" y2="155" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Curve 1: P(0) = 20 (S-curve, green) -->
+  <polyline points="50.0,194.0 59.6,189.6 69.2,184.7 78.8,179.3 88.4,173.5 98.0,167.4 107.6,161.0 117.2,154.6 126.8,148.1 136.4,141.7 146.0,135.7 155.6,129.9 165.2,124.6 174.8,119.8 184.4,115.4 194.0,111.6 203.6,108.2 213.2,105.3 222.8,102.8 232.4,100.7 242.0,98.9 251.6,97.4 261.2,96.1 270.8,95.0 280.4,94.1 290.0,93.4" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+  <circle cx="50" cy="194" r="3.8" fill="#2f6b3a"/>
+  <circle cx="116.5" cy="155" r="4.5" fill="#8a3b12"/>
+  <text x="124" y="170" font-size="10.5" fill="#8a3b12" font-family="system-ui" font-weight="bold">inflection at P = 50</text>
+
+  <!-- Curve 2: P(0) = 70 (concave down from t=0, blue) -->
+  <polyline points="50.0,129.0 59.6,123.8 69.2,119.0 78.8,114.8 88.4,111.0 98.0,107.7 107.6,104.9 117.2,102.4 126.8,100.4 136.4,98.6 146.0,97.1 155.6,95.9 165.2,94.9 174.8,94.0 184.4,93.3 194.0,92.7 203.6,92.2 213.2,91.8 222.8,91.5 232.4,91.2 242.0,91.0 251.6,90.8 261.2,90.7 270.8,90.6 280.4,90.5 290.0,90.4" fill="none" stroke="#4a6fa5" stroke-width="2.2"/>
+  <circle cx="50" cy="129" r="3.8" fill="#4a6fa5"/>
+
+  <!-- Curve 3: P(0) = 140 (decreasing concave up, rust) -->
+  <polyline points="50.0,38.0 59.6,50.3 69.2,59.2 78.8,65.8 88.4,70.9 98.0,74.7 107.6,77.8 117.2,80.1 126.8,82.0 136.4,83.6 146.0,84.8 155.6,85.7 165.2,86.5 174.8,87.2 184.4,87.7 194.0,88.1 203.6,88.5 213.2,88.7 222.8,89.0 232.4,89.2 242.0,89.3 251.6,89.4 261.2,89.5 270.8,89.6 280.4,89.7 290.0,89.7" fill="none" stroke="#8a3b12" stroke-width="2.2"/>
+  <circle cx="50" cy="38" r="3.8" fill="#8a3b12"/>
+
+  <!-- Axis ticks -->
+  <text x="41" y="224" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="41" y="198" font-size="10.5" text-anchor="end" fill="#2f6b3a" font-family="system-ui">20</text>
+  <text x="41" y="159" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">50</text>
+  <text x="41" y="133" font-size="10.5" text-anchor="end" fill="#4a6fa5" font-family="system-ui">70</text>
+  <text x="41" y="94" font-size="10.5" text-anchor="end" fill="#8a3b12" font-family="system-ui" font-weight="bold">100</text>
+  <text x="41" y="42" font-size="10.5" text-anchor="end" fill="#8a3b12" font-family="system-ui">140</text>
+  <text x="45" y="17" font-size="11" text-anchor="end" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P</text>
+  <text x="300" y="224" font-size="11" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">t</text>
+  <text x="50" y="238" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="146" y="238" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">2</text>
+  <text x="242" y="238" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">4</text>
+
+  <!-- Right-side legend (well separated) -->
+  <text x="312" y="44" font-size="10.5" fill="#8a3b12" font-family="system-ui" font-weight="bold">P(0) = 140 &gt; K</text>
+  <text x="312" y="59" font-size="10" fill="#8a3b12" font-family="system-ui">decreasing, concave up</text>
+  <text x="312" y="73" font-size="10" fill="#8a3b12" font-family="system-ui">fastest at P = 140 (t = 0)</text>
+
+  <text x="312" y="106" font-size="10.5" fill="#4a6fa5" font-family="system-ui" font-weight="bold">K/2 &lt; P(0) = 70 &lt; K</text>
+  <text x="312" y="121" font-size="10" fill="#4a6fa5" font-family="system-ui">increasing, concave down</text>
+  <text x="312" y="135" font-size="10" fill="#4a6fa5" font-family="system-ui">fastest at P = 70 (t = 0)</text>
+
+  <text x="312" y="172" font-size="10.5" fill="#2f6b3a" font-family="system-ui" font-weight="bold">0 &lt; P(0) = 20 &lt; K/2</text>
+  <text x="312" y="187" font-size="10" fill="#2f6b3a" font-family="system-ui">S-curve, crosses K/2 = 50</text>
+  <text x="312" y="201" font-size="10" fill="#2f6b3a" font-family="system-ui">fastest at P = 50 (inflection)</text>
+</svg>
+<figcaption>The three initial-value regimes for $P(t)$ with $K = 100$ and $K/2 = 50$. Only a curve starting <em>below</em> $K/2$ (green, $P(0) = 20$) produces an <strong>S-shaped curve</strong> with an inflection point at $P = 50$. Starting at $P(0) = 70$ (blue) is already past $50$, so $P'' &lt; 0$ from $t = 0$; starting at $P(0) = 140$ (rust) decreases concave up toward $100$. <span class="zh">在 $K = 100$、$K/2 = 50$ 时解曲线的三种初始情形。只有从 $K/2$ <em>下方</em>出发（绿色，$P(0) = 20$）才会走出经过拐点 $P = 50$ 的 <strong>S 形曲线</strong>；从 $P(0) = 70$（蓝色）出发时已经越过 $50$，一开始就凹向下；从 $P(0) = 140$（红棕色）出发则凹向上递减趋近 $100$。</span></figcaption>
+</figure>
+
+<div class="callout">
+  <p><strong>Classic AP BC Trap &middot; Check $P(0)$ against $K/2$!</strong> <span class="zh-inline">经典 AP BC 易错点：先比较 $P(0)$ 与 $K/2$！</span></p>
   <ul>
-    <li>If $0 &lt; P(0) &lt; \dfrac{K}{2}$: $P(t)$ passes through $\dfrac{K}{2}$, so it grows fastest at <strong>$P = \dfrac{K}{2}$</strong> (an S-shaped curve with an inflection point). <span class="zh">若 $0 &lt; P(0) &lt; K/2$：曲线会经过 $K/2$，因此在 <strong>$P = K/2$</strong> 处增长最快（典型 S 形曲线）。</span></li>
-    <li>If $\dfrac{K}{2} \le P(0) &lt; K$: $P(t)$ only increases from $P(0)$ toward $K$, so it <em>never visits</em> $\dfrac{K}{2}$ for $t \ge 0$! Its rate $R(P)$ is already falling, so it grows fastest right at $t = 0$, i.e. at <strong>$P = P(0)$</strong>. <span class="zh">若 $K/2 \le P(0) &lt; K$：在 $t \ge 0$ 内 $P(t)$ 只会从 $P(0)$ 往上走到 $K$，永远不会再经过 $K/2$！因此增长最快就在 $t = 0$，即 <strong>$P = P(0)$</strong>。</span></li>
-    <li>If $P(0) &gt; K$: $P(t)$ decreases from $P(0)$ toward $K$ and slows down as it gets closer to $K$, so it changes fastest right at $t = 0$ (<strong>$P = P(0)$</strong>). <span class="zh">若 $P(0) &gt; K$：$P(t)$ 从 $P(0)$ 往 $K$ 递减且越接近 $K$ 越慢，所以变化最快同样在 $t = 0$（<strong>$P = P(0)$</strong>）。</span></li>
+    <li><strong>Case 1 ($0 &lt; P(0) &lt; \dfrac{K}{2}$):</strong> $P(t)$ increases <em>through</em> $\dfrac{K}{2}$ on its way to $K$, so it grows fastest at <strong>$P = \dfrac{K}{2}$</strong> (inflection point of an S-shaped curve). <span class="zh"><strong>情形 1（$0 &lt; P(0) &lt; K/2$）：</strong>$P(t)$ 在上升途中会穿过 $K/2$，因此在 <strong>$P = K/2$</strong> 处增长最快。</span></li>
+    <li><strong>Case 2 ($\dfrac{K}{2} \le P(0) &lt; K$):</strong> $P(t)$ only increases from $P(0)$ toward $K$, so for $t \ge 0$ it <em>never visits</em> $\dfrac{K}{2}$! Its rate $R(P)$ is already falling, so it grows fastest right at $t = 0$, when <strong>$P = P(0)$</strong>. <span class="zh"><strong>情形 2（$K/2 \le P(0) &lt; K$）：</strong>在 $t \ge 0$ 内 $P(t)$ 只从 $P(0)$ 往 $K$ 增，不会再经过 $K/2$！变化率已经一路下降，因此增长最快的时刻就是起点 $t = 0$，即 <strong>$P = P(0)$</strong>。</span></li>
+    <li><strong>Case 3 ($P(0) &gt; K$):</strong> $P(t)$ decreases from $P(0)$ toward $K$ and slows down as it nears $K$, so it changes fastest (steepest negative slope) right at $t = 0$, when <strong>$P = P(0)$</strong>. <span class="zh"><strong>情形 3（$P(0) &gt; K$）：</strong>$P(t)$ 从 $P(0)$ 往 $K$ 递减且越靠近 $K$ 越平缓，所以变化最快的点同样在 $t = 0$，即 <strong>$P = P(0)$</strong>。</span></li>
   </ul>
 </div>
 
-<p>
-  <strong>Standard worked solution 2.</strong> A population satisfies $\dfrac{dP}{dt} = 0.2P\left(1 - \dfrac{P}{500}\right)$.<br>
-  (a) If $P(0) = 100$, find the carrying capacity, the population at fastest growth, the maximum growth rate, the concavity at $t = 0$, and $\lim_{t \to \infty} P(t)$.<br>
-  (b) If instead $P(0) = 600$, find $P'(0)$, $\lim_{t \to \infty} P(t)$, and whether $P(t)$ ever equals $250$.
-</p>
-<p class="zh"><strong>标准解法 2。</strong>某种群满足 $\dfrac{dP}{dt} = 0.2P\left(1 - \dfrac{P}{500}\right)$。<br>(a) 若 $P(0) = 100$，求环境承载力、增长最快时的种群数量、最大增长率、$t = 0$ 时的凹凸性以及 $\lim_{t \to \infty} P(t)$。<br>(b) 若改为 $P(0) = 600$，求 $P'(0)$、$\lim_{t \to \infty} P(t)$，并判断 $P(t)$ 是否会等于 $250$。</p>
-<ol>
-  <li><strong>Read $K$ directly:</strong> The equation is in $rP(1 - P/K)$ form, so $r = 0.2$ and carrying capacity $K = 500$. Thus $K/2 = 250$. <span class="zh"><strong>直接读 $K$：</strong>方程已是 $rP(1 - P/K)$ 形式，故 $r = 0.2$、$K = 500$、$K/2 = 250$。</span></li>
-  <li><strong>Part (a), $P(0) = 100$:</strong>
-    <ul>
-      <li>Since $0 &lt; 100 &lt; 250 = K/2$, $P(t)$ increases through $250$ toward $500$. So it grows fastest at <strong>$P = 250$</strong>. <span class="zh">因为 $0 &lt; 100 &lt; 250$，所以会在 <strong>$P = 250$</strong> 处增长最快。</span></li>
-      <li>Maximum growth rate: plug $P = 250$ into the DE:
-        $$P'\Big|_{P=250} = 0.2(250)\left(1 - \frac{250}{500}\right) = 50(0.5) = 25$$
-      </li>
-      <li>Concavity at $t = 0$: since $0 &lt; P(0) = 100 &lt; 250$, the graph is <strong>concave up</strong> at $t = 0$. <span class="zh">$t = 0$ 时 $100 &lt; 250$，图像<strong>凹向上</strong>。</span></li>
-      <li>Forward limit: $\lim_{t \to \infty} P(t) = 500$.</li>
-    </ul>
-  </li>
-  <li><strong>Part (b), $P(0) = 600$:</strong>
-    <ul>
-      <li>Initial rate:
-        $$P'(0) = 0.2(600)\left(1 - \frac{600}{500}\right) = 120(-0.2) = -24$$
-      </li>
-      <li>Forward limit: since $P(0) = 600 &gt; 0$, $P(t)$ decreases toward the carrying capacity, so $\lim_{t \to \infty} P(t) = 500$. <span class="zh">极限仍是 $500$（从上方递减趋近）。</span></li>
-      <li>Does $P(t)$ ever reach $250$? <strong>No.</strong> Because $P = 500$ is an equilibrium barrier, $P(t) &gt; 500$ for all $t \ge 0$, so it never crosses below $500$ to reach $250$. <span class="zh"><strong>不会。</strong>因为 $P = 500$ 是平衡解，所有 $t \ge 0$ 都有 $P(t) &gt; 500$，永远不会降到 $250$。</span></li>
-    </ul>
-  </li>
-</ol>
+<p><strong>Standard Worked Solution 3:</strong> A population satisfies $\dfrac{dP}{dt} = 0.2P\!\left(1 - \dfrac{P}{500}\right)$. Compare the two initial conditions (a) $P(0) = 100$ and (b) $P(0) = 300$: for each case, find the carrying capacity $K$, $P'(0)$, concavity at $t = 0$, the value of $P$ at fastest growth for $t \ge 0$, the maximum growth rate for $t \ge 0$, and $\lim_{t \to \infty} P(t)$.</p>
+<p class="zh"><strong>标准解法 3：</strong>某种群满足 $\dfrac{dP}{dt} = 0.2P\!\left(1 - \dfrac{P}{500}\right)$。比较两个初始条件 (a) $P(0) = 100$ 与 (b) $P(0) = 300$：分别求出环境承载力 $K$、初始变化率 $P'(0)$、$t = 0$ 处的凹凸性、$t \ge 0$ 期间增长最快时的 $P$ 值、最大增长率以及 $\lim_{t \to \infty} P(t)$。</p>
 
-<p class="step">Practice 2 · 练习 2</p>
+<div class="step-box">
+  <ol>
+    <li>
+      <strong>Read $K$ and $K/2$:</strong> In Form 2 $rP(1 - P/K)$, $r = 0.2$ and $K = 500$, so $K/2 = 250$. Also recall $k = \dfrac{r}{K} = \dfrac{0.2}{500} = 0.0004$, so $P'' = 0.0004(500 - 2P)P'$.
+      <span class="zh"><strong>读出 $K$ 与 $K/2$：</strong>由归一化形式直接得 $r = 0.2$、$K = 500$、$K/2 = 250$，且 $k = \frac{r}{K} = 0.0004$，于是 $P'' = 0.0004(500 - 2P)P'$。</span>
+    </li>
+    <li>
+      <strong>Part (a) $P(0) = 100$:</strong>
+      <ul>
+        <li>Initial rate: $P'(0) = 0.2(100)\!\left(1 - \frac{100}{500}\right) = 20(0.8) = +16 &gt; 0$. <span class="zh">初始变化率：$P'(0) = 20(0.8) = +16 &gt; 0$。</span></li>
+        <li>Concavity at $t = 0$: $500 - 2(100) = +300 &gt; 0$ and $P'(0) &gt; 0 \implies P''(0) &gt; 0$ (<strong>concave up / 凹向上</strong>). <span class="zh">$t = 0$ 时凹凸性：$500 - 200 &gt; 0$ 且 $P' &gt; 0$，所以<strong>凹向上</strong>。</span></li>
+        <li>Fastest growth for $t \ge 0$: Since $0 &lt; 100 &lt; 250 = K/2$, $P(t)$ passes through $250$, so it grows fastest at <strong>$P = 250$</strong>. <span class="zh">$t \ge 0$ 增长最快点：因为 $0 &lt; 100 &lt; 250$，曲线会经过 $250$，故在 <strong>$P = 250$</strong> 增长最快。</span></li>
+        <li>Maximum growth rate: $P'\Big|_{P=250} = 0.2(250)\!\left(1 - \frac{250}{500}\right) = 50(0.5) = 25$ (matching $\frac{rK}{4} = \frac{0.2 \cdot 500}{4} = 25$). <span class="zh">最大增长率：代入 $P = 250$ 得 $25$（与 $\frac{rK}{4} = 25$ 一致）。</span></li>
+        <li>Limit: $\lim_{t \to \infty} P(t) = 500$. <span class="zh">极限：$\lim_{t \to \infty} P(t) = 500$。</span></li>
+      </ul>
+    </li>
+    <li>
+      <strong>Part (b) $P(0) = 300$:</strong>
+      <ul>
+        <li>Initial rate: $P'(0) = 0.2(300)\!\left(1 - \frac{300}{500}\right) = 60(0.4) = +24 &gt; 0$. <span class="zh">初始变化率：$P'(0) = 60(0.4) = +24 &gt; 0$。</span></li>
+        <li>Concavity at $t = 0$: $500 - 2(300) = -100 &lt; 0$ and $P'(0) &gt; 0 \implies P''(0) &lt; 0$ (<strong>concave down / 凹向下</strong>). <span class="zh">$t = 0$ 时凹凸性：$500 - 600 &lt; 0$ 且 $P' &gt; 0$，所以<strong>凹向下</strong>。</span></li>
+        <li>Fastest growth for $t \ge 0$: Since $250 = K/2 &lt; 300 &lt; 500 = K$, $P(t)$ increases from $300$ toward $500$ and <em>never visits $250$</em> for $t \ge 0$. So it grows fastest right at $t = 0$, when <strong>$P = 300$</strong>! <span class="zh">$t \ge 0$ 增长最快点：因为 $250 &lt; 300 &lt; 500$，$P(t)$ 从 $300$ 单调增向 $500$，在 $t \ge 0$ 内不会再经过 $250$，所以增长最快的点就是起点 <strong>$P = 300$</strong>！</span></li>
+        <li>Maximum growth rate for $t \ge 0$: $P'(0) = 24$ (at $P = 300$, NOT $25$!). <span class="zh">$t \ge 0$ 最大增长率：$P'(0) = 24$（注意不是 $25$！）。</span></li>
+        <li>Limit: $\lim_{t \to \infty} P(t) = 500$. <span class="zh">极限：$\lim_{t \to \infty} P(t) = 500$。</span></li>
+      </ul>
+    </li>
+  </ol>
+</div>
+
+<p class="step">Practice 3 &middot; 练习 3</p>
 <p>
   A quantity $y(t)$ satisfies $\dfrac{dy}{dt} = 0.6y - 0.0015y^2$ with initial condition $y(0) = 250$.<br>
   (a) Find the carrying capacity $K$ and the initial rate $y'(0)$.<br>
@@ -296,26 +815,133 @@ $$\frac{d^2P}{dt^2} = k(K - 2P)\frac{dP}{dt}$$
 </p>
 <p class="zh">量 $y(t)$ 满足 $\dfrac{dy}{dt} = 0.6y - 0.0015y^2$，初始条件为 $y(0) = 250$。<br>(a) 求环境承载力 $K$ 和初始变化率 $y'(0)$。<br>(b) 对于 $t \ge 0$，图像在 $t = 0$ 处是凹向上还是凹向下？在 $t \ge 0$ 期间，$y$ 为多少时增长最快？<br>(c) 求 $\lim_{t \to \infty} y(t)$。</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
-  <ol>
-    <li>(a) Factor out $0.0015y$:
-      <div class="display">
-      $$\frac{dy}{dt} = 0.0015y\left(\frac{0.6}{0.0015} - y\right) = 0.0015y(400 - y)$$
-      </div>
-      So $K = 400$ (and $K/2 = 200$). At $t = 0$:
-      $$y'(0) = 0.0015(250)(400 - 250) = 0.375 \cdot 150 = 56.25$$
-    </li>
-    <li>(b) Notice the trap! Because $200 = K/2 &lt; y(0) = 250 &lt; 400 = K$, the curve is already past the inflection level $200$. Thus $y(t)$ is increasing and <strong>concave down</strong> for all $t \ge 0$, and it grows fastest right at $t = 0$, when <strong>$y = 250$</strong> (rate $56.25$). <span class="zh">注意陷阱！因为 $200 &lt; y(0) = 250 &lt; 400$，起点已经越过了拐点 $200$。所以整个 $t \ge 0$ 区间图像都是递增且<strong>凹向下</strong>的，增长最快的时刻就是 $t = 0$，即 <strong>$y = 250$</strong>。</span></li>
-    <li>(c) Since $y(0) = 250 &gt; 0$, $\lim_{t \to \infty} y(t) = 400$. <span class="zh">因为 $y(0) &gt; 0$，所以 $\lim_{t \to \infty} y(t) = 400$。</span></li>
-  </ol>
+  <summary>Show the line-by-line solution &middot; 显示逐行解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        <strong>(a) Factor out $0.0015y$ to find $K$ and compute $y'(0)$:</strong>
+        <div class="display">
+        $$\frac{dy}{dt} = 0.0015y\!\left(\frac{0.6}{0.0015} - y\right) = 0.0015y(400 - y)$$
+        </div>
+        So $K = 400$ and $K/2 = 200$. At $t = 0$:
+        <div class="display">
+        $$y'(0) = 0.0015(250)(400 - 250) = 0.375(150) = 56.25$$
+        </div>
+        <span class="zh"><strong>(a) 提公因式求 $K$ 与 $y'(0)$：</strong>提出 $0.0015y$ 得 $0.0015y(400 - y)$，故 $K = 400$、$K/2 = 200$；代入 $y = 250$ 得 $y'(0) = 56.25$。</span>
+      </li>
+      <li>
+        <strong>(b) Check $y''$ and watch the $K/2$ trap:</strong> Using $y'' = 0.0015(400 - 2y)y'$ at $y(0) = 250$: $400 - 2(250) = -100 &lt; 0$ while $y'(0) = 56.25 &gt; 0$, so $y''(0) &lt; 0$ (<strong>concave down</strong>). Because $200 = K/2 &lt; y(0) = 250 &lt; 400 = K$, $y(t)$ is already past $200$ and increases monotonically toward $400$, so for $t \ge 0$ it is always concave down and grows fastest right at $t = 0$, when <strong>$y = 250$</strong> (rate $56.25$).
+        <span class="zh"><strong>(b) 判断凹凸性与识别陷阱：</strong>在 $y(0) = 250$ 处，$400 - 2(250) = -100 &lt; 0$ 且 $y' &gt; 0$，因此 $y''(0) &lt; 0$（<strong>凹向下</strong>）。由于 $200 &lt; y(0) = 250 &lt; 400$，起点已越过拐点 $200$，在 $t \ge 0$ 期间一直凹向下递增趋近 $400$，因此增长最快的点就是起点 <strong>$y = 250$</strong>（速率 $56.25$）。</span>
+      </li>
+      <li>
+        <strong>(c) Forward limit:</strong> Since $y(0) = 250 &gt; 0$, $\lim_{t \to \infty} y(t) = 400$.
+        <span class="zh"><strong>(c) 极限：</strong>因为 $y(0) = 250 &gt; 0$，所以 $\lim_{t \to \infty} y(t) = 400$。</span>
+      </li>
+    </ol>
+  </div>
 </details>
 
-<p class="callout">
-  <strong>Note on the explicit formula (optional bonus):</strong> If you ever <em>are</em> given an explicit logistic formula (which comes from separating variables with <a href="0005-partial-fractions-linear.html#kp-partial-fractions">partial fractions</a>), it has the form $P(t) = \dfrac{K}{1 + Ae^{-rt}}$ with $r = kK &gt; 0$ and $A = \dfrac{K - P_0}{P_0}$. Letting $t \to \infty$ sends $e^{-rt} \to 0$, confirming $\lim_{t \to \infty} P(t) = \dfrac{K}{1 + 0} = K$. On AP Calculus BC, you do <em>not</em> need to memorize this derivation—Topic 7.9 focuses on interpreting the differential equation directly.
-  <span class="zh"><strong>关于显式公式的补充说明（选读）：</strong>如果用分离变量法配合<a href="0005-partial-fractions-linear.html#kp-partial-fractions">部分分式</a>去解逻辑斯蒂方程，会得到 $P(t) = \dfrac{K}{1 + Ae^{-rt}}$（其中 $r = kK &gt; 0$，$A = \frac{K - P_0}{P_0}$）。令 $t \to \infty$ 时 $e^{-rt} \to 0$，同样验证了 $\lim_{t \to \infty} P(t) = K$。AP Calculus BC 考试不要求背诵完整推导，7.9 节的重点就是直接读懂微分方程。</span>
-</p>
+<div class="callout">
+  <p><strong>Optional Bonus Note · Explicit Logistic Formula (Beyond Required BC Derivation · 选读显式解):</strong></p>
+  <p>
+    If you separate variables in $\dfrac{dP}{dt} = kP(K - P)$ using <a class="kp-link" href="0005-partial-fractions-linear.html#kp-partial-fractions">partial fractions</a> ($\frac{1}{P(K-P)} = \frac{1/K}{P} + \frac{1/K}{K-P}$), you obtain the explicit formula:
+  </p>
+  <div class="display">
+  $$P(t) = \frac{K}{1 + Ae^{-rt}}, \qquad r = kK &gt; 0, \qquad A = \frac{K - P_0}{P_0}$$
+  </div>
+  <p>
+    This optional formula confirms both facts we read from the slope field in Section 4: since $e^{-rt} &gt; 0$ for all finite $t$, $P(t)$ never hits $0$ or $K$ (for $P_0 &gt; 0$, $P_0 \neq K$), and as $t \to \infty$, $e^{-rt} \to 0$, giving $\lim_{t \to \infty} P(t) = \dfrac{K}{1 + 0} = K$. On AP Calculus BC, you do <em>not</em> need to memorize this derivation unless a problem explicitly gives you the formula $P(t)$ and asks you to evaluate it.
+  </p>
+  <p class="zh">如果对 $\dfrac{dP}{dt} = kP(K - P)$ 用分离变量法配合<a class="kp-link" href="0005-partial-fractions-linear.html#kp-partial-fractions">部分分式</a>（拆成 $\frac{1/K}{P} + \frac{1/K}{K-P}$），会得到显式解 $P(t) = \dfrac{K}{1 + Ae^{-rt}}$（$r = kK &gt; 0$，$A = \frac{K - P_0}{P_0}$）。这个选读公式同时印证了第 4 节的两个结论：因为对一切有限 $t$ 都有 $e^{-rt} &gt; 0$，只要 $P_0 &gt; 0$ 且 $P_0 \neq K$，曲线就永远不会碰到 $0$ 或 $K$；当 $t \to \infty$ 时 $e^{-rt} \to 0$，于是 $\lim_{t \to \infty} P(t) = K$。AP 微积分 BC 不要求默写这一推导，重点是直接读懂微分方程。</p>
+</div>
 
-<h2 id="quiz">6. Check yourself <span class="zh-inline">自测</span></h2>
+<!-- ===================================================================== -->
+<h2 id="kp-index">6. Categorized Knowledge-Point Index <span class="zh-inline">第 6 节：本课知识点分类索引</span></h2>
+<p>
+  Every prerequisite rule and Topic 7.9 logistic skill used in Lesson 0014 is organized below. Click any badge to review its detailed explanation or one-page summary.
+</p>
+<p class="zh">第 0014 课用到的全部前置知识与 7.9 节逻辑斯蒂技能都按类别汇总在下面。点击任意徽章即可直达详细讲解或参考页。</p>
+
+<div class="kp-category">
+  <h3>Category A &amp; B &middot; Algebra, Continuity &amp; Units <span class="zh-inline">A 与 B 类：代数变换、连续性与单位</span></h3>
+  <table class="kp-table">
+    <tr>
+      <th>Knowledge Point <span class="zh-inline">知识点</span></th>
+      <th>Where Used in Topic 7.9 <span class="zh-inline">在 7.9 中的用法</span></th>
+      <th>Jump to Explanation <span class="zh-inline">直达讲解</span></th>
+    </tr>
+    <tr>
+      <td>Factoring &amp; Completing Equivalence <span class="zh">提公因式与三种等价形式</span></td>
+      <td>Converting among $kP(K-P)$, $rP(1-P/K)$, and $rP - kP^2$ ($K = r/k$) <span class="zh">三种写法互化与单位区分（$k$ vs. $r$）</span></td>
+      <td><a class="kp-link" href="../reference/logistic-models.html#kp-ref-forms">Ref: #kp-ref-forms</a></td>
+    </tr>
+    <tr>
+      <td>Exponential Laws ($e^{\ln A} = A$, $e^{a+b} = e^a e^b$) <span class="zh">指数与对数法则</span></td>
+      <td>Section 1 review solution &amp; optional explicit formula limit $e^{-rt} \to 0$ <span class="zh">第 1 节复习解答与选读显式解极限</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-exp-laws">KP Index: #kp-exp-laws</a></td>
+    </tr>
+    <tr>
+      <td>Continuity &amp; Intermediate Value Theorem <span class="zh">连续性与介值定理</span></td>
+      <td>Continuous $P(t)$ cannot jump across $P = 0$ or $P = K$ without crossing them <span class="zh">连续解曲线不能跨越平衡解 $P = 0$ 与 $P = K$</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-continuity-ivt">KP Index: #kp-continuity-ivt</a></td>
+    </tr>
+  </table>
+</div>
+
+<div class="kp-category">
+  <h3>Category C &amp; D &middot; Differentiation, Concavity &amp; Optional Integration <span class="zh-inline">C 与 D 类：求导、凹凸性与选读积分</span></h3>
+  <table class="kp-table">
+    <tr>
+      <th>Knowledge Point <span class="zh-inline">知识点</span></th>
+      <th>Where Used in Topic 7.9 <span class="zh-inline">在 7.9 中的用法</span></th>
+      <th>Jump to Explanation <span class="zh-inline">直达讲解</span></th>
+    </tr>
+    <tr>
+      <td>Power Rule &amp; Chain Rule <span class="zh">求导幂次法则与链式法则</span></td>
+      <td>Deriving $\frac{d^2P}{dt^2} = kK\frac{dP}{dt} - 2kP\frac{dP}{dt} = k(K-2P)\frac{dP}{dt}$ <span class="zh">对 $kKP - kP^2$ 关于 $t$ 求二阶导</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">KP Index: #kp-chain-rule</a> &middot; <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-diff">#kp-power-rule-diff</a></td>
+    </tr>
+    <tr>
+      <td>Rate Parabola &amp; $P(0)$ vs. $K/2$ Check <span class="zh">变化率抛物线与 $K/2$ 陷阱</span></td>
+      <td>Inflection point at $P = K/2$ vs. fastest growth at $t = 0$ when $P(0) \ge K/2$ <span class="zh">判断拐点 $P = K/2$ 与起点超半陷阱</span></td>
+      <td><a class="kp-link" href="../reference/logistic-models.html#kp-ref-concavity">Ref: #kp-ref-concavity</a> &middot; <a class="kp-link" href="../reference/logistic-models.html#kp-ref-traps">#kp-ref-traps</a></td>
+    </tr>
+    <tr>
+      <td>Partial Fractions (Optional Bonus) <span class="zh">部分分式（选读补充）</span></td>
+      <td>Optional derivation of $P(t) = \frac{K}{1 + Ae^{-rt}}$ from $\frac{1}{P(K-P)}$ <span class="zh">选读显式公式的分式拆分来源</span></td>
+      <td><a class="kp-link" href="0005-partial-fractions-linear.html#kp-partial-fractions">Lesson 0005: #kp-partial-fractions</a></td>
+    </tr>
+  </table>
+</div>
+
+<div class="kp-category">
+  <h3>Category E &middot; Differential Equations &amp; Slope Fields <span class="zh-inline">E 类：微分方程与斜率场</span></h3>
+  <table class="kp-table">
+    <tr>
+      <th>Knowledge Point <span class="zh-inline">知识点</span></th>
+      <th>Where Used in Topic 7.9 <span class="zh-inline">在 7.9 中的用法</span></th>
+      <th>Jump to Explanation <span class="zh-inline">直达讲解</span></th>
+    </tr>
+    <tr>
+      <td>Slope Fields &amp; Equilibrium Barriers <span class="zh">斜率场与平衡解屏障</span></td>
+      <td>Unstable $P = 0$ &amp; stable $P = K$ trap curves in $(0, K)$ or $(K, \infty)$ <span class="zh">判断 $P = 0, K$ 稳定性与直接读 $\lim_{t\to\infty} P(t)$</span></td>
+      <td><a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">Lesson 0009: #kp-equilibrium-slope</a> &middot; <a class="kp-link" href="../reference/logistic-models.html#kp-ref-behavior">Ref: #kp-ref-behavior</a></td>
+    </tr>
+    <tr>
+      <td>Exponential vs. Logistic Bridge <span class="zh">从指数模型到逻辑斯蒂模型</span></td>
+      <td>Comparing $P' = rP$ (unbounded) vs. $P' = rP(1 - P/K)$ (capped at $K$) <span class="zh">从无上限的 $rP$ 过渡到受限于 $K$ 的模型</span></td>
+      <td><a class="kp-link" href="0013-exponential-models.html#step1">Lesson 0013: #step1</a></td>
+    </tr>
+    <tr>
+      <td>Topic 7.9 Reference Sheet <span class="zh">7.9 节一页参考表</span></td>
+      <td>Complete summary of forms, sign table, concavity, and traps <span class="zh">一页汇总三种形式、符号表、凹凸性与陷阱</span></td>
+      <td><a class="kp-link" href="../reference/logistic-models.html">Logistic Ref Sheet</a></td>
+    </tr>
+  </table>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="quiz">7. Check yourself <span class="zh-inline">第 7 节：自测</span></h2>
 <p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
 <p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
 
@@ -332,7 +958,7 @@ $$\frac{d^2P}{dt^2} = k(K - 2P)\frac{dP}{dt}$$
     </div>
     <p class="feedback" aria-live="polite"></p>
     <p class="explain" hidden>Factor out $0.0008P$ (or set $0.4 - 0.0008P = 0$): $K = \frac{0.4}{0.0008} = 500$.
-      <span class="zh">令 $0.4 - 0.0008P = 0$，得 $K = \frac{0.4}{0.0008} = 500$。</span></p>
+      <span class="zh">提取 $0.0008P$（或令 $0.4 - 0.0008P = 0$），得 $K = \frac{0.4}{0.0008} = 500$。</span></p>
   </div>
 
   <div class="q" data-answer="3">
@@ -346,12 +972,12 @@ $$\frac{d^2P}{dt^2} = k(K - 2P)\frac{dP}{dt}$$
     </div>
     <p class="feedback" aria-live="polite"></p>
     <p class="explain" hidden>Here $K = 800$ and $K/2 = 400$. Since $P(0) = 100 &lt; 400$, the population passes through $P = 400$, where the growth rate peaks.
-      <span class="zh">这里 $K = 800$，$K/2 = 400$。因为起点 $100 &lt; 400$，种群会经过 $P = 400$，在此处增长最快。</span></p>
+      <span class="zh">这里 $K = 800$，$K/2 = 400$。因为起点 $100 &lt; 400$，种群在上升途中会经过 $P = 400$，在此处增长最快。</span></p>
   </div>
 
   <div class="q" data-answer="0">
-    <p>3. A population satisfies $\dfrac{dP}{dt} = 0.3P\left(1 - \dfrac{P}{600}\right)$ with $P(0) = 900$. What happens to $P(t)$ as $t \to \infty$?</p>
-    <p class="zh">3. 某种群满足 $\dfrac{dP}{dt} = 0.3P\left(1 - \dfrac{P}{600}\right)$ 且 $P(0) = 900$。当 $t \to \infty$ 时 $P(t)$ 会怎样？</p>
+    <p>3. A population satisfies $\dfrac{dP}{dt} = 0.3P\!\left(1 - \dfrac{P}{600}\right)$ with $P(0) = 900$. What happens to $P(t)$ as $t \to \infty$?</p>
+    <p class="zh">3. 某种群满足 $\dfrac{dP}{dt} = 0.3P\!\left(1 - \dfrac{P}{600}\right)$ 且 $P(0) = 900$。当 $t \to \infty$ 时 $P(t)$ 会怎样？</p>
     <div class="opts">
       <button type="button">It decreases toward $600$ from above.</button>
       <button type="button">It increases without bound toward $\infty$.</button>
@@ -393,16 +1019,17 @@ $$\frac{d^2P}{dt^2} = k(K - 2P)\frac{dP}{dt}$$
 
 </div>
 
-<h2 id="source">Primary source &amp; next step <span class="zh-inline">主要来源与下一步</span></h2>
+<!-- ===================================================================== -->
+<h2 id="source">8. Primary source &amp; next step <span class="zh-inline">第 8 节：主要来源与下一步</span></h2>
 <p class="callout">
   Read &ldquo;4.4 The Logistic Equation&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation">OpenStax Calculus Volume 2</a> (open textbook, CC BY) for carrying capacity, direction fields, equilibrium analysis, and (optional) the separation-of-variables solution via partial fractions.
   <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation">OpenStax Calculus Volume 2 第 4.4 节</a>（环境承载力、斜率场、平衡解分析以及选读的部分分式求解）。</span>
 </p>
 
 <p>
-  One-page summary: <a href="../reference/logistic-models.html">Logistic models reference sheet</a> &middot; <a class="kp-link" href="../reference/knowledge-point-index.html">Knowledge-Point Index 知识点索引</a>. Congratulations—that completes <strong>Unit 7 (Differential Equations)</strong>! Next, let me know if you want a short Unit 7 mixed review or want to jump straight into <strong>Unit 8: Applications of Integration (Topic 8.1: Average Value of a Function)</strong>.
+  Reference sheets: <a href="../reference/logistic-models.html">Logistic models reference sheet (Topic 7.9)</a> &middot; <a href="../reference/knowledge-point-index.html">Categorized Knowledge-Point Index (Units 1&ndash;7)</a>. Congratulations&mdash;that completes <strong>Unit 7 (Differential Equations)</strong>! Next, let me know if you want a short Unit 7 mixed review or want to jump straight into <strong>Unit 8: Applications of Integration (Topic 8.1: Average Value of a Function)</strong>.
 </p>
-<p class="zh">一页摘要：<a href="../reference/logistic-models.html">逻辑斯蒂模型参考表</a>。恭喜你——到这里<strong>第 7 单元（微分方程）</strong>就全部学完啦！接下来告诉我你是想做一次第 7 单元综合小复习，还是直接进入<strong>第 8 单元：积分的应用（8.1 函数的平均值）</strong>。</p>
+<p class="zh">参考表：<a href="../reference/logistic-models.html">逻辑斯蒂模型参考表（7.9）</a> &middot; <a href="../reference/knowledge-point-index.html">知识点分类总索引（第 1&ndash;7 单元）</a>。恭喜你——到这里<strong>第 7 单元（微分方程）</strong>就全部学完啦！接下来告诉我你是想做一次第 7 单元综合小复习，还是直接进入<strong>第 8 单元：积分的应用（8.1 函数的平均值）</strong>。</p>
 
 <footer>
   Got a question about this lesson? Ask your teacher (the agent) in the chat. Tell me which step felt too fast, even if it feels basic.
