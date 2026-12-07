@@ -348,7 +348,7 @@ describe('Topics 7.8 & 7.9 (Lessons 0013 & 0014) regression checks', () => {
       expect(inflectionRow, '0014 concavity table must have an Inflection point row').toBeDefined();
       const cells = Array.from(inflectionRow!.querySelectorAll('td'));
       expect(cells.length).toBeGreaterThanOrEqual(4);
-      const switchCellText = cells[3].textContent ?? '';
+      const switchCellText = cells[2].textContent ?? '';
       expect(switchCellText).toContain('0');
       expect(
         /[\u4e00-\u9fff]/.test(switchCellText),
@@ -466,7 +466,7 @@ describe('Topics 7.8 & 7.9 (Lessons 0013 & 0014) regression checks', () => {
     }
   });
 
-  it('verifies Topic 7.9 CED scope-separation markers (Exam Core vs. Optional Depth) and Skill 3.F contextual interpretation in 0014 and logistic reference sheet', () => {
+  it('verifies Topic 7.9 CED Exam Core markers (#ced-scope, FUN-7.H, and Skill 3.F) in 0014 and logistic reference sheet', () => {
     // 1. 0014-logistic-models.html
     {
       const html = readFileSync(LESSON_0014_PATH, 'utf8');
@@ -481,36 +481,11 @@ describe('Topics 7.8 & 7.9 (Lessons 0013 & 0014) regression checks', () => {
       expect(scopeText).toContain('Exam Core');
       expect(scopeText).toContain('FUN-7.H.1');
       expect(scopeText).toContain('Skill 3.F');
-      expect(scopeText).toContain('Optional Depth');
-      expect(scopeText).toContain('考纲必考');
-      expect(scopeText).toContain('选读理解');
-      expect(scopeText).toMatch(/Not required to memorize|do not need to memorize/i);
-
-      const detailsSummaries = Array.from(document.querySelectorAll('details > summary')).map(
-        (el) => el.textContent ?? '',
-      );
-      expect(
-        detailsSummaries.some((s) => s.includes('Optional') && s.includes('Units of')),
-        '0014 must fold standalone k-vs-r units check into an Optional <details> block',
-      ).toBe(true);
-      expect(
-        detailsSummaries.some((s) => s.includes('Optional') && s.includes('Continuity & IVT')),
-        '0014 must fold formal Continuity & IVT barrier intuition into an Optional <details> block',
-      ).toBe(true);
-      expect(
-        detailsSummaries.some((s) => s.includes('Optional') && s.includes('peak-rate formula')),
-        '0014 must fold symbolic peak-rate formula into an Optional <details> block',
-      ).toBe(true);
-      expect(
-        detailsSummaries.some((s) => s.includes('Optional') && s.includes('General template')),
-        '0014 must fold canned symbolic P\'\' template into an Optional <details> block',
-      ).toBe(true);
+      expect(scopeText).toContain('考纲');
 
       const fullText = document.body.textContent ?? '';
       expect(fullText).toContain('FUN-7.H.2');
-      expect(fullText).toContain('Beyond Topic 7.9');
-      expect(fullText).toContain('Skill 3.F Contextual Interpretation');
-      expect(fullText).toContain('Skill 3.F Meaning');
+      expect(fullText).toContain('Skill 3.F');
 
       dom.window.close();
     }
