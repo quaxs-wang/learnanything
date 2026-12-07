@@ -13,391 +13,1136 @@
 </head>
 <body>
 
-<p class="kicker">AP Calculus BC &middot; Lesson 0012 &middot; Topic 7.7 &middot; about 40 minutes / 大约 40 分钟</p>
+<p class="kicker">AP Calculus BC &middot; Lesson 0012 &middot; Topic 7.7 &middot; about 45 minutes / 大约 45 分钟</p>
 <h1>Finding Particular Solutions Using Initial Conditions</h1>
 <p class="zh-sub">用初始条件与分离变量法求特解</p>
-<p class="lede">A general solution describes an entire family of curves. An initial condition picks out the single curve through one given point—complete with its sign branch and its valid domain.</p>
-<p class="zh">通解描述一整族曲线。初始条件会从中锁定经过给定点的那唯一一条曲线——同时确定它的正负分支和有效定义域。</p>
+<p class="lede">A general solution describes an entire family of curves. An initial condition selects the single curve through one given point&mdash;complete with the reason $|y|$ keeps one sign, the chosen $\pm$ branch, and the largest open-interval domain.</p>
+<p class="zh">通解描述一整族曲线。初始条件会从中锁定经过给定点的那唯一一条曲线——同时把为什么 $|y|$ 只取一个符号、选哪一支 $\pm$ 分支、以及最大开区间定义域每一步都写清楚。</p>
 
-<h2 id="step1">1. Review: general solution from Lesson 0011 <span class="zh-inline">第 1 节：复习：第 0011 课的通解</span></h2>
-<p>
-  This lesson builds directly on <a href="0011-separation-of-variables-general.html">Lesson 0011</a> (separation of variables for general solutions), <a href="0008-differential-equations-modeling-and-verifying.html">Lesson 0008</a> (initial-value problems), and the Unit 6 Fundamental Theorem of Calculus.
-</p>
-<p class="zh">本课直接衔接<a href="0011-separation-of-variables-general.html">第 0011 课</a>（分离变量法求通解）、<a href="0008-differential-equations-modeling-and-verifying.html">第 0008 课</a>（初值问题）以及第 6 单元的微积分基本定理。</p>
+<nav class="lesson-nav" aria-label="Lesson navigation">
+  <span>&larr; <a href="0011-separation-of-variables-general.html">Lesson 0011 (Topic 7.6)</a></span>
+  <span>
+    <a href="#step1">1. Review</a> &middot;
+    <a href="#step2">2. Why Not Enough</a> &middot;
+    <a href="#step3">3. |y| = y &amp; C</a> &middot;
+    <a href="#step4">4. &plusmn; Branch</a> &middot;
+    <a href="#step5">5. Domain</a> &middot;
+    <a href="#step6">6. FTC Form</a> &middot;
+    <a href="#kp-index">KP Index</a> &middot;
+    <a href="#quiz">Quiz</a> &middot;
+    <a href="#source">Source</a> &middot;
+    <a href="../reference/separation-of-variables.html">Ref Sheet</a>
+  </span>
+</nav>
 
-<p class="step">Try first · 先自己想</p>
+<!-- ===================================================================== -->
+<h2 id="step1">1. Bridge &amp; Review: General solution from Lesson 0011 <span class="zh-inline">第 1 节：衔接与复习：第 0011 课的通解</span></h2>
 <p>
-  Use separation of variables from Lesson 0011 to find the <strong>general solution</strong> of $\dfrac{dy}{dx} = xy$.
+  This lesson builds directly on <a href="0008-differential-equations-modeling-and-verifying.html#kp-general-vs-particular">Lesson 0008</a> (initial-value problems and 3-step verification), <a href="0009-slope-fields.html#kp-equilibrium-slope">Lesson 0009</a> (slope fields and equilibrium lines), <a href="0011-separation-of-variables-general.html#kp-separable-form">Lesson 0011</a> (separation of variables for general solutions), and the Unit 6 <a class="kp-link" href="../reference/knowledge-point-index.html#kp-ftc-part1">Fundamental Theorem of Calculus</a>.
 </p>
-<p class="zh">用第 0011 课的分离变量法，求 $\dfrac{dy}{dx} = xy$ 的<strong>通解</strong>。</p>
+<p class="zh">本课直接衔接<a href="0008-differential-equations-modeling-and-verifying.html#kp-general-vs-particular">第 0008 课</a>（初值问题与三步验算）、<a href="0009-slope-fields.html#kp-equilibrium-slope">第 0009 课</a>（斜率场与平衡解）、<a href="0011-separation-of-variables-general.html#kp-separable-form">第 0011 课</a>（分离变量法求通解）以及第 6 单元的<a class="kp-link" href="../reference/knowledge-point-index.html#kp-ftc-part1">微积分基本定理</a>。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  Use separation of variables from Lesson 0011 to find the <strong>general solution</strong> of $\dfrac{dy}{dx} = xy$. Write out <em>every</em> algebraic line on paper without skipping exponent or absolute-value steps.
+</p>
+<p class="zh">用第 0011 课的分离变量法，求 $\dfrac{dy}{dx} = xy$ 的<strong>通解</strong>。请在纸上写出<em>每一行</em>代数变形，不要跳过取指数和去绝对值的步骤。</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
+  <summary>Show the line-by-line review solution &middot; 显示逐行复习解答</summary>
   <ol>
-    <li><strong>Check $g(y) = 0$:</strong> $y = 0$ is an equilibrium solution. <span class="zh"><strong>检查 $g(y) = 0$：</strong>$y = 0$ 是平衡解。</span></li>
-    <li><strong>Separate ($y \neq 0$):</strong> $\dfrac{1}{y}\,dy = x\,dx$. <span class="zh"><strong>分离变量（$y \neq 0$）：</strong>$\dfrac{1}{y}\,dy = x\,dx$。</span></li>
-    <li><strong>Integrate:</strong> $\ln|y| = \dfrac{1}{2}x^2 + C_1$. <span class="zh"><strong>积分：</strong>$\ln|y| = \dfrac{1}{2}x^2 + C_1$。</span></li>
-    <li><strong>Solve for $y$:</strong> $|y| = e^{C_1}e^{x^2/2} \implies y = Ce^{x^2/2}$ (including $C = 0$ for $y = 0$). <span class="zh"><strong>解出 $y$：</strong>$|y| = e^{C_1}e^{x^2/2} \implies y = Ce^{x^2/2}$（包含 $C = 0$ 时的 $y = 0$）。</span></li>
+    <li>
+      <strong>Check $g(y) = 0$ before dividing:</strong>
+      <a class="kp-link" href="0011-separation-of-variables-general.html#kp-equilibrium-check">Equilibrium check</a>
+      Here $f(x) = x$ and $g(y) = y$. Setting $y = 0$ gives $\dfrac{dy}{dx} = 0$ on the left and $x(0) = 0$ on the right. So $y = 0$ is an <strong>equilibrium solution</strong> (平衡解). Keep it aside for the final step.
+      <span class="zh"><strong>除法前先检查 $g(y) = 0$：</strong>这里 $f(x) = x$、$g(y) = y$。令 $y = 0$，左边 $\dfrac{dy}{dx} = 0$，右边 $x(0) = 0$，两边相等，所以 $y = 0$ 是一个<strong>平衡解</strong>。先记下来，最后一步再核对。</span>
+    </li>
+    <li>
+      <strong>Separate the variables ($y \neq 0$):</strong>
+      Divide both sides by $y$ and multiply both sides by $dx$:
+      <div class="display">
+      $$\frac{1}{y}\,dy = x\,dx$$
+      </div>
+      <span class="zh"><strong>分离变量（$y \neq 0$）：</strong>两边同时除以 $y$、乘以 $dx$，得到 $\dfrac{1}{y}\,dy = x\,dx$。</span>
+    </li>
+    <li>
+      <strong>Integrate both sides:</strong>
+      <a class="kp-link" href="0001-integration-by-long-division.html#kp-int-reciprocal-ln">$\int \frac{1}{u}\,du = \ln|u|$</a>
+      <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-int">Power rule (integration)</a>
+      Integrate the left side with respect to $y$ and the right side with respect to $x$, writing one arbitrary constant $+C_1$ on the $x$-side:
+      <div class="display">
+      $$\int \frac{1}{y}\,dy = \int x\,dx \quad\Longrightarrow\quad \ln|y| = \frac{1}{2}x^2 + C_1$$
+      </div>
+      <span class="zh"><strong>两边分别积分：</strong>左边对 $y$ 积分得自然对数 $\ln|y|$，右边用幂次法则对 $x$ 积分得 $\frac{1}{2}x^2$，在 $x$ 一侧写一个任意常数 $+C_1$。</span>
+    </li>
+    <li>
+      <strong>Exponentiate both sides:</strong>
+      <a class="kp-link" href="../reference/knowledge-point-index.html#kp-exp-laws">Exponential laws ($e^{\ln A} = A$)</a>
+      Raise $e$ to each side so $e^{\ln|y|}$ undoes $\ln$:
+      <div class="display">
+      $$e^{\ln|y|} = e^{\frac{1}{2}x^2 + C_1} \quad\Longrightarrow\quad |y| = e^{\frac{1}{2}x^2 + C_1}$$
+      </div>
+      <span class="zh"><strong>两边取指数（指数化）：</strong>以 $e$ 为底对两边指数化，用 $e^{\ln|y|} = |y|$ 消去对数。</span>
+    </li>
+    <li>
+      <strong>Use the exponent sum-to-product rule ($e^{a+b} = e^a e^b$):</strong>
+      <a class="kp-link" href="../reference/knowledge-point-index.html#kp-exp-laws">$e^{a+b} = e^a e^b$</a>
+      <div class="display">
+      $$|y| = e^{C_1}\,e^{x^2/2}$$
+      </div>
+      <span class="zh"><strong>用指数乘法法则拆开（$e^{a+b} = e^a e^b$）：</strong>注意这里是乘积 $e^{C_1}\,e^{x^2/2}$，不是加法。</span>
+    </li>
+    <li>
+      <strong>Remove the absolute value ($|y| = A \implies y = \pm A$):</strong>
+      <a class="kp-link" href="../reference/knowledge-point-index.html#kp-abs-def">Absolute value definition</a>
+      Since $e^{C_1} &gt; 0$ for every real $C_1$:
+      <div class="display">
+      $$y = \pm e^{C_1}\,e^{x^2/2}$$
+      </div>
+      <span class="zh"><strong>去掉绝对值（$|y| = A \implies y = \pm A$）：</strong>因为对任意实数 $C_1$ 都有 $e^{C_1} &gt; 0$，所以 $y = \pm e^{C_1}\,e^{x^2/2}$。</span>
+    </li>
+    <li>
+      <strong>Rename $C = \pm e^{C_1}$ and recover the equilibrium $y = 0$:</strong>
+      <a class="kp-link" href="0011-separation-of-variables-general.html#kp-exp-constant">Absorbing $e^{C_1}$ into $C$</a>
+      As $C_1$ ranges over $\mathbb{R}$, $e^{C_1}$ covers all positive numbers, so $\pm e^{C_1}$ covers all nonzero real numbers. Renaming $C = \pm e^{C_1}$ gives $y = Ce^{x^2/2}$ ($C \neq 0$). Checking $C = 0$ gives $y = 0 \cdot e^{x^2/2} = 0$, which recovers Step 1's equilibrium solution! Thus:
+      <div class="display">
+      $$y = Ce^{x^2/2} \qquad (C \in \mathbb{R})$$
+      </div>
+      <span class="zh"><strong>改记 $C = \pm e^{C_1}$ 并收回平衡解 $y = 0$：</strong>$\pm e^{C_1}$ 取遍所有非零实数，令 $C = \pm e^{C_1}$ 得 $y = Ce^{x^2/2}$（$C \neq 0$）；再代回 $C = 0$ 恰好得到第 1 步的平衡解 $y = 0$，所以通解是 $y = Ce^{x^2/2}$（$C \in \mathbb{R}$）。</span>
+    </li>
   </ol>
 </details>
 
+<!-- ===================================================================== -->
 <h2 id="step2">2. Where a general solution alone is not enough <span class="zh-inline">第 2 节：只求通解还不够的地方</span></h2>
 <p>
-  Suppose a curve solves $\dfrac{dy}{dx} = xy$ and must pass through the point $(0, 2)$—written as the initial condition $y(0) = 2$.
+  A general solution gives infinitely many curves. In Topic 7.7, we are given an <strong>initial-value problem</strong> (初值问题): a differential equation together with one point $(x_0, y_0)$, written $y(x_0) = y_0$. Before learning the rules, test where Lesson 0011's general-solution habits run into trouble.
 </p>
-<p class="zh">假设一条曲线满足 $\dfrac{dy}{dx} = xy$，而且必须经过点 $(0, 2)$——也就是初始条件 $y(0) = 2$。</p>
+<p class="zh">通解给出的是一整族无穷多条曲线。在 7.7 节中，题目会给出一个<strong>初值问题</strong>：微分方程加上一个初始条件 $y(x_0) = y_0$。在学新步骤之前，先看看只用第 0011 课的通解会在哪里卡住。</p>
 
-<p class="step">Try first · 先自己想</p>
+<p class="step">Try first &middot; 先自己想 (Show the limit)</p>
 <p>
-  (a) The general solution $y = Ce^{x^2/2}$ gives infinitely many curves. How many of them pass through $(0, 2)$?<br>
-  (b) What if we instead had $\dfrac{dy}{dx} = \dfrac{x}{y}$ with $y(0) = -3$, where Lesson 0011 gave $y = \pm\sqrt{x^2 + C}$? Why is $y = \pm\sqrt{x^2 + 9}$ <em>not</em> a valid particular solution?
+  Try answering these three questions before opening the explanation:<br>
+  (a) Among the infinitely many curves in $y = Ce^{x^2/2}$, how many pass through $(0, 2)$?<br>
+  (b) For $\dfrac{dy}{dx} = \dfrac{x}{y}$ with $y(0) = -3$, Lesson 0011 gave the general form $y = \pm\sqrt{x^2 + C}$. Why is $y = \pm\sqrt{x^2 + 9}$ <em>not</em> a valid particular solution?<br>
+  (c) For $\dfrac{dy}{dx} = y^2$ with $y(0) = 1$, algebra gives $y = \dfrac{1}{1 - x}$. Why is writing &ldquo;domain: $x \neq 1$&rdquo; wrong for the particular solution?
 </p>
-<p class="zh">(a) 通解 $y = Ce^{x^2/2}$ 给出了无穷多条曲线。其中有几条经过 $(0, 2)$？<br>(b) 如果换成 $\dfrac{dy}{dx} = \dfrac{x}{y}$ 且 $y(0) = -3$，第 0011 课得到 $y = \pm\sqrt{x^2 + C}$。为什么 $y = \pm\sqrt{x^2 + 9}$ <em>不是</em>一个合法的特解？</p>
+<p class="zh">打开解答前，先试着回答下面三个问题：<br>(a) 在通解 $y = Ce^{x^2/2}$ 的无穷多条曲线里，有几条经过 $(0, 2)$？<br>(b) 对于 $\dfrac{dy}{dx} = \dfrac{x}{y}$ 且 $y(0) = -3$，第 0011 课得到 $y = \pm\sqrt{x^2 + C}$。为什么 $y = \pm\sqrt{x^2 + 9}$ <em>不是</em>合法的特解？<br>(c) 对于 $\dfrac{dy}{dx} = y^2$ 且 $y(0) = 1$，代数求解得到 $y = \dfrac{1}{1 - x}$。为什么特解的定义域不能写成“$x \neq 1$”？</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
+  <summary>Show the answer &middot; 显示答案</summary>
   <p>
-    (a) <strong>Exactly one.</strong> Substituting $x = 0$ and $y = 2$ forces $2 = Ce^0 = C$, so only $y = 2e^{x^2/2}$ passes through $(0, 2)$.
+    <strong>(a) Exactly one curve.</strong> Plugging $x = 0, y = 2$ into $y = Ce^{x^2/2}$ forces $2 = Ce^0 = C \cdot 1$, so $C = 2$ and only $y = 2e^{x^2/2}$ passes through $(0, 2)$.<br>
+    <strong>(b) A particular solution must be a single function.</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-function-single-output">Single-output function rule</a> Writing $\pm\sqrt{x^2 + 9}$ assigns <em>two</em> $y$-values to each $x$: at $x = 0$, the $+$ branch gives $+3$ (wrong!) and only the $-$ branch gives $-3$.<br>
+    <strong>(c) A particular solution lives on one connected open interval containing $x_0$.</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-domain-asymptotes">Asymptotes &amp; open intervals</a> The vertical asymptote $x = 1$ splits the graph into two disconnected pieces, $(-\infty, 1)$ and $(1, \infty)$. A curve starting at $x_0 = 0$ cannot jump across the asymptote $x = 1$, so its domain is <strong>only</strong> $(-\infty, 1)$.
   </p>
-  <p class="zh">(a) <strong>恰好一条。</strong>代入 $x = 0$ 和 $y = 2$ 得 $2 = Ce^0 = C$，所以只有 $y = 2e^{x^2/2}$ 经过 $(0, 2)$。</p>
-  <p>
-    (b) A particular solution must be a <strong>single function</strong> passing through the initial point. The $\pm$ symbol describes two different functions—one gives $y(0) = +3$ (wrong!) and only the minus branch gives $y(0) = -3$.
+  <p class="zh">
+    <strong>(a) 恰好只有一条曲线。</strong>把 $x = 0, y = 2$ 代入 $y = Ce^{x^2/2}$ 得 $2 = Ce^0 = C$，只能取 $C = 2$，即 $y = 2e^{x^2/2}$。<br>
+    <strong>(b) 特解必须是单个函数。</strong><a class="kp-link" href="../reference/knowledge-point-index.html#kp-function-single-output">函数的单值性</a> $\pm\sqrt{x^2 + 9}$ 会给同一个 $x$ 配出<em>两个</em> $y$ 值：在 $x = 0$ 处，正分支给出 $+3$（不对！），只有负分支给出 $-3$。<br>
+    <strong>(c) 特解必须定义在包含 $x_0$ 的单个连通开区间上。</strong><a class="kp-link" href="../reference/knowledge-point-index.html#kp-domain-asymptotes">渐近线与单开区间</a> 竖直渐近线 $x = 1$ 把图像切成两段不相连的分支 $(-\infty, 1)$ 与 $(1, \infty)$。从 $x_0 = 0$ 出发的连续曲线无法跳过 $x = 1$，因此定义域<strong>只能</strong>是 $(-\infty, 1)$。
   </p>
-  <p class="zh">(b) 特解必须是经过初始点的<strong>单个函数</strong>。$\pm$ 代表两条不同的函数曲线，正分支给出 $y(0) = +3$（不符合！），只有负分支才给出 $y(0) = -3$。</p>
 </details>
-<p>
-  Finding a particular solution therefore adds three jobs on top of Lesson 0011: <strong>pin down $C$</strong>, <strong>pick one sign branch</strong>, and <strong>state the valid domain</strong> containing $x_0$.
-</p>
-<p class="zh">因此，求特解在第 0011 课的基础上增加了三件事：<strong>确定常数 $C$</strong>、<strong>选对正负分支</strong>、<strong>写出包含 $x_0$ 的有效定义域</strong>。</p>
 
-<h2 id="step3">3. Pinning down $C$ with an initial condition <span class="zh-inline">第 3 节：用初始条件锁定常数 $C$</span></h2>
+<figure class="diagram">
+<svg id="fig-family-vs-particular" viewBox="0 0 380 258" role="img" aria-label="Family of curves y = C e^(x^2/2) for C = 3, 2, 1, 0, -1, -2. The initial condition y(0) = 2 selects only the bold green curve y = 2 e^(x^2/2) passing through (0, 2).">
+  <!-- Axes -->
+  <line x1="35" y1="158" x2="260" y2="158" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="155" y1="22" x2="155" y2="246" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="263" y="152" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">x</text>
+  <text x="161" y="27" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">y</text>
+
+  <!-- Axis tick labels (clear of curve vertices) -->
+  <text x="85" y="173" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">−1</text>
+  <text x="225" y="173" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">1</text>
+  <text x="148" y="70" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">4</text>
+  <text x="148" y="231" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">−3</text>
+
+  <!-- C = 3 (muted) -->
+  <polyline points="78.0,31.6 85.0,44.2 92.0,54.5 99.0,63.0 106.0,69.8 113.0,75.4 120.0,79.8 127.0,83.3 134.0,85.8 141.0,87.6 148.0,88.7 155.0,89.0 162.0,88.7 169.0,87.6 176.0,85.8 183.0,83.3 190.0,79.8 197.0,75.4 204.0,69.8 211.0,63.0 218.0,54.5 225.0,44.2 232.0,31.6" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="278" y="36" font-size="11" fill="#6b6b6b" font-family="system-ui">C = 3</text>
+
+  <!-- C = 2 (particular solution, bold green) -->
+  <polyline points="57.0,35.4 64.0,50.9 71.0,63.5 78.0,73.8 85.0,82.2 92.0,89.0 99.0,94.7 106.0,99.2 113.0,102.9 120.0,105.9 127.0,108.2 134.0,109.9 141.0,111.1 148.0,111.8 155.0,112.0 162.0,111.8 169.0,111.1 176.0,109.9 183.0,108.2 190.0,105.9 197.0,102.9 204.0,99.2 211.0,94.7 218.0,89.0 225.0,82.2 232.0,73.8 239.0,63.5 246.0,50.9 253.0,35.4" fill="none" stroke="#2f6b3a" stroke-width="2.6"/>
+  <text x="278" y="60" font-size="11.5" fill="#2f6b3a" font-family="system-ui" font-weight="bold">C = 2: y = 2e<tspan baseline-shift="super" font-size="8.5">x²/2</tspan></text>
+
+  <!-- C = 1 (muted) -->
+  <polyline points="57.0,96.7 64.0,104.5 71.0,110.7 78.0,115.9 85.0,120.1 92.0,123.5 99.0,126.3 106.0,128.6 113.0,130.5 120.0,131.9 127.0,133.1 134.0,133.9 141.0,134.5 148.0,134.9 155.0,135.0 162.0,134.9 169.0,134.5 176.0,133.9 183.0,133.1 190.0,131.9 197.0,130.5 204.0,128.6 211.0,126.3 218.0,123.5 225.0,120.1 232.0,115.9 239.0,110.7 246.0,104.5 253.0,96.7" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="278" y="102" font-size="11" fill="#6b6b6b" font-family="system-ui">C = 1</text>
+
+  <!-- C = 0 (equilibrium, dashed rust) -->
+  <line x1="48" y1="158" x2="255" y2="158" stroke="#8a3b12" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <text x="278" y="162" font-size="11" fill="#8a3b12" font-family="system-ui" font-weight="bold">C = 0 (y = 0)</text>
+
+  <!-- C = -1 (muted) -->
+  <polyline points="57.0,219.3 64.0,211.5 71.0,205.3 78.0,200.1 85.0,195.9 92.0,192.5 99.0,189.7 106.0,187.4 113.0,185.5 120.0,184.1 127.0,182.9 134.0,182.1 141.0,181.5 148.0,181.1 155.0,181.0 162.0,181.1 169.0,181.5 176.0,182.1 183.0,182.9 190.0,184.1 197.0,185.5 204.0,187.4 211.0,189.7 218.0,192.5 225.0,195.9 232.0,200.1 239.0,205.3 246.0,211.5 253.0,219.3" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="278" y="218" font-size="11" fill="#6b6b6b" font-family="system-ui">C = −1</text>
+
+  <!-- C = -2 (muted) -->
+  <polyline points="78.0,242.2 85.0,233.8 92.0,227.0 99.0,221.3 106.0,216.8 113.0,213.1 120.0,210.1 127.0,207.8 134.0,206.1 141.0,204.9 148.0,204.2 155.0,204.0 162.0,204.2 169.0,204.9 176.0,206.1 183.0,207.8 190.0,210.1 197.0,213.1 204.0,216.8 211.0,221.3 218.0,227.0 225.0,233.8 232.0,242.2" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="278" y="242" font-size="11" fill="#6b6b6b" font-family="system-ui">C = −2</text>
+
+  <!-- Initial point (0, 2) -->
+  <circle cx="155" cy="112" r="4.5" fill="#2f6b3a"/>
+  <text x="163" y="127" font-size="10" text-anchor="start" fill="#2f6b3a" font-family="system-ui" font-weight="bold">(0, 2)</text>
+</svg>
+<figcaption>The general solution $y = Ce^{x^2/2}$ is an entire family of curves (dashed gray for $C = 3, 1, -1, -2$ and dashed rust for $C = 0$). Adding the initial condition $y(0) = 2$ selects the single solid green particular solution $y = 2e^{x^2/2}$. <span class="zh">通解 $y = Ce^{x^2/2}$ 是一整族曲线（灰色虚线为 $C = 3, 1, -1, -2$，红棕色虚线为平衡解 $C = 0$）。加上初始条件 $y(0) = 2$ 后，就只剩下经过 $(0, 2)$ 的唯一一条绿色实线特解 $y = 2e^{x^2/2}$。</span></figcaption>
+</figure>
+
+<div class="callout">
+  <p><strong>Topic 7.7 Checklist (CED FUN-7.E.1&ndash;3) &middot; 本课四项核心任务：</strong></p>
+  <ol>
+    <li>Justify why $|y|$ keeps one sign (if $\ln|y|$ appears) and pin down the constant $C$. <span class="zh">若积分出现 $\ln|y|$，讲清为什么 $|y|$ 只取同一符号，并确定常数 $C$。</span></li>
+    <li>Choose the single $\pm$ sign branch that satisfies $y(x_0) = y_0$. <span class="zh">开偶次根号时，选出满足 $y(x_0) = y_0$ 的那唯一一支 $\pm$ 分支。</span></li>
+    <li>State the largest connected open interval containing $x_0$ where both $y$ and $\dfrac{dy}{dx}$ are defined. <span class="zh">写出包含 $x_0$ 且 $y$ 与 $\dfrac{dy}{dx}$ 均有定义的最大连通开区间。</span></li>
+    <li>Use the Fundamental Theorem of Calculus integral form if no elementary antiderivative exists. <span class="zh">若无法积出初等原函数，使用微积分基本定理的定积分形式。</span></li>
+  </ol>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="step3">3. Why $|y| = y$ at $(0, 2)$ &amp; finding $C$ <span class="zh-inline">第 3 节：为什么在 $(0, 2)$ 处 $|y| = y$ 与锁定常数 $C$</span></h2>
 <p>
-  When you solve an initial-value problem, you can substitute $(x_0, y_0)$ either right after integrating or after isolating $y$. Plugging in right after integrating often makes the arithmetic much simpler.
+  Suppose we want to solve $\dfrac{dy}{dx} = xy$ with $y(0) = 2$. When we separate and integrate, we get $\ln|y| = \dfrac{1}{2}x^2 + C_1$. Why can we drop the absolute-value bars and replace $|y|$ with $y$ for <em>every</em> $x$ (not only at $x = 0$)? In AP Calculus BC, we prove this completely using <strong>two familiar tools</strong>: the slope field and continuity + the Intermediate Value Theorem.
 </p>
-<p class="zh">解初值问题时，既可以在积分完成后立刻代入 $(x_0, y_0)$，也可以在解出 $y$ 之后再代入。积分后尽早代入通常能让算术简单得多。</p>
+<p class="zh">我们来解初值问题 $\dfrac{dy}{dx} = xy$、$y(0) = 2$。分离变量并积分后会得到 $\ln|y| = \dfrac{1}{2}x^2 + C_1$。为什么不只是在 $x = 0$ 那一点，而是对<em>所有</em> $x$ 都可以把绝对值 $|y|$ 直接写成 $y$？在 AP Calculus BC 的知识范围内，我们可以用<strong>两个已经学过的工具</strong>把这件事讲透：斜率场，以及连续性与介值定理。</p>
+
+<h3>Part A: Slope-field equilibrium barrier (visual proof) <span class="zh-inline">A 部分：斜率场中的平衡解屏障（图像理解）</span></h3>
+<p>
+  Look at the <a class="kp-link" href="0009-slope-fields.html#kp-slope-field">slope field</a> for $\dfrac{dy}{dx} = xy$ below. Along the $x$-axis ($y = 0$), every grid point has slope $x \cdot 0 = 0$: those segments are completely flat, and $y(x) = 0$ itself is an <a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">equilibrium solution</a>.
+</p>
+<p class="zh">看下面 $\dfrac{dy}{dx} = xy$ 的<a class="kp-link" href="0009-slope-fields.html#kp-slope-field">斜率场</a>。沿着 $x$ 轴（$y = 0$），每一个格点的斜率都是 $x \cdot 0 = 0$——全都是水平短线段，而水平线 $y(x) = 0$ 本身就是一条<a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">平衡解</a>。</p>
+
+<figure class="diagram">
+<svg id="fig-slope-field-barrier" viewBox="0 0 380 260" role="img" aria-label="Slope field for dy/dx = xy on x from -2 to 2 and y from -2 to 4. Along y = 0 all slope segments are horizontal (y' = 0), forming an equilibrium barrier. The green curve through (0, 2) stays above y = 0, while the gray curve below y = 0 stays negative.">
+  <!-- Plot frame -->
+  <rect x="42" y="25" width="246" height="218" fill="none" stroke="#d9d4c7" stroke-width="1"/>
+  <!-- y-axis -->
+  <line x1="165" y1="25" x2="165" y2="243" stroke="#9a9a9a" stroke-width="1"/>
+  <!-- x-axis / equilibrium line y = 0 -->
+  <line x1="42" y1="170" x2="288" y2="170" stroke="#8a3b12" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+  <!-- 63 slope field segments for dy/dx = xy -->
+  <line x1="51.9" y1="236.8" x2="58.1" y2="223.2" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="78.6" y1="236.4" x2="86.4" y2="223.6" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="104.9" y1="235.5" x2="115.1" y2="224.5" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="130.9" y1="233.6" x2="144.1" y2="226.4" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="157.5" y1="230.0" x2="172.5" y2="230.0" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="185.9" y1="226.4" x2="199.1" y2="233.6" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="214.9" y1="224.5" x2="225.1" y2="235.5" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="243.6" y1="223.6" x2="251.4" y2="236.4" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="271.9" y1="223.2" x2="278.1" y2="236.8" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="49.9" y1="205.5" x2="60.1" y2="194.5" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="76.7" y1="204.7" x2="88.3" y2="195.3" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="103.4" y1="203.6" x2="116.6" y2="196.4" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="130.3" y1="202.0" x2="144.7" y2="198.0" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="157.5" y1="200.0" x2="172.5" y2="200.0" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="185.3" y1="198.0" x2="199.7" y2="202.0" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="213.4" y1="196.4" x2="226.6" y2="203.6" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="241.7" y1="195.3" x2="253.3" y2="204.7" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="269.9" y1="194.5" x2="280.1" y2="205.5" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="47.5" y1="170.0" x2="62.5" y2="170.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="75.0" y1="170.0" x2="90.0" y2="170.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="102.5" y1="170.0" x2="117.5" y2="170.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="130.0" y1="170.0" x2="145.0" y2="170.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="157.5" y1="170.0" x2="172.5" y2="170.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="185.0" y1="170.0" x2="200.0" y2="170.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="212.5" y1="170.0" x2="227.5" y2="170.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="240.0" y1="170.0" x2="255.0" y2="170.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="267.5" y1="170.0" x2="282.5" y2="170.0" stroke="#8a3b12" stroke-width="2.0" stroke-linecap="round"/>
+  <line x1="49.9" y1="134.5" x2="60.1" y2="145.5" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="76.7" y1="135.3" x2="88.3" y2="144.7" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="103.4" y1="136.4" x2="116.6" y2="143.6" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="130.3" y1="138.0" x2="144.7" y2="142.0" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="157.5" y1="140.0" x2="172.5" y2="140.0" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="185.3" y1="142.0" x2="199.7" y2="138.0" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="213.4" y1="143.6" x2="226.6" y2="136.4" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="241.7" y1="144.7" x2="253.3" y2="135.3" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="269.9" y1="145.5" x2="280.1" y2="134.5" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="51.9" y1="103.2" x2="58.1" y2="116.8" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="78.6" y1="103.6" x2="86.4" y2="116.4" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="104.9" y1="104.5" x2="115.1" y2="115.5" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="130.9" y1="106.4" x2="144.1" y2="113.6" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="157.5" y1="110.0" x2="172.5" y2="110.0" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="185.9" y1="113.6" x2="199.1" y2="106.4" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="214.9" y1="115.5" x2="225.1" y2="104.5" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="243.6" y1="116.4" x2="251.4" y2="103.6" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="271.9" y1="116.8" x2="278.1" y2="103.2" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="52.8" y1="72.8" x2="57.2" y2="87.2" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="79.7" y1="73.1" x2="85.3" y2="86.9" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="106.1" y1="73.6" x2="113.9" y2="86.4" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="131.7" y1="75.3" x2="143.3" y2="84.7" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="157.5" y1="80.0" x2="172.5" y2="80.0" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="186.7" y1="84.7" x2="198.3" y2="75.3" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="216.1" y1="86.4" x2="223.9" y2="73.6" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="244.7" y1="86.9" x2="250.3" y2="73.1" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="272.8" y1="87.2" x2="277.2" y2="72.8" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="53.3" y1="42.7" x2="56.7" y2="57.3" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="80.3" y1="42.8" x2="84.7" y2="57.2" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="106.9" y1="43.2" x2="113.1" y2="56.8" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="132.4" y1="44.5" x2="142.6" y2="55.5" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="157.5" y1="50.0" x2="172.5" y2="50.0" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="187.4" y1="55.5" x2="197.6" y2="44.5" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="216.9" y1="56.8" x2="223.1" y2="43.2" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="245.3" y1="57.2" x2="249.7" y2="42.8" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+  <line x1="273.3" y1="57.3" x2="276.7" y2="42.7" stroke="#1d1d1f" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Positive solution curve through (0, 2) -->
+  <polyline points="104.5,60.1 110.0,71.1 115.5,80.0 121.0,87.4 126.5,93.3 132.0,98.2 137.5,102.0 143.0,105.0 148.5,107.2 154.0,108.8 159.5,109.7 165.0,110.0 170.5,109.7 176.0,108.8 181.5,107.2 187.0,105.0 192.5,102.0 198.0,98.2 203.5,93.3 209.0,87.4 214.5,80.0 220.0,71.1 225.5,60.1" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+  <circle cx="165" cy="110" r="4" fill="#2f6b3a"/>
+
+  <!-- Negative solution curve below y = 0 -->
+  <polyline points="99.0,231.6 104.5,224.9 110.0,219.5 115.5,215.0 121.0,211.3 126.5,208.3 132.0,205.9 137.5,204.0 143.0,202.5 148.5,201.4 154.0,200.6 159.5,200.2 165.0,200.0 170.5,200.2 176.0,200.6 181.5,201.4 187.0,202.5 192.5,204.0 198.0,205.9 203.5,208.3 209.0,211.3 214.5,215.0 220.0,219.5 225.5,224.9 231.0,231.6" fill="none" stroke="#4a6fa5" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+  <!-- Axis labels -->
+  <text x="55" y="256" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">−2</text>
+  <text x="110" y="256" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">−1</text>
+  <text x="165" y="256" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="220" y="256" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">1</text>
+  <text x="275" y="256" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">2</text>
+
+  <text x="35" y="234" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">−2</text>
+  <text x="35" y="204" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">−1</text>
+  <text x="35" y="174" font-size="10.5" text-anchor="end" fill="#8a3b12" font-family="system-ui" font-weight="bold">0</text>
+  <text x="35" y="144" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">1</text>
+  <text x="35" y="114" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">2</text>
+  <text x="35" y="84" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">3</text>
+  <text x="35" y="54" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">4</text>
+
+  <text x="165" y="17" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">y</text>
+
+  <!-- Right-side annotations (well outside plot frame x > 294) -->
+  <text x="295" y="64" font-size="11" fill="#2f6b3a" font-family="system-ui" font-weight="bold">y &gt; 0 region</text>
+  <text x="295" y="80" font-size="10.5" fill="#2f6b3a" font-family="system-ui">passes (0, 2)</text>
+  <text x="295" y="96" font-size="10.5" fill="#2f6b3a" font-family="system-ui">stays above 0</text>
+
+  <text x="295" y="167" font-size="11" fill="#8a3b12" font-family="system-ui" font-weight="bold">y = 0 barrier</text>
+  <text x="295" y="182" font-size="10.5" fill="#8a3b12" font-family="system-ui">flat (y' = 0)</text>
+
+  <text x="295" y="218" font-size="11" fill="#4a6fa5" font-family="system-ui">y &lt; 0 region</text>
+  <text x="295" y="233" font-size="10.5" fill="#4a6fa5" font-family="system-ui">stays below 0</text>
+</svg>
+<figcaption>Slope field for $\frac{dy}{dx} = xy$. Along $y = 0$ every segment has slope $0$. Above $y = 0$, the green curve slopes down toward $(0, 2)$ for $x &lt; 0$, flattens at $(0, 2)$, and rises for $x &gt; 0$&mdash;staying strictly in $y &gt; 0$. <span class="zh">$\frac{dy}{dx} = xy$ 的斜率场。沿 $y = 0$ 所有线段斜率都是 $0$。在 $y = 0$ 上方，绿色曲线在 $x &lt; 0$ 时下降到 $(0, 2)$ 处展平，在 $x &gt; 0$ 时继续上升，始终停在 $y &gt; 0$ 一侧。</span></figcaption>
+</figure>
+
+<ul>
+  <li>
+    For $y &gt; 0$: when $x &lt; 0$, $xy &lt; 0$ (slopes point down toward the minimum at $x = 0$); at $x = 0$, the slope is $0 \cdot 2 = 0$; when $x &gt; 0$, $xy &gt; 0$ (slopes point back up).
+    <span class="zh">在 $y &gt; 0$ 区域：$x &lt; 0$ 时 $xy &lt; 0$（斜率向下指向 $x = 0$ 处的最低点 $(0, 2)$）；在 $x = 0$ 处斜率为 $0$；$x &gt; 0$ 时 $xy &gt; 0$（斜率向上回升）。</span>
+  </li>
+  <li>
+    Below $y = 0$, every $y &lt; 0$ curve points in the opposite vertical direction and stays in $y &lt; 0$. The flat equilibrium line $y = 0$ separates the two regions.
+    <span class="zh">在 $y &lt; 0$ 区域，斜率方向相反，曲线始终停在 $y &lt; 0$。水平的平衡线 $y = 0$ 就像一堵墙，把上下两个区域隔开。</span>
+  </li>
+</ul>
+
+<h3>Part B: Continuity &amp; IVT proof (analytical AP BC proof) <span class="zh-inline">B 部分：连续性与介值定理证明（严格推理）</span></h3>
+<p>
+  Now let us prove algebraically&mdash;using only AP Calculus BC Units 1&ndash;6&mdash;that $y(x)$ can <em>never</em> reach $0$ or become negative:
+</p>
+<p class="zh">现在我们只用 AP Calculus BC 第 1&ndash;6 单元的工具，从代数上严格证明为什么 $y(x)$ 绝对不可能等于 $0$ 或变成负数：</p>
+
+<div class="step-box">
+  <ol>
+    <li>
+      <strong>Local start around $x = 0$:</strong>
+      <a class="kp-link" href="../reference/knowledge-point-index.html#kp-diff-implies-cont">Differentiable &rArr; continuous</a>
+      Because $y(x)$ solves $\frac{dy}{dx} = xy$, $y(x)$ is differentiable at $x = 0$, so $y(x)$ is continuous near $x = 0$ (Unit 2.4). Since $y(0) = 2 &gt; 0$, continuity guarantees that $y(x)$ stays nonzero (in fact positive) on at least a small open interval around $x = 0$.
+      <span class="zh"><strong>从 $x = 0$ 附近出发：</strong>因为 $y(x)$ 是微分方程的解，它在 $x = 0$ 处可导，所以一定<a class="kp-link" href="../reference/knowledge-point-index.html#kp-diff-implies-cont">连续</a>（第 2.4 节）。又因为 $y(0) = 2 &gt; 0$，连续性保证了至少在 $x = 0$ 附近的一个小开区间内 $y(x) \neq 0$。</span>
+    </li>
+    <li>
+      <strong>Solve on that interval:</strong>
+      Because $y \neq 0$ on that interval, we can divide by $y$ and integrate: $\ln|y| = \frac{1}{2}x^2 + C_1$. Exponentiating gives $|y| = e^{C_1} e^{x^2/2}$. Plugging in $(0, 2)$ gives $|2| = e^{C_1} e^0 = e^{C_1} \cdot 1$, so $e^{C_1} = 2$. Since $x^2/2 \ge 0$, we have $e^{x^2/2} \ge e^0 = 1$, so:
+      <div class="display">
+      $$|y(x)| = 2e^{x^2/2} \ge 2 &gt; 0$$
+      </div>
+      <span class="zh"><strong>在这个小区间上求解：</strong>因为 $y \neq 0$，两边除以 $y$ 并积分得 $\ln|y| = \frac{1}{2}x^2 + C_1$，取指数得 $|y| = e^{C_1} e^{x^2/2}$。代入 $(0, 2)$ 得 $2 = e^{C_1}$，因此在这段区间上有 $|y(x)| = 2e^{x^2/2} \ge 2 &gt; 0$。</span>
+    </li>
+    <li>
+      <strong>Why $y(x)$ can never reach $0$ at any finite $x = a$:</strong>
+      <a class="kp-link" href="../reference/knowledge-point-index.html#kp-continuity-ivt">Continuity &amp; IVT</a>
+      Suppose for contradiction that $y(x)$ tried to reach $0$ at some finite boundary $x = a$. Because $y(x)$ is continuous at $x = a$ (and $|y|$ is continuous), the value $|y(a)|$ must equal the limit as $x \to a$:
+      <div class="display">
+      $$|y(a)| = \lim_{x \to a} |y(x)| = \lim_{x \to a} 2e^{x^2/2} = 2e^{a^2/2} \ge 2 \neq 0$$
+      </div>
+      Contradiction! So $y(x)$ can never hit $0$ at any finite $x$. Therefore, our separation and $|y(x)| = 2e^{x^2/2} &gt; 0$ extend across all of $(-\infty, \infty)$.
+      <span class="zh"><strong>为什么 $y(x)$ 永远到不了 $0$：</strong><a class="kp-link" href="../reference/knowledge-point-index.html#kp-continuity-ivt">连续性与介值定理</a> 假设曲线在某个有限点 $x = a$ 处试图变成 $0$。由于 $y(x)$ 连续，$|y(a)|$ 必须等于极限 $\lim_{x \to a} |y(x)| = \lim_{x \to a} 2e^{x^2/2} = 2e^{a^2/2} \ge 2 \neq 0$——矛盾！所以 $y(x)$ 在任何有限实数处都不可能等于 $0$，结论推广到整个 $(-\infty, \infty)$。</span>
+    </li>
+    <li>
+      <strong>Intermediate Value Theorem (介值定理) &amp; $|y| = y$:</strong>
+      <a class="kp-link" href="../reference/knowledge-point-index.html#kp-abs-def">Absolute value definition</a>
+      Starting from $y(0) = 2 &gt; 0$, by the <strong>Intermediate Value Theorem</strong> (Unit 1.16), a continuous function cannot change sign from positive to negative without equaling $0$ somewhere in between. Because $y(x) \neq 0$ everywhere, $y(x) &gt; 0$ for all $x \in (-\infty, \infty)$. By the definition of absolute value ($|y| = y$ when $y \ge 0$), we conclude $|y| = y$ everywhere!
+      <span class="zh"><strong>介值定理与 $|y| = y$：</strong>从 $y(0) = 2 &gt; 0$ 出发，根据<strong>介值定理</strong>（第 1.16 节），连续函数不可能从正数跳成负数而不经过 $0$。既然 $y(x)$ 处处不为 $0$，那么对所有 $x \in (-\infty, \infty)$ 都有 $y(x) &gt; 0$。由<a class="kp-link" href="../reference/knowledge-point-index.html#kp-abs-def">绝对值定义</a>，在整条定义域上都有 $|y| = y$！</span>
+    </li>
+  </ol>
+</div>
+
+<h3>Standard Worked Solution 1: Method A vs. Method B <span class="zh-inline">标准解法 1：方法 A（尽早代入）与方法 B（先求通解）</span></h3>
+<p>
+  <strong>Problem:</strong> Solve the initial-value problem $\dfrac{dy}{dx} = xy$ with $y(0) = 2$.
+</p>
+<p class="zh"><strong>题目：</strong>解初值问题 $\dfrac{dy}{dx} = xy$，满足初始条件 $y(0) = 2$。</p>
+
+<p><strong>Method A (Substitute right after integrating &middot; 积分后立刻代入):</strong></p>
+<div class="step-box">
+  <ol>
+    <li><strong>Check equilibrium:</strong> <a class="kp-link" href="0011-separation-of-variables-general.html#kp-equilibrium-check">$g(y) = 0$ check</a> Set $g(y) = y = 0 \implies y = 0$. Does $y = 0$ pass through $(0, 2)$? No, because $0 \neq 2$. So $y \neq 0$ near $x = 0$. <span class="zh"><strong>检查平衡解：</strong>令 $g(y) = y = 0$ 得 $y = 0$，它不经过 $(0, 2)$（因为 $0 \neq 2$），所以在 $x = 0$ 附近 $y \neq 0$。</span></li>
+    <li><strong>Separate ($y \neq 0$):</strong> Divide by $y$ and multiply by $dx$: $\dfrac{1}{y}\,dy = x\,dx$. <span class="zh"><strong>分离变量：</strong>$\dfrac{1}{y}\,dy = x\,dx$。</span></li>
+    <li><strong>Integrate both sides:</strong> <a class="kp-link" href="0001-integration-by-long-division.html#kp-int-reciprocal-ln">$\ln|y|$</a> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-int">Power rule</a>
+      <div class="display">
+      $$\int \frac{1}{y}\,dy = \int x\,dx \quad\Longrightarrow\quad \ln|y| = \frac{1}{2}x^2 + C_1$$
+      </div>
+      <span class="zh"><strong>两边积分：</strong>左边用倒数积分得 $\ln|y|$，右边用幂次法则得 $\frac{1}{2}x^2$，合起来写一个任意常数 $+C_1$。</span>
+    </li>
+    <li><strong>Substitute $(x_0, y_0) = (0, 2)$ immediately:</strong>
+      <div class="display">
+      $$\ln|2| = \frac{1}{2}(0)^2 + C_1 \quad\Longrightarrow\quad \ln 2 = 0 + C_1 \quad\Longrightarrow\quad C_1 = \ln 2$$
+      </div>
+      <span class="zh"><strong>立刻代入 $(x_0, y_0) = (0, 2)$：</strong>算出 $C_1 = \ln 2$。</span>
+    </li>
+    <li><strong>Apply $|y| = y$ (proved above):</strong> Since $y(0) = 2 &gt; 0$ and $y(x)$ cannot cross $0$, $|y| = y$ for all $x$:
+      <div class="display">
+      $$\ln y = \frac{1}{2}x^2 + \ln 2$$
+      </div>
+      <span class="zh"><strong>替换 $|y| = y$（已证明）：</strong>由于 $y(0) = 2 &gt; 0$ 且解曲线不穿过 $0$，全部实数上都有 $|y| = y$。</span>
+    </li>
+    <li><strong>Exponentiate both sides:</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-exp-laws">Exponential laws</a>
+      <div class="display">
+      $$e^{\ln y} = e^{\frac{1}{2}x^2 + \ln 2} \quad\Longrightarrow\quad y = e^{\frac{1}{2}x^2 + \ln 2}$$
+      </div>
+      <span class="zh"><strong>两边指数化：</strong>利用 $e^{\ln y} = y$ 消去对数。</span>
+    </li>
+    <li><strong>Apply $e^{a+b} = e^a e^b$ and $e^{\ln 2} = 2$:</strong>
+      <div class="display">
+      $$y = e^{\ln 2}\cdot e^{x^2/2} = 2e^{x^2/2}$$
+      </div>
+      <span class="zh"><strong>用指数乘法与对数还原：</strong>由 $e^{a+b} = e^a e^b$ 和 $e^{\ln 2} = 2$，得 $y = 2e^{x^2/2}$。</span>
+    </li>
+  </ol>
+</div>
+
+<p><strong>Method B (Solve for the general solution first, then plug in $(0, 2)$ &middot; 先求通解再代入):</strong></p>
+<p>
+  From Section 1, the general solution is $y = Ce^{x^2/2}$. Substitute $x = 0$ and $y = 2$:
+</p>
+<p class="zh">第 1 节已经求出通解为 $y = Ce^{x^2/2}$。把 $x = 0$、$y = 2$ 代入：</p>
+<div class="display">
+$$2 = C e^{0^2/2} = C e^0 = C \cdot 1 \quad\Longrightarrow\quad C = 2 \quad\Longrightarrow\quad y = 2e^{x^2/2}$$
+</div>
 
 <p>
-  <strong>Standard worked solution 1.</strong> Solve the initial-value problem $\dfrac{dy}{dx} = xy$ with $y(0) = 2$.
+  <strong>3-Part Check (验算):</strong> <a class="kp-link" href="0008-differential-equations-modeling-and-verifying.html#kp-verify-ivp">3-step IVP check</a>
 </p>
-<p class="zh"><strong>标准解法 1。</strong>解初值问题 $\dfrac{dy}{dx} = xy$，$y(0) = 2$。</p>
-<ol>
-  <li><strong>Check equilibrium solutions:</strong> $g(y) = y = 0 \implies y = 0$. Since our initial value is $y(0) = 2 \neq 0$, the equilibrium $y = 0$ is not the solution we want. <span class="zh"><strong>检查平衡解：</strong>$g(y) = y = 0 \implies y = 0$。由于初始值 $y(0) = 2 \neq 0$，平衡解 $y = 0$ 不是我们要的解。</span></li>
-  <li><strong>Separate and integrate ($y \neq 0$):</strong>
+<ul>
+  <li><strong>1. Initial condition:</strong> $y(0) = 2e^{0^2/2} = 2e^0 = 2 \cdot 1 = 2$. &#10003; <span class="zh">初始条件：$y(0) = 2e^0 = 2$。&#10003;</span></li>
+  <li><strong>2. Differential equation:</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">Chain rule</a> Differentiate $y = 2e^{x^2/2}$ using the chain rule on the inner exponent $\frac{1}{2}x^2$:
     <div class="display">
-    $$\frac{1}{y}\,dy = x\,dx \implies \ln|y| = \frac{1}{2}x^2 + C_1$$
+    $$\frac{dy}{dx} = 2e^{x^2/2} \cdot \frac{d}{dx}\!\left(\frac{1}{2}x^2\right) = 2e^{x^2/2} \cdot \left(\frac{1}{2}\cdot 2x\right) = 2e^{x^2/2} \cdot x = x\left(2e^{x^2/2}\right) = xy \quad\checkmark$$
     </div>
+    <span class="zh">微分方程：用<a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">链式法则</a>求导，内层函数 $\frac{1}{2}x^2$ 的导数是 $x$，代回得 $\frac{dy}{dx} = xy$。&#10003;</span>
   </li>
-  <li><strong>Substitute $x = 0, y = 2$ right away:</strong>
-    <div class="display">
-    $$\ln|2| = \frac{1}{2}(0)^2 + C_1 \implies C_1 = \ln 2$$
-    </div>
-    <p>Also note the sign of $y$: at the starting point $(0, 2)$, $y = 2 &gt; 0$. Because $y$ cannot cross $0$ without hitting the equilibrium $y = 0$, $y$ stays positive, so $|y| = y$.</p>
-    <p class="zh">同时看 $y$ 的符号：起点 $(0, 2)$ 处 $y = 2 &gt; 0$，解曲线不会穿过平衡解 $y = 0$，所以 $y$ 恒为正，可直接去掉绝对值得 $|y| = y$。</p>
-  </li>
-  <li><strong>Solve for $y$:</strong>
-    <div class="display">
-    $$\ln y = \frac{1}{2}x^2 + \ln 2 \implies y = e^{\frac{1}{2}x^2 + \ln 2} = e^{\ln 2}e^{x^2/2} = 2e^{x^2/2}$$
-    </div>
-  </li>
-  <li><strong>Check both requirements (验算):</strong>
-    <ul>
-      <li>Initial condition: $y(0) = 2e^0 = 2$. ✓</li>
-      <li>Differential equation: $y' = 2e^{x^2/2}\cdot x = x(2e^{x^2/2}) = xy$. ✓</li>
-      <li>Domain: defined for all real $x$, i.e., $(-\infty, \infty)$.</li>
-    </ul>
-  </li>
-</ol>
+  <li><strong>3. Domain:</strong> $e^{x^2/2}$ is defined and differentiable for all real $x$, so the domain is $(-\infty, \infty)$. <span class="zh">定义域：$e^{x^2/2}$ 对所有实数均有定义且可导，所以定义域是 $(-\infty, \infty)$。</span></li>
+</ul>
 
 <p class="callout">
-  <strong>Shortcut when $(x_0, y_0)$ sits on an equilibrium:</strong> What if the problem asked for $\dfrac{dy}{dx} = xy$ with $y(0) = 0$? Because $y = 0$ already satisfies both $y' = xy$ and $y(0) = 0$, the unique particular solution is simply $y = 0$—no division or integration needed!
-  <span class="zh"><strong>起点正好在平衡解上的捷径：</strong>如果题目给的是 $\dfrac{dy}{dx} = xy$ 且 $y(0) = 0$ 呢？因为常数函数 $y = 0$ 同时满足方程和 $y(0) = 0$，唯一特解就是 $y = 0$——根本不需要做除法或积分！</span>
+  <strong>Equilibrium Shortcut &middot; 起点在平衡解上的捷径：</strong>
+  What if the problem asked for $\dfrac{dy}{dx} = xy$ with $y(0) = 0$? Because the constant function $y(x) = 0$ satisfies both $y' = 0 = x(0)$ and $y(0) = 0$, the unique particular solution is immediately $y(x) = 0$ on $(-\infty, \infty)$&mdash;no division or integration needed!
+  <span class="zh">如果题目换作 $\dfrac{dy}{dx} = xy$ 且 $y(0) = 0$ 呢？因为常数函数 $y(x) = 0$ 同时满足 $y' = 0 = x(0)$ 与 $y(0) = 0$，所以唯一特解直接就是 $y(x) = 0$，定义域 $(-\infty, \infty)$——根本不用做除法或积分！</span>
 </p>
 
-<p class="step">Practice 1 · 练习 1</p>
+<p class="step">Practice 1 &middot; 练习 1</p>
 <p>
-  Find the particular solution of $\dfrac{dy}{dx} = 2x(y - 1)$ with $y(0) = 4$. Try substituting $(0, 4)$ right after integrating.
+  Solve $\dfrac{dy}{dx} = 2x(y - 1)$ with $y(0) = 4$. Write out every step, including the $u$-substitution on the $y$-side, why $|y - 1| = y - 1$ for all $x$, and the 3-part check.
 </p>
-<p class="zh">求 $\dfrac{dy}{dx} = 2x(y - 1)$ 满足 $y(0) = 4$ 的特解。试着在积分完成后立刻代入 $(0, 4)$。</p>
+<p class="zh">求 $\dfrac{dy}{dx} = 2x(y - 1)$ 满足 $y(0) = 4$ 的特解。请写出每一步，包括 $y$ 侧的 $u$-换元、为什么对所有 $x$ 都有 $|y - 1| = y - 1$，以及三步验算。</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
+  <summary>Show the line-by-line solution &middot; 显示逐行解答</summary>
   <ol>
-    <li><strong>Check equilibrium:</strong> $y - 1 = 0 \implies y = 1$, which does not pass through $(0, 4)$. <span class="zh"><strong>检查平衡解：</strong>$y = 1$ 不经过 $(0, 4)$。</span></li>
-    <li><strong>Separate &amp; integrate:</strong>
+    <li><strong>Check equilibrium:</strong> Set $g(y) = y - 1 = 0 \implies y = 1$. Since $y(0) = 4 \neq 1$, the equilibrium $y = 1$ does not pass through $(0, 4)$. <span class="zh"><strong>检查平衡解：</strong>$y - 1 = 0 \implies y = 1$，不经过 $(0, 4)$。</span></li>
+    <li><strong>Separate ($y \neq 1$):</strong> Divide by $(y - 1)$ and multiply by $dx$: $\dfrac{1}{y - 1}\,dy = 2x\,dx$. <span class="zh"><strong>分离变量（$y \neq 1$）：</strong>$\dfrac{1}{y - 1}\,dy = 2x\,dx$。</span></li>
+    <li><strong>Integrate both sides:</strong> <a class="kp-link" href="0004-tangent-area-average-value.html#kp-u-sub">$u$-substitution</a> On the left, let $u = y - 1$, so $du = 1\,dy = dy$:
       <div class="display">
-      $$\frac{1}{y - 1}\,dy = 2x\,dx \implies \ln|y - 1| = x^2 + C_1$$
+      $$\int \frac{1}{y - 1}\,dy = \int \frac{1}{u}\,du = \ln|u| = \ln|y - 1|$$
       </div>
+      On the right, $\int 2x\,dx = 2\cdot\frac{x^2}{2} + C_1 = x^2 + C_1$. Thus:
+      <div class="display">
+      $$\ln|y - 1| = x^2 + C_1$$
+      </div>
+      <span class="zh"><strong>两边积分：</strong>左边做<a class="kp-link" href="0004-tangent-area-average-value.html#kp-u-sub">$u$-换元</a>令 $u = y - 1$、$du = dy$，得 $\ln|y - 1| = x^2 + C_1$。</span>
     </li>
-    <li><strong>Plug in $x = 0, y = 4$:</strong>
-      $$\ln|4 - 1| = 0^2 + C_1 \implies C_1 = \ln 3$$
-      Since $y - 1 = 3 &gt; 0$ at $x = 0$, $|y - 1| = y - 1$. <span class="zh">因为 $x = 0$ 时 $y - 1 = 3 &gt; 0$，所以 $|y - 1| = y - 1$。</span>
+    <li><strong>Substitute $(0, 4)$ to find $C_1$:</strong>
+      <div class="display">
+      $$\ln|4 - 1| = 0^2 + C_1 \quad\Longrightarrow\quad \ln 3 = 0 + C_1 \quad\Longrightarrow\quad C_1 = \ln 3$$
+      </div>
+      <span class="zh"><strong>代入 $(0, 4)$：</strong>算得 $C_1 = \ln 3$。</span>
+    </li>
+    <li><strong>Justify $|y - 1| = y - 1$ for all $x$:</strong>
+      At $x = 0$, $y(0) - 1 = 4 - 1 = 3 &gt; 0$. By continuity of $y$ (since $y$ is differentiable), $y - 1 \neq 0$ on an open interval around $0$, where exponentiating $\ln|y - 1| = x^2 + \ln 3$ gives $|y(x) - 1| = e^{\ln 3}e^{x^2} = 3e^{x^2} \ge 3 &gt; 0$. At any hypothetical finite point $a$ where $y(a) = 1$, continuity would require $|y(a) - 1| = \lim_{x \to a} 3e^{x^2} = 3e^{a^2} \ge 3 \neq 0$&mdash;impossible. By the Intermediate Value Theorem, $y(x) - 1 &gt; 0$ for all $x \in (-\infty, \infty)$, so $|y - 1| = y - 1$ everywhere.
+      <span class="zh"><strong>说明为什么对所有 $x$ 都有 $|y - 1| = y - 1$：</strong>在 $x = 0$ 处 $y(0) - 1 = 3 &gt; 0$。由可导必连续，$0$ 附近有 $|y(x) - 1| = 3e^{x^2} \ge 3 &gt; 0$；若在任何有限点 $a$ 处试图达到 $y(a) = 1$，连续性会给出 $|y(a) - 1| = 3e^{a^2} \ge 3 \neq 0$ 的矛盾。由介值定理，$y(x) - 1 &gt; 0$ 对所有实数成立，故 $|y - 1| = y - 1$。</span>
     </li>
     <li><strong>Solve for $y$:</strong>
       <div class="display">
-      $$\ln(y - 1) = x^2 + \ln 3 \implies y - 1 = e^{\ln 3}e^{x^2} = 3e^{x^2} \implies y = 3e^{x^2} + 1$$
+      $$\begin{aligned}
+      \ln(y - 1) &= x^2 + \ln 3 \\
+      e^{\ln(y - 1)} &= e^{x^2 + \ln 3} \\
+      y - 1 &= e^{\ln 3}\,e^{x^2} = 3e^{x^2} \\
+      y &= 3e^{x^2} + 1
+      \end{aligned}$$
       </div>
+      <span class="zh"><strong>解出 $y$：</strong>两边指数化并使用 $e^{a+b}=e^a e^b$ 和 $e^{\ln 3}=3$，得 $y = 3e^{x^2} + 1$。</span>
     </li>
-    <li><strong>Check (验算):</strong> $y(0) = 3(1) + 1 = 4$ ✓, and $y' = 6xe^{x^2} = 2x(3e^{x^2}) = 2x(y - 1)$ ✓. Domain: $(-\infty, \infty)$.</li>
+    <li><strong>3-Part Check (验算):</strong>
+      Initial condition: $y(0) = 3e^{0^2} + 1 = 3(1) + 1 = 4$ &#10003;. Derivative (chain rule): $y' = 3e^{x^2}\cdot\frac{d}{dx}(x^2) + 0 = 3e^{x^2}\cdot 2x = 2x(3e^{x^2}) = 2x((3e^{x^2} + 1) - 1) = 2x(y - 1)$ &#10003;. Domain: $(-\infty, \infty)$.
+      <span class="zh"><strong>三步验算：</strong>$y(0) = 4$ &#10003;；用链式法则求导得 $y' = 6xe^{x^2} = 2x(y - 1)$ &#10003;；定义域 $(-\infty, \infty)$。</span>
+    </li>
   </ol>
 </details>
 
+<!-- ===================================================================== -->
 <h2 id="step4">4. Choosing the right sign branch ($\pm$) <span class="zh-inline">第 4 节：选对正负分支（$\pm$）</span></h2>
 <p>
-  Whenever solving for $y$ involves taking an even root (like $\sqrt{\cdots}$), you get a $+$ branch and a $-$ branch. Always test $x = x_0$ to keep <strong>only</strong> the branch that gives $y(x_0) = y_0$.
+  When solving for $y$ produces $y^2 = A(x)$, taking square roots gives <strong>two distinct functions</strong>: the positive branch $y = +\sqrt{A(x)}$ and the negative branch $y = -\sqrt{A(x)}$. By the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-function-single-output">single-output definition of a function</a>, a particular solution can keep only <strong>one</strong> branch&mdash;the one whose sign matches $y_0$ at $x = x_0$.
 </p>
-<p class="zh">只要解出 $y$ 时需要开偶次根号（如 $\sqrt{\cdots}$），就会出现正分支和负分支。务必代入 $x = x_0$ 检验，<strong>只保留</strong>满足 $y(x_0) = y_0$ 的那一支。</p>
+<p class="zh">当解出 $y$ 的过程出现 $y^2 = A(x)$ 时，开平方会给出<strong>两个不同的函数</strong>：正分支 $y = +\sqrt{A(x)}$ 和负分支 $y = -\sqrt{A(x)}$。按照<a class="kp-link" href="../reference/knowledge-point-index.html#kp-function-single-output">函数的单值定义</a>，特解只能保留<strong>其中一支</strong>——也就是在 $x = x_0$ 处恰好算出 $y_0$ 的那一支。</p>
 
-<p>
-  <strong>Standard worked solution 2.</strong> Solve $\dfrac{dy}{dx} = \dfrac{x}{y}$ with $y(0) = -3$.
-</p>
-<p class="zh"><strong>标准解法 2。</strong>解初值问题 $\dfrac{dy}{dx} = \dfrac{x}{y}$，$y(0) = -3$。</p>
-<ol>
-  <li><strong>Separate ($y \neq 0$):</strong> $y\,dy = x\,dx$. <span class="zh"><strong>分离变量（$y \neq 0$）：</strong>$y\,dy = x\,dx$。</span></li>
-  <li><strong>Integrate:</strong> $\dfrac{1}{2}y^2 = \dfrac{1}{2}x^2 + C_1$. <span class="zh"><strong>积分：</strong>$\dfrac{1}{2}y^2 = \dfrac{1}{2}x^2 + C_1$。</span></li>
-  <li><strong>Plug in $x = 0, y = -3$:</strong>
-    <div class="display">
-    $$\frac{1}{2}(-3)^2 = \frac{1}{2}(0)^2 + C_1 \implies \frac{9}{2} = C_1$$
-    </div>
-  </li>
-  <li><strong>Solve for $y$:</strong> Multiply both sides by $2$:
-    $$y^2 = x^2 + 9 \implies y = \pm\sqrt{x^2 + 9}$$
-    Test $x = 0$: $+\sqrt{0 + 9} = +3 \neq -3$, while $-\sqrt{0 + 9} = -3$. Keep the negative branch:
-    <div class="display">
-    $$y = -\sqrt{x^2 + 9}$$
-    </div>
-    <span class="zh">代入 $x = 0$ 检验：$+\sqrt{0+9} = +3 \neq -3$，而 $-\sqrt{0+9} = -3$。所以只取负分支 $y = -\sqrt{x^2 + 9}$。</span>
-  </li>
-  <li><strong>Check (验算):</strong> $y(0) = -\sqrt{9} = -3$ ✓; $y' = -\dfrac{2x}{2\sqrt{x^2 + 9}} = \dfrac{x}{-\sqrt{x^2 + 9}} = \dfrac{x}{y}$ ✓. Since $x^2 + 9 \ge 9 &gt; 0$ everywhere, the domain is $(-\infty, \infty)$.</li>
-</ol>
+<p><strong>Standard Worked Solution 2:</strong> Solve $\dfrac{dy}{dx} = \dfrac{x}{y}$ with $y(0) = -3$.</p>
+<p class="zh"><strong>标准解法 2：</strong>解初值问题 $\dfrac{dy}{dx} = \dfrac{x}{y}$，满足 $y(0) = -3$。</p>
 
-<h2 id="step5">5. Domain restrictions: one connected open interval <span class="zh-inline">第 5 节：定义域限制：包含 $x_0$ 的最大开区间</span></h2>
-<p>
-  This is one of the most tested details in AP Calculus BC (CED <strong>FUN-7.E.3</strong>): a particular solution must be a <strong>single continuous, differentiable curve</strong> passing through $(x_0, y_0)$. Even if your algebraic formula works on two separate pieces, the solution's domain is <strong>only the largest open interval containing $x_0$</strong> where both $y$ and $\dfrac{dy}{dx}$ are defined.
-</p>
-<p class="zh">这是 AP Calculus BC 非常爱考的细节（大纲 <strong>FUN-7.E.3</strong>）：特解必须是经过 $(x_0, y_0)$ 的<strong>一整条连续、可导的曲线</strong>。即使你的代数公式在两段互不相连的区间上都能算，特解的定义域也<strong>只是包含 $x_0$ 的最大开区间</strong>，且区间内 $y$ 和 $\dfrac{dy}{dx}$ 都要有定义。</p>
-
-<p>
-  <strong>Standard worked solution 3.</strong> Solve $\dfrac{dy}{dx} = y^2$ with $y(0) = 1$, and give the largest interval containing $0$ on which the solution is defined.
-</p>
-<p class="zh"><strong>标准解法 3。</strong>解 $\dfrac{dy}{dx} = y^2$，$y(0) = 1$，并写出包含 $0$ 的最大定义域区间。</p>
-<ol>
-  <li><strong>Check equilibrium:</strong> $y = 0$ does not pass through $(0, 1)$. <span class="zh"><strong>检查平衡解：</strong>$y = 0$ 不经过 $(0, 1)$。</span></li>
-  <li><strong>Separate &amp; integrate ($y \neq 0$):</strong>
-    <div class="display">
-    $$y^{-2}\,dy = dx \implies -\frac{1}{y} = x + C$$
-    </div>
-  </li>
-  <li><strong>Plug in $x = 0, y = 1$:</strong>
-    $$-\frac{1}{1} = 0 + C \implies C = -1$$
-  </li>
-  <li><strong>Solve for $y$:</strong>
-    <div class="display">
-    $$-\frac{1}{y} = x - 1 \implies \frac{1}{y} = 1 - x \implies y = \frac{1}{1 - x}$$
-    </div>
-  </li>
-  <li><strong>Find the domain:</strong> The denominator $1 - x$ equals $0$ at $x = 1$, creating a vertical asymptote that splits the $x$-axis into $(-\infty, 1)$ and $(1, \infty)$. Because $x_0 = 0$ lies in $(-\infty, 1)$, the particular solution lives <strong>only</strong> on:
-    <div class="display">
-    $$y = \frac{1}{1 - x}, \qquad x \in (-\infty, 1)$$
-    </div>
-    <span class="zh"><strong>确定定义域：</strong>分母 $1 - x$ 在 $x = 1$ 处为 $0$，竖直渐近线把数轴切成了 $(-\infty, 1)$ 和 $(1, \infty)$ 两段。因为初始点 $x_0 = 0$ 落在 $(-\infty, 1)$ 里，所以特解的定义域<strong>只能</strong>是 $(-\infty, 1)$（不能写成 $x \neq 1$！）。</span>
-  </li>
-</ol>
+<div class="step-box">
+  <ol>
+    <li><strong>Check domain / equilibrium:</strong> Because $y$ is already in the denominator of $\dfrac{x}{y}$, $y \neq 0$ (there is no equilibrium solution $y = 0$). <span class="zh"><strong>检查定义域与平衡解：</strong>$y$ 在分母中，故 $y \neq 0$（不存在平衡解 $y = 0$）。</span></li>
+    <li><strong>Separate ($y \neq 0$):</strong> Multiply both sides by $y$ and $dx$: $y\,dy = x\,dx$. <span class="zh"><strong>分离变量：</strong>两边乘以 $y$ 和 $dx$ 得 $y\,dy = x\,dx$。</span></li>
+    <li><strong>Integrate both sides:</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-int">Power rule $\int u^1\,du = \frac{u^2}{2}$</a>
+      <div class="display">
+      $$\int y\,dy = \int x\,dx \quad\Longrightarrow\quad \frac{1}{2}y^2 = \frac{1}{2}x^2 + C_1$$
+      </div>
+      <span class="zh"><strong>两边积分：</strong>用幂次法则得 $\dfrac{1}{2}y^2 = \dfrac{1}{2}x^2 + C_1$。</span>
+    </li>
+    <li><strong>Substitute $(x_0, y_0) = (0, -3)$:</strong>
+      <div class="display">
+      $$\frac{1}{2}(-3)^2 = \frac{1}{2}(0)^2 + C_1 \quad\Longrightarrow\quad \frac{9}{2} = 0 + C_1 \quad\Longrightarrow\quad C_1 = \frac{9}{2}$$
+      </div>
+      <span class="zh"><strong>代入 $(0, -3)$：</strong>算得 $C_1 = \dfrac{9}{2}$。</span>
+    </li>
+    <li><strong>Multiply every term by $2$:</strong>
+      <div class="display">
+      $$2\left(\frac{1}{2}y^2\right) = 2\left(\frac{1}{2}x^2\right) + 2\left(\frac{9}{2}\right) \quad\Longrightarrow\quad y^2 = x^2 + 9$$
+      </div>
+      <span class="zh"><strong>两边每一项乘以 $2$：</strong>消去分数系数，得到隐式方程 $y^2 = x^2 + 9$。</span>
+    </li>
+    <li><strong>Take square roots:</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-even-root">Even roots &amp; $\pm$ branches</a>
+      <div class="display">
+      $$y = \pm\sqrt{x^2 + 9}$$
+      </div>
+      <span class="zh"><strong>开平方：</strong>得到两个候选分支 $y = \pm\sqrt{x^2 + 9}$。</span>
+    </li>
+    <li><strong>Test $x = 0$ in both branches:</strong>
+      <ul>
+        <li>Positive branch: $+\sqrt{0^2 + 9} = +\sqrt{9} = +3 \neq -3$ (rejected).</li>
+        <li>Negative branch: $-\sqrt{0^2 + 9} = -\sqrt{9} = -3$ (matches $y(0) = -3$!).</li>
+      </ul>
+      Keep <strong>only</strong> the negative branch:
+      <div class="display">
+      $$y = -\sqrt{x^2 + 9}$$
+      </div>
+      <span class="zh"><strong>把 $x = 0$ 代入两支检验：</strong>正分支给出 $+3 \neq -3$（舍去），负分支给出 $-3$（符合！），所以只保留负分支 $y = -\sqrt{x^2 + 9}$。</span>
+    </li>
+    <li><strong>3-Part Check (验算):</strong>
+      <ul>
+        <li>Initial condition: $y(0) = -\sqrt{0 + 9} = -3$. &#10003;</li>
+        <li>Differential equation (<a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-diff">power rule</a> + <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">chain rule</a>): write $y = -(x^2 + 9)^{1/2}$. Then:
+          <div class="display">
+          $$\frac{dy}{dx} = -\frac{1}{2}(x^2 + 9)^{-1/2} \cdot \frac{d}{dx}(x^2 + 9) = -\frac{1}{2}(x^2 + 9)^{-1/2} \cdot (2x) = -\frac{x}{\sqrt{x^2 + 9}} = \frac{x}{-\sqrt{x^2 + 9}} = \frac{x}{y} \quad\checkmark$$
+          </div>
+        </li>
+        <li>Domain: for all real $x$, $x^2 + 9 \ge 9 &gt; 0$, so $y \le -3 &lt; 0$ (never $0$, so $\frac{x}{y}$ is never division by $0$). Domain: $(-\infty, \infty)$.</li>
+      </ul>
+      <span class="zh"><strong>三步验算：</strong>$y(0) = -3$ &#10003;；改写成 $y = -(x^2+9)^{1/2}$，用幂次法则与链式法则求导得 $\frac{dy}{dx} = \frac{x}{y}$ &#10003;；对所有实数 $x$ 都有 $x^2+9 \ge 9 &gt; 0$ 且 $y \le -3 &lt; 0$，所以定义域为 $(-\infty, \infty)$。</span>
+    </li>
+  </ol>
+</div>
 
 <figure class="diagram">
-<svg viewBox="0 0 360 250" role="img" aria-label="Graph of y = 1/(1-x) showing the vertical asymptote at x = 1. The left branch on (-infinity, 1) passes through (0, 1) and is the particular solution. The right branch on (1, infinity) is disconnected and excluded.">
+<svg id="fig-sign-branches" viewBox="0 0 380 250" role="img" aria-label="Hyperbola y^2 = x^2 + 9 showing two branches separated by y = 0. The dashed gray upper branch y = +sqrt(x^2+9) passes through (0, 3) and is rejected. The solid green lower branch y = -sqrt(x^2+9) passes through (0, -3) and is selected.">
   <!-- Axes -->
-  <line x1="28" y1="125" x2="346" y2="125" stroke="#9a9a9a" stroke-width="1"/>
-  <line x1="160" y1="18" x2="160" y2="232" stroke="#9a9a9a" stroke-width="1"/>
-  <text x="349" y="129" font-size="12" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">x</text>
-  <text x="166" y="24" font-size="12" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">y</text>
+  <line x1="40" y1="125" x2="290" y2="125" stroke="#8a3b12" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <line x1="165" y1="18" x2="165" y2="234" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="171" y="24" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">y</text>
 
-  <!-- Tick labels -->
-  <text x="100" y="141" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">−1</text>
-  <text x="220" y="141" font-size="11" text-anchor="middle" fill="#8a3b12" font-family="system-ui" font-weight="bold">1</text>
-  <text x="280" y="141" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">2</text>
-  <text x="152" y="104" font-size="11" text-anchor="end" fill="#6b6b6b" font-family="system-ui">1</text>
+  <!-- Axis ticks (clear of vertices at ±3) -->
+  <text x="109" y="139" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">−2</text>
+  <text x="221" y="139" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">2</text>
+  <text x="157" y="49" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">4</text>
+  <text x="157" y="209" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">−4</text>
 
-  <!-- Vertical asymptote at x = 1 -->
-  <line x1="220" y1="20" x2="220" y2="230" stroke="#8a3b12" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <text x="226" y="36" font-size="11" fill="#8a3b12" font-family="system-ui">asymptote x = 1</text>
+  <!-- Upper branch y = +sqrt(x^2 + 9) (rejected, dashed gray) -->
+  <polyline points="53.0,25.0 60.0,29.0 67.0,32.8 74.0,36.5 81.0,40.1 88.0,43.6 95.0,46.9 102.0,50.0 109.0,52.9 116.0,55.5 123.0,57.9 130.0,60.0 137.0,61.8 144.0,63.2 151.0,64.2 158.0,64.8 165.0,65.0 172.0,64.8 179.0,64.2 186.0,63.2 193.0,61.8 200.0,60.0 207.0,57.9 214.0,55.5 221.0,52.9 228.0,50.0 235.0,46.9 242.0,43.6 249.0,40.1 256.0,36.5 263.0,32.8 270.0,29.0 277.0,25.0" fill="none" stroke="#9a9a9a" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <circle cx="165" cy="65" r="4" fill="#fffdf8" stroke="#6b6b6b" stroke-width="1.8"/>
+  <text x="165" y="92" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">(0, +3) rejected</text>
 
-  <!-- Left branch: valid particular solution on (-inf, 1) -->
-  <polyline points="40,116.7 100,112.5 130,108.3 160,100.0 175,91.7 190,75.0 199,53.6 205,25.0" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+  <!-- Lower branch y = -sqrt(x^2 + 9) (selected, bold green) -->
+  <polyline points="53.0,225.0 60.0,221.0 67.0,217.2 74.0,213.5 81.0,209.9 88.0,206.4 95.0,203.1 102.0,200.0 109.0,197.1 116.0,194.5 123.0,192.1 130.0,190.0 137.0,188.2 144.0,186.8 151.0,185.8 158.0,185.2 165.0,185.0 172.0,185.2 179.0,185.8 186.0,186.8 193.0,188.2 200.0,190.0 207.0,192.1 214.0,194.5 221.0,197.1 228.0,200.0 235.0,203.1 242.0,206.4 249.0,209.9 256.0,213.5 263.0,217.2 270.0,221.0 277.0,225.0" fill="none" stroke="#2f6b3a" stroke-width="2.6"/>
+  <circle cx="165" cy="185" r="4.5" fill="#2f6b3a"/>
+  <text x="165" y="166" font-size="11" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">(0, −3) selected</text>
 
-  <!-- Initial point (0, 1) -->
-  <circle cx="160" cy="100" r="4.5" fill="#2f6b3a"/>
-  <text x="148" y="88" font-size="11.5" text-anchor="end" fill="#2f6b3a" font-family="system-ui" font-weight="bold">(0, 1)</text>
-  <text x="42" y="96" font-size="11.5" fill="#2f6b3a" font-family="system-ui">valid branch: (−∞, 1)</text>
-
-  <!-- Right branch: excluded disconnected piece -->
-  <polyline points="235,225.0 241,196.4 250,175.0 265,158.3 280,150.0 310,141.7 340,137.5" fill="none" stroke="#9a9a9a" stroke-width="1.8" stroke-dasharray="4 3"/>
-  <text x="242" y="216" font-size="11" fill="#6b6b6b" font-family="system-ui">excluded (disconnected)</text>
+  <!-- Right-side labels -->
+  <text x="284" y="34" font-size="11" fill="#6b6b6b" font-family="system-ui">y = +√(x² + 9)</text>
+  <text x="284" y="120" font-size="10.5" fill="#8a3b12" font-family="system-ui" font-weight="bold">y = 0 (y' undef.)</text>
+  <text x="284" y="226" font-size="11" fill="#2f6b3a" font-family="system-ui" font-weight="bold">y = −√(x² + 9)</text>
 </svg>
-<figcaption>The formula $y = \frac{1}{1-x}$ has two disconnected branches separated by the vertical asymptote $x = 1$. Because $(0, 1)$ lies on the left branch (green), the particular solution's domain is $(-\infty, 1)$ only. <span class="zh">公式 $y = \frac{1}{1-x}$ 被竖直渐近线 $x = 1$ 分成互不相连的两支。因为初始点 $(0, 1)$ 在左支（绿色）上，所以特解的定义域仅限 $(-\infty, 1)$。</span></figcaption>
+<figcaption>The implicit equation $y^2 = x^2 + 9$ has two separate branches: $+\sqrt{x^2 + 9}$ above $y = 0$ and $-\sqrt{x^2 + 9}$ below $y = 0$. The initial condition $y(0) = -3$ selects only the green lower branch. <span class="zh">隐式方程 $y^2 = x^2 + 9$ 包含上下两支：上方 $+\sqrt{x^2 + 9}$ 与下方 $-\sqrt{x^2 + 9}$。初始条件 $y(0) = -3$ 只选中绿色下分支。</span></figcaption>
 </figure>
 
-<p class="step">Practice 2 · 练习 2</p>
+<!-- ===================================================================== -->
+<h2 id="step5">5. Domain restrictions: the largest connected open interval <span class="zh-inline">第 5 节：定义域限制：包含 $x_0$ 的最大开区间</span></h2>
 <p>
-  Solve $\dfrac{dy}{dx} = -\dfrac{x}{y}$ with $y(0) = -3$, and state the largest open interval containing $0$ on which the solution is defined. (Watch the endpoints where $y = 0$!)
+  This is one of the most tested details in AP Calculus BC (CED <strong>FUN-7.E.3</strong>). Follow these <strong>three domain rules</strong> on every particular solution:
 </p>
-<p class="zh">解 $\dfrac{dy}{dx} = -\dfrac{x}{y}$，$y(0) = -3$，并写出包含 $0$ 的最大开区间。（留意 $y = 0$ 的端点！）</p>
-<details>
-  <summary>Show the answer · 显示答案</summary>
+<p class="zh">这是 AP Calculus BC 最常考的细节之一（大纲 <strong>FUN-7.E.3</strong>）。求每道题的特解定义域时，务必同时检查下面这<strong>三条规则</strong>：</p>
+
+<div class="callout">
   <ol>
-    <li><strong>Separate:</strong> $y\,dy = -x\,dx$. <span class="zh"><strong>分离变量：</strong>$y\,dy = -x\,dx$。</span></li>
+    <li><strong>One connected interval containing $x_0$:</strong> A particular solution must be continuous and differentiable on a <em>single</em> connected piece containing $x_0$. Never write a union ($\cup$) or &ldquo;$x \neq 1$&rdquo;. <span class="zh"><strong>包含 $x_0$ 的单个连通区间：</strong>特解必须在包含 $x_0$ 的<em>单一</em>连续段上可导，绝不能写并集 $\cup$ 或“$x \neq 1$”。</span></li>
+    <li><strong>Check both $y(x)$ and $\dfrac{dy}{dx}$:</strong> Check where the formula for $y(x)$ fails (denominator $= 0$, square root $&lt; 0$, $\ln$ argument $\le 0$) <strong>AND</strong> where the original differential equation $\dfrac{dy}{dx}$ is undefined (for example, $y = 0$ in a denominator). <span class="zh"><strong>同时检查 $y(x)$ 和 $\dfrac{dy}{dx}$：</strong>既要看 $y(x)$ 公式本身在哪里无定义（分母为 $0$、偶次根号内 $&lt; 0$），也要看原微分方程 $\dfrac{dy}{dx}$ 在哪里无定义（例如分母里的 $y = 0$）。</span></li>
+    <li><strong>Always write an open interval $(a, b)$:</strong> Because derivatives on AP Calculus BC particular-solution domains are two-sided, drop endpoints where $y$ or $y'$ breaks down. <span class="zh"><strong>一律写成开区间 $(a, b)$：</strong>去掉使 $y$ 或 $y'$ 无定义的端点。</span></li>
+  </ol>
+</div>
+
+<p><strong>Standard Worked Solution 3:</strong> Solve $\dfrac{dy}{dx} = y^2$ with $y(0) = 1$, and state the largest open interval containing $0$ on which the solution is defined.</p>
+<p class="zh"><strong>标准解法 3：</strong>解初值问题 $\dfrac{dy}{dx} = y^2$，满足 $y(0) = 1$，并写出包含 $0$ 的最大开区间定义域。</p>
+
+<div class="step-box">
+  <ol>
+    <li><strong>Check equilibrium:</strong> Set $y^2 = 0 \implies y = 0$. Since $y(0) = 1 \neq 0$, $y = 0$ is not our solution. <span class="zh"><strong>检查平衡解：</strong>$y^2 = 0 \implies y = 0$，不经过 $(0, 1)$。</span></li>
+    <li><strong>Separate ($y \neq 0$):</strong> Divide by $y^2$ and multiply by $dx$, rewriting $\frac{1}{y^2}$ as a negative power $y^{-2}$:
+      <div class="display">
+      $$\frac{1}{y^2}\,dy = 1\,dx \quad\Longrightarrow\quad y^{-2}\,dy = dx$$
+      </div>
+      <span class="zh"><strong>分离变量并改写为负指数：</strong>$\dfrac{1}{y^2}\,dy = dx$，即 $y^{-2}\,dy = dx$。</span>
+    </li>
+    <li><strong>Integrate via power rule ($n = -2$):</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-int">Power rule $\int y^n\,dy = \frac{y^{n+1}}{n+1}$</a>
+      <div class="display">
+      $$\int y^{-2}\,dy = \frac{y^{-2+1}}{-2+1} = \frac{y^{-1}}{-1} = -\frac{1}{y}, \qquad \int 1\,dx = x + C$$
+      </div>
+      So:
+      <div class="display">
+      $$-\frac{1}{y} = x + C$$
+      </div>
+      <span class="zh"><strong>用幂次法则积分：</strong>$\int y^{-2}\,dy = \frac{y^{-1}}{-1} = -\frac{1}{y}$，得到 $-\dfrac{1}{y} = x + C$。</span>
+    </li>
+    <li><strong>Substitute $(x_0, y_0) = (0, 1)$:</strong>
+      <div class="display">
+      $$-\frac{1}{1} = 0 + C \quad\Longrightarrow\quad -1 = C$$
+      </div>
+      Putting $C = -1$ back in gives $-\dfrac{1}{y} = x - 1$.
+      <span class="zh"><strong>代入 $(0, 1)$：</strong>算出 $C = -1$，代回得 $-\dfrac{1}{y} = x - 1$。</span>
+    </li>
+    <li><strong>Flip the sign (multiply both sides by $-1$):</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-reciprocal-sign">Sign flip &amp; reciprocal</a>
+      <div class="display">
+      $$(-1)\left(-\frac{1}{y}\right) = (-1)(x - 1) \quad\Longrightarrow\quad \frac{1}{y} = 1 - x$$
+      </div>
+      <span class="zh"><strong>两边乘以 $-1$ 变号：</strong>得到 $\dfrac{1}{y} = 1 - x$。</span>
+    </li>
+    <li><strong>Take reciprocals of both sides:</strong>
+      <div class="display">
+      $$y = \frac{1}{1 - x}$$
+      </div>
+      <span class="zh"><strong>两边同时取倒数：</strong>解得 $y = \dfrac{1}{1 - x}$。</span>
+    </li>
+    <li><strong>Find the largest open interval containing $x_0 = 0$:</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-domain-asymptotes">Asymptotes &amp; connected domain</a>
+      Both $y = \frac{1}{1-x}$ and $\frac{dy}{dx} = y^2 = \frac{1}{(1-x)^2}$ have denominator $1 - x = 0$ at $x = 1$ (a vertical asymptote, Unit 1.14). That single asymptote splits $(-\infty, \infty)$ into two disconnected pieces: $(-\infty, 1)$ and $(1, \infty)$. Because $x_0 = 0 \in (-\infty, 1)$, the particular solution exists <strong>only</strong> on:
+      <div class="display">
+      $$y = \frac{1}{1 - x}, \qquad x \in (-\infty, 1)$$
+      </div>
+      <span class="zh"><strong>确定包含 $x_0 = 0$ 的最大开区间：</strong>$y$ 与 $y' = \frac{1}{(1-x)^2}$ 的分母都在 $x = 1$ 处为 $0$（竖直渐近线，第 1.14 节），把数轴分成不相连的 $(-\infty, 1)$ 与 $(1, \infty)$。因为 $x_0 = 0$ 在左半段，所以定义域<strong>仅限</strong> $(-\infty, 1)$。</span>
+    </li>
+    <li><strong>3-Part Check (验算):</strong>
+      $y(0) = \frac{1}{1 - 0} = 1$ &#10003;. Write $y = (1 - x)^{-1}$; by power rule + chain rule, $y' = -1(1 - x)^{-2}\cdot\frac{d}{dx}(1 - x) = -(1 - x)^{-2}\cdot(-1) = \frac{1}{(1 - x)^2} = y^2$ &#10003;.
+      <span class="zh"><strong>三步验算：</strong>$y(0) = 1$ &#10003;；把 $y = (1-x)^{-1}$ 用幂次与链式法则求导得 $y' = -(1-x)^{-2}(-1) = \frac{1}{(1-x)^2} = y^2$ &#10003;。</span>
+    </li>
+  </ol>
+</div>
+
+<figure class="diagram">
+<svg id="fig-asymptote-domain" viewBox="0 0 380 250" role="img" aria-label="Graph of y = 1/(1-x) with a vertical asymptote at x = 1. The solid green branch on (-infinity, 1) passes through (0, 1). The dashed gray branch on (1, infinity) is excluded because it is disconnected from x0 = 0.">
+  <!-- Axes -->
+  <line x1="28" y1="125" x2="345" y2="125" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="145" y1="18" x2="145" y2="232" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="349" y="129" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">x</text>
+  <text x="151" y="24" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">y</text>
+
+  <!-- Vertical asymptote x = 1 -->
+  <line x1="195" y1="20" x2="195" y2="230" stroke="#8a3b12" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="202" y="34" font-size="11" fill="#8a3b12" font-family="system-ui" font-weight="bold">asymptote x = 1</text>
+
+  <!-- Left valid branch on (-inf, 1) -->
+  <polyline points="35.0,117.5 55.0,116.4 75.0,115.0 95.0,113.0 115.0,110.0 130.0,106.5 145.0,101.0 157.5,93.0 170.0,77.0 177.5,56.4 182.5,29.0" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+  <circle cx="145" cy="101" r="4.5" fill="#2f6b3a"/>
+  <text x="135" y="92" font-size="11" text-anchor="end" fill="#2f6b3a" font-family="system-ui" font-weight="bold">(0, 1)</text>
+  <text x="32" y="54" font-size="11" fill="#2f6b3a" font-family="system-ui" font-weight="bold">valid branch: (−∞, 1)</text>
+
+  <!-- Right excluded branch on (1, inf) -->
+  <polyline points="207.5,221.0 212.5,193.6 220.0,173.0 232.5,157.0 245.0,149.0 265.0,142.1 285.0,138.3 305.0,135.9 320.0,134.6" fill="none" stroke="#9a9a9a" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="218" y="210" font-size="10.5" fill="#6b6b6b" font-family="system-ui">excluded (disconnected)</text>
+
+  <!-- Domain highlight bar on x-axis for (-inf, 1) -->
+  <line x1="28" y1="125" x2="195" y2="125" stroke="#2f6b3a" stroke-width="2.5"/>
+  <circle cx="195" cy="125" r="4" fill="#fffdf8" stroke="#8a3b12" stroke-width="1.8"/>
+
+  <!-- Tick labels -->
+  <text x="95" y="142" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">−1</text>
+  <text x="145" y="142" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="195" y="142" font-size="10.5" text-anchor="middle" fill="#8a3b12" font-family="system-ui" font-weight="bold">1</text>
+  <text x="245" y="142" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">2</text>
+</svg>
+<figcaption>The vertical asymptote $x = 1$ splits $y = \frac{1}{1-x}$ into two disconnected pieces. Only the green piece on $(-\infty, 1)$ contains $(0, 1)$, so the open circle at $x = 1$ caps the domain at $(-\infty, 1)$. <span class="zh">竖直渐近线 $x = 1$ 把 $y = \frac{1}{1-x}$ 切成两段互不相连的图像。只有左边的绿色分支 $(-\infty, 1)$ 经过 $(0, 1)$，在 $x = 1$ 处用空心圆断开。</span></figcaption>
+</figure>
+
+<p class="step">Practice 2 &middot; 练习 2</p>
+<p>
+  Solve $\dfrac{dy}{dx} = -\dfrac{x}{y}$ with $y(0) = -3$, and find the largest open interval containing $0$ on which the solution is defined. Check <strong>both</strong> the radical $y(x)$ and the derivative $\dfrac{dy}{dx}$ at the endpoints!
+</p>
+<p class="zh">解 $\dfrac{dy}{dx} = -\dfrac{x}{y}$、$y(0) = -3$，并找出包含 $0$ 的最大开区间。请同时检查根号 $y(x)$ 和原导数 $\dfrac{dy}{dx}$ 在端点处的情况！</p>
+<details>
+  <summary>Show the line-by-line solution &middot; 显示逐行解答</summary>
+  <ol>
+    <li><strong>Separate ($y \neq 0$):</strong> Multiply by $y$ and $dx$: $y\,dy = -x\,dx$. <span class="zh"><strong>分离变量（$y \neq 0$）：</strong>$y\,dy = -x\,dx$。</span></li>
     <li><strong>Integrate:</strong> $\dfrac{1}{2}y^2 = -\dfrac{1}{2}x^2 + C_1$. <span class="zh"><strong>积分：</strong>$\dfrac{1}{2}y^2 = -\dfrac{1}{2}x^2 + C_1$。</span></li>
-    <li><strong>Plug in $(0, -3)$:</strong> $\dfrac{9}{2} = 0 + C_1 \implies C_1 = \dfrac{9}{2}$. Multiply by $2$: $y^2 = 9 - x^2$. <span class="zh"><strong>代入 $(0, -3)$：</strong>$C_1 = \frac{9}{2}$，两边乘 $2$ 得 $y^2 = 9 - x^2$。</span></li>
-    <li><strong>Pick the sign branch:</strong> Since $y(0) = -3 &lt; 0$, choose the negative root:
+    <li><strong>Substitute $(0, -3)$:</strong>
+      <div class="display">
+      $$\frac{1}{2}(-3)^2 = -\frac{1}{2}(0)^2 + C_1 \quad\Longrightarrow\quad \frac{9}{2} = C_1$$
+      </div>
+      <span class="zh"><strong>代入 $(0, -3)$：</strong>算得 $C_1 = \dfrac{9}{2}$。</span>
+    </li>
+    <li><strong>Multiply by $2$:</strong> $y^2 = -x^2 + 9 = 9 - x^2$. <span class="zh"><strong>两边乘以 $2$：</strong>$y^2 = 9 - x^2$。</span></li>
+    <li><strong>Pick the sign branch:</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-even-root">$\pm$ branch selection</a> Taking square roots gives $y = \pm\sqrt{9 - x^2}$. At $x = 0$, $+\sqrt{9 - 0} = +3 \neq -3$ while $-\sqrt{9 - 0} = -3$. Keep the negative branch:
       <div class="display">
       $$y = -\sqrt{9 - x^2}$$
       </div>
+      <span class="zh"><strong>选对符号分支：</strong>开根号得 $y = \pm\sqrt{9 - x^2}$，因 $y(0) = -3 &lt; 0$，只取负分支 $y = -\sqrt{9 - x^2}$。</span>
     </li>
-    <li><strong>Domain:</strong> Inside the square root we need $9 - x^2 \ge 0$, i.e., $-3 \le x \le 3$. However, at $x = \pm 3$ we get $y = 0$, which makes $\dfrac{dy}{dx} = -\dfrac{x}{y}$ undefined (vertical tangent lines). Therefore the solution is differentiable only on the <strong>open</strong> interval:
-      <div class="display">
-      $$x \in (-3, 3)$$
-      </div>
-      <span class="zh"><strong>定义域：</strong>根号内需要 $9 - x^2 \ge 0$（即 $-3 \le x \le 3$）。但在端点 $x = \pm 3$ 处 $y = 0$，会导致原微分方程 $\dfrac{dy}{dx} = -\dfrac{x}{y}$ 分母为 $0$（竖直切线，不可导）。所以解的定义域是<strong>开区间</strong> $(-3, 3)$。</span>
+    <li><strong>Check both $y(x)$ and $\dfrac{dy}{dx}$ for the domain:</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-domain-radicals">Radical vs. derivative domain</a>
+      <ul>
+        <li>Inside the square root, we need $9 - x^2 \ge 0 \implies x^2 \le 9 \implies -3 \le x \le 3$.</li>
+        <li>At the endpoints $x = -3$ and $x = 3$, $y = -\sqrt{9 - 9} = 0$. Plugging $y = 0$ into the differential equation $\dfrac{dy}{dx} = -\dfrac{x}{y}$ gives division by $0$ (vertical tangent lines at $(-3, 0)$ and $(3, 0)$)!</li>
+        <li>Therefore $y$ is differentiable only on the <strong>open</strong> interval $(-3, 3)$:
+          <div class="display">
+          $$y = -\sqrt{9 - x^2}, \qquad x \in (-3, 3)$$
+          </div>
+        </li>
+      </ul>
+      <span class="zh"><strong>同时检查 $y(x)$ 和 $\dfrac{dy}{dx}$ 的定义域：</strong>根号内要求 $9 - x^2 \ge 0$，即 $-3 \le x \le 3$；但在两个端点 $x = \pm 3$ 处 $y = 0$，代回 $\dfrac{dy}{dx} = -\dfrac{x}{y}$ 会出现除以 $0$（图形上有竖直切线，不可导），因此必须去掉端点，定义域为<strong>开区间</strong> $(-3, 3)$。</span>
     </li>
+    <li><strong>Check (验算):</strong> $y(0) = -\sqrt{9} = -3$ &#10003;; $y' = -\frac{1}{2}(9 - x^2)^{-1/2}(-2x) = \frac{x}{\sqrt{9 - x^2}} = -\frac{x}{-\sqrt{9 - x^2}} = -\frac{x}{y}$ for all $x \in (-3, 3)$ &#10003;. <span class="zh"><strong>验算：</strong>$y(0) = -3$ &#10003;；在 $(-3, 3)$ 上 $y' = -\frac{x}{y}$ &#10003;。</span></li>
   </ol>
 </details>
 
-<h2 id="step6">6. When no elementary antiderivative exists: FTC form <span class="zh-inline">第 6 节：积不出初等函数时：用定积分写特解</span></h2>
+<figure class="diagram">
+<svg id="fig-radical-open-domain" viewBox="0 0 380 258" role="img" aria-label="Circle x^2 + y^2 = 9. The upper semicircle +sqrt(9-x^2) is dashed gray. The lower semicircle -sqrt(9-x^2) is solid green passing through (0, -3). Open circles at (-3, 0) and (3, 0) have vertical dashed tangent lines showing dy/dx is undefined at y = 0, giving the open interval (-3, 3).">
+  <!-- Axes -->
+  <line x1="35" y1="132" x2="345" y2="132" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="175" y1="18" x2="175" y2="246" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="349" y="136" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">x</text>
+  <text x="181" y="24" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">y</text>
+
+  <!-- Upper semicircle (excluded, dashed gray, r=85 centered at 175,132) -->
+  <path d="M 90 132 A 85 85 0 0 1 260 132" fill="none" stroke="#9a9a9a" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <text x="248" y="44" font-size="10.5" text-anchor="start" fill="#6b6b6b" font-family="system-ui">excluded: +√(9 − x²)</text>
+
+  <!-- Lower semicircle (selected, bold green) -->
+  <path d="M 90 132 A 85 85 0 0 0 260 132" fill="none" stroke="#2f6b3a" stroke-width="2.6"/>
+  <circle cx="175" cy="217" r="4.5" fill="#2f6b3a"/>
+  <text x="186" y="232" font-size="11" fill="#2f6b3a" font-family="system-ui" font-weight="bold">(0, −3)</text>
+  <text x="175" y="198" font-size="11" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">y = −√(9 − x²)</text>
+
+  <!-- Open interval highlight on x-axis -->
+  <line x1="90" y1="132" x2="260" y2="132" stroke="#2f6b3a" stroke-width="2.2"/>
+  <text x="175" y="114" font-size="10.5" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">open domain: (−3, 3)</text>
+
+  <!-- Vertical tangent markers & open circles at (-3, 0) and (3, 0) -->
+  <line x1="90" y1="94" x2="90" y2="170" stroke="#8a3b12" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="260" y1="94" x2="260" y2="170" stroke="#8a3b12" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <circle cx="90" cy="132" r="4.5" fill="#fffdf8" stroke="#8a3b12" stroke-width="2"/>
+  <circle cx="260" cy="132" r="4.5" fill="#fffdf8" stroke="#8a3b12" stroke-width="2"/>
+
+  <text x="79" y="150" font-size="10.5" text-anchor="end" fill="#8a3b12" font-family="system-ui" font-weight="bold">(−3, 0)</text>
+  <text x="270" y="150" font-size="10.5" text-anchor="start" fill="#8a3b12" font-family="system-ui" font-weight="bold">(3, 0)</text>
+  <text x="268" y="94" font-size="10.5" text-anchor="start" fill="#8a3b12" font-family="system-ui">vertical tangent</text>
+  <text x="268" y="112" font-size="10.5" text-anchor="start" fill="#8a3b12" font-family="system-ui">(y = 0, y' undef.)</text>
+</svg>
+<figcaption>Even though $y = -\sqrt{9 - x^2}$ can be plugged in at $x = \pm 3$, the circle has vertical tangents at $(-3, 0)$ and $(3, 0)$ where $\frac{dy}{dx} = -\frac{x}{y}$ divides by $0$. Open circles at both ends leave the open domain $(-3, 3)$. <span class="zh">虽然 $x = \pm 3$ 能代进根式，但圆在 $(-3, 0)$ 与 $(3, 0)$ 处有竖直切线，此时 $\frac{dy}{dx} = -\frac{x}{y}$ 的分母为 $0$。两端都要用空心圆去掉，所以定义域是开区间 $(-3, 3)$。</span></figcaption>
+</figure>
+
+<!-- ===================================================================== -->
+<h2 id="step6">6. When no elementary antiderivative exists: FTC integral form <span class="zh-inline">第 6 节：积不出初等函数时：用定积分写特解</span></h2>
 <p>
-  Now try one more twist (CED <strong>FUN-7.E.2</strong>). Look at:
+  Now look at one more AP Calculus BC situation (CED <strong>FUN-7.E.2</strong>):
 </p>
-<p class="zh">再看最后一个考点（大纲 <strong>FUN-7.E.2</strong>）：</p>
+<p class="zh">再看 7.7 节的最后一个重要情形（大纲 <strong>FUN-7.E.2</strong>）：</p>
 <div class="display">
 $$\frac{dy}{dx} = e^{-x^2}, \qquad y(1) = 3$$
 </div>
-<p>
-  There is not even a $y$ on the right side—yet no elementary formula (polynomial, exponential, trig, log) has derivative $e^{-x^2}$. So normal antidifferentiation gets stuck!
-</p>
-<p class="zh">右边甚至没有 $y$，但没有任何初等函数（多项式、指数、三角、对数）的导数是 $e^{-x^2}$，所以常规求原函数会卡住！</p>
 
-<p class="step">Try first · 先自己想</p>
+<p class="step">Try first &middot; 先自己想 (Show the limit)</p>
 <p>
-  Define the accumulation function $F(x) = 3 + \displaystyle\int_1^x e^{-t^2}\,dt$. Using the Fundamental Theorem of Calculus from Unit 6, compute: (a) $F(1)$, and (b) $F'(x)$.
+  Separate variables: $dy = e^{-x^2}\,dx$. Try to find an elementary formula for $\int e^{-x^2}\,dx$ using the power rule, $u$-substitution ($u = -x^2$), integration by parts, or partial fractions. Where does every method get stuck?
 </p>
-<p class="zh">定义累积函数 $F(x) = 3 + \displaystyle\int_1^x e^{-t^2}\,dt$。用第 6 单元的微积分基本定理计算：(a) $F(1)$；(b) $F'(x)$。</p>
+<p class="zh">先分离变量得到 $dy = e^{-x^2}\,dx$。试着用幂次法则、$u$-换元（$u = -x^2$）、分部积分或部分分式去算 $\int e^{-x^2}\,dx$。为什么每种方法都会卡住？</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
+  <summary>Show why elementary methods get stuck &middot; 显示原因</summary>
+  <p>
+    If we try $u = -x^2$, then $du = -2x\,dx$&mdash;there is an extra $x$ that does not appear in $e^{-x^2}\,dx$! (Be careful not to confuse $\int e^{-x^2}\,dx$ with $\int 2x e^{-x^2}\,dx$, where $u$-substitution works.) In fact, no combination of polynomials, exponentials, logs, or trig functions has derivative $e^{-x^2}$.
+  </p>
+  <p class="zh">如果令 $u = -x^2$，则 $du = -2x\,dx$——式子里却没有多出来的 $x$！（千万别把 $\int e^{-x^2}\,dx$ 和能换元的 $\int 2xe^{-x^2}\,dx$ 搞混。）事实上，没有任何初等函数的导数等于 $e^{-x^2}$。</p>
+</details>
+
+<p>
+  To finish without an elementary antiderivative, we bridge back to two facts from Unit 6: <a class="kp-link" href="../reference/knowledge-point-index.html#kp-ftc-part1">FTC Part 1</a> ($\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$) and the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-ftc-zero-width">zero-width definite integral</a> ($\int_a^a f(t)\,dt = 0$).
+</p>
+<p class="zh">遇到积不出初等原函数的情况，我们回到第 6 单元的两个工具：<a class="kp-link" href="../reference/knowledge-point-index.html#kp-ftc-part1">微积分基本定理第一部分</a>（$\frac{d}{dx}\int_a^x f(t)\,dt = f(x)$）以及<a class="kp-link" href="../reference/knowledge-point-index.html#kp-ftc-zero-width">上下限相等时积分为零</a>（$\int_a^a f(t)\,dt = 0$）。</p>
+
+<p class="step">Try first &middot; 先自己想 (Verify the FTC form)</p>
+<p>
+  Define the <strong>accumulation function</strong> (累积函数) $F(x) = 3 + \displaystyle\int_1^x e^{-t^2}\,dt$. Compute step by step: (a) $F(1)$, and (b) $F'(x)$.
+</p>
+<p class="zh">定义<strong>累积函数</strong> $F(x) = 3 + \displaystyle\int_1^x e^{-t^2}\,dt$。一步一步算出：(a) $F(1)$；(b) $F'(x)$。</p>
+<details>
+  <summary>Show the step-by-step verification &middot; 显示逐行验算</summary>
   <ul>
-    <li>(a) $F(1) = 3 + \displaystyle\int_1^1 e^{-t^2}\,dt = 3 + 0 = 3$. It hits the initial condition! ✓ <span class="zh">(a) 积分上下限相同时积分为 $0$，得 $F(1) = 3$，满足初始条件！✓</span></li>
-    <li>(b) $F'(x) = 0 + e^{-x^2} = e^{-x^2}$. It satisfies the differential equation! ✓ <span class="zh">(b) 按微积分基本定理求导得 $F'(x) = e^{-x^2}$，满足微分方程！✓</span></li>
+    <li><strong>(a) Initial condition:</strong> Replace $x$ with $1$:
+      <div class="display">
+      $$F(1) = 3 + \int_1^1 e^{-t^2}\,dt = 3 + 0 = 3 \quad\checkmark$$
+      </div>
+      <span class="zh"><strong>(a) 初始条件：</strong>把 $x$ 换成 $1$，由 $\int_1^1 e^{-t^2}\,dt = 0$ 得 $F(1) = 3$。&#10003;</span>
+    </li>
+    <li><strong>(b) Differential equation:</strong> Differentiate term by term using FTC Part 1 (since $e^{-t^2}$ is continuous everywhere):
+      <div class="display">
+      $$F'(x) = \frac{d}{dx}(3) + \frac{d}{dx}\!\left(\int_1^x e^{-t^2}\,dt\right) = 0 + e^{-x^2} = e^{-x^2} \quad\checkmark$$
+      </div>
+      <span class="zh"><strong>(b) 微分方程：</strong>逐项求导，常数 $3$ 的导数是 $0$，再用微积分基本定理第一部分得 $F'(x) = e^{-x^2}$。&#10003;</span>
+    </li>
   </ul>
 </details>
 
 <p>
-  In general, whenever $\dfrac{dy}{dx} = f(x)$ and $y(a) = y_0$ (with $f$ continuous on an interval containing $a$), the exact particular solution is:
+  <strong>General FTC rule for particular solutions:</strong> <a class="kp-link" href="../reference/separation-of-variables.html#kp-ref-ftc">Ref: FTC integral form</a> Whenever $\dfrac{dy}{dx} = f(x)$ with $y(a) = y_0$ and $f$ is continuous on an open interval $I$ containing $a$, the exact particular solution on $I$ is:
 </p>
-<p class="zh">一般地，只要 $\dfrac{dy}{dx} = f(x)$ 且 $y(a) = y_0$（$f$ 在包含 $a$ 的区间上连续），精确特解就可以写成：</p>
+<p class="zh"><strong>用定积分写特解的一般公式：</strong>只要 $\dfrac{dy}{dx} = f(x)$、$y(a) = y_0$，且 $f$ 在包含 $a$ 的开区间 $I$ 上连续，特解在 $I$ 上就是：</p>
 <div class="display">
 $$y(x) = y_0 + \int_a^x f(t)\,dt$$
 </div>
-<p>
-  Notice the three pieces: start at $y_0$, put the initial $x$-value $a$ at the <strong>lower limit</strong>, and use a dummy variable like $t$ inside the integral so it does not collide with $x$.
-</p>
-<p class="zh">记住三个位置：前面加 $y_0$，初始横坐标 $a$ 放在<strong>积分下限</strong>，积分号里改用哑变量 $t$ 以免和上限 $x$ 冲突。</p>
+<ul>
+  <li><strong>$y_0$:</strong> the starting $y$-value at $x = a$ (here $3$). <span class="zh"><strong>$y_0$：</strong>在 $x = a$ 处的起始纵坐标（本例是 $3$）。</span></li>
+  <li><strong>Lower limit $a$:</strong> the initial $x$-value (here $1$), so at $x = a$ the integral becomes $\int_a^a f(t)\,dt = 0$. <span class="zh"><strong>积分下限 $a$：</strong>初始横坐标（本例是 $1$），保证 $x = a$ 时积分刚好归零。</span></li>
+  <li><strong>Dummy variable $t$:</strong> a placeholder inside the integral so $x$ appears only at the upper limit. <span class="zh"><strong>哑变量 $t$：</strong>积分内部用 $t$ 占位，让真正的自变量 $x$ 只出现在积分上限。</span></li>
+</ul>
 
-<p class="step">Practice 3 · 练习 3</p>
+<figure class="diagram">
+<svg id="fig-ftc-accumulation" viewBox="0 0 400 230" role="img" aria-label="Graph of f(t) = e^(-t^2). The shaded blue region from t = 1 to t = x represents the definite integral from 1 to x of e^(-t^2) dt. Adding this shaded area to 3 gives y(x) = 3 + integral from 1 to x of e^(-t^2) dt.">
+  <!-- Shaded area under f(t) = e^(-t^2) from t = 1 to t = 1.8 -->
+  <polygon points="185.0,190.0 185.0,138.5 196.0,148.3 207.0,156.8 218.0,164.2 229.0,170.3 240.0,175.2 251.0,179.2 262.0,182.2 273.0,184.5 273.0,190.0" fill="#4a6fa5" fill-opacity="0.28"/>
+
+  <!-- Axes -->
+  <line x1="36" y1="190" x2="365" y2="190" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="75" y1="22" x2="75" y2="205" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="370" y="194" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">t</text>
+  <text x="81" y="28" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">f(t)</text>
+
+  <!-- Vertical markers at t = 1 and t = x (1.8) -->
+  <line x1="185" y1="138.5" x2="185" y2="190" stroke="#8a3b12" stroke-width="1.6"/>
+  <line x1="273" y1="184.5" x2="273" y2="190" stroke="#2f6b3a" stroke-width="1.8"/>
+
+  <!-- Curve f(t) = e^(-t^2) for t >= 0 (keeps left of vertical axis clean for tick 1) -->
+  <polyline points="75.0,50.0 86.0,51.4 97.0,55.5 108.0,62.0 119.0,70.7 130.0,81.0 141.0,92.3 152.0,104.2 163.0,116.2 174.0,127.7 185.0,138.5 196.0,148.3 207.0,156.8 218.0,164.2 229.0,170.3 240.0,175.2 251.0,179.2 262.0,182.2 273.0,184.5 284.0,186.2 295.0,187.4 306.0,188.3 317.0,188.9 328.0,189.3 339.0,189.6 350.0,189.7" fill="none" stroke="#1d1d1f" stroke-width="2.2"/>
+
+  <!-- Labels -->
+  <text x="128" y="64" font-size="11" fill="#1d1d1f" font-family="Georgia, serif">f(t) = e<tspan baseline-shift="super" font-size="8.5">−t²</tspan></text>
+  <text x="185" y="207" font-size="11" text-anchor="middle" fill="#8a3b12" font-family="system-ui" font-weight="bold">a = 1</text>
+  <text x="273" y="207" font-size="11" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">x</text>
+  <text x="75" y="207" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="68" y="54" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">1</text>
+
+  <!-- Callout annotations in upper-right clear zone -->
+  <text x="216" y="42" font-size="11" fill="#2f6b3a" font-family="system-ui" font-weight="bold">y(x) = 3 + ∫<tspan baseline-shift="sub" font-size="8.5">1</tspan><tspan baseline-shift="super" font-size="8.5">x</tspan> e<tspan baseline-shift="super" font-size="8.5">−t²</tspan> dt</text>
+  <text x="216" y="66" font-size="10.5" fill="#8a3b12" font-family="system-ui">y(1) = 3 + 0 = 3</text>
+  <text x="216" y="90" font-size="10.5" fill="#1d1d1f" font-family="system-ui">y'(x) = f(x) = e<tspan baseline-shift="super" font-size="8.5">−x²</tspan></text>
+
+  <text x="235" y="130" font-size="10.5" fill="#4a6fa5" font-family="system-ui" font-weight="bold">shaded area =</text>
+  <text x="235" y="154" font-size="10.5" fill="#4a6fa5" font-family="system-ui">∫<tspan baseline-shift="sub" font-size="8.5">1</tspan><tspan baseline-shift="super" font-size="8.5">x</tspan> e<tspan baseline-shift="super" font-size="8.5">−t²</tspan> dt</text>
+</svg>
+<figcaption>Visualizing $y(x) = 3 + \int_1^x e^{-t^2}\,dt$: the signed shaded area from $t = 1$ to $t = x$ accumulates smoothly from $0$ when $x = 1$ (so $y(1) = 3$), and by FTC Part 1 its rate of change with respect to $x$ is the height $f(x) = e^{-x^2}$. <span class="zh">直观理解 $y(x) = 3 + \int_1^x e^{-t^2}\,dt$：蓝色阴影面积从 $t = 1$ 累积到 $t = x$。当 $x = 1$ 时面积为 $0$（满足 $y(1) = 3$），且由微积分基本定理第一部分，面积随 $x$ 的变化率正好等于右边界的高度 $f(x) = e^{-x^2}$。</span></figcaption>
+</figure>
+
+<p class="step">Practice 3 &middot; 练习 3</p>
 <p>
-  Write the particular solution of $\dfrac{dy}{dx} = \sin(x^2)$ with $y(2) = -5$ as an integral-defined function.
+  Write the particular solution of $\dfrac{dy}{dx} = \sin(x^2)$ with $y(2) = -5$ as an integral-defined function, state its domain, and write out the 2-line check of $y(2)$ and $y'(x)$.
 </p>
-<p class="zh">用定积分形式写出 $\dfrac{dy}{dx} = \sin(x^2)$ 满足 $y(2) = -5$ 的特解。</p>
+<p class="zh">用积分定义函数写出 $\dfrac{dy}{dx} = \sin(x^2)$ 满足 $y(2) = -5$ 的特解，写出定义域，并给出 $y(2)$ 与 $y'(x)$ 的两行验算。</p>
 <details>
-  <summary>Show the answer · 显示答案</summary>
+  <summary>Show the solution &middot; 显示解答</summary>
+  <p>
+    Here $a = 2$, $y_0 = -5$, and $f(t) = \sin(t^2)$ (continuous for all real $t$):
+  </p>
   <div class="display">
-  $$y(x) = -5 + \int_2^x \sin(t^2)\,dt$$
+  $$y(x) = -5 + \int_2^x \sin(t^2)\,dt, \qquad x \in (-\infty, \infty)$$
   </div>
-  <p>Check: $y(2) = -5 + \int_2^2 \sin(t^2)\,dt = -5$ ✓, and $y'(x) = \sin(x^2)$ ✓.</p>
-  <p class="zh">验算：$y(2) = -5 + 0 = -5$ ✓，且 $y'(x) = \sin(x^2)$ ✓。</p>
+  <p>
+    <strong>Check (验算):</strong><br>
+    1. $y(2) = -5 + \displaystyle\int_2^2 \sin(t^2)\,dt = -5 + 0 = -5$ &#10003;<br>
+    2. $y'(x) = \dfrac{d}{dx}(-5) + \dfrac{d}{dx}\!\left(\displaystyle\int_2^x \sin(t^2)\,dt\right) = 0 + \sin(x^2) = \sin(x^2)$ &#10003;
+  </p>
+  <p class="zh">这里 $a = 2$、$y_0 = -5$、$f(t) = \sin(t^2)$（对所有实数连续），故特解为 $y(x) = -5 + \int_2^x \sin(t^2)\,dt$，定义域 $(-\infty, \infty)$。验算：$y(2) = -5 + 0 = -5$ &#10003;，$y'(x) = \sin(x^2)$ &#10003;。</p>
 </details>
 
-<h2 id="quiz">7. Check yourself <span class="zh-inline">自测</span></h2>
+<!-- ===================================================================== -->
+<h2 id="kp-index">7. Categorized Knowledge-Point Index <span class="zh-inline">第 7 节：本课知识点分类索引</span></h2>
+<p>
+  Every prerequisite algebra rule, Unit 1&ndash;6 theorem, and Unit 7 method used in Lesson 0012 is classified below. Click any link to jump directly to its full explanation and worked mini-example.
+</p>
+<p class="zh">第 0012 课用到的每一条代数法则、第 1&ndash;6 单元定理和第 7 单元方法都按类别整理在下面。点击任意链接即可直达该知识点的详细讲解与小例题。</p>
+
+<div class="kp-category">
+  <h3>Category A &middot; Algebra, Exponents, Logarithms &amp; Absolute Value <span class="zh-inline">A 类：代数、指数、对数与绝对值</span></h3>
+  <table class="kp-table">
+    <tr>
+      <th>Knowledge Point <span class="zh-inline">知识点</span></th>
+      <th>Where Used in Topic 7.7 <span class="zh-inline">在 7.7 中的用法</span></th>
+      <th>Jump to Explanation <span class="zh-inline">直达讲解</span></th>
+    </tr>
+    <tr>
+      <td>Absolute Value Definition <span class="zh">绝对值定义</span></td>
+      <td>$|y| = A \implies y = \pm A$; $|y| = y$ when $y \ge 0$ <span class="zh">解出 $\pm$ 分支；当 $y \ge 0$ 时去绝对值</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-abs-def">KP Index: #kp-abs-def</a></td>
+    </tr>
+    <tr>
+      <td>Exponential &amp; Log Laws <span class="zh">指数与对数法则</span></td>
+      <td>$e^{\ln y} = y$, $e^{a+b} = e^a e^b$, $e^{\ln 2} = 2$, $e^u &gt; 0$ <span class="zh">两边指数化消去 $\ln$ 并拆出常数因子</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-exp-laws">KP Index: #kp-exp-laws</a></td>
+    </tr>
+    <tr>
+      <td>Even Roots &amp; $\pm$ Branches <span class="zh">偶次根号与 $\pm$ 分支</span></td>
+      <td>$y^2 = x^2 + 9 \implies y = \pm\sqrt{x^2 + 9}$ <span class="zh">开平方后按 $y_0$ 符号选正分支或负分支</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-even-root">KP Index: #kp-even-root</a></td>
+    </tr>
+    <tr>
+      <td>Sign Flip &amp; Reciprocal <span class="zh">变号与取倒数</span></td>
+      <td>$-\frac{1}{y} = x - 1 \implies \frac{1}{y} = 1 - x \implies y = \frac{1}{1 - x}$ <span class="zh">两边乘 $-1$ 变号后再同时取倒数解出 $y$</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-reciprocal-sign">KP Index: #kp-reciprocal-sign</a></td>
+    </tr>
+  </table>
+</div>
+
+<div class="kp-category">
+  <h3>Category B &middot; Functions, Continuity &amp; Domain <span class="zh-inline">B 类：函数、连续性与定义域</span></h3>
+  <table class="kp-table">
+    <tr>
+      <th>Knowledge Point <span class="zh-inline">知识点</span></th>
+      <th>Where Used in Topic 7.7 <span class="zh-inline">在 7.7 中的用法</span></th>
+      <th>Jump to Explanation <span class="zh-inline">直达讲解</span></th>
+    </tr>
+    <tr>
+      <td>Single-Valued Function Property <span class="zh">函数的单值性</span></td>
+      <td>Why $\pm\sqrt{x^2+9}$ must be narrowed to one branch <span class="zh">每个 $x$ 只能对应一个 $y$，不能保留 $\pm$</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-function-single-output">KP Index: #kp-function-single-output</a></td>
+    </tr>
+    <tr>
+      <td>Asymptotes &amp; Connected Domains <span class="zh">渐近线与连通开区间</span></td>
+      <td>$x = 1$ splits $\frac{1}{1-x}$ into $(-\infty, 1)$ vs $(1, \infty)$ <span class="zh">渐近线切分两支，只保留含 $x_0$ 的一段</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-domain-asymptotes">KP Index: #kp-domain-asymptotes</a></td>
+    </tr>
+    <tr>
+      <td>Radical vs. Derivative Endpoints <span class="zh">根式定义域与不可导端点</span></td>
+      <td>$y = -\sqrt{9 - x^2}$ shrinks $[-3, 3]$ to $(-3, 3)$ (vertical tangents) <span class="zh">端点处 $y=0$ 使 $y'$ 分母为零，需改开区间</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-domain-radicals">KP Index: #kp-domain-radicals</a></td>
+    </tr>
+    <tr>
+      <td>Continuity &amp; Intermediate Value Theorem <span class="zh">连续性与介值定理</span></td>
+      <td>Why $y(x)$ starting at $(0, 2)$ cannot reach $0$ or change sign <span class="zh">说明从 $(0, 2)$ 出发不跨过 $y = 0$ 而变号</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-continuity-ivt">KP Index: #kp-continuity-ivt</a></td>
+    </tr>
+  </table>
+</div>
+
+<div class="kp-category">
+  <h3>Category C &middot; Differentiation &amp; Verification <span class="zh-inline">C 类：求导与验算</span></h3>
+  <table class="kp-table">
+    <tr>
+      <th>Knowledge Point <span class="zh-inline">知识点</span></th>
+      <th>Where Used in Topic 7.7 <span class="zh-inline">在 7.7 中的用法</span></th>
+      <th>Jump to Explanation <span class="zh-inline">直达讲解</span></th>
+    </tr>
+    <tr>
+      <td>Differentiability Implies Continuity <span class="zh">可导必连续</span></td>
+      <td>Local bridge around $x = 0$ in the $|y| = y$ proof <span class="zh">在 $|y|=y$ 证明中推出 $x=0$ 附近局部连续</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-diff-implies-cont">KP Index: #kp-diff-implies-cont</a></td>
+    </tr>
+    <tr>
+      <td>Power Rule (Differentiation) <span class="zh">求导幂次法则</span></td>
+      <td>Checking $y = -(x^2+9)^{1/2}$ and $y = (1-x)^{-1}$ <span class="zh">验算带根号或负指数的特解导数</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-diff">KP Index: #kp-power-rule-diff</a></td>
+    </tr>
+    <tr>
+      <td>Chain Rule <span class="zh">链式法则</span></td>
+      <td>Inner derivatives $\frac{d}{dx}(\frac{1}{2}x^2) = x$, $\frac{d}{dx}(1 - x) = -1$ <span class="zh">求复合指数或根式导数时乘以内层导数</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">KP Index: #kp-chain-rule</a></td>
+    </tr>
+    <tr>
+      <td>3-Step IVP Verification <span class="zh">初值问题三步验算</span></td>
+      <td>Check $y(x_0) = y_0$, $y'$ in the DE, and domain <span class="zh">同时核对初始条件、微分方程与定义域</span></td>
+      <td><a class="kp-link" href="0008-differential-equations-modeling-and-verifying.html#kp-verify-ivp">Lesson 0008: #kp-verify-ivp</a></td>
+    </tr>
+  </table>
+</div>
+
+<div class="kp-category">
+  <h3>Category D &middot; Integration &amp; Fundamental Theorem of Calculus <span class="zh-inline">D 类：积分与微积分基本定理</span></h3>
+  <table class="kp-table">
+    <tr>
+      <th>Knowledge Point <span class="zh-inline">知识点</span></th>
+      <th>Where Used in Topic 7.7 <span class="zh-inline">在 7.7 中的用法</span></th>
+      <th>Jump to Explanation <span class="zh-inline">直达讲解</span></th>
+    </tr>
+    <tr>
+      <td>Reciprocal Integral $\int \frac{1}{u}\,du = \ln|u| + C$ <span class="zh">倒数积分得自然对数</span></td>
+      <td>Integrating $\frac{1}{y}\,dy$ and $\frac{1}{y-1}\,dy$ <span class="zh">分离变量后对 $\frac{1}{y}$ 与 $\frac{1}{y-1}$ 积分</span></td>
+      <td><a class="kp-link" href="0001-integration-by-long-division.html#kp-int-reciprocal-ln">Lesson 0001: #kp-int-reciprocal-ln</a></td>
+    </tr>
+    <tr>
+      <td>$u$-Substitution <span class="zh">换元积分法</span></td>
+      <td>$u = y - 1$ in Practice 1; knowing why $u = -x^2$ fails on $e^{-x^2}$ <span class="zh">练习 1 用 $u=y-1$；判断 $e^{-x^2}$ 无法凑微分</span></td>
+      <td><a class="kp-link" href="0004-tangent-area-average-value.html#kp-u-sub">Lesson 0004: #kp-u-sub</a></td>
+    </tr>
+    <tr>
+      <td>Power Rule (Integration) <span class="zh">积分幂次法则</span></td>
+      <td>$\int y\,dy = \frac{y^2}{2}$ and $\int y^{-2}\,dy = -\frac{1}{y}$ <span class="zh">计算 $y\,dy$ 与 $y^{-2}\,dy$ 的原函数</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-int">KP Index: #kp-power-rule-int</a></td>
+    </tr>
+    <tr>
+      <td>FTC Part 1 &amp; Zero-Width Integral <span class="zh">微积分基本定理第一部分与零宽积分</span></td>
+      <td>$y(x) = y_0 + \int_a^x f(t)\,dt$ satisfies $y(a)=y_0$ and $y'=f(x)$ <span class="zh">用累积函数直接满足初始条件与求导条件</span></td>
+      <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-ftc-part1">KP Index: #kp-ftc-part1</a> &middot; <a class="kp-link" href="../reference/knowledge-point-index.html#kp-ftc-zero-width">#kp-ftc-zero-width</a></td>
+    </tr>
+  </table>
+</div>
+
+<div class="kp-category">
+  <h3>Category E &middot; Differential Equations, Slope Fields &amp; Separation <span class="zh-inline">E 类：微分方程、斜率场与分离变量法</span></h3>
+  <table class="kp-table">
+    <tr>
+      <th>Knowledge Point <span class="zh-inline">知识点</span></th>
+      <th>Where Used in Topic 7.7 <span class="zh-inline">在 7.7 中的用法</span></th>
+      <th>Jump to Explanation <span class="zh-inline">直达讲解</span></th>
+    </tr>
+    <tr>
+      <td>General vs. Particular Solutions <span class="zh">通解与特解</span></td>
+      <td>Family of curves vs. unique curve pinned by $(x_0, y_0)$ <span class="zh">整族曲线与初始条件锁定的唯一特解</span></td>
+      <td><a class="kp-link" href="0008-differential-equations-modeling-and-verifying.html#kp-general-vs-particular">Lesson 0008: #kp-general-vs-particular</a></td>
+    </tr>
+    <tr>
+      <td>Slope Fields &amp; Equilibrium Barriers <span class="zh">斜率场与平衡解屏障</span></td>
+      <td>Why $y = 0$ separates $y &gt; 0$ and $y &lt; 0$ solutions <span class="zh">用斜率场直观理解为何 $y=0$ 隔开上下两区</span></td>
+      <td><a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">Lesson 0009: #kp-equilibrium-slope</a></td>
+    </tr>
+    <tr>
+      <td>Separable Form &amp; $g(y)=0$ Check <span class="zh">可分离微分方程与平衡解检查</span></td>
+      <td>Checking $g(y_0) = 0$ shortcut before separating <span class="zh">先检查起点是否就在平衡解 $g(y_0)=0$ 上</span></td>
+      <td><a class="kp-link" href="0011-separation-of-variables-general.html#kp-equilibrium-check">Lesson 0011: #kp-equilibrium-check</a></td>
+    </tr>
+    <tr>
+      <td>Topic 7.7 Reference Summary <span class="zh">7.7 节速查参考表</span></td>
+      <td>All Topic 7.7 patterns and common traps on one page <span class="zh">一页速查 7.7 所有核心题型与常见陷阱</span></td>
+      <td><a class="kp-link" href="../reference/separation-of-variables.html#kp-ref-particular">Ref: #kp-ref-particular</a> &middot; <a class="kp-link" href="../reference/separation-of-variables.html#kp-ref-traps">#kp-ref-traps</a></td>
+    </tr>
+  </table>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="quiz">8. Check yourself <span class="zh-inline">自测</span></h2>
 <p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
 <p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
 
 <div class="quiz">
 
-  <div class="q" data-answer="1">
-    <p>1. What is the particular solution of $\dfrac{dy}{dx} = xy$ with $y(0) = 2$?</p>
-    <p class="zh">1. $\dfrac{dy}{dx} = xy$ 满足 $y(0) = 2$ 的特解是什么？</p>
+  <div class="q" data-answer="2">
+    <p>1. What is the particular solution of $\dfrac{dy}{dx} = xy$ with the negative initial condition $y(0) = -2$?</p>
+    <p class="zh">1. $\dfrac{dy}{dx} = xy$ 满足负初始条件 $y(0) = -2$ 的特解是什么？</p>
     <div class="opts">
-      <button type="button">$y = e^{x^2/2} + 1$</button>
-      <button type="button">$y = 2e^{x^2/2}$</button>
-      <button type="button">$y = 2e^{x^2}$</button>
-      <button type="button">$y = e^{x^2} + 1$</button>
+      <button type="button">$y = 2e^{x^2/2}$ on $(-\infty, \infty)$</button>
+      <button type="button">$y = -2e^{x^2}$ on $(-\infty, \infty)$</button>
+      <button type="button">$y = -2e^{x^2/2}$ on $(-\infty, \infty)$</button>
+      <button type="button">$y = e^{x^2/2} - 3$ on $(-\infty, \infty)$</button>
     </div>
     <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>General solution is $y = Ce^{x^2/2}$. Plugging in $x = 0, y = 2$ gives $2 = Ce^0 = C$, so $y = 2e^{x^2/2}$.
-      <span class="zh">通解是 $y = Ce^{x^2/2}$。代入 $x = 0, y = 2$ 得 $C = 2$，所以 $y = 2e^{x^2/2}$。</span></p>
-  </div>
-
-  <div class="q" data-answer="3">
-    <p>2. For $\dfrac{dy}{dx} = \dfrac{x}{y}$ with $y(0) = -3$, separating gives $y^2 = x^2 + 9$. Which is the particular solution?</p>
-    <p class="zh">2. 对于 $\dfrac{dy}{dx} = \dfrac{x}{y}$ 且 $y(0) = -3$，分离积分得 $y^2 = x^2 + 9$。哪一个是特解？</p>
-    <div class="opts">
-      <button type="button">$y = \sqrt{x^2 + 9}$</button>
-      <button type="button">$y = \pm\sqrt{x^2 + 9}$</button>
-      <button type="button">$y = -\sqrt{x^2 - 9}$</button>
-      <button type="button">$y = -\sqrt{x^2 + 9}$</button>
-    </div>
-    <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>A particular solution must be one function, and $y(0) = -3 &lt; 0$ selects the negative square root: $y = -\sqrt{x^2 + 9}$.
-      <span class="zh">特解必须是单个函数，且 $y(0) = -3 &lt; 0$ 决定了必须取负根号：$y = -\sqrt{x^2 + 9}$。</span></p>
+    <p class="explain" hidden>Integrating gives $\ln|y| = \frac{1}{2}x^2 + C_1$, so $|y| = e^{C_1}e^{x^2/2}$. Since $y(0) = -2 &lt; 0$, continuity and IVT keep $y(x) &lt; 0$ everywhere, so $|y| = -y$. Plugging in $(0, -2)$ gives $e^{C_1} = 2$, hence $-y = 2e^{x^2/2} \implies y = -2e^{x^2/2}$.
+      <span class="zh">积分得 $\ln|y| = \frac{1}{2}x^2 + C_1$，即 $|y| = e^{C_1}e^{x^2/2}$。因 $y(0) = -2 &lt; 0$，由连续性与介值定理可知 $y(x)$ 恒为负，所以 $|y| = -y$，代点得 $y = -2e^{x^2/2}$。</span></p>
   </div>
 
   <div class="q" data-answer="0">
-    <p>3. The particular solution of $\dfrac{dy}{dx} = y^2$ with $y(0) = 1$ is $y = \dfrac{1}{1 - x}$. What is its domain?</p>
-    <p class="zh">3. $\dfrac{dy}{dx} = y^2$、$y(0) = 1$ 的特解是 $y = \dfrac{1}{1 - x}$。它的定义域是什么？</p>
+    <p>2. For $\dfrac{dy}{dx} = \dfrac{x}{y}$ with $y(0) = -3$, separating and plugging in $(0, -3)$ gives $y^2 = x^2 + 9$. Which is the particular solution?</p>
+    <p class="zh">2. 对于 $\dfrac{dy}{dx} = \dfrac{x}{y}$ 且 $y(0) = -3$，分离并代入 $(0, -3)$ 得 $y^2 = x^2 + 9$。哪一个是特解？</p>
     <div class="opts">
-      <button type="button">$(-\infty, 1)$</button>
-      <button type="button">$(1, \infty)$</button>
-      <button type="button">$(-\infty, 1) \cup (1, \infty)$</button>
-      <button type="button">$(-\infty, \infty)$</button>
+      <button type="button">$y = -\sqrt{x^2 + 9}$</button>
+      <button type="button">$y = +\sqrt{x^2 + 9}$</button>
+      <button type="button">$y = \pm\sqrt{x^2 + 9}$</button>
+      <button type="button">$y = -\sqrt{x^2 - 9}$</button>
     </div>
     <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>The vertical asymptote $x = 1$ splits the graph into two disconnected pieces. The domain is only the single open interval containing $x_0 = 0$, which is $(-\infty, 1)$.
-      <span class="zh">竖直渐近线 $x = 1$ 把图像切成了不相连的两支。定义域只能是包含 $x_0 = 0$ 的那一个开区间，即 $(-\infty, 1)$。</span></p>
+    <p class="explain" hidden>A particular solution must be a single function. Testing $x = 0$ gives $+\sqrt{0 + 9} = +3 \neq -3$ and $-\sqrt{0 + 9} = -3$, so we keep only $y = -\sqrt{x^2 + 9}$.
+      <span class="zh">特解必须是单个函数。代入 $x = 0$ 检验：正分支得 $+3 \neq -3$，只有负分支得 $-3$，因此选 $y = -\sqrt{x^2 + 9}$。</span></p>
   </div>
 
-  <div class="q" data-answer="2">
+  <div class="q" data-answer="3">
+    <p>3. What is the particular solution and valid domain of $\dfrac{dy}{dx} = -\dfrac{x}{y}$ with $y(0) = 5$?</p>
+    <p class="zh">3. $\dfrac{dy}{dx} = -\dfrac{x}{y}$ 满足 $y(0) = 5$ 的特解及其有效定义域是什么？</p>
+    <div class="opts">
+      <button type="button">$y = \sqrt{25 - x^2}$ on $[-5, 5]$</button>
+      <button type="button">$y = -\sqrt{25 - x^2}$ on $(-5, 5)$</button>
+      <button type="button">$y = \sqrt{25 - x^2}$ on $(0, 5)$</button>
+      <button type="button">$y = \sqrt{25 - x^2}$ on $(-5, 5)$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Separating gives $y^2 = 25 - x^2$, and $y(0) = +5 &gt; 0$ selects the positive branch $y = \sqrt{25 - x^2}$. At $x = \pm 5$, $y = 0$, making $\frac{dy}{dx} = -\frac{x}{y}$ undefined (vertical tangents), so the largest open interval containing $0$ is $(-5, 5)$.
+      <span class="zh">分离积分得 $y^2 = 25 - x^2$，$y(0) = 5 &gt; 0$ 选中正分支 $y = \sqrt{25 - x^2}$。在 $x = \pm 5$ 处 $y = 0$，导致原方程 $\frac{dy}{dx} = -\frac{x}{y}$ 无定义（竖直切线），故最大开区间是 $(-5, 5)$。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
     <p>4. Which function is the particular solution of $\dfrac{dy}{dx} = \cos(x^3)$ with $y(4) = 7$?</p>
     <p class="zh">4. 哪一个函数是 $\dfrac{dy}{dx} = \cos(x^3)$ 且 $y(4) = 7$ 的特解？</p>
     <div class="opts">
       <button type="button">$y(x) = 4 + \int_7^x \cos(t^3)\,dt$</button>
-      <button type="button">$y(x) = 7 + \int_0^x \cos(t^3)\,dt$</button>
       <button type="button">$y(x) = 7 + \int_4^x \cos(t^3)\,dt$</button>
+      <button type="button">$y(x) = 7 + \int_0^x \cos(t^3)\,dt$</button>
       <button type="button">$y(x) = 7 + \int_x^4 \cos(t^3)\,dt$</button>
     </div>
     <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>Using $y(x) = y_0 + \int_a^x f(t)\,dt$ with $a = 4$ and $y_0 = 7$ gives $y(x) = 7 + \int_4^x \cos(t^3)\,dt$. Check: $y(4) = 7$ and $y'(x) = \cos(x^3)$.
+    <p class="explain" hidden>Using $y(x) = y_0 + \int_a^x f(t)\,dt$ with $a = 4$ and $y_0 = 7$ gives $y(x) = 7 + \int_4^x \cos(t^3)\,dt$. Check: $y(4) = 7 + 0 = 7$ and by FTC Part 1, $y'(x) = \cos(x^3)$.
       <span class="zh">套用 $y(x) = y_0 + \int_a^x f(t)\,dt$，代入 $a = 4, y_0 = 7$ 得 $y(x) = 7 + \int_4^x \cos(t^3)\,dt$。验算：$y(4) = 7$ 且 $y'(x) = \cos(x^3)$。</span></p>
   </div>
 
-  <div class="q" data-answer="1">
+  <div class="q" data-answer="2">
     <p>5. What is the particular solution of $\dfrac{dy}{dx} = x(y - 5)$ with $y(2) = 5$?</p>
     <p class="zh">5. $\dfrac{dy}{dx} = x(y - 5)$ 满足 $y(2) = 5$ 的特解是什么？</p>
     <div class="opts">
       <button type="button">$y = 5e^{x^2/2 - 2}$ for all $x$</button>
-      <button type="button">$y = 5$ for all real $x$</button>
       <button type="button">$y = 5 + e^{x^2/2 - 2}$ for all $x$</button>
+      <button type="button">$y = 5$ for all real numbers $x$</button>
       <button type="button">No solution exists at $y = 5$</button>
     </div>
     <p class="feedback" aria-live="polite"></p>
-    <p class="explain" hidden>$y = 5$ makes $g(y) = y - 5 = 0$, so $y(x) = 5$ is an equilibrium solution that satisfies both $y' = 0 = x(5 - 5)$ and $y(2) = 5$.
-      <span class="zh">$y = 5$ 使 $g(y) = y - 5 = 0$，所以常数函数 $y(x) = 5$ 是平衡解，同时满足 $y' = 0 = x(5-5)$ 和 $y(2) = 5$。</span></p>
+    <p class="explain" hidden>Setting $g(y) = y - 5 = 0$ gives the equilibrium solution $y(x) = 5$. It satisfies both $y' = 0 = x(5 - 5)$ and $y(2) = 5$ for all real $x$.
+      <span class="zh">令 $g(y) = y - 5 = 0$ 得平衡解 $y(x) = 5$。对所有实数 $x$，它同时满足 $y' = 0 = x(5 - 5)$ 和 $y(2) = 5$。</span></p>
   </div>
 
 </div>
 
-<h2 id="source">Primary source &amp; next step <span class="zh-inline">主要来源与下一步</span></h2>
+<!-- ===================================================================== -->
+<h2 id="source">9. Primary source &amp; next step <span class="zh-inline">第 9 节：主要来源与下一步</span></h2>
 <p class="callout">
-  Read the &ldquo;Initial-Value Problems&rdquo; portion (including Example 4.11) of &ldquo;4.3 Separable Equations&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2</a> (open textbook, CC BY). For the integral form $y(x) = y_0 + \int_a^x f(t)\,dt$, review the Fundamental Theorem of Calculus in <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Calculus Volume 1, Section 5.3</a>.
-  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2</a> &ldquo;4.3 Separable Equations&rdquo; 中的初值问题部分（含例 4.11，开放教材，CC BY）。关于积分形式 $y(x) = y_0 + \int_a^x f(t)\,dt$，可回顾 <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Calculus Volume 1 第 5.3 节</a>的微积分基本定理。</span>
+  Read the &ldquo;Initial-Value Problems&rdquo; subsection (including Example 4.11) of &ldquo;4.3 Separable Equations&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2</a> (open textbook, CC BY). For the integral-defined form $y(x) = y_0 + \int_a^x f(t)\,dt$, review the Fundamental Theorem of Calculus in <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Calculus Volume 1, Section 5.3</a>.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2</a> &ldquo;4.3 Separable Equations&rdquo; 中的初值问题部分（含例 4.11，开放教材，CC BY）。关于积分定义形式 $y(x) = y_0 + \int_a^x f(t)\,dt$，可回顾 <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Calculus Volume 1 第 5.3 节</a>的微积分基本定理。</span>
 </p>
 
 <p>
-  One-page summary (covers Topics 7.6 and 7.7 together): <a href="../reference/separation-of-variables.html">Separation of variables reference sheet</a>. Next up: Topic 7.8 applies separation of variables to <strong>exponential growth, decay, and cooling models</strong> in context.
+  Reference sheets: <a href="../reference/separation-of-variables.html">Separation of variables (Topics 7.6 &amp; 7.7)</a> &middot; <a href="../reference/knowledge-point-index.html">Categorized Knowledge-Point Index (Units 1&ndash;7)</a> &middot; <a href="../reference/differential-equations.html#kp-ref-verify">Differential equations verification</a>.
+  Next up: <a href="0013-exponential-models.html">Lesson 0013</a> applies separation of variables to <strong>exponential growth, decay, and cooling models</strong> in context.
 </p>
-<p class="zh">一页摘要（合并 7.6 与 7.7）：<a href="../reference/separation-of-variables.html">分离变量法参考表</a>。下一课（7.8 节）会把分离变量法应用到<strong>指数增长、衰减与冷却模型</strong>中。</p>
+<p class="zh">参考表：<a href="../reference/separation-of-variables.html">分离变量法参考表（7.6 与 7.7）</a> &middot; <a href="../reference/knowledge-point-index.html">知识点分类总索引（第 1&ndash;7 单元）</a> &middot; <a href="../reference/differential-equations.html#kp-ref-verify">微分方程验证参考表</a>。下一课：<a href="0013-exponential-models.html">第 0013 课</a>会把分离变量法应用到<strong>指数增长、衰减与冷却模型</strong>中。</p>
 
 <footer>
   Got a question about this lesson? Ask your teacher (the agent) in the chat. Tell me which step felt too fast, even if it feels basic.

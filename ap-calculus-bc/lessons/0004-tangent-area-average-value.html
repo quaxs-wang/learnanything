@@ -44,7 +44,7 @@
 
 <h2 id="tangent">1. Part (a): the tangent line <span class="zh-inline">切线</span></h2>
 <p>
-  A line needs two things: a point and a slope. The point is $\bigl(a, f(a)\bigr)$. The slope is $f'(a)$. Then use point-slope form: $y - f(a) = f'(a)(x - a)$.
+  A line needs two things: a point and a slope. The point is $\bigl(a, f(a)\bigr)$. The slope is $f'(a)$. Then use point-slope form: $y - f(a) = f'(a)(x - a)$ <a class="kp-link" href="../reference/knowledge-point-index.html#kp-tangent-line">Tangent line · 切线</a>.
 </p>
 <p class="zh">
   一条直线需要两样东西：一个点和一个斜率。点是 $\bigl(a, f(a)\bigr)$，斜率是 $f'(a)$。然后用点斜式：$y - f(a) = f'(a)(x - a)$。
@@ -128,7 +128,7 @@
   $$\int \tan x\,dx = \int \frac{\sin x}{\cos x}\,dx = -\int \frac{du}{u} = -\ln|u| + C = -\ln|\cos x| + C$$
   </div>
   <p>
-    Check by differentiating: $\dfrac{d}{dx}\bigl[-\ln|\cos x|\bigr] = -\dfrac{-\sin x}{\cos x} = \tan x$. ✓
+    Check by differentiating: $\dfrac{d}{dx}\bigl[-\ln|\cos x|\bigr] = -\dfrac{-\sin x}{\cos x} = \tan x$ <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">Chain rule · 链式法则</a>. ✓
   </p>
   <p class="zh">验算：$\dfrac{d}{dx}\bigl[-\ln|\cos x|\bigr] = -\dfrac{-\sin x}{\cos x} = \tan x$。✓</p>
   <p>
@@ -146,8 +146,8 @@
   $$A = \frac{\pi}{4} - \frac12\ln 2 \approx 0.4388$$
   </div>
 </details>
-<p class="callout">
-  <strong>Key idea.</strong> The table covers $\sin$, $\cos$, and $\sec^2$. For $\tan x$, rewrite it as $\dfrac{\sin x}{\cos x}$ and let $u = \cos x$. This is substitution, or change of variable (换元).
+<p class="callout" id="kp-u-sub">
+  <strong>Key idea.</strong> The table covers $\sin$, $\cos$, and $\sec^2$. For $\tan x$, rewrite it as $\dfrac{\sin x}{\cos x}$ and let $u = \cos x$. This is substitution, or change of variable (换元) <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">Reverse chain rule · 逆链式法则</a>.
   <span class="zh"><strong>关键。</strong>基本表只有 $\sin$、$\cos$ 和 $\sec^2$。对 $\tan x$，改写成 $\dfrac{\sin x}{\cos x}$，再令 $u = \cos x$。这就是换元。</span>
 </p>
 
@@ -203,8 +203,8 @@ $$\text{average value} = \frac{1}{b - a}\int_a^b f(x)\,dx$$
   <li>
     <strong>Tangent line:</strong> point $(a, f(a))$, slope $f'(a)$, then $y - f(a) = f'(a)(x - a)$. <span class="zh"><strong>切线：</strong>点 $(a, f(a))$，斜率 $f'(a)$，然后 $y - f(a) = f'(a)(x - a)$。</span>
   </li>
-  <li>
-    <strong>Area with axes:</strong> find the $x$-intercepts to set the limits. Check the sign of $f$ on each piece. Where $f < 0$, the area is $-\int f$. Stop where the region cannot close (for example, at an asymptote). <span class="zh"><strong>与坐标轴围成的面积：</strong>用 $x$ 轴交点定上下限，检查每段上 $f$ 的正负。$f < 0$ 的部分取 $-\int f$。区域无法闭合时停止（例如遇到渐近线）。</span>
+  <li id="kp-asymptote-area">
+    <strong>Area with axes:</strong> find the $x$-intercepts to set the limits. Check the sign of $f$ on each piece. Where $f < 0$, the area is $-\int f$. Stop where the region cannot close (for example, at an asymptote <a class="kp-link" href="../reference/knowledge-point-index.html#kp-domain-asymptotes">Asymptotes &amp; domain · 渐近线</a>). <span class="zh"><strong>与坐标轴围成的面积：</strong>用 $x$ 轴交点定上下限，检查每段上 $f$ 的正负。$f < 0$ 的部分取 $-\int f$。区域无法闭合时停止（例如遇到渐近线）。</span>
   </li>
   <li>
     <strong>Integrals of $\tan x$:</strong> $\int\tan x\,dx = -\ln|\cos x| + C$. Derive it with $u = \cos x$ in ten seconds, so you never have to memorize it blind. <span class="zh"><strong>$\tan x$ 的积分：</strong>$\int\tan x\,dx = -\ln|\cos x| + C$。用 $u = \cos x$ 十秒内推出，不必死记。</span>

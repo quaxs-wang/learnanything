@@ -108,7 +108,7 @@ figure.diagram {
   margin: 1.25rem 0;
 }
 
-figure.diagram svg {
+figure.diagram > svg {
   display: block;
   width: 100%;
   height: auto;
@@ -532,5 +532,88 @@ footer {
 @media (max-width: 600px) {
   .drill-quiz .dq-opts {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Knowledge-point links, categorized index, and step-by-step derivation boxes */
+.kp-link {
+  font-family: system-ui, sans-serif;
+  font-size: 0.84em;
+  line-height: 1.35;
+  color: var(--accent);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0.05rem 0.35rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.kp-link:hover,
+.kp-link:focus-visible {
+  text-decoration: underline;
+  border-color: var(--accent);
+}
+
+.kp-category {
+  background: var(--bg, var(--paper));
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 0.85rem 1rem;
+  margin: 1.25rem 0;
+}
+
+.kp-category > h3,
+.kp-category > h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.kp-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.92rem;
+}
+
+.kp-table th,
+.kp-table td {
+  border-bottom: 1px solid var(--rule);
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.step-box {
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  padding: 0.85rem 1.05rem;
+  margin: 1rem 0;
+}
+
+.step-box > :first-child {
+  margin-top: 0;
+}
+
+.step-box > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .kp-table,
+  .kp-category table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .kp-link {
+    white-space: normal;
+    display: inline-block;
   }
 }

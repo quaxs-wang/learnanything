@@ -16,7 +16,7 @@
 <h1>Separation of Variables (General &amp; Particular Solutions)</h1>
 <p class="zh-sub">分离变量法（通解与特解）</p>
 
-<h2>Recognize a separable equation <span class="zh-inline">识别可分离微分方程</span></h2>
+<h2 id="kp-ref-recognize">Recognize a separable equation <span class="zh-inline">识别可分离微分方程</span></h2>
 <div class="display">
 $$\frac{dy}{dx} = f(x)\,g(y)$$
 </div>
@@ -25,7 +25,7 @@ $$\frac{dy}{dx} = f(x)\,g(y)$$
   <span class="zh">能写成纯 $x$ 因式与纯 $y$ 因式的乘积或商即可分离。必要时先提取公因式：$x^2 y + y = (x^2 + 1)y$ 可分离，$x + y$ 和 $x^2 + y^2$ 不可分离。</span>
 </p>
 
-<h2>Topic 7.6 · General solution (4 steps) <span class="zh-inline">7.6：求通解（四步流程）</span></h2>
+<h2 id="kp-ref-general">Topic 7.6 · General solution (4 steps) <span class="zh-inline">7.6：求通解（四步流程）</span></h2>
 <ol>
   <li><strong>Check $g(y) = 0$ first:</strong> record any constant (equilibrium) solutions before dividing. <span class="zh">先检查 $g(y) = 0$：除法前先记下常数解（平衡解）。</span></li>
   <li><strong>Separate ($g(y) \neq 0$):</strong> put all $y$ with $dy$ on the left and all $x$ with $dx$ on the right: $\dfrac{1}{g(y)}\,dy = f(x)\,dx$. <span class="zh">分离变量（$g(y) \neq 0$）：左边只留 $y$ 和 $dy$，右边只留 $x$ 和 $dx$。</span></li>
@@ -33,20 +33,20 @@ $$\frac{dy}{dx} = f(x)\,g(y)$$
   <li><strong>Solve for $y$ &amp; check equilibrium solutions:</strong> simplify the constant and check whether $C$ covers the Step 1 solutions; if not, list them separately. <span class="zh">解出 $y$ 并核对平衡解：化简常数，检查 $C$ 是否已包含第 1 步的平衡解；若不包含，单独列出。</span></li>
 </ol>
 
-<h2>Topic 7.7 · Particular solution with $y(x_0) = y_0$ <span class="zh-inline">7.7：用初始条件 $y(x_0) = y_0$ 求特解</span></h2>
+<h2 id="kp-ref-particular">Topic 7.7 · Particular solution with $y(x_0) = y_0$ <span class="zh-inline">7.7：用初始条件 $y(x_0) = y_0$ 求特解</span></h2>
 <ol>
-  <li><strong>Equilibrium shortcut:</strong> if $g(y_0) = 0$, the unique particular solution is the constant $y(x) = y_0$ immediately. <span class="zh">平衡解捷径：若 $g(y_0) = 0$，唯一特解直接是常数函数 $y(x) = y_0$。</span></li>
-  <li><strong>Find $C$ early:</strong> plug in $(x_0, y_0)$ right after integrating (or after solving for $y$). <span class="zh">尽早求 $C$：积分后即可代入 $(x_0, y_0)$ 求出常数，往往更省算术。</span></li>
-  <li><strong>Pick one sign branch:</strong> when taking $\pm\sqrt{\cdots}$, keep only the branch that gives $y(x_0) = y_0$. <span class="zh">选对正负分支：开根号出现 $\pm$ 时，只保留满足 $y(x_0) = y_0$ 的那一支。</span></li>
-  <li><strong>State the domain:</strong> the largest <strong>single open interval</strong> containing $x_0$ where both $y$ and $\dfrac{dy}{dx}$ are defined. <span class="zh">写出定义域：包含 $x_0$ 且 $y$ 与 $\dfrac{dy}{dx}$ 都有定义的<strong>最大单个开区间</strong>。</span></li>
+  <li><strong>Equilibrium shortcut:</strong> if $g(y_0) = 0$, the unique particular solution is the constant $y(x) = y_0$ immediately <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a>. <span class="zh">平衡解捷径：若 $g(y_0) = 0$，唯一特解直接是常数函数 $y(x) = y_0$。</span></li>
+  <li><strong>Find $C$ early &amp; justify $|y|$:</strong> plug in $(x_0, y_0)$ right after integrating (or after solving for $y$), and justify dropping $|\cdot|$ using <a class="kp-link" href="knowledge-point-index.html#kp-continuity-ivt">continuity &amp; IVT · 连续性与介值定理</a> (<a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a>). <span class="zh">尽早求 $C$ 并说明 $|y|$ 符号：积分后即可代入 $(x_0, y_0)$，并用连续性与介值定理说明为何不变号。</span></li>
+  <li><strong>Pick one sign branch:</strong> when taking $\pm\sqrt{\cdots}$, keep only the branch that gives $y(x_0) = y_0$ <a class="kp-link" href="knowledge-point-index.html#kp-even-root">$\pm$ branches · 正负分支</a> (<a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step4">Lesson 0012 &sect;4</a>). <span class="zh">选对正负分支：开根号出现 $\pm$ 时，只保留满足 $y(x_0) = y_0$ 的那一支。</span></li>
+  <li><strong>State the domain:</strong> the largest <strong>single open interval</strong> containing $x_0$ where both $y$ and $\dfrac{dy}{dx}$ are defined <a class="kp-link" href="knowledge-point-index.html#kp-domain-asymptotes">Asymptotes &amp; domain · 定义域</a> (<a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step5">Lesson 0012 &sect;5</a>). <span class="zh">写出定义域：包含 $x_0$ 且 $y$ 与 $\dfrac{dy}{dx}$ 都有定义的<strong>最大单个开区间</strong>。</span></li>
 </ol>
 
-<h2>Integral form when no elementary antiderivative exists <span class="zh-inline">积不出初等函数时的定积分写法</span></h2>
+<h2 id="kp-ref-ftc">Integral form when no elementary antiderivative exists <span class="zh-inline">积不出初等函数时的定积分写法</span></h2>
 <div class="display">
 $$\frac{dy}{dx} = f(x),\quad y(a) = y_0 \quad\Longrightarrow\quad y(x) = y_0 + \int_a^x f(t)\,dt$$
 </div>
 <p>
-  Works whenever $f$ is continuous on an interval containing $a$ (e.g., $y' = e^{-x^2},\ y(1) = 3 \implies y(x) = 3 + \int_1^x e^{-t^2}\,dt$).
+  Works whenever $f$ is continuous on an interval containing $a$ (e.g., $y' = e^{-x^2},\ y(1) = 3 \implies y(x) = 3 + \int_1^x e^{-t^2}\,dt$) <a class="kp-link" href="knowledge-point-index.html#kp-ftc-part1">FTC Part 1 · 微积分基本定理</a> (<a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step6">Lesson 0012 &sect;6</a>).
   <span class="zh">只要 $f$ 在包含 $a$ 的区间上连续即可使用（例如 $y' = e^{-x^2},\ y(1) = 3 \implies y(x) = 3 + \int_1^x e^{-t^2}\,dt$）。</span>
 </p>
 
@@ -75,9 +75,9 @@ $$\frac{dy}{dx} = f(x),\quad y(a) = y_0 \quad\Longrightarrow\quad y(x) = y_0 + \
   </tr>
 </table>
 
-<h2>Common traps <span class="zh-inline">常见易错点</span></h2>
+<h2 id="kp-ref-traps">Common traps <span class="zh-inline">常见易错点</span></h2>
 <ul>
-  <li><strong>Exponential constant rule:</strong> $e^{x^2 + C_1} = e^{C_1}e^{x^2} = Ce^{x^2}$, <em>never</em> $e^{x^2} + C$. <span class="zh"><strong>指数合并常数：</strong>$e^{x^2 + C_1} = e^{C_1}e^{x^2} = Ce^{x^2}$，<em>绝不是</em> $e^{x^2} + C$。</span></li>
+  <li><strong>Exponential constant rule:</strong> $e^{x^2 + C_1} = e^{C_1}e^{x^2} = Ce^{x^2}$, <em>never</em> $e^{x^2} + C$ <a class="kp-link" href="knowledge-point-index.html#kp-exp-laws">Exp laws · 指数法则</a>. <span class="zh"><strong>指数合并常数：</strong>$e^{x^2 + C_1} = e^{C_1}e^{x^2} = Ce^{x^2}$，<em>绝不是</em> $e^{x^2} + C$。</span></li>
   <li><strong>Keep $C$ inside outer functions:</strong> $\arctan y = \frac{1}{2}x^2 + C \implies y = \tan\!\left(\frac{1}{2}x^2 + C\right)$, <em>never</em> $\tan\!\left(\frac{1}{2}x^2\right) + C$. <span class="zh"><strong>常数留在外层函数内：</strong>$\arctan y = \frac{1}{2}x^2 + C \implies y = \tan\!\left(\frac{1}{2}x^2 + C\right)$，<em>绝不是</em> $\tan\!\left(\frac{1}{2}x^2\right) + C$。</span></li>
   <li><strong>Never write two disconnected pieces for a particular solution's domain:</strong> for $y = \frac{1}{1-x}$ with $y(0) = 1$, write $(-\infty, 1)$, <em>not</em> $x \neq 1$. <span class="zh"><strong>特解定义域不能写成两段不连通的区间：</strong>如 $y = \frac{1}{1-x}$ 且 $y(0) = 1$，定义域是 $(-\infty, 1)$，<em>不是</em> $x \neq 1$。</span></li>
   <li><strong>Always check both conditions (验算):</strong> verify $y(x_0) = y_0$ <em>and</em> differentiate $y$ to check the differential equation. <span class="zh"><strong>两项都验算：</strong>既检查 $y(x_0) = y_0$，也求导代回原微分方程核对。</span></li>
@@ -86,7 +86,7 @@ $$\frac{dy}{dx} = f(x),\quad y(a) = y_0 \quad\Longrightarrow\quad y(x) = y_0 + \
 <h2>Terms <span class="zh-inline">术语</span></h2>
 <p>分离变量法 separation of variables &middot; 可分离微分方程 separable differential equation &middot; 通解 general solution &middot; 特解 particular solution &middot; 隐式通解 implicit general solution &middot; 显式通解 explicit general solution &middot; 平衡解 equilibrium solution &middot; 任意常数 arbitrary constant &middot; 指数化 exponentiate &middot; 定义域限制 domain restriction &middot; 最大开区间 largest open interval &middot; 分支 branch &middot; 微积分基本定理 Fundamental Theorem of Calculus</p>
 
-<p>Lessons: <a href="../lessons/0011-separation-of-variables-general.html">0011 General Solutions</a> &middot; <a href="../lessons/0012-separation-of-variables-particular.html">0012 Particular Solutions</a>. Sources: <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Vol. 2, 4.3</a> &middot; <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Vol. 1, 5.3</a>.</p>
+<p>Lessons: <a href="../lessons/0011-separation-of-variables-general.html">0011 General Solutions</a> &middot; <a href="../lessons/0012-separation-of-variables-particular.html">0012 Particular Solutions</a> &middot; <a class="kp-link" href="knowledge-point-index.html">Knowledge-Point Index 知识点索引</a>. Sources: <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Vol. 2, 4.3</a> &middot; <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Vol. 1, 5.3</a>.</p>
 
 </body>
 </html>

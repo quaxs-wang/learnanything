@@ -99,7 +99,7 @@ $$y = \int 3x^2\,dx = x^3 + C$$
   注意你刚才写出的结果里，藏着三个在 Unit 7 会反复使用的名字：
 </p>
 
-<ol>
+<ol id="kp-general-vs-particular">
   <li>
     <strong>Solution (解):</strong> Any single function that makes the equation true when you plug it in. For example, $y = x^3$ is a solution because $(x^3)' = 3x^2$. And $y = x^3 + 5$ is also a solution because $(x^3 + 5)' = 3x^2$.
     <span class="zh"><strong>解（solution）：</strong>任何代入方程后能使等式成立的函数。例如 $y = x^3$ 是一个解，因为 $(x^3)' = 3x^2$；$y = x^3 + 5$ 也是一个解，因为 $(x^3 + 5)' = 3x^2$。</span>
@@ -448,7 +448,7 @@ $$\text{Net rate of change} = (\text{Rate in}) - (\text{Rate out})$$
 </p>
 <p class="zh">对于微分方程，方程里既有 $y$ 又有 $y'$，所以我们每次都严格按照下面这<strong>标准三步</strong>来做：</p>
 
-<div class="callout">
+<div class="callout" id="kp-verify-ivp">
   <p><strong>Standard 3-Step Method · 标准三步验证法</strong></p>
   <ol>
     <li>
@@ -475,7 +475,7 @@ $$\text{Net rate of change} = (\text{Rate in}) - (\text{Rate out})$$
 </p>
 <div class="callout">
   <p><strong>Standard Solution · 标准解答：</strong></p>
-  <p><strong>Step 1 (Differentiate $y$):</strong> Differentiate $y = e^{-3x} + 2x + 3$ term by term. By the chain rule, the derivative of $e^{-3x}$ is $-3e^{-3x}$:</p>
+  <p><strong>Step 1 (Differentiate $y$):</strong> Differentiate $y = e^{-3x} + 2x + 3$ term by term. By the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">chain rule · 链式法则</a>, the derivative of $e^{-3x}$ is $-3e^{-3x}$:</p>
   <p class="zh"><strong>第 1 步（对 $y$ 求导）：</strong>对 $y = e^{-3x} + 2x + 3$ 逐项求导。由链式法则，$e^{-3x}$ 的导数是 $-3e^{-3x}$：</p>
   <div class="display">
   $$y' = -3e^{-3x} + 2$$
@@ -638,7 +638,7 @@ $$\text{Net rate of change} = (\text{Rate in}) - (\text{Rate out})$$
 <p class="zh">验证 $y = \dfrac{1}{1 - x}$（其中 $x \ne 1$）是微分方程 $y' = y^2$ 的解。</p>
 <details>
   <summary>Show the standard solution · 显示标准解答</summary>
-  <p><strong>Step 1 (Differentiate $y$):</strong> Rewrite $y = \dfrac{1}{1 - x}$ as a negative power: $y = (1 - x)^{-1}$. Use the power rule together with the chain rule (the inner function is $1 - x$, whose derivative is $-1$):</p>
+  <p><strong>Step 1 (Differentiate $y$):</strong> Rewrite $y = \dfrac{1}{1 - x}$ as a negative power: $y = (1 - x)^{-1}$ <a class="kp-link" href="../reference/knowledge-point-index.html#kp-domain-asymptotes">Domain &amp; asymptote · 定义域</a>. Use the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-diff">power rule · 幂次法则</a> together with the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">chain rule · 链式法则</a> (the inner function is $1 - x$, whose derivative is $-1$):</p>
   <p class="zh"><strong>第 1 步（对 $y$ 求导）：</strong>先把 $y = \dfrac{1}{1 - x}$ 改写成负指数形式：$y = (1 - x)^{-1}$。用幂次法则加上链式法则（内层函数 $1 - x$ 的导数是 $-1$）：</p>
   <div class="display">
   $$\begin{aligned}
@@ -769,7 +769,7 @@ $$\text{Net rate of change} = (\text{Rate in}) - (\text{Rate out})$$
 </p>
 
 <p>
-  Reference sheet for this lesson: <a href="../reference/differential-equations.html">one-page reference: differential equations</a>.
+  Reference sheet for this lesson: <a href="../reference/differential-equations.html">one-page reference: differential equations</a> &middot; <a class="kp-link" href="../reference/knowledge-point-index.html">Knowledge-Point Index 知识点索引</a> &middot; Next in solving IVPs: <a href="0012-separation-of-variables-particular.html">Lesson 0012 (Topic 7.7)</a>.
 </p>
 <p class="zh">本课参考页：<a href="../reference/differential-equations.html">微分方程一页速查表</a>。</p>
 

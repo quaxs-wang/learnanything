@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: AP Calculus BC Knowledge-Point Index / 参考：AP 微积分 BC 知识点索引</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference Hub / 知识索引总表 &middot; Units 1&ndash;7</p>
+<h1>AP Calculus BC Knowledge-Point Index</h1>
+<p class="zh-sub">AP 微积分 BC 核心知识点分类索引（第 1–7 单元前置基础与微积分规则）</p>
+<p class="lede">Every algebra, limit, continuity, derivative, integration, and differential-equation rule used across AP Calculus BC—especially Topic 7.7—explained step by step with mini worked examples.</p>
+<p class="zh">汇总 AP 微积分 BC（尤其是第 7.7 节分离变量法求特解）中用到的全部代数、极限、连续性、求导、积分与微分方程规则，每条都配有简明讲解与小例题。</p>
+
+<nav class="lesson-nav" aria-label="Knowledge-point categories">
+  <span>
+    <a href="#cat-a">A. Algebra &amp; Logs 代数与对数</a> &middot;
+    <a href="#cat-b">B. Functions &amp; Domain 函数与定义域</a> &middot;
+    <a href="#cat-c">C. Derivatives 求导</a> &middot;
+    <a href="#cat-d">D. Integration &amp; FTC 积分与FTC</a> &middot;
+    <a href="#cat-e">E. Master Directory 总目录</a>
+  </span>
+  <span>
+    <a href="../lessons/0012-separation-of-variables-particular.html">Lesson 0012 (Topic 7.7)</a> &middot;
+    <a href="separation-of-variables.html">Separation Ref</a>
+  </span>
+</nav>
+
+<!-- ===================================================================== -->
+<h2 id="cat-a">Category A &middot; Algebra, Exponents, Logarithms &amp; Absolute Value <span class="zh-inline">代数、指数、对数与绝对值</span></h2>
+
+<section class="kp-category" id="kp-abs-def">
+  <h3>A1. Absolute Value Definition &amp; Sign Removal <span class="zh-inline">绝对值定义与去绝对值符号</span></h3>
+  <div class="display">
+  $$|u| = \begin{cases} u, & \text{if } u \ge 0 \\ -u, & \text{if } u < 0 \end{cases} \qquad \text{and} \qquad |y| = A \; (A > 0) \;\Longleftrightarrow\; y = \pm A$$
+  </div>
+  <p>
+    When integrating $\int \frac{1}{y}\,dy = \ln|y| + C$, the absolute value bars are required because $\ln(\cdot)$ only accepts positive inputs. Before dropping the bars, you <strong>must</strong> know the sign of $y$ on the entire interval containing $x_0$: if $y(x) > 0$ everywhere on that interval, $|y| = y$; if $y(x) < 0$ everywhere on that interval, $|y| = -y$. When writing a general solution from $|y| = A$, allow both signs ($y = \pm A$).
+  </p>
+  <p class="zh">
+    对 $\int \frac{1}{y}\,dy = \ln|y| + C$ 积分时，必须保留绝对值符号，因为自然对数的真数必须为正。在去掉绝对值之前，必须先判断 $y$ 在包含 $x_0$ 的整个区间上的正负号：若整个区间上都有 $y(x) > 0$，则 $|y| = y$；若整个区间上都有 $y(x) < 0$，则 $|y| = -y$。求通解时由 $|y| = A$ 去掉绝对值要写出正负两支 $y = \pm A$。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Solve $\ln|y| = \frac{1}{2}x^2 + \ln 2$ when $y(x) < 0$ for all $x$ (for example, starting at $y(0) = -2$).</p>
+    <p class="zh"><strong>小例题：</strong>已知对所有 $x$ 都有 $y(x) < 0$（例如初值 $y(0) = -2$），解 $\ln|y| = \frac{1}{2}x^2 + \ln 2$。</p>
+    <p>1. Since $y < 0$, the definition gives $|y| = -y$.</p>
+    <p class="zh">1. 因为 $y < 0$，由绝对值定义得 $|y| = -y$。</p>
+    <p>2. Substitute $|y| = -y$: $\ln(-y) = \frac{1}{2}x^2 + \ln 2 \implies -y = 2e^{x^2/2} \implies y = -2e^{x^2/2}$.</p>
+    <p class="zh">2. 代入 $|y| = -y$：$\ln(-y) = \frac{1}{2}x^2 + \ln 2 \implies -y = 2e^{x^2/2} \implies y = -2e^{x^2/2}$。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-exp-constant">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a> &middot; <a class="kp-link" href="../lessons/0001-integration-by-long-division.html#kp-int-reciprocal-ln">Lesson 0001</a></p>
+</section>
+
+<section class="kp-category" id="kp-exp-laws">
+  <h3>A2. Exponential &amp; Natural Log Laws <span class="zh-inline">指数化与自然对数法则</span></h3>
+  <div class="display">
+  $$e^{\ln u} = u \;(u > 0), \qquad e^{a+b} = e^a \cdot e^b, \qquad e^u > 0 \text{ for all } u \in \mathbb{R}$$
+  </div>
+  <p>
+    To undo $\ln(\cdot)$, <strong>exponentiate</strong> (指数化) both sides with base $e$. Because adding exponents corresponds to multiplying powers, a constant $+C_1$ inside the exponent turns into a <strong>multiplicative</strong> constant $e^{C_1}$, never an additive $+C$. Also, $e^u$ is strictly positive for every real number $u$, so $A e^{u}$ with $A > 0$ can never equal $0$.
+  </p>
+  <p class="zh">
+    要消去 $\ln(\cdot)$，可以对等号两边同时以 $e$ 为底进行<strong>指数化</strong>。因为指数相加等于同底数幂相乘，指数上的任意常数 $+C_1$ 会变成<strong>相乘的</strong>常数 $e^{C_1}$，绝不是加在后面的 $+C$。此外，对任何实数 $u$ 都有 $e^u > 0$，因此当 $A > 0$ 时，$Ae^u$ 永远不会等于 $0$。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Simplify $y = e^{\frac{1}{2}x^2 + \ln 2}$.</p>
+    <p class="zh"><strong>小例题：</strong>化简 $y = e^{\frac{1}{2}x^2 + \ln 2}$。</p>
+    <p>$y = e^{\frac{1}{2}x^2 + \ln 2} = e^{\ln 2} \cdot e^{\frac{1}{2}x^2} = 2e^{x^2/2}$.</p>
+    <p class="zh">$y = e^{\frac{1}{2}x^2 + \ln 2} = e^{\ln 2} \cdot e^{\frac{1}{2}x^2} = 2e^{x^2/2}$（因为 $e^{a+b} = e^a e^b$ 且 $e^{\ln 2} = 2$）。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-exp-constant">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-traps">Separation Ref</a></p>
+</section>
+
+<section class="kp-category" id="kp-even-root">
+  <h3>A3. Even Roots &amp; $\pm$ Branches <span class="zh-inline">偶次方根与 $\pm$ 分支</span></h3>
+  <div class="display">
+  $$y^2 = A(x) \;\;(A(x) \ge 0) \quad\Longleftrightarrow\quad y = +\sqrt{A(x)} \;\text{ or }\; y = -\sqrt{A(x)}$$
+  </div>
+  <p>
+    The principal square root symbol $\sqrt{\cdot}$ always denotes the <strong>nonnegative</strong> root ($\sqrt{9} = +3$, never $-3$). Therefore, when solving $y^2 = A(x)$ for $y$, taking square roots produces <strong>two</strong> candidate formulas: $+\sqrt{A(x)}$ and $-\sqrt{A(x)}$. An initial condition $y(x_0) = y_0$ selects the unique branch matching the sign of $y_0$.
+  </p>
+  <p class="zh">
+    算术平方根记号 $\sqrt{\cdot}$ 永远表示<strong>非负</strong>的那个根（$\sqrt{9} = +3$，绝不是 $-3$）。因此，从 $y^2 = A(x)$ 解出 $y$ 时，两边开平方会产生<strong>两个</strong>候选表达式：$+\sqrt{A(x)}$ 与 $-\sqrt{A(x)}$。再由初始条件 $y(x_0) = y_0$ 中 $y_0$ 的正负号锁定唯一的一支。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Solve $y^2 = x^2 + 9$ given $y(0) = -3$.</p>
+    <p class="zh"><strong>小例题：</strong>已知 $y^2 = x^2 + 9$ 且 $y(0) = -3$，解出 $y$。</p>
+    <p>1. Take square roots: $y = \pm\sqrt{x^2 + 9}$.</p>
+    <p class="zh">1. 两边开平方：$y = \pm\sqrt{x^2 + 9}$。</p>
+    <p>2. Test $x = 0$: $+\sqrt{0 + 9} = +3 \neq -3$, while $-\sqrt{0 + 9} = -3$. Keep only $y = -\sqrt{x^2 + 9}$.</p>
+    <p class="zh">2. 代入 $x = 0$ 检验：$+\sqrt{0+9} = +3 \neq -3$，而 $-\sqrt{0+9} = -3$。因此只保留负分支 $y = -\sqrt{x^2 + 9}$。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-implicit-explicit">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step4">Lesson 0012 &sect;4</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-particular">Separation Ref</a></p>
+</section>
+
+<section class="kp-category" id="kp-reciprocal-sign">
+  <h3>A4. Isolating $y$ from $-\frac{1}{y} = B$: Sign Flip &amp; Reciprocal <span class="zh-inline">从 $-\frac{1}{y} = B$ 解出 $y$：变号与取倒数</span></h3>
+  <div class="display">
+  $$-\frac{1}{y} = B \quad\xrightarrow{\times(-1)}\quad \frac{1}{y} = -B \quad\xrightarrow{\text{reciprocal}}\quad y = \frac{1}{-B} \;\; (B \neq 0)$$
+  </div>
+  <p>
+    When integrating $y^{-2}\,dy$, the antiderivative is $-y^{-1} = -\frac{1}{y}$. To isolate $y$ cleanly without sign errors, do two explicit steps: (1) multiply both sides by $-1$ to remove the minus sign in front of $\frac{1}{y}$, and (2) take the reciprocal of both sides (equivalently, multiply by $y$ and divide by $-B$). Never flip individual terms separately—take the reciprocal of the <em>entire</em> other side as one fraction.
+  </p>
+  <p class="zh">
+    对 $y^{-2}\,dy$ 积分会得到 $-y^{-1} = -\frac{1}{y}$。为了不错号地解出 $y$，请分两步写清：(1) 两边同乘 $-1$，消去 $\frac{1}{y}$ 前面的负号；(2) 两边同时取倒数（等价于乘以 $y$ 再除以右边整体）。切忌对加法里的每一项分别取倒数，必须把另一边作为一个整体取倒数。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Solve $-\dfrac{1}{y} = x - 1$ for $y$.</p>
+    <p class="zh"><strong>小例题：</strong>从 $-\dfrac{1}{y} = x - 1$ 解出 $y$。</p>
+    <p>1. Multiply both sides by $-1$: $\dfrac{1}{y} = -(x - 1) = 1 - x$.</p>
+    <p class="zh">1. 两边同乘 $-1$：$\dfrac{1}{y} = -(x - 1) = 1 - x$。</p>
+    <p>2. Take reciprocals of both sides: $y = \dfrac{1}{1 - x}$ (note: this is <em>not</em> $\frac{1}{1} - \frac{1}{x}$).</p>
+    <p class="zh">2. 两边取倒数：$y = \dfrac{1}{1 - x}$（注意：绝不是 $1 - \frac{1}{x}$）。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#step6">Lesson 0011 &sect;6</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step5">Lesson 0012 &sect;5</a></p>
+</section>
+
+<!-- ===================================================================== -->
+<h2 id="cat-b">Category B &middot; Functions, Continuity &amp; Domain <span class="zh-inline">函数、连续性与定义域</span></h2>
+
+<section class="kp-category" id="kp-function-single-output">
+  <h3>B1. Single-Valued Function Property (Why $\pm$ Is Two Functions) <span class="zh-inline">函数的单值性（为什么 $\pm$ 是两个函数）</span></h3>
+  <p>
+    By definition, a <strong>function</strong> $y = f(x)$ assigns <strong>at most one</strong> output $y$ to each input $x$ in its domain (the vertical line test). An expression with $\pm$, such as $y = \pm\sqrt{x^2 + 9}$, assigns <em>two</em> $y$-values to every $x$ (for instance, both $+3$ and $-3$ at $x = 0$), so it is an implicit relation combining two separate functions—not a single function. A particular solution to an initial-value problem must be one single function.
+  </p>
+  <p class="zh">
+    按照定义，<strong>函数</strong> $y = f(x)$ 对定义域里的每一个输入 $x$ 只能对应<strong>唯一一个</strong>输出 $y$（竖直线检验）。带有 $\pm$ 号的式子（例如 $y = \pm\sqrt{x^2 + 9}$）在每个 $x$ 处都给出两个值（比如 $x = 0$ 时既有 $+3$ 又有 $-3$），它表示两条合并在一起的曲线，而不是一个函数。初值问题的特解必须是唯一的一条函数曲线。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Why can $y = \pm\sqrt{9 - x^2}$ not be the particular solution for $y(0) = -3$?</p>
+    <p class="zh"><strong>小例题：</strong>为什么 $y = \pm\sqrt{9 - x^2}$ 不能作为 $y(0) = -3$ 的特解？</p>
+    <p>Because $\pm\sqrt{9 - x^2}$ is two functions ($+\sqrt{9 - x^2}$ and $-\sqrt{9 - x^2}$). Only $y = -\sqrt{9 - x^2}$ passes through $(0, -3)$ and satisfies the single-output rule.</p>
+    <p class="zh">因为 $\pm\sqrt{9 - x^2}$ 是两条不同的函数（$+\sqrt{9-x^2}$ 与 $-\sqrt{9-x^2}$）。只有 $y = -\sqrt{9 - x^2}$ 经过 $(0, -3)$ 且满足函数单值性。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step2">Lesson 0012 &sect;2 &amp; &sect;4</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-particular">Separation Ref</a></p>
+</section>
+
+<section class="kp-category" id="kp-domain-asymptotes">
+  <h3>B2. Denominator Zeros, Vertical Asymptotes &amp; Connected Intervals (Unit 1.14) <span class="zh-inline">分母零点、渐近线与最大开区间</span></h3>
+  <p>
+    Whenever a formula has a variable denominator $D(x)$, any value $x = c$ where $D(c) = 0$ (and the numerator is nonzero) creates a <strong>vertical asymptote</strong> (竖直渐近线), breaking the graph into disconnected pieces. A solution $y(x)$ to a differential equation must be continuous and differentiable on a <strong>single connected open interval</strong> (最大开区间) containing $x_0$. You cannot jump across a vertical asymptote, so never write "$x \neq c$" or a union $(-\infty, c) \cup (c, \infty)$ as the domain of a particular solution.
+  </p>
+  <p class="zh">
+    只要解析式中有分母 $D(x)$，使 $D(c) = 0$（而分子非零）的 $x = c$ 就会产生一条<strong>竖直渐近线</strong>，把图像分割成互不连通的两段。微分方程的特解必须在包含 $x_0$ 的<strong>单个连通开区间</strong>上连续且可导。解曲线不能跨越渐近线，因此绝对不能把特解的定义域写成 "$x \neq c$" 或并集 $(-\infty, c) \cup (c, \infty)$。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Find the domain of the particular solution $y = \dfrac{1}{1 - x}$ when $y(0) = 1$.</p>
+    <p class="zh"><strong>小例题：</strong>求特解 $y = \dfrac{1}{1 - x}$（初始条件 $y(0) = 1$）的定义域。</p>
+    <p>1. Set denominator $= 0$: $1 - x = 0 \implies x = 1$ (vertical asymptote).</p>
+    <p class="zh">1. 令分母等于 $0$：$1 - x = 0 \implies x = 1$（渐近线）。</p>
+    <p>2. This splits $\mathbb{R}$ into $(-\infty, 1)$ and $(1, \infty)$. Since $x_0 = 0 \in (-\infty, 1)$, keep <strong>only</strong> $(-\infty, 1)$.</p>
+    <p class="zh">2. 这把实数轴分成 $(-\infty, 1)$ 与 $(1, \infty)$ 两段。因为 $x_0 = 0$ 落在 $(-\infty, 1)$ 内，定义域只能是 $(-\infty, 1)$。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0004-tangent-area-average-value.html#kp-asymptote-area">Lesson 0004</a> &middot; <a class="kp-link" href="../lessons/0008-differential-equations-modeling-and-verifying.html#kp-verify-ivp">Lesson 0008</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step5">Lesson 0012 &sect;5</a></p>
+</section>
+
+<section class="kp-category" id="kp-domain-radicals">
+  <h3>B3. Radical Domain ($A \ge 0$) vs. Derivative Undefined at Endpoints <span class="zh-inline">根号定义域与端点导数无定义（竖直切线）</span></h3>
+  <p>
+    For a square root $y = \pm\sqrt{A(x)}$ to produce real numbers, the radicand must satisfy $A(x) \ge 0$, which often gives a closed interval $[a, b]$. However, a solution to a differential equation $\frac{dy}{dx} = f(x, y)$ must also be <strong>differentiable</strong> on its solution interval, and $\frac{dy}{dx}$ itself must be defined there. At endpoints where $y = 0$, if $y$ appears in the denominator of $\frac{dy}{dx}$ (like $\frac{dy}{dx} = -\frac{x}{y}$), the curve has a <strong>vertical tangent</strong> (竖直切线) and $y'$ is undefined—so those endpoints must be excluded, turning $[a, b]$ into the <strong>open interval</strong> (开区间) $(a, b)$.
+  </p>
+  <p class="zh">
+    平方根 $y = \pm\sqrt{A(x)}$ 要有实数值，被开方数必须满足 $A(x) \ge 0$，这通常会得到闭区间 $[a, b]$。但微分方程的解必须在定义域内<strong>可导</strong>，且原微分方程 $\frac{dy}{dx} = f(x, y)$ 也必须有意义。若在端点处 $y = 0$ 且 $y$ 在 $\frac{dy}{dx}$ 的分母中（如 $\frac{dy}{dx} = -\frac{x}{y}$），图像在该处有<strong>竖直切线</strong>，导数不存在，因此必须把端点挖掉，把闭区间 $[a, b]$ 缩成<strong>开区间</strong> $(a, b)$。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Find the domain of the particular solution $y = -\sqrt{9 - x^2}$ to $\dfrac{dy}{dx} = -\dfrac{x}{y}$ with $y(0) = -3$.</p>
+    <p class="zh"><strong>小例题：</strong>求 $\dfrac{dy}{dx} = -\dfrac{x}{y}$、$y(0) = -3$ 的特解 $y = -\sqrt{9 - x^2}$ 的定义域。</p>
+    <p>1. Radical requirement: $9 - x^2 \ge 0 \implies -3 \le x \le 3$.</p>
+    <p class="zh">1. 根号要求：$9 - x^2 \ge 0 \implies -3 \le x \le 3$。</p>
+    <p>2. Differential equation requirement: $\frac{dy}{dx} = -\frac{x}{y}$ requires $y \neq 0$, which excludes $x = -3$ and $x = 3$ (vertical tangents). Domain: open interval $(-3, 3)$.</p>
+    <p class="zh">2. 微分方程要求：$\frac{dy}{dx} = -\frac{x}{y}$ 要求 $y \neq 0$，排除 $x = -3$ 与 $x = 3$（竖直切线）。最终定义域为开区间 $(-3, 3)$。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step5">Lesson 0012 &sect;5</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-particular">Separation Ref</a></p>
+</section>
+
+<section class="kp-category" id="kp-continuity-ivt">
+  <h3>B4. Continuity &amp; Intermediate Value Theorem (Units 1.11 &amp; 1.16) <span class="zh-inline">连续性与介值定理（连续函数不变号除非过零）</span></h3>
+  <p>
+    A function $y(x)$ is <strong>continuous</strong> (连续) at $x = a$ if $\lim_{x \to a} y(x) = y(a)$. By the <strong>Intermediate Value Theorem (IVT · 介值定理)</strong>, if $y(x)$ is continuous on $[a, b]$ and $y(a)$ and $y(b)$ have opposite signs (one positive, one negative), then there is at least one $c \in (a, b)$ where $y(c) = 0$. Contrapositive used in Topic 7.7: <em>if a continuous function starts positive ($y(x_0) > 0$) and can never equal $0$ anywhere on an interval, then it must stay positive ($y(x) > 0$) on that entire interval.</em>
+  </p>
+  <p class="zh">
+    若 $\lim_{x \to a} y(x) = y(a)$，则函数 $y(x)$ 在 $x = a$ 处<strong>连续</strong>（连续性）。根据<strong>介值定理（IVT）</strong>，如果 $y(x)$ 在闭区间 $[a, b]$ 上连续且 $y(a)$ 与 $y(b)$ 异号（一正一负），那么在 $(a, b)$ 内至少存在一点 $c$ 使得 $y(c) = 0$。第 7.7 节常常用它的逆否结论：<em>只要连续函数从正值出发（$y(x_0) > 0$）且在区间上永远不可能等于 $0$，那么它在这个区间上就必定一直保持为正（$y(x) > 0$）。</em>
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Suppose $y(x)$ is continuous on $(-\infty, \infty)$, $y(0) = 2$, and $|y(x)| = 2e^{x^2/2}$ wherever $y(x) \neq 0$. Show $y(x) > 0$ everywhere.</p>
+    <p class="zh"><strong>小例题：</strong>设 $y(x)$ 在 $(-\infty, \infty)$ 上连续，$y(0) = 2$，且在 $y(x) \neq 0$ 处有 $|y(x)| = 2e^{x^2/2}$。说明为什么处处有 $y(x) > 0$。</p>
+    <p>1. Near $x = 0$, $y(0) = 2 > 0$ and continuity keep $y(x) \neq 0$, so $|y(x)| = 2e^{x^2/2} \ge 2$.</p>
+    <p class="zh">1. 在 $x = 0$ 附近，$y(0) = 2 > 0$ 且由连续性 $y(x) \neq 0$，于是 $|y(x)| = 2e^{x^2/2} \ge 2$。</p>
+    <p>2. Could $y(x)$ ever reach $0$ at some finite $x = a$? By continuity, $|y(a)| = \lim_{x \to a} |y(x)| = 2e^{a^2/2} \ge 2 \neq 0$—impossible! Since $y(x)$ never hits $0$ and starts at $y(0) = 2 > 0$, IVT guarantees $y(x) > 0$ for all $x \in (-\infty, \infty)$.</p>
+    <p class="zh">2. $y(x)$ 能在某个有限点 $x = a$ 降到 $0$ 吗？由连续性，$|y(a)| = \lim_{x\to a}|y(x)| = 2e^{a^2/2} \ge 2 \neq 0$，不可能！既然 $y(x)$ 从 $y(0)=2>0$ 出发且永远到不了 $0$，介值定理保证对一切 $x \in (-\infty, \infty)$ 都有 $y(x) > 0$。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-particular">Separation Ref</a></p>
+</section>
+
+<!-- ===================================================================== -->
+<h2 id="cat-c">Category C &middot; Differentiation &amp; Verification <span class="zh-inline">求导与验算</span></h2>
+
+<section class="kp-category" id="kp-diff-implies-cont">
+  <h3>C1. Differentiability Implies Continuity (Unit 2.4) <span class="zh-inline">可导必连续</span></h3>
+  <p>
+    If a function $y(x)$ is differentiable at $x = a$ (meaning $y'(a)$ exists as a finite number), then $y(x)$ is automatically <strong>continuous</strong> at $x = a$. Every solution to a differential equation $\frac{dy}{dx} = f(x, y)$ has a derivative on its domain, so every solution curve is automatically continuous on that domain—which lets us apply continuity and the Intermediate Value Theorem without extra assumptions.
+  </p>
+  <p class="zh">
+    如果函数 $y(x)$ 在 $x = a$ 处可导（即 $y'(a)$ 存在且有限），那么 $y(x)$ 在 $x = a$ 处必定<strong>连续</strong>。微分方程 $\frac{dy}{dx} = f(x, y)$ 的解在其定义域上处处存在导数，因此解曲线在定义域上自动连续——这让我们能顺理成章地使用连续性与介值定理。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Why is a solution $y(x)$ to $\frac{dy}{dx} = xy$ with $y(0) = 2$ guaranteed to stay nonzero on some open interval around $x = 0$?</p>
+    <p class="zh"><strong>小例题：</strong>为什么满足 $\frac{dy}{dx} = xy$ 且 $y(0) = 2$ 的解 $y(x)$ 在 $x = 0$ 附近的一个开区间上必定非零？</p>
+    <p>Because $y'(0) = 0 \cdot 2 = 0$ exists, $y(x)$ is differentiable—and therefore continuous—at $x = 0$. Since $y(0) = 2 > 0$, $\lim_{x \to 0} y(x) = 2$, so $y(x) > 0$ on an open interval around $0$.</p>
+    <p class="zh">因为 $y'(0) = 0\cdot 2 = 0$ 存在，所以 $y(x)$ 在 $x = 0$ 可导从而连续。又因为 $y(0) = 2 > 0$，极限 $\lim_{x\to 0} y(x) = 2$，故在 $x = 0$ 附近的某个开区间上 $y(x) > 0$。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3 &amp; &sect;5</a></p>
+</section>
+
+<section class="kp-category" id="kp-power-rule-diff">
+  <h3>C2. Power Rule for Derivatives (Unit 2.5) <span class="zh-inline">求导的幂次法则</span></h3>
+  <div class="display">
+  $$\frac{d}{dx}\!\left(x^n\right) = n x^{n-1} \qquad (n \in \mathbb{R})$$
+  </div>
+  <p>
+    Works for all real exponents, including negative exponents like $x^{-1} = \frac{1}{x}$ and fractional exponents like $x^{1/2} = \sqrt{x}$. In Topic 7.7 verification (验算), rewriting radicals and reciprocals as powers makes differentiating $y$ fast and error-free.
+  </p>
+  <p class="zh">
+    幂次法则适用于所有实数指数，包括负指数（如 $x^{-1} = \frac{1}{x}$）与分数指数（如 $x^{1/2} = \sqrt{x}$）。在 7.7 节验算时，先把根式或分式改写成幂的形式，再求导会非常稳妥。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Differentiate $y = \dfrac{1}{1 - x} = (1 - x)^{-1}$ and $g(u) = u^{1/2}$.</p>
+    <p class="zh"><strong>小例题：</strong>求 $y = \dfrac{1}{1 - x} = (1 - x)^{-1}$ 与 $g(u) = u^{1/2}$ 的导数。</p>
+    <p>$g'(u) = \frac{1}{2}u^{-1/2} = \frac{1}{2\sqrt{u}}$. For $y$, apply power rule + chain rule: $y' = -1(1-x)^{-2}\cdot(-1) = (1-x)^{-2} = \dfrac{1}{(1-x)^2}$.</p>
+    <p class="zh">$g'(u) = \frac{1}{2}u^{-1/2} = \frac{1}{2\sqrt{u}}$；对 $y$ 结合链式法则：$y' = -1(1-x)^{-2}\cdot(-1) = (1-x)^{-2} = \dfrac{1}{(1-x)^2}$。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0008-differential-equations-modeling-and-verifying.html#kp-verify-ivp">Lesson 0008</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step4">Lesson 0012 &sect;4 &amp; &sect;5</a></p>
+</section>
+
+<section class="kp-category" id="kp-chain-rule">
+  <h3>C3. Chain Rule for Composite Functions (Unit 3.1) <span class="zh-inline">链式法则</span></h3>
+  <div class="display">
+  $$\frac{d}{dx}\!\left[f(g(x))\right] = f'(g(x)) \cdot g'(x)$$
+  </div>
+  <p>
+    When differentiating a composite function like $e^{x^2/2}$, $-\sqrt{x^2 + 9} = -(x^2 + 9)^{1/2}$, or $(1 - x)^{-1}$ to check a differential equation solution, differentiate the outer function at the unchanged inner function, then <strong>multiply by the derivative of the inner function</strong>.
+  </p>
+  <p class="zh">
+    验算微分方程的解时，常需要对复合函数求导（例如 $e^{x^2/2}$、$-\sqrt{x^2+9} = -(x^2+9)^{1/2}$ 或 $(1-x)^{-1}$）。做法是：外层先求导（内层保持不变），再<strong>乘以内层函数的导数</strong>。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Verify $y = 2e^{x^2/2}$ satisfies $\dfrac{dy}{dx} = xy$.</p>
+    <p class="zh"><strong>小例题：</strong>验算 $y = 2e^{x^2/2}$ 满足 $\dfrac{dy}{dx} = xy$。</p>
+    <p>Outer function $2e^u \to 2e^u$; inner function $u = \frac{1}{2}x^2 \to u' = x$. Thus $y' = 2e^{x^2/2} \cdot \frac{d}{dx}\!\left(\frac{1}{2}x^2\right) = 2e^{x^2/2} \cdot x = x(2e^{x^2/2}) = xy$.</p>
+    <p class="zh">外层 $2e^u$ 求导仍为 $2e^u$，内层 $u = \frac{1}{2}x^2$ 求导为 $x$。于是 $y' = 2e^{x^2/2}\cdot x = x(2e^{x^2/2}) = xy$。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0004-tangent-area-average-value.html#tangent">Lesson 0004</a> &middot; <a class="kp-link" href="../lessons/0008-differential-equations-modeling-and-verifying.html#kp-verify-ivp">Lesson 0008</a> &middot; <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#step4">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3&ndash;&sect;5</a></p>
+</section>
+
+<section class="kp-category" id="kp-tangent-line">
+  <h3>C4. Tangent Line &amp; Local Linearity (Units 2.2 &amp; 4.6) <span class="zh-inline">切线与局部线性化</span></h3>
+  <div class="display">
+  $$L(x) = y_0 + f'(x_0)(x - x_0)$$
+  </div>
+  <p>
+    At a point $(x_0, y_0)$ on a differentiable curve, the tangent line has slope $m = f'(x_0)$ and passes through $(x_0, y_0)$. In Unit 7, slope fields draw short tangent segments of slope $f(x, y)$ at each grid point, Euler's method steps along those tangent lines, and when $y' \to \pm\infty$ (division by $0$ in $\frac{dy}{dx} = -\frac{x}{y}$ at $y = 0$), the curve has a <strong>vertical tangent</strong> (竖直切线) where $y'(x_0)$ does not exist.
+  </p>
+  <p class="zh">
+    在可导曲线的点 $(x_0, y_0)$ 处，切线斜率为 $m = f'(x_0)$ 并经过 $(x_0, y_0)$。在第 7 单元里，斜率场是在网格点上画斜率为 $f(x, y)$ 的短切线段，欧拉方法则是沿着切线走小步；而当 $y' \to \pm\infty$（例如 $\frac{dy}{dx} = -\frac{x}{y}$ 在 $y = 0$ 处分母为零）时，曲线出现<strong>竖直切线</strong>，该处导数不存在。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Find the tangent line to $y = 2e^{x^2/2}$ at $(0, 2)$.</p>
+    <p class="zh"><strong>小例题：</strong>求 $y = 2e^{x^2/2}$ 在点 $(0, 2)$ 处的切线方程。</p>
+    <p>From $\frac{dy}{dx} = xy$, the slope at $(0, 2)$ is $0 \cdot 2 = 0$. So $L(x) = 2 + 0(x - 0) = 2$ (a horizontal tangent at its minimum).</p>
+    <p class="zh">由 $\frac{dy}{dx} = xy$ 得 $(0, 2)$ 处斜率为 $0 \cdot 2 = 0$，所以切线为 $L(x) = 2 + 0(x-0) = 2$（水平切线）。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0004-tangent-area-average-value.html#tangent">Lesson 0004</a> &middot; <a class="kp-link" href="../lessons/0009-slope-fields.html#kp-slope-field">Lesson 0009</a> &middot; <a class="kp-link" href="../lessons/0010-euler-method.html#kp-euler-tangent">Lesson 0010</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step5">Lesson 0012 &sect;5</a></p>
+</section>
+
+<!-- ===================================================================== -->
+<h2 id="cat-d">Category D &middot; Integration &amp; Fundamental Theorem of Calculus <span class="zh-inline">积分与微积分基本定理</span></h2>
+
+<section class="kp-category" id="kp-power-rule-int">
+  <h3>D1. Power Rule for Antiderivatives (Unit 6.8) <span class="zh-inline">积分的幂次法则</span></h3>
+  <div class="display">
+  $$\int u^n\,du = \frac{u^{n+1}}{n+1} + C \qquad (n \neq -1)$$
+  </div>
+  <p>
+    Increase the exponent by $1$ and divide by the new exponent. This handles positive powers ($\int y\,dy = \frac{y^2}{2} + C$) and negative powers ($\int \frac{1}{y^2}\,dy = \int y^{-2}\,dy = \frac{y^{-1}}{-1} + C = -\frac{1}{y} + C$). The one exception is $n = -1$: $\int \frac{1}{y}\,dy = \ln|y| + C$, not a power!
+  </p>
+  <p class="zh">
+    把指数加 $1$，再除以新的指数。这既适用于正幂（如 $\int y\,dy = \frac{y^2}{2} + C$），也适用于负幂（如 $\int \frac{1}{y^2}\,dy = \int y^{-2}\,dy = \frac{y^{-1}}{-1} + C = -\frac{1}{y} + C$）。唯一例外是 $n = -1$：$\int \frac{1}{y}\,dy = \ln|y| + C$，不要套用幂次法则。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Integrate $\displaystyle\int \frac{1}{y^2}\,dy$.</p>
+    <p class="zh"><strong>小例题：</strong>求积分 $\displaystyle\int \frac{1}{y^2}\,dy$。</p>
+    <p>$\displaystyle\int \frac{1}{y^2}\,dy = \int y^{-2}\,dy = \frac{y^{-2+1}}{-2+1} + C = \frac{y^{-1}}{-1} + C = -\frac{1}{y} + C$.</p>
+    <p class="zh">$\displaystyle\int \frac{1}{y^2}\,dy = \int y^{-2}\,dy = \frac{y^{-2+1}}{-2+1} + C = \frac{y^{-1}}{-1} + C = -\frac{1}{y} + C$。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0001-integration-by-long-division.html#integrate">Lesson 0001</a> &middot; <a class="kp-link" href="../lessons/0006-improper-integrals-infinite.html#pattern">Lesson 0006</a> &middot; <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#step6">Lesson 0011</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step4">Lesson 0012 &sect;4 &amp; &sect;5</a></p>
+</section>
+
+<section class="kp-category" id="kp-ftc-part1">
+  <h3>D2. Fundamental Theorem of Calculus, Part 1 (Unit 6.4) <span class="zh-inline">微积分基本定理第一部分（积分定义函数求导）</span></h3>
+  <div class="display">
+  $$\text{If } f \text{ is continuous on } I \text{ and } a \in I, \text{ then } \frac{d}{dx}\!\left(\int_a^x f(t)\,dt\right) = f(x)$$
+  </div>
+  <p>
+    When a differential equation $\frac{dy}{dx} = f(x)$ has no elementary antiderivative (such as $e^{-x^2}$ or $\sin(x^2)$), we define an <strong>integral-defined accumulation function</strong> (积分定义函数 / 累积函数) $y(x) = y_0 + \int_a^x f(t)\,dt$. Notice the <strong>dummy variable $t$</strong> inside the integral: $x$ appears <em>only</em> in the upper limit so that differentiating with respect to $x$ by FTC Part 1 recovers $f(x)$ directly.
+  </p>
+  <p class="zh">
+    当微分方程 $\frac{dy}{dx} = f(x)$ 的右边没有初等原函数时（如 $e^{-x^2}$ 或 $\sin(x^2)$），我们用<strong>积分定义函数（累积函数）</strong>来写特解：$y(x) = y_0 + \int_a^x f(t)\,dt$。注意积分号里面用<strong>哑变量 $t$</strong>，把自变量 $x$ 只写在积分上限；这样由微积分基本定理第一部分对 $x$ 求导时，就能直接得到 $f(x)$。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Differentiate $F(x) = 3 + \displaystyle\int_1^x e^{-t^2}\,dt$.</p>
+    <p class="zh"><strong>小例题：</strong>对 $F(x) = 3 + \displaystyle\int_1^x e^{-t^2}\,dt$ 求导。</p>
+    <p>$F'(x) = \frac{d}{dx}(3) + \frac{d}{dx}\!\left(\int_1^x e^{-t^2}\,dt\right) = 0 + e^{-x^2} = e^{-x^2}$.</p>
+    <p class="zh">$F'(x) = \frac{d}{dx}(3) + \frac{d}{dx}\!\left(\int_1^x e^{-t^2}\,dt\right) = 0 + e^{-x^2} = e^{-x^2}$。</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step6">Lesson 0012 &sect;6</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-ftc">Separation Ref</a></p>
+</section>
+
+<section class="kp-category" id="kp-ftc-zero-width">
+  <h3>D3. Definite Integral at Equal Limits (Unit 6.6) <span class="zh-inline">上下限相等的定积分为零</span></h3>
+  <div class="display">
+  $$\int_a^a f(t)\,dt = 0$$
+  </div>
+  <p>
+    When the lower limit and upper limit are equal, the interval has width $0$, so the accumulated signed area is $0$. Setting the lower limit equal to the initial $x$-value $a$ makes $y(a) = y_0 + \int_a^a f(t)\,dt = y_0 + 0 = y_0$ automatically!
+  </p>
+  <p class="zh">
+    当定积分的下限与上限相等时，积分区间长度为 $0$，累积的有向面积就是 $0$。把下限选为初始横坐标 $a$，就能自动让 $y(a) = y_0 + \int_a^a f(t)\,dt = y_0 + 0 = y_0$ 成立。
+  </p>
+  <div class="step-box">
+    <p><strong>Mini worked example · 小例题:</strong> Check the initial condition $F(1)$ for $F(x) = 3 + \displaystyle\int_1^x e^{-t^2}\,dt$.</p>
+    <p class="zh"><strong>小例题：</strong>验证 $F(x) = 3 + \displaystyle\int_1^x e^{-t^2}\,dt$ 是否满足初始条件 $F(1) = 3$。</p>
+    <p>$F(1) = 3 + \displaystyle\int_1^1 e^{-t^2}\,dt = 3 + 0 = 3$. ✓</p>
+    <p class="zh">$F(1) = 3 + \displaystyle\int_1^1 e^{-t^2}\,dt = 3 + 0 = 3$。✓</p>
+  </div>
+  <p>Used in: <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step6">Lesson 0012 &sect;6</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-ftc">Separation Ref</a></p>
+</section>
+
+<!-- ===================================================================== -->
+<h2 id="cat-e">Category E &middot; Master Directory: Lessons 0001&ndash;0014 &amp; Reference Sheets <span class="zh-inline">课程总目录：第 0001–0014 课与全部参考页</span></h2>
+<p>
+  Every Unit 6 integration technique and Unit 7 differential-equation topic in this course, with direct links to the exact method anchors across all lessons and reference sheets.
+</p>
+<p class="zh">本课程第 6 单元积分技巧与第 7 单元微分方程的全部页面及核心知识点直达链接。</p>
+
+<div class="kp-category">
+  <h3>Unit 6 Integration Techniques (Lessons 0001&ndash;0007) <span class="zh-inline">第 6 单元积分技巧</span></h3>
+  <table class="kp-table">
+    <thead>
+      <tr>
+        <th>Lesson <span class="zh-inline">课程</span></th>
+        <th>Topic &amp; Key Knowledge Points <span class="zh-inline">主题与核心知识点锚点</span></th>
+        <th>Reference Sheet <span class="zh-inline">参考页</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="../lessons/0001-integration-by-long-division.html">Lesson 0001</a></td>
+        <td>Integration by Long Division &middot; <a class="kp-link" href="../lessons/0001-integration-by-long-division.html#kp-int-reciprocal-ln">$\int \frac{1}{x+a}\,dx = \ln|x+a|+C$</a> &middot; <a class="kp-link" href="../lessons/0001-integration-by-long-division.html#kp-arctan">$\int \frac{1}{x^2+1}\,dx = \arctan x + C$</a></td>
+        <td><a href="long-division-integration.html">Long Division</a></td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0002-integration-by-parts-basics.html">Lesson 0002</a></td>
+        <td>Integration by Parts, Part 1 &middot; <a class="kp-link" href="../lessons/0002-integration-by-parts-basics.html#kp-ibp-formula">$\int u\,dv = uv - \int v\,du$</a></td>
+        <td><a href="integration-by-parts.html">Integration by Parts</a></td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0003-integration-by-parts-advanced.html">Lesson 0003</a></td>
+        <td>Integration by Parts, Part 2 &middot; <a class="kp-link" href="../lessons/0003-integration-by-parts-advanced.html#kp-definite-ftc2">Definite integral $F(b)-F(a)$</a></td>
+        <td><a href="integration-by-parts.html">Integration by Parts</a></td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0004-tangent-area-average-value.html">Lesson 0004</a></td>
+        <td>Tangent, Area &amp; Average Value &middot; <a class="kp-link" href="../lessons/0004-tangent-area-average-value.html#kp-u-sub">$u$-Substitution</a> &middot; <a class="kp-link" href="../lessons/0004-tangent-area-average-value.html#kp-asymptote-area">Asymptote boundary</a></td>
+        <td>&mdash;</td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0005-partial-fractions-linear.html">Lesson 0005</a></td>
+        <td>Partial Fractions (Distinct Linear Factors) &middot; <a class="kp-link" href="../lessons/0005-partial-fractions-linear.html#kp-partial-fractions">5-step decomposition</a></td>
+        <td><a href="partial-fractions.html">Partial Fractions</a></td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0006-improper-integrals-infinite.html">Lesson 0006</a></td>
+        <td>Improper Integrals, Part 1 (Infinite Limits) &middot; <a class="kp-link" href="../lessons/0006-improper-integrals-infinite.html#kp-improper-infinite">$\lim_{t\to\infty}\int_a^t f(x)\,dx$</a></td>
+        <td><a href="improper-integrals.html">Improper Integrals</a></td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0007-improper-integrals-unbounded.html">Lesson 0007</a></td>
+        <td>Improper Integrals, Part 2 (Unbounded Integrands) &middot; <a class="kp-link" href="../lessons/0007-improper-integrals-unbounded.html#kp-improper-unbounded">Singular-point limit</a></td>
+        <td><a href="improper-integrals.html">Improper Integrals</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="kp-category">
+  <h3>Unit 7 Differential Equations (Lessons 0008&ndash;0014) <span class="zh-inline">第 7 单元微分方程</span></h3>
+  <table class="kp-table">
+    <thead>
+      <tr>
+        <th>Lesson <span class="zh-inline">课程</span></th>
+        <th>Topic &amp; Key Knowledge Points <span class="zh-inline">主题与核心知识点锚点</span></th>
+        <th>Reference Sheet <span class="zh-inline">参考页</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="../lessons/0008-differential-equations-modeling-and-verifying.html">Lesson 0008</a></td>
+        <td>Topics 7.1 &amp; 7.2: Modeling &amp; Verifying &middot; <a class="kp-link" href="../lessons/0008-differential-equations-modeling-and-verifying.html#kp-general-vs-particular">General vs. Particular</a> &middot; <a class="kp-link" href="../lessons/0008-differential-equations-modeling-and-verifying.html#kp-verify-ivp">3-Step IVP Check</a></td>
+        <td><a href="differential-equations.html#kp-ref-defs">Diff Eqs</a> &middot; <a class="kp-link" href="differential-equations.html#kp-ref-verify">Verify</a></td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0009-slope-fields.html">Lesson 0009</a></td>
+        <td>Topic 7.3: Sketching Slope Fields &middot; <a class="kp-link" href="../lessons/0009-slope-fields.html#kp-slope-field">Slope-field segments</a> &middot; <a class="kp-link" href="../lessons/0009-slope-fields.html#kp-equilibrium-slope">Equilibrium line</a></td>
+        <td>&mdash;</td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0010-euler-method.html">Lesson 0010</a></td>
+        <td>Topic 7.5 (BC): Euler's Method &middot; <a class="kp-link" href="../lessons/0010-euler-method.html#kp-euler-tangent">Tangent-step formula</a></td>
+        <td><a href="euler-method.html">Euler's Method</a></td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0011-separation-of-variables-general.html">Lesson 0011</a></td>
+        <td>Topic 7.6: General Solutions &middot; <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-separable-form">Separable form</a> &middot; <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-equilibrium-check">Check $g(y)=0$</a> &middot; <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-exp-constant">Constant $e^{C_1}$</a> &middot; <a class="kp-link" href="../lessons/0011-separation-of-variables-general.html#kp-implicit-explicit">Implicit vs. explicit</a></td>
+        <td><a href="separation-of-variables.html#kp-ref-general">Separation Ref</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-recognize">Recognize</a></td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0012-separation-of-variables-particular.html">Lesson 0012</a></td>
+        <td>Topic 7.7: Particular Solutions &amp; Domain &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step3">Sign &amp; $|y|=y$</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step4">$\pm$ Branches</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step5">Open-interval domain</a> &middot; <a class="kp-link" href="../lessons/0012-separation-of-variables-particular.html#step6">FTC integral form</a></td>
+        <td><a href="separation-of-variables.html#kp-ref-particular">Separation Ref</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-ftc">FTC</a> &middot; <a class="kp-link" href="separation-of-variables.html#kp-ref-traps">Traps</a></td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0013-exponential-models.html">Lesson 0013</a></td>
+        <td>Topic 7.8: Exponential Models ($y' = ky$, cooling, drag)</td>
+        <td><a href="exponential-models.html">Exponential Models</a></td>
+      </tr>
+      <tr>
+        <td><a href="../lessons/0014-logistic-models.html">Lesson 0014</a></td>
+        <td>Topic 7.9 (BC): Logistic Models ($K$, $K/2$, concavity)</td>
+        <td><a href="logistic-models.html">Logistic Models</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>
+  Primary sources: <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Calculus Volume 1 (Ch. 2, 3, 5)</a> &middot; <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2 (Ch. 4)</a>.
+  <span class="zh">主要来源：<a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Calculus Volume 1</a> &middot; <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2</a>。</span>
+</p>
+
+<footer>
+  Got a question about any prerequisite or step? Ask your teacher (the agent) in the chat, or jump back to <a href="../lessons/0012-separation-of-variables-particular.html">Lesson 0012</a>.
+  <span class="zh">对任何前置知识或推导步骤有疑问吗？在聊天里问你的老师（也就是我），或返回<a href="../lessons/0012-separation-of-variables-particular.html">第 0012 课</a>继续学习。</span>
+</footer>
+
+</body>
+</html>

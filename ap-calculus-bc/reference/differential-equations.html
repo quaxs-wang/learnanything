@@ -18,7 +18,7 @@
 <p class="lede">From <a href="../lessons/0008-differential-equations-modeling-and-verifying.html">Lesson 0008</a>. Keep this page next to your work.</p>
 <p class="zh">来自<a href="../lessons/0008-differential-equations-modeling-and-verifying.html">第 0008 课</a>。做题时把它放在旁边。</p>
 
-<h2>Definitions <span class="zh-inline">定义</span></h2>
+<h2 id="kp-ref-defs">Definitions <span class="zh-inline">定义</span></h2>
 <p>
   A <strong>differential equation</strong> contains an unknown function $y$ and one or more of its derivatives. Its <strong>solution</strong> is a function that makes the equation true when substituted in.
 </p>
@@ -64,7 +64,7 @@
 $$\text{Cooling: } T > 20 \Rightarrow \frac{dT}{dt} = -k(T - 20) \qquad \text{Warming: } T < 22 \Rightarrow \frac{dT}{dt} = k(22 - T)$$
 </div>
 
-<h2>Topic 7.2 · Verify a solution <span class="zh-inline">7.2：验证解</span></h2>
+<h2 id="kp-ref-verify">Topic 7.2 · Verify a solution <span class="zh-inline">7.2：验证解</span></h2>
 <div class="callout">
   <ol>
     <li>
@@ -104,17 +104,17 @@ $$y = e^{-3x} + 2x + 3 \text{ solves } y' + 3y = 6x + 11$$
     <span class="zh">把 $y$ 当常数。$y$ 是 $t$ 的函数，$\int 2y\,dt \ne 2yt + C$。</span>
   </li>
   <li>
-    Forgetting the domain. $y = \dfrac{1}{1 - x}$ is not defined at $x = 1$, so it solves $y' = y^2$ only on $x \neq 1$.
-    <span class="zh">忘了定义域。$y = \dfrac{1}{1 - x}$ 在 $x = 1$ 处无定义，所以它只在 $x \neq 1$ 上是 $y' = y^2$ 的解。</span>
+    Forgetting the domain. $y = \dfrac{1}{1 - x}$ is not defined at $x = 1$, so it solves $y' = y^2$ only on $x \neq 1$ (and as a particular solution, on a single open interval <a class="kp-link" href="knowledge-point-index.html#kp-domain-asymptotes">Asymptotes &amp; domain</a>).
+    <span class="zh">忘了定义域。$y = \dfrac{1}{1 - x}$ 在 $x = 1$ 处无定义，所以它只在 $x \neq 1$ 上是 $y' = y^2$ 的解（作为特解时只取单个开区间）。</span>
   </li>
   <li>
-    Dropping a sign when differentiating $e^{-3x}$. The chain rule gives $-3e^{-3x}$.
+    Dropping a sign when differentiating $e^{-3x}$. The <a class="kp-link" href="knowledge-point-index.html#kp-chain-rule">chain rule · 链式法则</a> gives $-3e^{-3x}$.
     <span class="zh">求导时漏掉符号。$e^{-3x}$ 的链式法则结果是 $-3e^{-3x}$。</span>
   </li>
 </ul>
 
 <footer>
-  Primary source: <a href="https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations">OpenStax Calculus Volume 2, Section 4.1</a>. Check results against your course formula sheet.
+  Primary source: <a href="https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations">OpenStax Calculus Volume 2, Section 4.1</a> &middot; <a class="kp-link" href="knowledge-point-index.html">Knowledge-Point Index 知识点索引</a> &middot; <a href="../lessons/0012-separation-of-variables-particular.html">Lesson 0012 (Topic 7.7)</a>. Check results against your course formula sheet.
   <span class="zh">主要来源：<a href="https://openstax.org/books/calculus-volume-2/pages/4-1-basics-of-differential-equations">OpenStax Calculus Volume 2，第 4.1 节</a>。请与你们课程的公式表核对。</span>
 </footer>
 

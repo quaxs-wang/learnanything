@@ -85,7 +85,7 @@ $$\frac{dy}{dx} = 2xy$$
   A first-order differential equation is <strong>separable</strong> if it can be written as a product of a function of $x$ alone and a function of $y$ alone:
 </p>
 <p class="zh">如果一个一阶微分方程可以写成“纯 $x$ 函数”与“纯 $y$ 函数”的乘积，它就是<strong>可分离微分方程</strong>：</p>
-<div class="display">
+<div class="display" id="kp-separable-form">
 $$\frac{dy}{dx} = f(x)\,g(y)$$
 </div>
 <p>
@@ -167,8 +167,8 @@ $$\frac{dy}{dx} = f(x)\,g(y)$$
 <p class="zh"><strong>标准解法 1。</strong>求 $\dfrac{dy}{dx} = 2xy$ 的通解。</p>
 
 <p><strong>Step 1: Check $g(y) = 0$ before dividing.</strong></p>
-<p>
-  Here $g(y) = y$. Setting $y = 0$ gives $\dfrac{dy}{dx} = 0$ on the left and $2x(0) = 0$ on the right. So $y = 0$ is an <strong>equilibrium solution</strong>. Keep it aside for Step 4.
+<p id="kp-equilibrium-check">
+  Here $g(y) = y$. Setting $y = 0$ gives $\dfrac{dy}{dx} = 0$ on the left and $2x(0) = 0$ on the right. So $y = 0$ is an <strong>equilibrium solution</strong> <a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">Slope fields · 平衡解</a>. Keep it aside for Step 4.
 </p>
 <p class="zh"><strong>第 1 步：除法前先检查 $g(y) = 0$。</strong>这里 $g(y) = y$。令 $y = 0$，左边 $\dfrac{dy}{dx} = 0$，右边 $2x(0) = 0$，两边相等。所以 $y = 0$ 是一个<strong>平衡解</strong>，先记下来，第 4 步再检查。</p>
 
@@ -181,7 +181,7 @@ $$\frac{dy}{dx} = f(x)\,g(y)$$
 $$\frac{1}{y}\,dy = 2x\,dx$$
 </div>
 <p class="callout">
-  Why is moving $dx$ allowed? Think of the chain rule in reverse: starting from $\dfrac{1}{y}\dfrac{dy}{dx} = 2x$ and integrating both sides with respect to $x$ gives $\int \dfrac{1}{y}\dfrac{dy}{dx}\,dx = \int 2x\,dx$, and substitution turns the left side into $\int \dfrac{1}{y}\,dy$. Moving $dx$ is a clean shorthand for that exact step.
+  Why is moving $dx$ allowed? Think of the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">chain rule · 链式法则</a> in reverse: starting from $\dfrac{1}{y}\dfrac{dy}{dx} = 2x$ and integrating both sides with respect to $x$ gives $\int \dfrac{1}{y}\dfrac{dy}{dx}\,dx = \int 2x\,dx$, and <a class="kp-link" href="0004-tangent-area-average-value.html#kp-u-sub">substitution · 换元</a> turns the left side into $\int \dfrac{1}{y}\,dy$. Moving $dx$ is a clean shorthand for that exact step.
   <span class="zh">为什么可以把 $dx$ 移到右边？这是链式法则的逆过程：从 $\dfrac{1}{y}\dfrac{dy}{dx} = 2x$ 两边对 $x$ 积分得 $\int \dfrac{1}{y}\dfrac{dy}{dx}\,dx = \int 2x\,dx$，换元后左边就是 $\int \dfrac{1}{y}\,dy$。把 $dx$ 移过去只是这一步的简洁写法。</span>
 </p>
 
@@ -191,7 +191,7 @@ $$\int \frac{1}{y}\,dy = \int 2x\,dx$$
 $$\ln|y| = x^2 + C_1$$
 </div>
 <p>
-  Notice we write only <strong>one</strong> arbitrary constant $+C_1$ (on the $x$ side). Writing $+C_L$ on the left and $+C_R$ on the right just gives $C_R - C_L$, which is still one arbitrary constant.
+  Notice we write only <strong>one</strong> arbitrary constant $+C_1$ (on the $x$ side) after using <a class="kp-link" href="0001-integration-by-long-division.html#kp-int-reciprocal-ln">$\int \frac{1}{y}\,dy = \ln|y|$</a>. Writing $+C_L$ on the left and $+C_R$ on the right just gives $C_R - C_L$, which is still one arbitrary constant.
 </p>
 <p class="zh"><strong>第 3 步：两边分别积分。</strong>注意只需要写<strong>一个</strong>任意常数 $+C_1$（通常写在 $x$ 这一边）。如果两边各写 $+C_L$ 和 $+C_R$，移项后 $C_R - C_L$ 依然只是一个任意常数。</p>
 
@@ -200,10 +200,10 @@ $$\ln|y| = x^2 + C_1$$
   Do every algebra move one line at a time:
 </p>
 <p class="zh"><strong>第 4 步：解出 $y$ 并化简常数。</strong>把每一步代数变形逐行写清：</p>
-<ul>
-  <li>Exponentiate both sides (raise $e$ to each side): $|y| = e^{x^2 + C_1}$. <span class="zh">两边取指数（以 $e$ 为底）：$|y| = e^{x^2 + C_1}$。</span></li>
+<ul id="kp-exp-constant">
+  <li>Exponentiate both sides (raise $e$ to each side): $|y| = e^{x^2 + C_1}$ <a class="kp-link" href="../reference/knowledge-point-index.html#kp-exp-laws">Exp laws · 指数法则</a>. <span class="zh">两边取指数（以 $e$ 为底）：$|y| = e^{x^2 + C_1}$。</span></li>
   <li>Split the sum in the exponent using $e^{a+b} = e^a \cdot e^b$: $|y| = e^{C_1}\,e^{x^2}$. (Careful: it is a <em>product</em>, NOT $e^{x^2} + e^{C_1}$!) <span class="zh">用指数法则 $e^{a+b} = e^a \cdot e^b$ 拆开：$|y| = e^{C_1}\,e^{x^2}$。（注意：这里是<em>乘积</em>，绝对不是 $e^{x^2} + e^{C_1}$！）</span></li>
-  <li>Drop the absolute value: $y = \pm e^{C_1}\,e^{x^2}$. <span class="zh">去掉绝对值：$y = \pm e^{C_1}\,e^{x^2}$。</span></li>
+  <li>Drop the absolute value: $y = \pm e^{C_1}\,e^{x^2}$ <a class="kp-link" href="../reference/knowledge-point-index.html#kp-abs-def">Absolute value · 绝对值</a>. <span class="zh">去掉绝对值：$y = \pm e^{C_1}\,e^{x^2}$。</span></li>
   <li>Because $e^{C_1}$ takes every positive value, $\pm e^{C_1}$ takes every <strong>nonzero</strong> real value. Rename it $C$: $y = Ce^{x^2}$ ($C \neq 0$). <span class="zh">因为 $e^{C_1}$ 可以取遍所有正实数，所以 $\pm e^{C_1}$ 可以取遍所有<strong>非零</strong>实数。把它改记为 $C$：$y = Ce^{x^2}$（$C \neq 0$）。</span></li>
   <li>Bring back Step 1: setting $C = 0$ in $y = Ce^{x^2}$ gives $y = 0$, which is our equilibrium solution! So allowing $C$ to be <strong>any real number</strong> covers every solution at once: <span class="zh">把第 1 步接回来：在 $y = Ce^{x^2}$ 里令 $C = 0$ 恰好得到平衡解 $y = 0$！所以只要允许 $C$ 取<strong>任意实数</strong>，就能统一写出全部通解：</span></li>
 </ul>
@@ -299,7 +299,7 @@ $$y = Ce^{x^2} \qquad (C \in \mathbb{R})$$
 <ol>
   <li><strong>Check $g(y) = 0$:</strong> Since $y^2 \ge 0$, we have $1 + y^2 \ge 1 &gt; 0$ for every real $y$. There are <strong>no</strong> equilibrium solutions. <span class="zh"><strong>检查 $g(y) = 0$：</strong>因为 $y^2 \ge 0$，所以对任意实数 $y$ 都有 $1 + y^2 \ge 1 &gt; 0$，<strong>没有</strong>平衡解。</span></li>
   <li><strong>Separate:</strong> $\dfrac{1}{1 + y^2}\,dy = x\,dx$. <span class="zh"><strong>分离变量：</strong>$\dfrac{1}{1 + y^2}\,dy = x\,dx$。</span></li>
-  <li><strong>Integrate both sides:</strong> Recall $\int \dfrac{1}{1 + y^2}\,dy = \arctan y$ from Unit 6: <span class="zh"><strong>两边积分：</strong>回想第 6 单元公式 $\int \dfrac{1}{1 + y^2}\,dy = \arctan y$：</span>
+  <li><strong>Integrate both sides:</strong> Recall $\int \dfrac{1}{1 + y^2}\,dy = \arctan y$ from <a class="kp-link" href="0001-integration-by-long-division.html#kp-arctan">Lesson 0001</a>: <span class="zh"><strong>两边积分：</strong>回想第 6 单元公式 $\int \dfrac{1}{1 + y^2}\,dy = \arctan y$：</span>
     <div class="display">
     $$\arctan y = \frac{1}{2}x^2 + C$$
     </div>
@@ -324,7 +324,7 @@ $$y = Ce^{x^2} \qquad (C \in \mathbb{R})$$
   Find the general solution of $\dfrac{dy}{dx} = \dfrac{x}{y}$ ($y \neq 0$). Write the <strong>implicit general solution</strong> (without square roots) first, then write the <strong>explicit general solution</strong> solved for $y$.
 </p>
 <p class="zh">求 $\dfrac{dy}{dx} = \dfrac{x}{y}$（$y \neq 0$）的通解。先写出不含根号的<strong>隐式通解</strong>，再解出 $y$ 写成<strong>显式通解</strong>。</p>
-<details>
+<details id="kp-implicit-explicit">
   <summary>Show the answer · 显示答案</summary>
   <ol>
     <li><strong>Check domain:</strong> $y$ is already in the denominator, so $y \neq 0$ (no equilibrium solution $y = 0$). <span class="zh"><strong>检查定义域：</strong>$y$ 已在分母中，故 $y \neq 0$（无平衡解 $y = 0$）。</span></li>
@@ -337,7 +337,7 @@ $$y = Ce^{x^2} \qquad (C \in \mathbb{R})$$
       </div>
     </li>
   </ol>
-  <p>In Topic 7.7, an initial condition like $y(0) = -3$ will pick one sign (here the minus sign) and one value of $C$.</p>
+  <p>In <a href="0012-separation-of-variables-particular.html#step4">Topic 7.7 (Lesson 0012 &sect;4)</a>, an initial condition like $y(0) = -3$ will pick one sign (here the minus sign <a class="kp-link" href="../reference/knowledge-point-index.html#kp-even-root">$\pm$ branches · 正负分支</a>) and one value of $C$.</p>
   <p class="zh">在 7.7 节里，初始条件（如 $y(0) = -3$）会帮我们确定取正号还是负号，并算出 $C$。</p>
 </details>
 
@@ -357,8 +357,8 @@ $$y = Ce^{x^2} \qquad (C \in \mathbb{R})$$
   <ol>
     <li><strong>Check $g(y) = 0$:</strong> $y^2 = 0 \implies y = 0$. Since $y' = 0 = 0^2$, $y = 0$ is an equilibrium solution. <span class="zh"><strong>检查 $g(y) = 0$：</strong>$y^2 = 0 \implies y = 0$。代入得 $y' = 0 = 0^2$，所以 $y = 0$ 是平衡解。</span></li>
     <li><strong>Separate ($y \neq 0$):</strong> $\dfrac{1}{y^2}\,dy = 1\,dx$, which is $y^{-2}\,dy = dx$. <span class="zh"><strong>分离变量（$y \neq 0$）：</strong>$\dfrac{1}{y^2}\,dy = 1\,dx$，即 $y^{-2}\,dy = dx$。</span></li>
-    <li><strong>Integrate (power rule):</strong> $\dfrac{y^{-1}}{-1} = x + C \implies -\dfrac{1}{y} = x + C$. <span class="zh"><strong>积分（幂次法则）：</strong>$\dfrac{y^{-1}}{-1} = x + C \implies -\dfrac{1}{y} = x + C$。</span></li>
-    <li><strong>Solve for $y$:</strong>
+    <li><strong>Integrate (power rule <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-int">$\int y^n\,dy$</a>):</strong> $\dfrac{y^{-1}}{-1} = x + C \implies -\dfrac{1}{y} = x + C$. <span class="zh"><strong>积分（幂次法则）：</strong>$\dfrac{y^{-1}}{-1} = x + C \implies -\dfrac{1}{y} = x + C$。</span></li>
+    <li><strong>Solve for $y$ <a class="kp-link" href="../reference/knowledge-point-index.html#kp-reciprocal-sign">Sign flip &amp; reciprocal · 变号取倒数</a>:</strong>
       <div class="display">
       $$y = -\frac{1}{x + C}$$
       </div>
@@ -457,7 +457,7 @@ $$y = Ce^{x^2} \qquad (C \in \mathbb{R})$$
 </p>
 
 <p>
-  One-page summary: <a href="../reference/separation-of-variables.html">Separation of variables reference sheet</a>. Next up: Topic 7.7 will add an initial condition $(x_0, y_0)$ to pin down $C$ and find the <strong>particular solution</strong> and its domain.
+  One-page summary: <a href="../reference/separation-of-variables.html">Separation of variables reference sheet</a> &middot; <a class="kp-link" href="../reference/knowledge-point-index.html">Knowledge-Point Index 知识点索引</a>. Next up: <a href="0012-separation-of-variables-particular.html">Lesson 0012 (Topic 7.7)</a> will add an initial condition $(x_0, y_0)$ to pin down $C$ and find the <strong>particular solution</strong> and its domain.
 </p>
 <p class="zh">一页摘要：<a href="../reference/separation-of-variables.html">分离变量法参考表</a>。下一课（7.7 节）会加入初始条件 $(x_0, y_0)$ 来确定 $C$，求出<strong>特解</strong>及其定义域。</p>
 

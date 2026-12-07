@@ -27,7 +27,7 @@
   考试会给你像 $\displaystyle\int \frac{x^2}{x+1}\,dx$ 这样的积分。这里用简单的换元法不行，因为分子不是分母的导数。长除法能把分式拆成你已经会积的部分。
 </p>
 <p>
-  Reference for this method: <a href="../reference/long-division-integration.html">the one-page reference sheet</a>.
+  Reference for this method: <a href="../reference/long-division-integration.html">the one-page reference sheet</a> &middot; <a class="kp-link" href="../reference/knowledge-point-index.html">Knowledge-Point Index 知识点索引</a>.
 </p>
 <p class="zh">
   这个方法的参考页：<a href="../reference/long-division-integration.html">一页速查表</a>。
@@ -102,8 +102,8 @@ $$\begin{aligned}
 &= \frac{x^2}{2} - x + \ln|x+1| + C
 \end{aligned}$$
 </div>
-<p>
-  Two things to notice. The first part is a polynomial, so you use the power rule. The second part has the form $\frac{1}{x+a}$, which gives a natural log. Keep the absolute value bars, because the input to the log can be negative.
+<p id="kp-int-reciprocal-ln">
+  Two things to notice. The first part is a polynomial, so you use the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-int">power rule · 幂次法则</a>. The second part has the form $\frac{1}{x+a}$, which gives a natural log. Keep the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-abs-def">absolute value bars · 绝对值</a>, because the input to the log can be negative.
 </p>
 <p class="zh">
   有两点要注意。第一部分是多项式，用幂次法则。第二部分的形式是 $\frac{1}{x+a}$，积分得到自然对数。对数里的绝对值符号不能省，因为括号里的数可能是负数。
@@ -128,8 +128,8 @@ $$\begin{aligned}
   <div class="display">
   $$\frac{x^2+2}{x^2+1} = 1 + \frac{1}{x^2+1}$$
   </div>
-  <p>
-    Integrate each part. The first gives $x$. The second gives $\arctan x$, from the standard form $\int \frac{1}{x^2+1}\,dx = \arctan x + C$:
+  <p id="kp-arctan">
+    Integrate each part. The first gives $x$. The second gives $\arctan x$, from the standard form $\int \frac{1}{x^2+1}\,dx = \arctan x + C$ <a class="kp-link" href="../reference/knowledge-point-index.html#cat-e">Unit 6–7 Index</a>:
   </p>
   <p class="zh">
     分别积分。第一项得到 $x$。第二项得到 $\arctan x$（反正切），用的是标准公式 $\int \frac{1}{x^2+1}\,dx = \arctan x + C$：

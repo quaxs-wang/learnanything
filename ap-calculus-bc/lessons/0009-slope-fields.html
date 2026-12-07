@@ -21,7 +21,7 @@
 
 <h2 id="step1">1. The slope is the right side <span class="zh-inline">第 1 节：斜率就是右边的值</span></h2>
 <p>
-  Start with something from Unit 4 and Unit 6: the derivative of $y$ at a point is the slope of the curve at that point.
+  Start with something from Unit 4 and Unit 6: the derivative of $y$ at a point is the slope of the curve at that point <a class="kp-link" href="../reference/knowledge-point-index.html#kp-tangent-line">Tangent line · 切线</a>.
 </p>
 <p class="zh">先回顾第 4 单元和第 6 单元：$y$ 在某一点的导数，就是曲线在那一点的斜率。</p>
 <p>
@@ -88,7 +88,7 @@
   A slope field puts a short line segment at each grid point. Each segment has the slope you computed for that point. Here is the procedure for one point:
 </p>
 <p class="zh">斜率场在每个格点上画一小段线。每段线的斜率就是你在那个点算出的值。下面是画一个点的步骤：</p>
-<ol>
+<ol id="kp-slope-field">
   <li>Pick a point $(x, y)$ on the grid. <span class="zh">在网格上选一点 $(x, y)$。</span></li>
   <li>Compute the slope $m = f(x, y)$. <span class="zh">算出斜率 $m = f(x, y)$。</span></li>
   <li>Draw a short segment through the point with slope $m$. Keep it short, so it does not reach the next point. <span class="zh">过这个点画一小段斜率为 $m$ 的线。线要短，不要碰到下一个点。</span></li>
@@ -171,8 +171,8 @@
   <p class="zh">在 $y = 3$ 处斜率是 $-1$，所以曲线下降。当它下降到接近 $y = 2$ 时，斜率趋于 $0$。所以它下降并在 $y = 2$ 处趋于平缓，不会越过 $y = 2$。</p>
 </details>
 
-<p>
-  The horizontal line $y = 2$ is an <strong>equilibrium solution</strong> (平衡解). A solution that starts there stays there. Solutions starting above or below it move toward it.
+<p id="kp-equilibrium-slope">
+  The horizontal line $y = 2$ is an <strong>equilibrium solution</strong> (平衡解). A solution that starts there stays there. Solutions starting above or below it move toward it—and do not cross it (used in <a class="kp-link" href="0012-separation-of-variables-particular.html#step3">Lesson 0012 &sect;3</a> to justify $|y| = y$).
 </p>
 <p class="zh">水平线 $y = 2$ 是一个<strong>平衡解</strong>。从这里出发的解会一直停在这里。从上方或下方出发的解都会朝它靠近。</p>
 
@@ -274,7 +274,7 @@
 
 <h2 id="source">Primary source <span class="zh-inline">主要来源</span></h2>
 <p class="callout">
-  Read &ldquo;4.2 Direction Fields and Numerical Methods&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods">OpenStax Calculus Volume 2</a> (open textbook, CC BY). Its Creating Direction Fields section builds the same segments-on-a-grid method as Step 3 here. Read it after Step 3. This lesson covers only the drawing and reading. Euler's method is in the next lesson.
+  Read &ldquo;4.2 Direction Fields and Numerical Methods&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods">OpenStax Calculus Volume 2</a> (open textbook, CC BY). Its Creating Direction Fields section builds the same segments-on-a-grid method as Step 3 here. Read it after Step 3. This lesson covers only the drawing and reading. Euler's method is in <a href="0010-euler-method.html">Lesson 0010</a>, and see the <a class="kp-link" href="../reference/knowledge-point-index.html">Knowledge-Point Index 知识点索引</a> for prerequisite rules.
   <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods">OpenStax Calculus Volume 2</a> 的 &ldquo;4.2 Direction Fields and Numerical Methods&rdquo;（开放教材，CC BY）。其中 &ldquo;Creating Direction Fields&rdquo; 一节使用的网格线段方法，与本课第 3 节相同。建议第 3 节之后再读。本课只讲画图与读图，欧拉方法放在下一课。</span>
 </p>
 

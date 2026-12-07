@@ -20,8 +20,8 @@
 <p class="zh">两个技能。每个先练，再对答案。</p>
 
 <h2 id="recall">Recall <span class="zh-inline">回顾</span></h2>
-<p class="callout">
-  If the integrand is unbounded at an endpoint (the singular point), replace that endpoint with $t$, compute the ordinary integral, and take the limit as $t$ approaches the singular point from inside the interval.
+<p class="callout" id="kp-improper-unbounded">
+  If the integrand is unbounded at an endpoint (the singular point <a class="kp-link" href="../reference/knowledge-point-index.html#kp-domain-asymptotes">Asymptotes &amp; domain · 渐近线</a>), replace that endpoint with $t$, compute the ordinary integral, and take the limit as $t$ approaches the singular point from inside the interval.
   <span class="zh">如果被积函数在端点处无界（瑕点），就用 $t$ 代替该端点，先算普通积分，再让 $t$ 从区间内部趋于瑕点取极限。</span>
 </p>
 
@@ -54,7 +54,7 @@
 </details>
 
 <p>
-  Now generalize. For $p > 0$, $\displaystyle\int_t^1 x^{-p}\,dx = \dfrac{1 - t^{1-p}}{1-p}$ when $p \ne 1$. Let $t \to 0^+$:
+  Now generalize. For $p > 0$, $\displaystyle\int_t^1 x^{-p}\,dx = \dfrac{1 - t^{1-p}}{1-p}$ when $p \ne 1$ <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-int">Power rule · 幂次法则</a>. Let $t \to 0^+$:
 </p>
 <p class="zh">对 $p > 0$，当 $p \ne 1$ 时，$\displaystyle\int_t^1 x^{-p}\,dx = \dfrac{1 - t^{1-p}}{1-p}$。令 $t \to 0^+$：</p>
 <div class="display">
@@ -86,7 +86,7 @@ $$\int_0^1 \frac{1}{x^p}\,dx \text{ converges if } p < 1 \text{ (to } \tfrac{1}{
 
 <p class="step">Practice 2a · 练习 2a</p>
 <p>
-  Evaluate $\displaystyle\int_0^1 \ln x\,dx$. Use the antiderivative $x\ln x - x$ from Lesson 0002. Write the integral with a limit at 0, then evaluate.
+  Evaluate $\displaystyle\int_0^1 \ln x\,dx$. Use the antiderivative $x\ln x - x$ from <a href="0002-integration-by-parts-basics.html#kp-ibp-formula">Lesson 0002</a>. Write the integral with a limit at 0, then evaluate.
 </p>
 <p class="zh">计算 $\displaystyle\int_0^1 \ln x\,dx$。使用第 0002 课的原函数 $x\ln x - x$。在 0 处用极限写出积分，然后计算。</p>
 <details>
@@ -172,7 +172,7 @@ $$\int_0^1 \frac{1}{x^p}\,dx \text{ converges if } p < 1 \text{ (to } \tfrac{1}{
   <span class="zh">完整推导和更多例子见 UT Austin 微积分课程（M408S）的 <a href="https://web.ma.utexas.edu/users/m408s/CurrentWeb/LM7-8-4.php">《Improper Integrals》Type 2</a>。只有想多练时再读。</span>
 </p>
 <p>
-  Reference sheet: <a href="../reference/improper-integrals.html">one-page reference: improper integrals</a>.
+  Reference sheet: <a href="../reference/improper-integrals.html">one-page reference: improper integrals</a> &middot; <a class="kp-link" href="../reference/knowledge-point-index.html">Knowledge-Point Index 知识点索引</a>.
 </p>
 <p class="zh">参考页：<a href="../reference/improper-integrals.html">广义积分一页速查表</a>。</p>
 
