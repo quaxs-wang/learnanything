@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0014: Logistic Models with Differential Equations / 第 0014 课：逻辑斯蒂微分方程模型</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0014 &middot; Topic 7.9 (BC only) &middot; about 40 minutes / 大约 40 分钟</p>
+<h1>Logistic Models with Differential Equations</h1>
+<p class="zh-sub">逻辑斯蒂微分方程模型（BC 专属）</p>
+<p class="lede">Real populations cannot grow forever: limited food and space cap them at a carrying capacity. On the BC exam, you read almost everything about a logistic model—carrying capacity, limits, concavity, and fastest growth—straight from the differential equation without ever solving it.</p>
+<p class="zh">现实中的种群不可能无限增长：有限的食物和空间会给它设一个环境承载力上限。在 BC 考试中，你几乎不需要解出方程，就能直接从逻辑斯蒂微分方程里读出环境承载力、极限、凹凸性和增长最快的时刻。</p>
+
+<h2 id="step1">1. Review &amp; bridge: what the exponential model predicts <span class="zh-inline">第 1 节：复习与衔接：指数模型会预测什么</span></h2>
+<p>
+  This lesson builds directly on <a href="0013-exponential-models.html">Lesson 0013</a> (exponential growth $\frac{dP}{dt} = kP$) and <a href="0009-slope-fields.html">Lesson 0009</a> (equilibrium solutions where $P' = 0$).
+</p>
+<p class="zh">本课直接承接<a href="0013-exponential-models.html">第 0013 课</a>（指数增长 $\frac{dP}{dt} = kP$）和<a href="0009-slope-fields.html">第 0009 课</a>（令 $P' = 0$ 找平衡解）。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  A fish population starts at $P(0) = 20$ and follows the exponential model $\dfrac{dP}{dt} = 0.2P$ ($t$ in months).<br>
+  (a) Write the particular solution $P(t)$.<br>
+  (b) Find $\lim_{t \to \infty} P(t)$.
+</p>
+<p class="zh">一个鱼群初始数量为 $P(0) = 20$，按指数模型 $\dfrac{dP}{dt} = 0.2P$ 增长（$t$ 单位为月）。<br>(a) 写出特解 $P(t)$。<br>(b) 求 $\lim_{t \to \infty} P(t)$。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>(a) From Lesson 0013, $P(t) = P_0 e^{kt} = 20e^{0.2t}$.</p>
+  <p class="zh">(a) 由第 0013 课直接得 $P(t) = 20e^{0.2t}$。</p>
+  <p>(b) Since $0.2 &gt; 0$, $\lim_{t \to \infty} 20e^{0.2t} = \infty$.</p>
+  <p class="zh">(b) 因为 $0.2 &gt; 0$，所以 $\lim_{t \to \infty} 20e^{0.2t} = \infty$。</p>
+</details>
+
+<h2 id="step2">2. Where exponential growth breaks down <span class="zh-inline">第 2 节：指数模型不够用的地方</span></h2>
+<p>
+  Now suppose that fish pond can support at most $100$ fish. If $P$ grows without bound to $\infty$, the exponential equation $\dfrac{dP}{dt} = 0.2P$ stops making sense once the pond gets crowded.
+</p>
+<p class="zh">现在假设这个池塘最多只能养活 $100$ 条鱼。如果 $P$ 趋向无穷大，那么池塘一拥挤，$\dfrac{dP}{dt} = 0.2P$ 就不再符合现实了。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  We want a new differential equation for $P(t)$ such that:<br>
+  &bull; When $P$ is very small (near $0$), growth still looks roughly proportional to $P$.<br>
+  &bull; When $P = 100$, the growth rate drops to $0$.<br>
+  &bull; When $P &gt; 100$ (overcrowded), $\dfrac{dP}{dt} &lt; 0$ so the population shrinks back toward $100$.<br>
+  What simple factor involving $100$ and $P$ can we multiply $kP$ by to get all three behaviors?
+</p>
+<p class="zh">我们想写一个新的微分方程，使它同时满足：<br>&bull; $P$ 很小时（接近 $0$），增长率大致仍与 $P$ 成正比；<br>&bull; $P = 100$ 时，增长率降为 $0$；<br>&bull; $P &gt; 100$（超载）时，$\dfrac{dP}{dt} &lt; 0$，鱼群数量往回降向 $100$。<br>在 $kP$ 后面乘上一个含 $100$ 和 $P$ 的什么简单因式，就能一次满足这三条？</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    Multiply by $(100 - P)$ (or equivalently by $1 - \dfrac{P}{100}$):
+  </p>
+  <p class="zh">乘上 $(100 - P)$（或等价地乘上 $1 - \dfrac{P}{100}$）：</p>
+  <div class="display">
+  $$\frac{dP}{dt} = kP(100 - P) \quad \text{or} \quad \frac{dP}{dt} = rP\left(1 - \frac{P}{100}\right)$$
+  </div>
+  <p>
+    Check all three requirements (for $k &gt; 0$): when $P = 100$, $100 - P = 0$ so $P' = 0$; when $0 &lt; P &lt; 100$, both factors are positive so $P' &gt; 0$; when $P &gt; 100$, $100 - P &lt; 0$ so $P' &lt; 0$.
+  </p>
+  <p class="zh">核对三条（$k &gt; 0$）：$P = 100$ 时 $P' = 0$；$0 &lt; P &lt; 100$ 时两个因式都为正所以 $P' &gt; 0$；$P &gt; 100$ 时 $100 - P &lt; 0$ 所以 $P' &lt; 0$。</p>
+</details>
+
+<h2 id="step3">3. The logistic differential equation &amp; its three forms <span class="zh-inline">第 3 节：逻辑斯蒂微分方程及其三种写法</span></h2>
+<p>
+  In words (CED <strong>FUN-7.H.1</strong>): <em>&ldquo;The rate of change of $P$ is <strong>jointly proportional</strong> to $P$ and to the difference between the carrying capacity $K$ and $P$.&rdquo;</em> Here $K &gt; 0$ is the <strong>carrying capacity</strong> (the maximum sustainable population), and $k &gt; 0$.
+</p>
+<p class="zh">用文字表述（大纲 <strong>FUN-7.H.1</strong>）：“$P$ 的变化率与 $P$ 以及 $(K - P)$ 成<strong>联合正比</strong>。”其中 $K &gt; 0$ 叫做<strong>环境承载力</strong>（环境能长期维持的最大数量），$k &gt; 0$。</p>
+
+<div class="callout">
+  <p><strong>Three equivalent ways the AP exam writes the same logistic equation:</strong></p>
+  <p class="zh"><strong>AP 考试中同一个逻辑斯蒂方程的三种等价写法：</strong></p>
+  <table>
+    <tr><th>Form <span class="zh-inline">形式</span></th><th>Equation <span class="zh-inline">方程</span></th><th>How to read $K$ <span class="zh-inline">如何读出 $K$</span></th></tr>
+    <tr>
+      <td>Factored difference <span class="zh-inline">差式因式形式</span></td>
+      <td>$\dfrac{dP}{dt} = kP(K - P)$</td>
+      <td>Read $K$ directly inside $(K - P)$. <span class="zh-inline">直接读 $(K - P)$ 里的 $K$。</span></td>
+    </tr>
+    <tr>
+      <td>Normalized fraction <span class="zh-inline">归一化分数形式</span></td>
+      <td>$\dfrac{dP}{dt} = rP\left(1 - \dfrac{P}{K}\right)$</td>
+      <td>Read $K$ under $P$; here $r = kK$. <span class="zh-inline">直接读分母 $K$；这里 $r = kK$。</span></td>
+    </tr>
+    <tr>
+      <td>Expanded quadratic <span class="zh-inline">展开二次式</span></td>
+      <td>$\dfrac{dP}{dt} = rP - kP^2$</td>
+      <td>Factor out $kP$: $kP\!\left(\frac{r}{k} - P\right)$, so $K = \dfrac{r}{k}$ (or set $P' = 0$). <span class="zh-inline">提公因式 $kP$ 或令 $P' = 0$，得非零根 $K = \frac{r}{k}$。</span></td>
+    </tr>
+  </table>
+  <p>
+    <strong>Units check:</strong> Since $\dfrac{dP}{dt}$ has units $\frac{\text{units}}{\text{time}}$ and $P(K - P)$ has units $\text{units}^2$, $k$ has units $\dfrac{1}{\text{units} \cdot \text{time}}$, whereas $r = kK$ has units $\dfrac{1}{\text{time}}$.
+    <span class="zh"><strong>单位核对：</strong>$\dfrac{dP}{dt}$ 单位是“量/时间”，$P(K - P)$ 单位是“$\text{量}^2$”，所以 $k$ 的单位是 $\dfrac{1}{\text{量}\cdot\text{时间}}$，而 $r = kK$ 的单位是 $\dfrac{1}{\text{时间}}$。</span>
+  </p>
+</div>
+
+<p class="step">Practice 1 · 练习 1</p>
+<p>
+  (a) Find the carrying capacity $K$ for each logistic equation:<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;(i) $\dfrac{dP}{dt} = 0.4P\left(1 - \dfrac{P}{800}\right)$ &nbsp;&nbsp;&nbsp;&nbsp;(ii) $\dfrac{dy}{dt} = 3y - 0.006y^2$<br>
+  (b) A culture has carrying capacity $1000$ organisms and grows logistically: $\dfrac{dP}{dt} = kP(1000 - P)$. When $P = 200$, the growth rate is $32\text{ organisms/hr}$. Find $k$ (with units) and write the equation.
+</p>
+<p class="zh">(a) 求出下面两个逻辑斯蒂方程的环境承载力 $K$：<br>&nbsp;&nbsp;&nbsp;&nbsp;(i) $\dfrac{dP}{dt} = 0.4P\left(1 - \dfrac{P}{800}\right)$ &nbsp;&nbsp;&nbsp;&nbsp;(ii) $\dfrac{dy}{dt} = 3y - 0.006y^2$<br>(b) 某培养物的环境承载力是 $1000$ 个生物体，满足 $\dfrac{dP}{dt} = kP(1000 - P)$。当 $P = 200$ 时，增长率为 $32\text{ 个/小时}$。求 $k$（带单位）并写出方程。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ol>
+    <li>(a)(i) Already in $rP(1 - P/K)$ form, so $K = 800$ (and $r = 0.4$). <span class="zh">已是归一化形式，直接读出 $K = 800$。</span></li>
+    <li>(a)(ii) Factor out $0.006y$ (or set $3y - 0.006y^2 = 0$):
+      <div class="display">
+      $$\frac{dy}{dt} = 0.006y\left(\frac{3}{0.006} - y\right) = 0.006y(500 - y) \implies K = 500$$
+      </div>
+      <span class="zh">提取 $0.006y$（或解 $3 - 0.006y = 0$），得 $K = 500$。</span>
+    </li>
+    <li>(b) Substitute $P = 200$ and $\dfrac{dP}{dt} = 32$:
+      <div class="display">
+      $$32 = k(200)(1000 - 200) = 160{,}000k \implies k = \frac{32}{160{,}000} = 0.0002\text{ (organism}\cdot\text{hr})^{-1}$$
+      </div>
+      So $\dfrac{dP}{dt} = 0.0002P(1000 - P)$, or equivalently $\dfrac{dP}{dt} = 0.2P\left(1 - \dfrac{P}{1000}\right)$. <span class="zh">代入得 $k = 0.0002\ (\text{个}\cdot\text{小时})^{-1}$，方程为 $\dfrac{dP}{dt} = 0.0002P(1000 - P)$。</span>
+    </li>
+  </ol>
+</details>
+
+<h2 id="step4">4. Reading behavior &amp; limits without solving <span class="zh-inline">第 4 节：不解方程，直接读懂变化趋势与极限</span></h2>
+<p>
+  This is the heart of CED <strong>FUN-7.H.2 &amp; FUN-7.H.3</strong>: you do <em>not</em> need to solve $\dfrac{dP}{dt} = kP(K - P)$ to know where $P(t)$ is headed! Just check the sign of $P' = kP(K - P)$:
+</p>
+<p class="zh">这是大纲 <strong>FUN-7.H.2 与 FUN-7.H.3</strong> 的核心：根本不需要解出 $\dfrac{dP}{dt} = kP(K - P)$，只要看 $P' = kP(K - P)$ 的正负号，就能知道 $P(t)$ 怎么走、最终趋向哪里：</p>
+<ul>
+  <li><strong>Equilibrium solutions (平衡解):</strong> Set $P' = 0 \implies P = 0$ (<strong>unstable equilibrium / 不稳定平衡解</strong>) and $P = K$ (<strong>stable equilibrium / 稳定平衡解</strong>).</li>
+  <li><strong>If $0 &lt; P(0) &lt; K$:</strong> $P' &gt; 0$, so $P(t)$ increases steadily toward $K$ from below: $\lim_{t \to \infty} P(t) = K$. <span class="zh">若 $0 &lt; P(0) &lt; K$：$P' &gt; 0$，从下方单调递增趋近 $K$，极限为 $K$。</span></li>
+  <li><strong>If $P(0) &gt; K$:</strong> $P' &lt; 0$, so $P(t)$ decreases steadily toward $K$ from above: $\lim_{t \to \infty} P(t) = K$. <span class="zh">若 $P(0) &gt; K$：$P' &lt; 0$，从上方单调递减趋近 $K$，极限仍为 $K$！</span></li>
+  <li><strong>If $P(0) = 0$ (or $P(0) = K$):</strong> $P' = 0$ forever, so $P(t)$ stays constant at $0$ (or $K$). <span class="zh">若 $P(0) = 0$（或 $K$）：$P'$ 恒为 $0$，种群永远停在 $0$（或 $K$）。</span></li>
+</ul>
+
+<p>
+  <strong>Standard worked solution 1.</strong> A fish population follows $\dfrac{dP}{dt} = 0.01P(100 - P)$. Analyze the equilibrium solutions, initial rate $P'(0)$, direction of change, and $\lim_{t \to \infty} P(t)$ for (a) $P(0) = 20$ and (b) $P(0) = 140$.
+</p>
+<p class="zh"><strong>标准解法 1。</strong>某鱼群满足 $\dfrac{dP}{dt} = 0.01P(100 - P)$。分别在 (a) $P(0) = 20$ 和 (b) $P(0) = 140$ 时，分析平衡解、初始变化率 $P'(0)$、增减方向与 $\lim_{t \to \infty} P(t)$。</p>
+<ol>
+  <li><strong>Equilibrium solutions &amp; carrying capacity:</strong> Set $0.01P(100 - P) = 0 \implies P = 0$ and $P = 100$. Carrying capacity is $K = 100$. <span class="zh"><strong>平衡解与环境承载力：</strong>令 $P' = 0$ 得 $P = 0$ 和 $P = 100$，环境承载力 $K = 100$。</span></li>
+  <li><strong>Case (a) $P(0) = 20$:</strong>
+    $$P'(0) = 0.01(20)(100 - 20) = 0.01(20)(80) = 16 &gt; 0$$
+    Since $0 &lt; 20 &lt; 100$, $P(t)$ increases toward $100$, so $\lim_{t \to \infty} P(t) = 100$. <span class="zh"><strong>情形 (a)：</strong>初始增长率为 $16 &gt; 0$，且 $0 &lt; 20 &lt; 100$，故 $P(t)$ 递增趋向 $100$，$\lim_{t \to \infty} P(t) = 100$。</span>
+  </li>
+  <li><strong>Case (b) $P(0) = 140$:</strong>
+    $$P'(0) = 0.01(140)(100 - 140) = 0.01(140)(-40) = -56 &lt; 0$$
+    Since $140 &gt; 100$, $P(t)$ decreases toward $100$ from above, so $\lim_{t \to \infty} P(t) = 100$. <span class="zh"><strong>情形 (b)：</strong>初始变化率为 $-56 &lt; 0$，因为 $140 &gt; 100$，种群从上方递减趋向 $100$，极限同样是 $100$。</span>
+  </li>
+</ol>
+
+<h2 id="step5">5. Fastest growth, concavity, and the $P = K/2$ trap <span class="zh-inline">第 5 节：增长最快点、凹凸性与 $P = K/2$ 陷阱</span></h2>
+<p>
+  Now ask the classic BC exam question (CED <strong>FUN-7.H.4</strong>): <em>At what population $P$ is the population growing fastest?</em>
+</p>
+<p class="zh">来看 BC 考试最经典的问题（大纲 <strong>FUN-7.H.4</strong>）：<em>当种群数量 $P$ 是多少时，它增长得最快？</em></p>
+
+<p>
+  Look at the rate as a function of $P$: $R(P) = \dfrac{dP}{dt} = kP(K - P) = kKP - kP^2$. Because the coefficient of $P^2$ is $-k &lt; 0$, the graph of $R(P)$ versus $P$ is a <strong>downward-opening parabola</strong> with zeros at $P = 0$ and $P = K$. By symmetry, its vertex (maximum growth rate) is exactly halfway between $0$ and $K$:
+</p>
+<p class="zh">把变化率看成 $P$ 的函数：$R(P) = \dfrac{dP}{dt} = kP(K - P) = kKP - kP^2$。因为 $P^2$ 的系数 $-k &lt; 0$，所以 $R(P)$ 关于 $P$ 是一条<strong>开口向下的抛物线</strong>，零点是 $0$ 和 $K$。由对称性，它的顶点（最大增长率）恰好在正中间：</p>
+<div class="display">
+$$P = \frac{K}{2}, \qquad \left(\frac{dP}{dt}\right)_{\max} = k\left(\frac{K}{2}\right)\left(K - \frac{K}{2}\right) = \frac{kK^2}{4} = \frac{rK}{4}$$
+</div>
+
+<p>
+  We can also check concavity by differentiating $\dfrac{dP}{dt} = kKP - kP^2$ implicitly with respect to $t$ (using the chain rule from Unit 3):
+</p>
+<p class="zh">用第 3 单元的链式法则对 $\dfrac{dP}{dt} = kKP - kP^2$ 关于 $t$ 求二阶导，就能立刻看出解曲线的凹凸性：</p>
+<div class="display">
+$$\frac{d^2P}{dt^2} = k(K - 2P)\frac{dP}{dt}$$
+</div>
+<ul>
+  <li><strong>$0 &lt; P &lt; \frac{K}{2}$:</strong> $K - 2P &gt; 0$ and $P' &gt; 0 \implies P'' &gt; 0$ (<strong>concave up / 凹向上</strong>: growth speeds up).</li>
+  <li><strong>$P = \frac{K}{2}$:</strong> $P'' = 0$ and concavity switches from up to down (<strong>inflection point / 拐点</strong>: fastest growth!).</li>
+  <li><strong>$\frac{K}{2} &lt; P &lt; K$:</strong> $K - 2P &lt; 0$ and $P' &gt; 0 \implies P'' &lt; 0$ (<strong>concave down / 凹向下</strong>: growth slows down toward $K$).</li>
+  <li><strong>$P &gt; K$:</strong> $K - 2P &lt; 0$ and $P' &lt; 0 \implies P'' &gt; 0$ (<strong>concave up / 凹向上</strong>: decrease slows down toward $K$).</li>
+</ul>
+
+<figure class="diagram">
+<svg viewBox="0 0 560 235" role="img" aria-label="Two side-by-side graphs for P' = 0.01 P (100 - P). Left: downward-opening parabola of rate R(P) vs P with zeros at 0 and 100 and vertex at (50, 25). Right: solution curves P(t) vs t showing an S-shaped curve starting at P(0)=20 with inflection point at P=50, a concave-down curve starting at P(0)=70, and a decreasing concave-up curve starting at P(0)=140, all approaching the carrying capacity P=100.">
+  <!-- Left panel: Rate R(P) vs P -->
+  <text x="144" y="18" font-size="12" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">Rate parabola: R(P) = 0.01P(100 - P)</text>
+  <line x1="46" y1="155" x2="252" y2="155" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="46" y1="32" x2="46" y2="210" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="256" y="159" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P</text>
+  <text x="42" y="30" font-size="11.5" text-anchor="end" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P'</text>
+
+  <!-- Left guides & labels -->
+  <line x1="131" y1="55" x2="131" y2="155" stroke="#d9d4c7" stroke-dasharray="3 3"/>
+  <line x1="46" y1="55" x2="131" y2="55" stroke="#d9d4c7" stroke-dasharray="3 3"/>
+  <text x="42" y="170" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="131" y="170" font-size="10.5" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">50 (K/2)</text>
+  <text x="216" y="170" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">100 (K)</text>
+  <text x="40" y="59" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">25</text>
+
+  <!-- Parabola curve -->
+  <polyline points="46,155 63,119 80,91 97,71 114,59 131,55 148,59 165,71 182,91 199,119 216,155 233,199" fill="none" stroke="#2f6b3a" stroke-width="2.4"/>
+  <circle cx="46" cy="155" r="3.4" fill="#6b6b6b"/>
+  <circle cx="131" cy="55" r="4" fill="#8a3b12"/>
+  <circle cx="216" cy="155" r="3.8" fill="#2f6b3a"/>
+  <text x="137" y="47" font-size="10.5" fill="#8a3b12" font-family="system-ui" font-weight="bold">max rate (50, 25)</text>
+  <text x="234" y="213" font-size="10" text-anchor="end" fill="#8a3b12" font-family="system-ui">P' &lt; 0</text>
+
+  <!-- Divider -->
+  <line x1="280" y1="22" x2="280" y2="218" stroke="#d9d4c7" stroke-width="1"/>
+
+  <!-- Right panel: Solution curves P(t) vs t -->
+  <text x="424" y="18" font-size="12" text-anchor="middle" fill="#2f6b3a" font-family="system-ui" font-weight="bold">Solution curves P(t) vs t</text>
+  <line x1="326" y1="195" x2="534" y2="195" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="326" y1="35" x2="326" y2="195" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="538" y="199" font-size="11.5" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">t</text>
+  <text x="322" y="33" font-size="11.5" text-anchor="end" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">P</text>
+
+  <!-- Carrying capacity K=100 and midpoint K/2=50 -->
+  <line x1="326" y1="95" x2="530" y2="95" stroke="#2f6b3a" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="326" y1="145" x2="530" y2="145" stroke="#d9d4c7" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="320" y="99" font-size="10.5" text-anchor="end" fill="#2f6b3a" font-family="system-ui" font-weight="bold">100</text>
+  <text x="320" y="149" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">50</text>
+  <text x="320" y="199" font-size="10.5" text-anchor="end" fill="#6b6b6b" font-family="system-ui">0</text>
+  <text x="320" y="59" font-size="10.5" text-anchor="end" fill="#8a3b12" font-family="system-ui">140</text>
+  <text x="326" y="211" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">0</text>
+
+  <!-- Curve 1: S-curve P(0)=20 -->
+  <polyline points="326,175.0 346,165.8 366,154.5 381.4,145.0 406,130.1 426,119.7 446,111.6 486,101.8 526,97.6" fill="none" stroke="#2f6b3a" stroke-width="2.4"/>
+  <circle cx="326" cy="175" r="3.4" fill="#2f6b3a"/>
+  <circle cx="381.4" cy="145" r="4" fill="#8a3b12"/>
+  <text x="390" y="159" font-size="10" fill="#8a3b12" font-family="system-ui" font-weight="bold">inflection (P = 50)</text>
+  <text x="332" y="185" font-size="9.5" fill="#2f6b3a" font-family="system-ui">P(0) = 20</text>
+
+  <!-- Curve 2: P(0)=70 (above K/2, concave down) -->
+  <polyline points="326,125.0 346,115.6 366,108.6 406,100.5 446,97.1 486,95.8 526,95.3" fill="none" stroke="#4a6fa5" stroke-width="2"/>
+  <circle cx="326" cy="125" r="3.2" fill="#4a6fa5"/>
+  <text x="334" y="131" font-size="9.5" fill="#4a6fa5" font-family="system-ui">P(0) = 70</text>
+
+  <!-- Curve 3: P(0)=140 (above K, decreasing concave up) -->
+  <polyline points="326,55.0 346,74.0 366,83.3 406,91.0 446,93.6 486,94.5 526,94.8" fill="none" stroke="#8a3b12" stroke-width="2.2"/>
+  <circle cx="326" cy="55" r="3.4" fill="#8a3b12"/>
+  <text x="366" y="72" font-size="9.5" fill="#8a3b12" font-family="system-ui">P(0) = 140 (decreases to K)</text>
+</svg>
+<figcaption>Left: the rate parabola $R(P) = 0.01P(100 - P)$ peaks at $P = K/2 = 50$. Right: an <strong>S-shaped curve</strong> starting below $K/2$ has an inflection point at $P = 50$; a curve starting at $P(0) = 70$ is already past $50$ (concave down from the start); a curve starting at $P(0) = 140$ decreases toward $K = 100$. <span class="zh">左图：变化率抛物线 $R(P) = 0.01P(100 - P)$ 在 $P = K/2 = 50$ 取最大值。右图：从 $K/2$ 下方出发的 <strong>S 形曲线</strong>在 $P = 50$ 处有拐点；从 $70$ 出发的曲线一开始就凹向下；从 $140$ 出发的曲线递减趋近 $K = 100$。</span></figcaption>
+</figure>
+
+<div class="callout">
+  <p><strong>Classic AP BC trap — check $P(0)$ against $K/2$!</strong></p>
+  <ul>
+    <li>If $0 &lt; P(0) &lt; \dfrac{K}{2}$: $P(t)$ passes through $\dfrac{K}{2}$, so it grows fastest at <strong>$P = \dfrac{K}{2}$</strong> (an S-shaped curve with an inflection point). <span class="zh">若 $0 &lt; P(0) &lt; K/2$：曲线会经过 $K/2$，因此在 <strong>$P = K/2$</strong> 处增长最快（典型 S 形曲线）。</span></li>
+    <li>If $\dfrac{K}{2} \le P(0) &lt; K$: $P(t)$ only increases from $P(0)$ toward $K$, so it <em>never visits</em> $\dfrac{K}{2}$ for $t \ge 0$! Its rate $R(P)$ is already falling, so it grows fastest right at $t = 0$, i.e. at <strong>$P = P(0)$</strong>. <span class="zh">若 $K/2 \le P(0) &lt; K$：在 $t \ge 0$ 内 $P(t)$ 只会从 $P(0)$ 往上走到 $K$，永远不会再经过 $K/2$！因此增长最快就在 $t = 0$，即 <strong>$P = P(0)$</strong>。</span></li>
+    <li>If $P(0) &gt; K$: $P(t)$ decreases from $P(0)$ toward $K$ and slows down as it gets closer to $K$, so it changes fastest right at $t = 0$ (<strong>$P = P(0)$</strong>). <span class="zh">若 $P(0) &gt; K$：$P(t)$ 从 $P(0)$ 往 $K$ 递减且越接近 $K$ 越慢，所以变化最快同样在 $t = 0$（<strong>$P = P(0)$</strong>）。</span></li>
+  </ul>
+</div>
+
+<p>
+  <strong>Standard worked solution 2.</strong> A population satisfies $\dfrac{dP}{dt} = 0.2P\left(1 - \dfrac{P}{500}\right)$.<br>
+  (a) If $P(0) = 100$, find the carrying capacity, the population at fastest growth, the maximum growth rate, the concavity at $t = 0$, and $\lim_{t \to \infty} P(t)$.<br>
+  (b) If instead $P(0) = 600$, find $P'(0)$, $\lim_{t \to \infty} P(t)$, and whether $P(t)$ ever equals $250$.
+</p>
+<p class="zh"><strong>标准解法 2。</strong>某种群满足 $\dfrac{dP}{dt} = 0.2P\left(1 - \dfrac{P}{500}\right)$。<br>(a) 若 $P(0) = 100$，求环境承载力、增长最快时的种群数量、最大增长率、$t = 0$ 时的凹凸性以及 $\lim_{t \to \infty} P(t)$。<br>(b) 若改为 $P(0) = 600$，求 $P'(0)$、$\lim_{t \to \infty} P(t)$，并判断 $P(t)$ 是否会等于 $250$。</p>
+<ol>
+  <li><strong>Read $K$ directly:</strong> The equation is in $rP(1 - P/K)$ form, so $r = 0.2$ and carrying capacity $K = 500$. Thus $K/2 = 250$. <span class="zh"><strong>直接读 $K$：</strong>方程已是 $rP(1 - P/K)$ 形式，故 $r = 0.2$、$K = 500$、$K/2 = 250$。</span></li>
+  <li><strong>Part (a), $P(0) = 100$:</strong>
+    <ul>
+      <li>Since $0 &lt; 100 &lt; 250 = K/2$, $P(t)$ increases through $250$ toward $500$. So it grows fastest at <strong>$P = 250$</strong>. <span class="zh">因为 $0 &lt; 100 &lt; 250$，所以会在 <strong>$P = 250$</strong> 处增长最快。</span></li>
+      <li>Maximum growth rate: plug $P = 250$ into the DE:
+        $$P'\Big|_{P=250} = 0.2(250)\left(1 - \frac{250}{500}\right) = 50(0.5) = 25$$
+      </li>
+      <li>Concavity at $t = 0$: since $0 &lt; P(0) = 100 &lt; 250$, the graph is <strong>concave up</strong> at $t = 0$. <span class="zh">$t = 0$ 时 $100 &lt; 250$，图像<strong>凹向上</strong>。</span></li>
+      <li>Forward limit: $\lim_{t \to \infty} P(t) = 500$.</li>
+    </ul>
+  </li>
+  <li><strong>Part (b), $P(0) = 600$:</strong>
+    <ul>
+      <li>Initial rate:
+        $$P'(0) = 0.2(600)\left(1 - \frac{600}{500}\right) = 120(-0.2) = -24$$
+      </li>
+      <li>Forward limit: since $P(0) = 600 &gt; 0$, $P(t)$ decreases toward the carrying capacity, so $\lim_{t \to \infty} P(t) = 500$. <span class="zh">极限仍是 $500$（从上方递减趋近）。</span></li>
+      <li>Does $P(t)$ ever reach $250$? <strong>No.</strong> Because $P = 500$ is an equilibrium barrier, $P(t) &gt; 500$ for all $t \ge 0$, so it never crosses below $500$ to reach $250$. <span class="zh"><strong>不会。</strong>因为 $P = 500$ 是平衡解，所有 $t \ge 0$ 都有 $P(t) &gt; 500$，永远不会降到 $250$。</span></li>
+    </ul>
+  </li>
+</ol>
+
+<p class="step">Practice 2 · 练习 2</p>
+<p>
+  A quantity $y(t)$ satisfies $\dfrac{dy}{dt} = 0.6y - 0.0015y^2$ with initial condition $y(0) = 250$.<br>
+  (a) Find the carrying capacity $K$ and the initial rate $y'(0)$.<br>
+  (b) For $t \ge 0$, is the graph of $y(t)$ concave up or concave down at $t = 0$? At what value of $y$ is $y(t)$ growing fastest for $t \ge 0$?<br>
+  (c) Find $\lim_{t \to \infty} y(t)$.
+</p>
+<p class="zh">量 $y(t)$ 满足 $\dfrac{dy}{dt} = 0.6y - 0.0015y^2$，初始条件为 $y(0) = 250$。<br>(a) 求环境承载力 $K$ 和初始变化率 $y'(0)$。<br>(b) 对于 $t \ge 0$，图像在 $t = 0$ 处是凹向上还是凹向下？在 $t \ge 0$ 期间，$y$ 为多少时增长最快？<br>(c) 求 $\lim_{t \to \infty} y(t)$。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ol>
+    <li>(a) Factor out $0.0015y$:
+      <div class="display">
+      $$\frac{dy}{dt} = 0.0015y\left(\frac{0.6}{0.0015} - y\right) = 0.0015y(400 - y)$$
+      </div>
+      So $K = 400$ (and $K/2 = 200$). At $t = 0$:
+      $$y'(0) = 0.0015(250)(400 - 250) = 0.375 \cdot 150 = 56.25$$
+    </li>
+    <li>(b) Notice the trap! Because $200 = K/2 &lt; y(0) = 250 &lt; 400 = K$, the curve is already past the inflection level $200$. Thus $y(t)$ is increasing and <strong>concave down</strong> for all $t \ge 0$, and it grows fastest right at $t = 0$, when <strong>$y = 250$</strong> (rate $56.25$). <span class="zh">注意陷阱！因为 $200 &lt; y(0) = 250 &lt; 400$，起点已经越过了拐点 $200$。所以整个 $t \ge 0$ 区间图像都是递增且<strong>凹向下</strong>的，增长最快的时刻就是 $t = 0$，即 <strong>$y = 250$</strong>。</span></li>
+    <li>(c) Since $y(0) = 250 &gt; 0$, $\lim_{t \to \infty} y(t) = 400$. <span class="zh">因为 $y(0) &gt; 0$，所以 $\lim_{t \to \infty} y(t) = 400$。</span></li>
+  </ol>
+</details>
+
+<p class="callout">
+  <strong>Note on the explicit formula (optional bonus):</strong> If you ever <em>are</em> given an explicit logistic formula (which comes from separating variables with <a href="0005-partial-fractions.html">partial fractions</a>), it has the form $P(t) = \dfrac{K}{1 + Ae^{-rt}}$ with $r = kK &gt; 0$ and $A = \dfrac{K - P_0}{P_0}$. Letting $t \to \infty$ sends $e^{-rt} \to 0$, confirming $\lim_{t \to \infty} P(t) = \dfrac{K}{1 + 0} = K$. On AP Calculus BC, you do <em>not</em> need to memorize this derivation—Topic 7.9 focuses on interpreting the differential equation directly.
+  <span class="zh"><strong>关于显式公式的补充说明（选读）：</strong>如果用分离变量法配合<a href="0005-partial-fractions.html">部分分式</a>去解逻辑斯蒂方程，会得到 $P(t) = \dfrac{K}{1 + Ae^{-rt}}$（其中 $r = kK &gt; 0$，$A = \frac{K - P_0}{P_0}$）。令 $t \to \infty$ 时 $e^{-rt} \to 0$，同样验证了 $\lim_{t \to \infty} P(t) = K$。AP Calculus BC 考试不要求背诵完整推导，7.9 节的重点就是直接读懂微分方程。</span>
+</p>
+
+<h2 id="quiz">6. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. A population satisfies $\dfrac{dP}{dt} = 0.4P - 0.0008P^2$. What is the carrying capacity $K$?</p>
+    <p class="zh">1. 某种群满足 $\dfrac{dP}{dt} = 0.4P - 0.0008P^2$。它的环境承载力 $K$ 是多少？</p>
+    <div class="opts">
+      <button type="button">$250$</button>
+      <button type="button">$500$</button>
+      <button type="button">$400$</button>
+      <button type="button">$800$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Factor out $0.0008P$ (or set $0.4 - 0.0008P = 0$): $K = \frac{0.4}{0.0008} = 500$.
+      <span class="zh">令 $0.4 - 0.0008P = 0$，得 $K = \frac{0.4}{0.0008} = 500$。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>2. A population follows $\dfrac{dP}{dt} = 0.002P(800 - P)$ with $P(0) = 100$. At what population $P$ is it growing fastest?</p>
+    <p class="zh">2. 某种群满足 $\dfrac{dP}{dt} = 0.002P(800 - P)$ 且 $P(0) = 100$。种群数量 $P$ 为多少时增长最快？</p>
+    <div class="opts">
+      <button type="button">$P = 100$</button>
+      <button type="button">$P = 200$</button>
+      <button type="button">$P = 800$</button>
+      <button type="button">$P = 400$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Here $K = 800$ and $K/2 = 400$. Since $P(0) = 100 &lt; 400$, the population passes through $P = 400$, where the growth rate peaks.
+      <span class="zh">这里 $K = 800$，$K/2 = 400$。因为起点 $100 &lt; 400$，种群会经过 $P = 400$，在此处增长最快。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. A population satisfies $\dfrac{dP}{dt} = 0.3P\left(1 - \dfrac{P}{600}\right)$ with $P(0) = 900$. What happens to $P(t)$ as $t \to \infty$?</p>
+    <p class="zh">3. 某种群满足 $\dfrac{dP}{dt} = 0.3P\left(1 - \dfrac{P}{600}\right)$ 且 $P(0) = 900$。当 $t \to \infty$ 时 $P(t)$ 会怎样？</p>
+    <div class="opts">
+      <button type="button">It decreases toward $600$ from above.</button>
+      <button type="button">It increases without bound toward $\infty$.</button>
+      <button type="button">It decreases toward $300$ from above.</button>
+      <button type="button">It stays constant at $900$ for all $t$.</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The carrying capacity is $K = 600$. Because $P(0) = 900 &gt; 600$, $1 - P/600 &lt; 0$, so $P' &lt; 0$ and $P(t)$ decreases toward $600$.
+      <span class="zh">环境承载力是 $K = 600$。由于 $900 &gt; 600$，$P' &lt; 0$，因此 $P(t)$ 从上方递减趋近 $600$。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>4. A population follows $\dfrac{dP}{dt} = 0.005P(400 - P)$ with $P(0) = 260$. For $t \ge 0$, at what value of $P$ is the population growing fastest?</p>
+    <p class="zh">4. 某种群满足 $\dfrac{dP}{dt} = 0.005P(400 - P)$ 且 $P(0) = 260$。在 $t \ge 0$ 期间，$P$ 为多少时种群增长最快？</p>
+    <div class="opts">
+      <button type="button">$P = 200$</button>
+      <button type="button">$P = 400$</button>
+      <button type="button">$P = 260$</button>
+      <button type="button">$P = 330$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Watch the initial condition! Although $K/2 = 200$, the population starts at $260 &gt; 200$ and only increases toward $400$. It never visits $200$ for $t \ge 0$, so its growth rate is largest at $t = 0$, when $P = 260$.
+      <span class="zh">小心初始条件！虽然 $K/2 = 200$，但种群从 $260 &gt; 200$ 出发且单调增向 $400$，在 $t \ge 0$ 时不会再经过 $200$，所以增长最快的点就是起点 $P = 260$。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>5. For $\dfrac{dP}{dt} = kP(K - P)$ with $k &gt; 0$ and $K &gt; 0$, on which interval of $P$ is a solution curve $P(t)$ both increasing and concave down?</p>
+    <p class="zh">5. 对于 $\dfrac{dP}{dt} = kP(K - P)$（$k &gt; 0, K &gt; 0$），在 $P$ 的哪个区间上，解曲线 $P(t)$ 既递增又凹向下？</p>
+    <div class="opts">
+      <button type="button">$0 &lt; P &lt; \dfrac{K}{2}$</button>
+      <button type="button">$\dfrac{K}{2} &lt; P &lt; K$</button>
+      <button type="button">$P &gt; K$</button>
+      <button type="button">$0 &lt; P &lt; K$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Increasing requires $P' &gt; 0$, so $0 &lt; P &lt; K$. Concave down requires $P'' = k(K - 2P)P' &lt; 0$; since $P' &gt; 0$, we need $K - 2P &lt; 0$, i.e. $P &gt; K/2$. Combining both gives $\frac{K}{2} &lt; P &lt; K$.
+      <span class="zh">递增要求 $0 &lt; P &lt; K$；凹向下要求 $P'' = k(K - 2P)P' &lt; 0$，即 $P &gt; K/2$。合起来就是 $\frac{K}{2} &lt; P &lt; K$。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source &amp; next step <span class="zh-inline">主要来源与下一步</span></h2>
+<p class="callout">
+  Read &ldquo;4.4 The Logistic Equation&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation">OpenStax Calculus Volume 2</a> (open textbook, CC BY) for carrying capacity, direction fields, equilibrium analysis, and (optional) the separation-of-variables solution via partial fractions.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation">OpenStax Calculus Volume 2 第 4.4 节</a>（环境承载力、斜率场、平衡解分析以及选读的部分分式求解）。</span>
+</p>
+
+<p>
+  One-page summary: <a href="../reference/logistic-models.html">Logistic models reference sheet</a>. Congratulations—that completes <strong>Unit 7 (Differential Equations)</strong>! Next, let me know if you want a short Unit 7 mixed review or want to jump straight into <strong>Unit 8: Applications of Integration (Topic 8.1: Average Value of a Function)</strong>.
+</p>
+<p class="zh">一页摘要：<a href="../reference/logistic-models.html">逻辑斯蒂模型参考表</a>。恭喜你——到这里<strong>第 7 单元（微分方程）</strong>就全部学完啦！接下来告诉我你是想做一次第 7 单元综合小复习，还是直接进入<strong>第 8 单元：积分的应用（8.1 函数的平均值）</strong>。</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Tell me which step felt too fast, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。告诉我哪一步太快了，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

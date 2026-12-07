@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Logistic Models / 参考：逻辑斯蒂模型</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference &middot; Topic 7.9 (BC only) &middot; from Lesson 0014</p>
+<h1>Logistic Models with Differential Equations</h1>
+<p class="zh-sub">逻辑斯蒂微分方程模型（BC 专属）</p>
+
+<h2>Three equivalent forms (CED FUN-7.H.1) <span class="zh-inline">三种等价写法</span></h2>
+<div class="display">
+$$\frac{dP}{dt} = kP(K - P) \quad=\quad rP\left(1 - \frac{P}{K}\right) \quad=\quad rP - kP^2 \qquad (k &gt; 0,\ K &gt; 0,\ r = kK)$$
+</div>
+<ul>
+  <li><strong>Verbal cue:</strong> &ldquo;Rate of change of $P$ is jointly proportional to $P$ and $(K - P)$.&rdquo; <span class="zh"><strong>文字信号：</strong>“$P$ 的变化率与 $P$ 和 $(K - P)$ 成联合正比。”</span></li>
+  <li><strong>Carrying capacity $K$:</strong> Nonzero root of $P' = 0$. From expanded form $rP - kP^2$, $K = \dfrac{r}{k}$. <span class="zh"><strong>环境承载力 $K$：</strong>令 $P' = 0$ 的非零根；展开式下 $K = \frac{r}{k}$。</span></li>
+  <li><strong>Units:</strong> $k$ has units $\dfrac{1}{\text{units} \cdot \text{time}}$; $r = kK$ has units $\dfrac{1}{\text{time}}$. <span class="zh"><strong>单位：</strong>$k$ 是 $1/(\text{量}\cdot\text{时间})$，$r = kK$ 是 $1/\text{时间}$。</span></li>
+</ul>
+
+<h2>Read everything without solving (FUN-7.H.2 &ndash; 7.H.4) <span class="zh-inline">不解方程直接读性质</span></h2>
+<table>
+  <tr><th>Initial / current $P$ <span class="zh-inline">$P$ 的位置</span></th><th>$P'$ (direction) <span class="zh-inline">增减</span></th><th>$P'' = k(K - 2P)P'$ (concavity) <span class="zh-inline">凹凸性</span></th><th>$\lim_{t \to \infty} P(t)$</th></tr>
+  <tr>
+    <td>$P = 0$</td>
+    <td>$0$ (unstable equilibrium)</td>
+    <td>$0$</td>
+    <td>$0$</td>
+  </tr>
+  <tr>
+    <td>$0 &lt; P &lt; \dfrac{K}{2}$</td>
+    <td>$&gt; 0$ (increasing)</td>
+    <td>$&gt; 0$ (concave up <span class="zh-inline">凹向上</span>)</td>
+    <td>$K$</td>
+  </tr>
+  <tr>
+    <td>$P = \dfrac{K}{2}$</td>
+    <td><strong>Maximum rate</strong> $\dfrac{kK^2}{4} = \dfrac{rK}{4}$</td>
+    <td>$0$ (<strong>inflection point / 拐点</strong>)</td>
+    <td>$K$</td>
+  </tr>
+  <tr>
+    <td>$\dfrac{K}{2} &lt; P &lt; K$</td>
+    <td>$&gt; 0$ (increasing)</td>
+    <td>$&lt; 0$ (concave down <span class="zh-inline">凹向下</span>)</td>
+    <td>$K$</td>
+  </tr>
+  <tr>
+    <td>$P = K$</td>
+    <td>$0$ (stable equilibrium)</td>
+    <td>$0$</td>
+    <td>$K$</td>
+  </tr>
+  <tr>
+    <td>$P &gt; K$</td>
+    <td>$&lt; 0$ (decreasing)</td>
+    <td>$&gt; 0$ (concave up <span class="zh-inline">凹向上</span>)</td>
+    <td>$K$</td>
+  </tr>
+</table>
+
+<h2>Fastest-growth check &amp; common traps <span class="zh-inline">最快增长检查与常见陷阱</span></h2>
+<ul>
+  <li><strong>Check $P(0)$ vs $K/2$ first:</strong> If $0 &lt; P(0) &lt; K/2$, fastest growth happens at <strong>$P = K/2$</strong>. If $P(0) \ge K/2$ (including $P(0) &gt; K$), $P(t)$ never visits $K/2$ for $t \ge 0$, so it changes fastest right at $t = 0$ (<strong>$P = P(0)$</strong>). <span class="zh"><strong>先比 $P(0)$ 和 $K/2$：</strong>起点小于 $K/2$ 时在 $P = K/2$ 增长最快；起点 $\ge K/2$ 时在 $t \ge 0$ 不会再经过 $K/2$，变化最快就在 $t = 0$（$P = P(0)$）。</span></li>
+  <li><strong>Forgetting $P(0) &gt; K$ still goes to $K$:</strong> Overcrowded populations decrease toward $K$ (never below $K$). <span class="zh"><strong>超载时极限仍是 $K$：</strong>$P(0) &gt; K$ 会从上方递减趋近 $K$，不会跌破 $K$。</span></li>
+  <li><strong>Optional explicit form:</strong> $P(t) = \dfrac{K}{1 + Ae^{-rt}}$ where $r = kK$ and $A = \dfrac{K - P_0}{P_0}$ (gives $\lim_{t \to \infty} P(t) = K$ directly). <span class="zh"><strong>选读显式解：</strong>$P(t) = \dfrac{K}{1 + Ae^{-rt}}$，令 $t \to \infty$ 得极限 $K$。</span></li>
+</ul>
+
+<h2>Terms <span class="zh-inline">术语</span></h2>
+<p>逻辑斯蒂模型 logistic model &middot; 逻辑斯蒂微分方程 logistic differential equation &middot; 环境承载力 carrying capacity &middot; 联合正比 jointly proportional &middot; S 形曲线 S-shaped curve &middot; 拐点 inflection point &middot; 凹向上 concave up &middot; 凹向下 concave down &middot; 稳定平衡解 stable equilibrium &middot; 不稳定平衡解 unstable equilibrium</p>
+
+<p>Lesson: <a href="../lessons/0014-logistic-models.html">0014 Logistic Models with Differential Equations</a>. Primary source: <a href="https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation">OpenStax Calculus Volume 2, Section 4.4</a>.</p>
+
+</body>
+</html>

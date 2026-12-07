@@ -39,6 +39,8 @@
   Open textbook (CC BY). Defines a separable differential equation $y' = f(x)g(y)$, explains the method of separation of variables, and works through Example 4.10 ($y' = (x^2 - 4)(3y + 2)$) for general solutions and Example 4.11 ($y' = (2x + 3)(y^2 - 4),\ y(0) = -1$) for initial-value problems. Primary source for lessons 0011 (topic 7.6) and 0012 (topic 7.7), and secondary source for Newton's Law of Cooling in lesson 0013 (topic 7.8).
 - [OpenStax Calculus Volume 1, Section 6.8: Exponential Growth and Decay](https://openstax.org/books/calculus-volume-1/pages/6-8-exponential-growth-and-decay)
   Open textbook (CC BY-NC-SA). Covers exponential growth ($y = y_0 e^{kt}$), doubling time ($\ln 2 / k$), exponential decay, half-life ($\ln 2 / |k|$), and Newton's Law of Cooling. Primary source for lesson 0013 (topic 7.8).
+- [OpenStax Calculus Volume 2, Section 4.4: The Logistic Equation](https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation)
+  Open textbook (CC BY). Covers environmental carrying capacity, the logistic differential equation $dP/dt = rP(1 - P/K)$, equilibrium and direction-field interpretation without solving, fastest growth at $P = K/2$, and solving via separation of variables and partial fractions. Primary source for lesson 0014 (topic 7.9, BC only).
 
 ## Wisdom (Communities)
 
