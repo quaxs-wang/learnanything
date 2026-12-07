@@ -13,7 +13,7 @@
 </head>
 <body>
 
-<p class="kicker">AP Calculus BC &middot; Lesson 0014 &middot; Topic 7.9 (BC only) &middot; about 45 minutes / 大约 45 分钟</p>
+<p class="kicker">AP Calculus BC &middot; Lesson 0014 &middot; Topic 7.9 (BC only) &middot; ~30 min core &middot; ~40 min with optional depth / 核心约 30 分钟 &middot; 含选读约 40 分钟</p>
 <h1>Logistic Models with Differential Equations</h1>
 <p class="zh-sub">逻辑斯蒂微分方程模型（BC 专属）</p>
 <p class="lede">Real populations cannot grow forever: limited food and space cap them at a carrying capacity. On the AP Calculus BC exam, you read almost everything about a logistic model&mdash;carrying capacity, equilibria, forward limits, concavity, and fastest growth&mdash;straight from the differential equation without ever solving it.</p>
@@ -33,6 +33,22 @@
     <a href="../reference/logistic-models.html">Ref Sheet</a>
   </span>
 </nav>
+
+<div class="callout" id="ced-scope">
+  <p><strong>AP BC Exam Scope vs. Optional Depth &middot; 考纲必考 vs. 选读理解</strong></p>
+  <ul>
+    <li>
+      <strong>Exam Core (CED FUN-7.H.1&ndash;4 &amp; Skill 3.F · 考纲必考):</strong>
+      Read $K$ and convert among the three forms ($kP(K-P)$, $rP(1-P/K)$, $rP - kP^2$); evaluate $P'$ and find $\lim_{t\to\infty} P(t) = K$ from the slope field/sign of $P'$ without solving; identify fastest growth at $P = K/2$ vs. checking $P(0) \ge K/2$; compute $P''$ and concavity by chain rule on a given equation for any valid $P$ (including $P &gt; K$); and write 1-sentence <strong>Skill 3.F</strong> contextual explanations with units.
+      <span class="zh"><strong>考纲必考（CED FUN-7.H.1&ndash;4 与 Skill 3.F）：</strong>读出 $K$ 并在三种写法间互化；不解方程直接用 $P'$ 符号与斜率场判断单调性与 $\lim_{t\to\infty} P(t) = K$；判断 $P = K/2$ 最快增长点并先检验 $P(0) \ge K/2$；对题目给出的具体方程用链式法则求 $P''$ 并判断任意合法 $P$（含 $P &gt; K$）的凹凸性；以及用带单位的简短句子完成 <strong>Skill 3.F</strong> 语境解释。</span>
+    </li>
+    <li>
+      <strong>Optional Depth (Not required to memorize on AP BC · 选读理解，无需背诵):</strong>
+      Standalone unit formulas for $k$ vs. $r$, formal <em>stable/unstable equilibrium</em> labels and IVT non-crossing proofs, memorizing the peak formula $\frac{kK^2}{4} = \frac{rK}{4}$ or canned symbolic template $P'' = k(K-2P)P'$, and deriving the explicit solution $P(t) = \frac{K}{1+Ae^{-rt}}$ via partial fractions. All optional parts are tucked into collapsible boxes so your core study stays around 30 minutes.
+      <span class="zh"><strong>选读理解（AP BC 考纲不要求背诵）：</strong>单独记忆 $k$ 与 $r$ 的单位公式、“稳定/不稳定平衡解”术语及介值定理不穿越证明、背诵最大速率公式 $\frac{kK^2}{4} = \frac{rK}{4}$ 或字母模板 $P'' = k(K-2P)P'$，以及用部分分式求解显式公式 $P(t) = \frac{K}{1+Ae^{-rt}}$。这些内容均已收进可折叠选读框，核心学习约 30 分钟即可完成。</span>
+    </li>
+  </ul>
+</div>
 
 <!-- ===================================================================== -->
 <h2 id="step1">1. Bridge &amp; Review: What the exponential model predicts <span class="zh-inline">第 1 节：衔接与复习：指数模型会预测什么</span></h2>
@@ -175,17 +191,17 @@
 </figure>
 
 <div class="callout">
-  <p><strong>Topic 7.9 Checklist (CED FUN-7.H.1&ndash;4, BC only) &middot; 本课四项核心任务：</strong></p>
+  <p><strong>Topic 7.9 Checklist (CED FUN-7.H.1&ndash;4 &amp; Skill 3.F, BC only) &middot; 本课四项核心任务：</strong></p>
   <ol>
-    <li>Recognize the verbal cue &ldquo;jointly proportional to $P$ and $(K - P)$&rdquo; and convert freely among all <strong>three equivalent forms</strong> of the logistic differential equation, tracking units of $k$ and $r$. <span class="zh">识别“与 $P$ 和 $(K - P)$ 成联合正比”的文字信号，并在逻辑斯蒂方程的<strong>三种等价写法</strong>之间熟练转换，分清 $k$ 与 $r$ 的单位。</span></li>
-    <li>Find the carrying capacity $K$ and equilibrium solutions ($P = 0$ and $P = K$) directly from the differential equation. <span class="zh">不解方程，直接从微分方程读出环境承载力 $K$ 与两个平衡解（$P = 0$ 与 $P = K$）。</span></li>
-    <li>Predict monotonicity ($P'$ sign) and $\lim_{t \to \infty} P(t)$ for any positive initial population $P(0)$, including $P(0) &gt; K$. <span class="zh">根据 $P'$ 的正负判断任意正初始值 $P(0)$（包括 $P(0) &gt; K$）的增减趋势与 $\lim_{t \to \infty} P(t)$。</span></li>
-    <li>Compute $\dfrac{d^2P}{dt^2} = k(K - 2P)\dfrac{dP}{dt}$ to analyze concavity and identify where $P(t)$ grows fastest&mdash;checking $P(0)$ vs. $\dfrac{K}{2}$! <span class="zh">利用 $\dfrac{d^2P}{dt^2} = k(K - 2P)\dfrac{dP}{dt}$ 判断凹凸性，并在先比较 $P(0)$ 与 $\dfrac{K}{2}$ 后找出增长最快点。</span></li>
+    <li>Recognize the verbal cue &ldquo;jointly proportional to $P$ and $(K - P)$&rdquo; and convert freely among all <strong>three equivalent forms</strong> of the logistic differential equation, interpreting $K$ and $\dfrac{dP}{dt}$ in context with units (<strong>Skill 3.F</strong>). <span class="zh">识别“与 $P$ 和 $(K - P)$ 成联合正比”的文字信号，在逻辑斯蒂方程的<strong>三种等价写法</strong>之间熟练转换，并结合单位在语境中解释 $K$ 与 $\dfrac{dP}{dt}$（<strong>Skill 3.F</strong>）。</span></li>
+    <li>Find the carrying capacity $K$ and equilibrium values ($P = 0$ and $P = K$) directly from the differential equation. <span class="zh">不解方程，直接从微分方程读出环境承载力 $K$ 与平衡位置（$P = 0$ 与 $P = K$）。</span></li>
+    <li>Predict monotonicity (sign of $P'$) and $\lim_{t \to \infty} P(t)$ for any positive initial population $P(0)$, including $P(0) &gt; K$. <span class="zh">根据 $P'$ 的正负判断任意正初始值 $P(0)$（包括 $P(0) &gt; K$）的增减趋势与 $\lim_{t \to \infty} P(t)$。</span></li>
+    <li>Use the chain rule on a given logistic equation to find $\dfrac{d^2P}{dt^2}$ and concavity (for any valid $P$, including $P &gt; K$), and identify where $P(t)$ grows fastest after checking $P(0)$ vs. $\dfrac{K}{2}$! <span class="zh">对给出的方程用链式法则求 $\dfrac{d^2P}{dt^2}$ 与凹凸性（包含 $P &gt; K$ 区间），并在先比较 $P(0)$ 与 $\dfrac{K}{2}$ 后找出增长最快点。</span></li>
   </ol>
 </div>
 
 <!-- ===================================================================== -->
-<h2 id="step3">3. The logistic differential equation, three equivalent forms &amp; units <span class="zh-inline">第 3 节：逻辑斯蒂微分方程、三种等价写法与单位</span></h2>
+<h2 id="step3">3. The logistic differential equation, three equivalent forms &amp; Skill 3.F meaning <span class="zh-inline">第 3 节：逻辑斯蒂微分方程、三种等价写法与语境解释</span></h2>
 <p>
   In words (CED <strong>FUN-7.H.1</strong>): <em>&ldquo;The rate of change of $P$ with respect to $t$ is <strong>jointly proportional</strong> to $P$ and to $(K - P)$.&rdquo;</em> Here $K &gt; 0$ is the <strong>carrying capacity</strong> (环境承载力&mdash;the maximum population the environment can sustain) and $k &gt; 0$ is the <a class="kp-link" href="0008-differential-equations-modeling-and-verifying.html#kp-general-vs-particular">proportionality constant</a> (比例常数).
 </p>
@@ -228,15 +244,17 @@
       (Equivalently, set $rP - kP^2 = P(r - kP) = 0$; the nonzero root is $K = \dfrac{r}{k}$.)
       <span class="zh"><strong>形式 1 $\to$ 形式 3（展开二次式）：</strong>把 $kP(K - P)$ 展开得 $kKP - kP^2 = rP - kP^2$。反过来从 $rP - kP^2$ 找 $K$ 时，提出公因式 $kP$ 得 $kP\!\left(\frac{r}{k} - P\right)$（或令 $r - kP = 0$），立刻读出 $K = \dfrac{r}{k}$。</span>
     </li>
-    <li>
-      <strong>Units of $k$ vs. $r$:</strong> Let $P$ be measured in $\text{units}$ (e.g., fish) and $t$ in $\text{time}$ (e.g., months). Then $\dfrac{dP}{dt}$ has units $\dfrac{\text{units}}{\text{time}}$, while $P(K - P)$ has units $\text{units}^2$. Solving $\dfrac{\text{units}}{\text{time}} = (\text{units of } k)\cdot \text{units}^2$ gives:
-      <div class="display">
-      $$\text{units of } k = \frac{1}{\text{units}\cdot\text{time}}, \qquad \text{units of } r = kK = \frac{1}{\text{units}\cdot\text{time}}\cdot\text{units} = \frac{1}{\text{time}}$$
-      </div>
-      <span class="zh"><strong>区分 $k$ 与 $r$ 的单位：</strong>设 $P$ 的单位是“量”（如条），$t$ 的单位是“时间”（如月），则 $\dfrac{dP}{dt}$ 单位是 $\frac{\text{量}}{\text{时间}}$，$P(K - P)$ 单位是 $\text{量}^2$。因此 $k$ 的单位是 $\dfrac{1}{\text{量}\cdot\text{时间}}$，而 $r = kK$ 多乘了一个“量”，单位是 $\dfrac{1}{\text{时间}}$。</span>
-    </li>
   </ol>
 </div>
+
+<details>
+  <summary>Optional dimensional check &middot; Units of $k$ vs. $r$ (not tested directly on AP BC) &middot; 选读量纲检查：区分 $k$ 与 $r$ 的单位（AP BC 不直接考）</summary>
+  <p>
+    AP BC <strong>Skill 3.F</strong> tests the units of $P$ and $\dfrac{dP}{dt}$ in context&mdash;you do <em>not</em> need to memorize standalone unit formulas for $k$ or $r$. If you want a quick dimensional sanity check: if $P$ has $\text{units}$ (e.g., fish) and $t$ has $\text{time}$ (e.g., days), then $\dfrac{dP}{dt}$ has units $\dfrac{\text{units}}{\text{time}}$ while $P(K - P)$ has units $\text{units}^2$, so:
+    $$\text{units of } k = \frac{1}{\text{units}\cdot\text{time}}, \qquad \text{units of } r = kK = \frac{1}{\text{time}}$$
+  </p>
+  <p class="zh">AP BC 的 <strong>Skill 3.F</strong> 考察的是结合语境解释 $P$ 与 $\dfrac{dP}{dt}$ 的单位，<strong>不要求</strong>单独记忆 $k$ 与 $r$ 的单位公式。若想做量纲验算：当 $P$ 的单位是“量”（如条）、$t$ 的单位是“时间”（如天）时，$\dfrac{dP}{dt}$ 的单位是 $\frac{\text{量}}{\text{时间}}$，而 $P(K-P)$ 的单位是 $\text{量}^2$，故 $k$ 的单位是 $\dfrac{1}{\text{量}\cdot\text{时间}}$，而 $r = kK$ 的单位是 $\dfrac{1}{\text{时间}}$。</p>
+</details>
 
 <table class="kp-table">
   <tr>
@@ -261,8 +279,8 @@
   </tr>
 </table>
 
-<p><strong>Standard Worked Solution 1:</strong> A lake can support at most $K = 12{,}000$ fish, and its fish population $P(t)$ grows at a rate jointly proportional to $P$ and $(12{,}000 - P)$ ($t$ in days). When $P = 3{,}000$ fish, the population is increasing at $270\text{ fish/day}$. Find $k$ (with units), write the logistic equation in all three forms, and state the value of $r = kK$ (with units).</p>
-<p class="zh"><strong>标准解法 1：</strong>某湖泊最多能容纳 $K = 12{,}000$ 条鱼，鱼群数量 $P(t)$ 的变化率与 $P$ 和 $(12{,}000 - P)$ 成联合正比（$t$ 单位为天）。当 $P = 3{,}000$ 条时，增长率为 $270\text{ 条/天}$。求 $k$（带单位）、写出逻辑斯蒂方程的三种形式，并写出 $r = kK$（带单位）。</p>
+<p><strong>Standard Worked Solution 1:</strong> A lake can support at most $K = 12{,}000$ fish, and its fish population $P(t)$ grows at a rate jointly proportional to $P$ and $(12{,}000 - P)$ ($t$ in days). When $P = 3{,}000$ fish, the population is increasing at $270\text{ fish/day}$. Find $k$, write the logistic equation in all three forms (and state $r = kK$), and write a 1-sentence <strong>Skill 3.F</strong> contextual interpretation of $K = 12{,}000$ and $P'(3{,}000) = 270$.</p>
+<p class="zh"><strong>标准解法 1：</strong>某湖泊最多能容纳 $K = 12{,}000$ 条鱼，鱼群数量 $P(t)$ 的变化率与 $P$ 和 $(12{,}000 - P)$ 成联合正比（$t$ 单位为天）。当 $P = 3{,}000$ 条时，增长率为 $270\text{ 条/天}$。求 $k$、写出逻辑斯蒂方程的三种形式（并给出 $r = kK$），并用 1 句话完成对 $K = 12{,}000$ 与 $P'(3{,}000) = 270$ 的 <strong>Skill 3.F</strong> 语境解释。</p>
 
 <div class="step-box">
   <ol>
@@ -280,25 +298,26 @@
       </div>
       Divide both sides by $27{,}000{,}000$:
       <div class="display">
-      $$k = \frac{270}{27{,}000{,}000} = \frac{1}{100{,}000} = 0.00001 = 10^{-5}\ \frac{1}{\text{fish}\cdot\text{day}}$$
+      $$k = \frac{270}{27{,}000{,}000} = \frac{1}{100{,}000} = 0.00001 = 10^{-5}$$
       </div>
-      <span class="zh"><strong>代入 $P = 3{,}000$ 和 $\dfrac{dP}{dt} = 270$ 求 $k$：</strong>$270 = 27{,}000{,}000k$，两边同除得 $k = 10^{-5}\ (\text{条}\cdot\text{天})^{-1}$。</span>
+      <span class="zh"><strong>代入 $P = 3{,}000$ 和 $\dfrac{dP}{dt} = 270$ 求 $k$：</strong>$270 = 27{,}000{,}000k$，两边同除得 $k = 10^{-5}$。</span>
     </li>
     <li>
-      <strong>Compute $r = kK$ (with units):</strong>
+      <strong>Compute $r = kK$ and write all three equivalent forms:</strong>
       <div class="display">
-      $$r = kK = \left(10^{-5}\ \frac{1}{\text{fish}\cdot\text{day}}\right)(12{,}000\text{ fish}) = 0.12\ \text{day}^{-1}$$
+      $$r = kK = (10^{-5})(12{,}000) = 0.12$$
       </div>
-      <span class="zh"><strong>计算 $r = kK$（带单位）：</strong>$r = 10^{-5} \times 12{,}000 = 0.12\ \text{天}^{-1}$。</span>
-    </li>
-    <li>
-      <strong>Write all three equivalent forms:</strong>
       <ul>
         <li>Form 1: $\dfrac{dP}{dt} = 0.00001P(12{,}000 - P)$</li>
         <li>Form 2: $\dfrac{dP}{dt} = 0.12P\!\left(1 - \dfrac{P}{12{,}000}\right)$</li>
         <li>Form 3: $\dfrac{dP}{dt} = 0.12P - 0.00001P^2$</li>
       </ul>
-      <span class="zh"><strong>写出三种等价写法：</strong>差式形式 $0.00001P(12{,}000 - P)$；归一化形式 $0.12P(1 - P/12{,}000)$；展开式 $0.12P - 0.00001P^2$。</span>
+      <span class="zh"><strong>计算 $r = kK$ 并写出三种等价写法：</strong>$r = 10^{-5} \times 12{,}000 = 0.12$。差式形式 $0.00001P(12{,}000 - P)$；归一化形式 $0.12P(1 - P/12{,}000)$；展开式 $0.12P - 0.00001P^2$。</span>
+    </li>
+    <li>
+      <strong>Skill 3.F Contextual Interpretation (AP Exam Core · 考纲核心语境解释):</strong>
+      <em>&ldquo;The carrying capacity is $12{,}000$ fish, meaning as time increases without bound, the fish population approaches $12{,}000$ fish. When there are $3{,}000$ fish in the lake, the population is increasing at a rate of $270$ fish per day.&rdquo;</em>
+      <span class="zh"><strong>Skill 3.F 语境解释（考纲必考）：</strong>“该湖泊的环境承载力为 $12{,}000$ 条鱼，即随着时间无限推移，鱼群数量趋近于 $12{,}000$ 条；当湖中有 $3{,}000$ 条鱼时，鱼群正以每天增加 $270$ 条的速率增长。”</span>
     </li>
   </ol>
 </div>
@@ -307,9 +326,9 @@
 <p>
   (a) Find the carrying capacity $K$ for each logistic differential equation:<br>
   &nbsp;&nbsp;&nbsp;&nbsp;(i) $\dfrac{dP}{dt} = 0.4P\!\left(1 - \dfrac{P}{800}\right)$ &nbsp;&nbsp;&nbsp;&nbsp;(ii) $\dfrac{dy}{dt} = 3y - 0.006y^2$<br>
-  (b) A bacteria culture has carrying capacity $K = 1{,}000$ organisms and satisfies $\dfrac{dP}{dt} = kP(1{,}000 - P)$ ($t$ in hours). When $P = 200$, the growth rate is $32\text{ organisms/hr}$. Find $k$ (with units), compute $r = kK$, and write the equation in all three forms.
+  (b) A bacteria culture has carrying capacity $K = 1{,}000$ organisms and satisfies $\dfrac{dP}{dt} = kP(1{,}000 - P)$ ($t$ in hours). When $P = 200$, the growth rate is $32\text{ organisms/hr}$. Find $k$, write the equation in all three forms, and state in one sentence (Skill 3.F) what $K = 1{,}000$ and $\left.\dfrac{dP}{dt}\right|_{P=200} = 32$ mean in context with units.
 </p>
-<p class="zh">(a) 求出下面两个逻辑斯蒂方程的环境承载力 $K$：<br>&nbsp;&nbsp;&nbsp;&nbsp;(i) $\dfrac{dP}{dt} = 0.4P\!\left(1 - \dfrac{P}{800}\right)$ &nbsp;&nbsp;&nbsp;&nbsp;(ii) $\dfrac{dy}{dt} = 3y - 0.006y^2$<br>(b) 某细菌培养物的环境承载力是 $K = 1{,}000$ 个生物体，满足 $\dfrac{dP}{dt} = kP(1{,}000 - P)$（$t$ 单位为小时）。当 $P = 200$ 时，增长率为 $32\text{ 个/小时}$。求 $k$（带单位），计算 $r = kK$，并写出方程的三种形式。</p>
+<p class="zh">(a) 求出下面两个逻辑斯蒂方程的环境承载力 $K$：<br>&nbsp;&nbsp;&nbsp;&nbsp;(i) $\dfrac{dP}{dt} = 0.4P\!\left(1 - \dfrac{P}{800}\right)$ &nbsp;&nbsp;&nbsp;&nbsp;(ii) $\dfrac{dy}{dt} = 3y - 0.006y^2$<br>(b) 某细菌培养物的环境承载力是 $K = 1{,}000$ 个生物体，满足 $\dfrac{dP}{dt} = kP(1{,}000 - P)$（$t$ 单位为小时）。当 $P = 200$ 时，增长率为 $32\text{ 个/小时}$。求 $k$，写出方程的三种形式，并用带单位的一句话（Skill 3.F）解释 $K = 1{,}000$ 与 $\left.\dfrac{dP}{dt}\right|_{P=200} = 32$ 的实际含义。</p>
 <details>
   <summary>Show the line-by-line solution &middot; 显示逐行解答</summary>
   <div class="step-box">
@@ -328,15 +347,16 @@
       <li>
         <strong>(b) Substitute $P = 200$ and $\dfrac{dP}{dt} = 32$:</strong>
         <div class="display">
-        $$32 = k(200)(1{,}000 - 200) = k(200)(800) = 160{,}000k \quad\Longrightarrow\quad k = \frac{32}{160{,}000} = 0.0002\ \frac{1}{\text{organism}\cdot\text{hr}}$$
+        $$32 = k(200)(1{,}000 - 200) = k(200)(800) = 160{,}000k \quad\Longrightarrow\quad k = \frac{32}{160{,}000} = 0.0002$$
         </div>
-        Then $r = kK = (0.0002)(1{,}000) = 0.2\ \text{hr}^{-1}$. All three forms are:
+        Then $r = kK = (0.0002)(1{,}000) = 0.2$. All three forms are:
         <ul>
           <li>$\dfrac{dP}{dt} = 0.0002P(1{,}000 - P)$</li>
           <li>$\dfrac{dP}{dt} = 0.2P\!\left(1 - \dfrac{P}{1{,}000}\right)$</li>
           <li>$\dfrac{dP}{dt} = 0.2P - 0.0002P^2$</li>
         </ul>
-        <span class="zh"><strong>(b) 代入数据求 $k$ 与 $r$：</strong>$32 = 160{,}000k \implies k = 0.0002\ (\text{个}\cdot\text{小时})^{-1}$，$r = kK = 0.2\ \text{小时}^{-1}$。三种等价形式如上所示。</span>
+        <strong>Skill 3.F Meaning:</strong> The carrying capacity is $1{,}000$ organisms (the population approaches $1{,}000$ organisms as $t \to \infty$), and when there are $200$ organisms, the culture is growing at $32$ organisms per hour.
+        <span class="zh"><strong>(b) 代入数据求三种形式并做 Skill 3.F 解释：</strong>$32 = 160{,}000k \implies k = 0.0002$，$r = kK = 0.2$。三种等价形式如上所示。<strong>语境解释：</strong>环境承载力为 $1{,}000$ 个生物体（随 $t \to \infty$ 种群数量趋近 $1{,}000$ 个）；当数量达到 $200$ 个时，培养物正以每小时增加 $32$ 个的速率增长。</span>
       </li>
     </ol>
   </div>
@@ -345,22 +365,29 @@
 <!-- ===================================================================== -->
 <h2 id="step4">4. Reading equilibria, direction &amp; limits without solving <span class="zh-inline">第 4 节：不解方程，直接读出平衡解、增减与极限</span></h2>
 <p>
-  This is the heart of CED <strong>FUN-7.H.2 &amp; FUN-7.H.3</strong>: you do <em>not</em> need to solve $\dfrac{dP}{dt} = kP(K - P)$ to know where $P(t)$ goes as $t \to \infty$. Just combine two tools we already have: <strong>equilibrium barriers on the slope field</strong> and the <strong>sign of $P'$</strong>.
+  This is the heart of CED <strong>FUN-7.H.2 &amp; FUN-7.H.3</strong>: you do <em>not</em> need to solve $\dfrac{dP}{dt} = kP(K - P)$ to know where $P(t)$ goes as $t \to \infty$. On the AP BC exam, you only need to read the <strong>zeros ($P' = 0$)</strong> and the <strong>sign of $P'$</strong> straight from the differential equation and slope field:
 </p>
-<p class="zh">这是大纲 <strong>FUN-7.H.2 与 FUN-7.H.3</strong> 的核心：根本不需要解出 $\dfrac{dP}{dt} = kP(K - P)$，只靠两个工具就能知道 $t \to \infty$ 时 $P(t)$ 会走向哪里——<strong>斜率场上的平衡解屏障</strong>与 <strong>$P'$ 的正负号分析</strong>。</p>
+<p class="zh">这是大纲 <strong>FUN-7.H.2 与 FUN-7.H.3</strong> 的核心：根本不需要解出 $\dfrac{dP}{dt} = kP(K - P)$，在 AP BC 考试中只需要直接从微分方程与斜率场读出 <strong>$P' = 0$ 的水平线</strong>与 <strong>$P'$ 的正负号</strong>：</p>
 
 <ul>
   <li>
-    <strong>Equilibrium solutions (平衡解):</strong> Setting $\dfrac{dP}{dt} = kP(K - P) = 0$ gives two constant solutions:
-    $P = 0$ (<strong>unstable equilibrium / 不稳定平衡解</strong>: nearby trajectories move away from $0$) and $P = K$ (<strong>stable equilibrium / 稳定平衡解</strong>: nearby trajectories both below and above move toward $K$).
-    <span class="zh"><strong>平衡解：</strong>令 $\dfrac{dP}{dt} = kP(K - P) = 0$ 得到两条常数解：$P = 0$（<strong>不稳定平衡解</strong>：附近的曲线都会远离 $0$）和 $P = K$（<strong>稳定平衡解</strong>：上下两侧的曲线都会逼近 $K$）。</span>
+    <strong>Zero-slope lines ($P' = 0$):</strong> Setting $\dfrac{dP}{dt} = kP(K - P) = 0$ gives two constant equilibrium solutions: $P = 0$ and $P = K$. Along these two horizontal lines in the <a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">slope field</a>, every slope segment is flat. (Optional terminology: $P = 0$ is called an <em>unstable equilibrium</em> and $P = K$ a <em>stable equilibrium</em>, because solutions move away from $0$ and toward $K$&mdash;not required terminology on the AP exam.)
+    <span class="zh"><strong>零斜率水平线（$P' = 0$）：</strong>令 $\dfrac{dP}{dt} = kP(K - P) = 0$ 得两条常数平衡解 $P = 0$ 与 $P = K$，在<a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">斜率场</a>上这两条线上的线段全为水平。（选读术语：数学上常把 $P = 0$ 叫做<em>不稳定平衡解</em>、$P = K$ 叫做<em>稳定平衡解</em>，因为曲线会远离 $0$ 而逼近 $K$——AP 考纲不要求背诵这两个术语。）</span>
   </li>
   <li>
-    <strong>Why trajectories stay trapped in $(0, K)$ or $(K, \infty)$:</strong>
-    Along the two horizontal lines $P = 0$ and $P = K$, every slope segment in the <a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">slope field</a> is flat ($P' = 0$). Inside the strip $0 &lt; P &lt; K$, $P' &gt; 0$ pushes any curve upward away from $0$ and toward $K$, and it cannot overshoot into $P &gt; K$ because slopes above $K$ point downward ($P' &lt; 0$). Similarly, for $P(0) &gt; K$, $P' &lt; 0$ pushes the curve downward toward $K$, and it cannot cross into the $P' &gt; 0$ strip below $K$. (The optional explicit formula in <a href="#step5">Section 5</a> also confirms algebraically that $P(t)$ never reaches $0$ or $K$ in finite time and converges to $K$ as $t \to \infty$.)
-    <span class="zh"><strong>为什么解曲线会被锁在 $(0, K)$ 或 $(K, \infty)$ 内：</strong>在<a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">斜率场</a>中，$P = 0$ 与 $P = K$ 两条水平线上的斜率线段全都是平的（$P' = 0$）。在 $(0, K)$ 区间内，$P' &gt; 0$ 把曲线向上推向 $K$，曲线不可能冲进上方 $P' &lt; 0$（斜率向下压）的区域；同理，从 $P(0) &gt; K$ 出发的曲线因 $P' &lt; 0$ 向下逼近 $K$，也不会穿过 $P = K$ 跌进下方 $P' &gt; 0$ 的区域。（第 5 节末尾选读的显式解也会从代数上印证曲线永不穿过 $0$ 或 $K$，且 $\lim_{t \to \infty} P(t) = K$。）</span>
+    <strong>Sign of $P'$ and asymptotic limit:</strong>
+    Inside $0 &lt; P &lt; K$, $P' &gt; 0$ pushes any curve upward toward $K$; above $K$ ($P &gt; K$), $P' &lt; 0$ pushes the curve downward toward $K$. Therefore, for <em>every</em> $P(0) &gt; 0$, $\lim_{t \to \infty} P(t) = K$.
+    <span class="zh"><strong>$P'$ 的正负与长期极限：</strong>在 $0 &lt; P &lt; K$ 内 $P' &gt; 0$，曲线向上递增逼近 $K$；在 $P &gt; K$ 时 $P' &lt; 0$，曲线向下递减逼近 $K$。因此只要 $P(0) &gt; 0$，都有 $\lim_{t \to \infty} P(t) = K$。</span>
   </li>
 </ul>
+
+<details>
+  <summary>Optional intuition &middot; Why solutions stay trapped inside $(0, K)$ or $(K, \infty)$ (Continuity &amp; IVT) &middot; 选读理解：为什么解曲线不会穿过 $P = 0$ 或 $P = K$</summary>
+  <p>
+    Why can a curve starting in $(0, K)$ never overshoot into $P &gt; K$? Because $P(t)$ is differentiable (hence continuous by <a class="kp-link" href="../reference/knowledge-point-index.html#kp-continuity-ivt">continuity &amp; IVT</a>). To go from $P &lt; K$ to $P &gt; K$, it would have to hit $P = K$ where $P' = 0$ (and above $K$, slopes point back down with $P' &lt; 0$), so trajectories stay trapped in $(0, K)$ or $(K, \infty)$. (The optional explicit formula in Section 5 also confirms $P(t)$ never reaches $0$ or $K$ in finite time.) On the AP BC exam, you do not need to write an IVT barrier proof&mdash;just cite the sign of $P'$ and the slope field.
+  </p>
+  <p class="zh">为什么从 $(0, K)$ 出发的曲线不会冲过 $P = K$？因为解函数可导必连续（见<a class="kp-link" href="../reference/knowledge-point-index.html#kp-continuity-ivt">连续性与介值定理</a>），若要越过 $P = K$ 就必须先到达斜率为 $0$ 的水平线 $P = K$，而上方斜率又向下压（$P' &lt; 0$），因此曲线会一直留在 $(0, K)$ 或 $(K, \infty)$ 区间内。AP 考试中无需写介值定理屏障证明，直接依据斜率场与 $P'$ 符号作答即可。</p>
+</details>
 
 <table class="kp-table">
   <tr>
@@ -375,7 +402,7 @@
     <td>$0$</td>
     <td>$+K$</td>
     <td>$0$</td>
-    <td>Constant at $0$ (unstable equilibrium) <span class="zh">恒为 $0$（不稳定平衡解）</span></td>
+    <td>Constant at $0$ <span class="zh">恒为 $0$（选读称：不稳定平衡解）</span></td>
   </tr>
   <tr>
     <td>$0 &lt; P &lt; K$</td>
@@ -389,7 +416,7 @@
     <td>$+kK$</td>
     <td>$0$</td>
     <td>$0$</td>
-    <td>Constant at $K$ (stable equilibrium) <span class="zh">恒为 $K$（稳定平衡解）</span></td>
+    <td>Constant at $K$ <span class="zh">恒为 $K$（选读称：稳定平衡解）</span></td>
   </tr>
   <tr>
     <td>$P &gt; K$</td>
@@ -511,9 +538,9 @@
     <li>
       <strong>Equilibrium solutions &amp; carrying capacity:</strong> Set $0.01P(100 - P) = 0$:
       <div class="display">
-      $$P = 0 \quad (\text{unstable equilibrium}) \qquad \text{and} \qquad P = 100 \quad (\text{stable equilibrium},\ K = 100)$$
+      $$P = 0 \qquad \text{and} \qquad P = 100 \quad (K = 100)$$
       </div>
-      <span class="zh"><strong>求平衡解与环境承载力：</strong>令 $0.01P(100 - P) = 0$ 得 $P = 0$（不稳定平衡解）和 $P = 100$（稳定平衡解，$K = 100$）。</span>
+      <span class="zh"><strong>求平衡解与环境承载力：</strong>令 $0.01P(100 - P) = 0$ 得 $P = 0$ 与 $P = 100$（$K = 100$）。</span>
     </li>
     <li>
       <strong>Case (a) $P(0) = 20$:</strong> Plug $P = 20$ into the differential equation:
@@ -547,8 +574,8 @@
   <div class="step-box">
     <ol>
       <li>
-        <strong>(a) Carrying capacity &amp; equilibria:</strong> In Form 2 $rP(1 - P/K)$, $K = 500$. Setting $P' = 0$ gives equilibria $P = 0$ (unstable) and $P = 500$ (stable).
-        <span class="zh"><strong>(a) 环境承载力与平衡解：</strong>直接读出 $K = 500$，平衡解为 $P = 0$（不稳定）与 $P = 500$（稳定）。</span>
+        <strong>(a) Carrying capacity &amp; equilibria:</strong> In Form 2 $rP(1 - P/K)$, $K = 500$. Setting $P' = 0$ gives equilibria $P = 0$ and $P = 500$.
+        <span class="zh"><strong>(a) 环境承载力与平衡解：</strong>直接读出 $K = 500$，平衡解为 $P = 0$ 与 $P = 500$。</span>
       </li>
       <li>
         <strong>(b) Initial rate &amp; monotonicity:</strong>
@@ -559,8 +586,8 @@
         <span class="zh"><strong>(b) 初始变化率与单调性：</strong>算出 $P'(0) = -24 &lt; 0$。由于 $600 &gt; 500$，整个 $t \ge 0$ 区间 $P'(t) &lt; 0$，$P(t)$ 单调<strong>递减</strong>。</span>
       </li>
       <li>
-        <strong>(c) Limit &amp; barrier check:</strong> As $t \to \infty$, $P(t)$ decreases toward the stable equilibrium, so $\lim_{t \to \infty} P(t) = 500$. Since $P = 500$ is an equilibrium barrier ($P' = 0$ along $P = 500$, with $P' &gt; 0$ below $500$), $P(t) &gt; 500$ for all $t \ge 0$ and <strong>never</strong> drops to $250$.
-        <span class="zh"><strong>(c) 极限与屏障判断：</strong>$\lim_{t \to \infty} P(t) = 500$。由于 $P = 500$ 是平衡解屏障（其下方斜率为正），对所有 $t \ge 0$ 都有 $P(t) &gt; 500$，因此<strong>永远不会</strong>降到 $250$。</span>
+        <strong>(c) Limit &amp; barrier check:</strong> As $t \to \infty$, $P(t)$ decreases toward the carrying capacity, so $\lim_{t \to \infty} P(t) = 500$. Since $P = 500$ is an equilibrium line ($P' = 0$ along $P = 500$, with $P' &gt; 0$ below $500$), $P(t) &gt; 500$ for all $t \ge 0$ and <strong>never</strong> drops to $250$.
+        <span class="zh"><strong>(c) 极限与屏障判断：</strong>$\lim_{t \to \infty} P(t) = 500$。由于 $P = 500$ 是平衡解（其下方斜率为正），对所有 $t \ge 0$ 都有 $P(t) &gt; 500$，因此<strong>永远不会</strong>降到 $250$。</span>
       </li>
     </ol>
   </div>
@@ -600,8 +627,19 @@
 </p>
 <p class="zh">把变化率看作关于 $P$ 的函数：$R(P) = \dfrac{dP}{dt} = kP(K - P) = kKP - kP^2$。因为 $P^2$ 的系数 $-k &lt; 0$，所以 $R(P)$ 关于 $P$ 是一条<strong>开口向下的抛物线</strong>，零点在 $P = 0$ 与 $P = K$。由对称性，它的顶点恰好在正中间 $P = \dfrac{K}{2}$：</p>
 <div class="display">
-$$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right)\left(K - \frac{K}{2}\right) = k\left(\frac{K}{2}\right)\left(\frac{K}{2}\right) = \frac{kK^2}{4} = \frac{(kK)K}{4} = \frac{rK}{4}$$
+$$P = \frac{K}{2}$$
 </div>
+<p>
+  <strong>Do NOT memorize a max-rate formula:</strong> if an AP exam problem asks for the maximum growth rate itself, just plug $P = \dfrac{K}{2}$ straight into the given differential equation (for example, $R(50) = 0.01(50)(100 - 50) = 25$).
+</p>
+<p class="zh"><strong>无需背诵最大速率公式：</strong>如果考题问最大增长率是多少，直接把 $P = \dfrac{K}{2}$ 代回题目给的微分方程即可（例如 $R(50) = 0.01(50)(100 - 50) = 25$）。</p>
+<details>
+  <summary>Optional algebra &middot; General peak-rate formula $\frac{kK^2}{4} = \frac{rK}{4}$ (not required to memorize) &middot; 选读推导：最大速率的字母公式（无需背诵）</summary>
+  <div class="display">
+  $$R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right)\left(K - \frac{K}{2}\right) = k\left(\frac{K}{2}\right)\left(\frac{K}{2}\right) = \frac{kK^2}{4} = \frac{(kK)K}{4} = \frac{rK}{4}$$
+  </div>
+  <p class="zh">把 $P = \frac{K}{2}$ 代入一般形式得 $\frac{kK^2}{4} = \frac{rK}{4}$，但考场上完全不需要背这个公式。</p>
+</details>
 
 <figure class="diagram">
 <svg id="fig-rate-parabola" viewBox="0 0 420 245" role="img" aria-label="Graph of the rate parabola R(P) = 0.01P(100 - P) versus P. Roots are at (0, 0) and (100, 0), and the maximum rate vertex is at (50, 25) = (K/2, kK^2/4). For 0 &lt; P &lt; 100, P' &gt; 0; for P &gt; 100, P' &lt; 0.">
@@ -637,44 +675,43 @@ $$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right
 <figcaption>The rate parabola $R(P) = 0.01P(100 - P)$ versus $P$. Because $R(P)$ is symmetric around its zeros $P = 0$ and $P = 100$, the maximum growth rate occurs at the vertex $P = K/2 = 50$, giving $R(50) = 25$. <span class="zh">变化率抛物线 $R(P) = 0.01P(100 - P)$ 随 $P$ 变化的图像。由于抛物线关于两个零点 $0$ 和 $100$ 对称，顶点就在 $P = K/2 = 50$，最大增长率为 $R(50) = 25$。</span></figcaption>
 </figure>
 
-<h3>Step 2: Zero-skip derivation of $P''$ and the 4 concavity regimes <span class="zh-inline">第二步：零跳步推导二阶导数 $P''$ 与四个凹凸区间</span></h3>
+<h3>Step 2: Chain-rule second derivative $P''$ &amp; concavity (Within CED Scope) <span class="zh-inline">第二步：用链式法则求 $P''$ 与判断凹凸性（考纲内）</span></h3>
 <p>
-  To find the <strong>second derivative</strong> (二阶导数) $\dfrac{d^2P}{dt^2}$ and see where the solution curve $P(t)$ is <strong>concave up</strong> (凹向上) or <strong>concave down</strong> (凹向下), differentiate $\dfrac{dP}{dt} = kKP - kP^2$ with respect to $t$ using the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">chain rule</a> (since $P$ is a function of $t$, $\frac{d}{dt}(P^2) = 2P\frac{dP}{dt}$):
+  Computing the <strong>second derivative</strong> (二阶导数) $\dfrac{d^2P}{dt^2}$ from a given differential equation via the <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">chain rule</a> and checking concavity (whether $P(t)$ is <strong>concave up</strong> 凹向上 or <strong>concave down</strong> 凹向下) for any valid $P &gt; 0$ (including $P &gt; K$, as in the 2008 BC FRQ) is <strong>Within CED Scope</strong>. On the AP exam, just differentiate the <em>given numbers</em> directly&mdash;you do <strong>not</strong> need to memorize a symbolic template!
 </p>
-<p class="zh">要求<strong>二阶导数</strong> $\dfrac{d^2P}{dt^2}$ 来判断解曲线 $P(t)$ 在哪里<strong>凹向上</strong>或<strong>凹向下</strong>，可以对 $\dfrac{dP}{dt} = kKP - kP^2$ 两边关于 $t$ 求导；因为 $P$ 是 $t$ 的函数，由<a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">链式法则</a>得 $\frac{d}{dt}(P^2) = 2P\frac{dP}{dt}$：</p>
+<p class="zh">从题目给出的微分方程出发，用<a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">链式法则</a>求<strong>二阶导数</strong> $\dfrac{d^2P}{dt^2}$ 并判断任意合法 $P &gt; 0$（包括 $P &gt; K$ 区间，如 2008 BC 真题）的<strong>凹向上</strong> / <strong>凹向下</strong>，属于 <strong>AP BC 考纲内</strong>。考场上只需直接对<em>题目给出的具体数字</em>求导，<strong>不需要</strong>背诵通用字母公式！</p>
 
 <div class="step-box">
   <ol>
     <li>
-      <strong>Start from the expanded form (Form 3):</strong>
-      <div class="display">
-      $$\frac{dP}{dt} = kKP - kP^2$$
-      </div>
-      <span class="zh"><strong>从展开式（形式 3）出发：</strong>$\dfrac{dP}{dt} = kKP - kP^2$。</span>
+      <strong>Concrete exam example (expand first):</strong> Take $\dfrac{dP}{dt} = 0.01P(100 - P) = P - 0.01P^2$.
+      <span class="zh"><strong>真题常见做法（先展开数字方程）：</strong>以 $\dfrac{dP}{dt} = 0.01P(100 - P) = P - 0.01P^2$ 为例。</span>
     </li>
     <li>
-      <strong>Differentiate both sides with respect to $t$:</strong> Remember $k$ and $K$ are constants, while $P = P(t)$ depends on $t$:
+      <strong>Differentiate both sides with respect to $t$ using power rule + chain rule:</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-diff">Power rule</a> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">Chain rule</a> Since $P = P(t)$ depends on $t$, $\dfrac{d}{dt}(P^2) = 2P\dfrac{dP}{dt}$:
       <div class="display">
-      $$\frac{d^2P}{dt^2} = \frac{d}{dt}\!\left(kKP - kP^2\right) = kK\,\frac{d}{dt}(P) - k\,\frac{d}{dt}(P^2)$$
+      $$\frac{d^2P}{dt^2} = \frac{d}{dt}\!\left(P - 0.01P^2\right) = \frac{dP}{dt} - 0.01\left(2P\frac{dP}{dt}\right) = (1 - 0.02P)\frac{dP}{dt}$$
       </div>
-      <span class="zh"><strong>两边对 $t$ 逐项求导：</strong>$k$ 和 $K$ 都是常数，$P$ 是关于 $t$ 的函数。</span>
+      <span class="zh"><strong>两边对 $t$ 用幂次法则和链式法则求导：</strong>因为 $P$ 是 $t$ 的函数，$\dfrac{d}{dt}(P^2) = 2P\dfrac{dP}{dt}$，所以 $\dfrac{d^2P}{dt^2} = (1 - 0.02P)\dfrac{dP}{dt}$。</span>
     </li>
     <li>
-      <strong>Apply the power rule + chain rule to $\dfrac{d}{dt}(P^2)$:</strong> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-diff">Power rule</a> <a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">Chain rule</a>
-      <div class="display">
-      $$\frac{d}{dt}(P^2) = 2P \cdot \frac{dP}{dt} \quad\Longrightarrow\quad \frac{d^2P}{dt^2} = kK\frac{dP}{dt} - k\left(2P\frac{dP}{dt}\right) = kK\frac{dP}{dt} - 2kP\frac{dP}{dt}$$
-      </div>
-      <span class="zh"><strong>对 $P^2$ 用幂次法则与链式法则：</strong>$\dfrac{d}{dt}(P^2) = 2P\dfrac{dP}{dt}$，代回得到 $kK\dfrac{dP}{dt} - 2kP\dfrac{dP}{dt}$。</span>
-    </li>
-    <li>
-      <strong>Factor out the common factor $k\dfrac{dP}{dt}$:</strong>
-      <div class="display">
-      $$\frac{d^2P}{dt^2} = k(K - 2P)\frac{dP}{dt}$$
-      </div>
-      <span class="zh"><strong>提取公因式 $k\dfrac{dP}{dt}$：</strong>得到最关键的二阶导公式 $\dfrac{d^2P}{dt^2} = k(K - 2P)\dfrac{dP}{dt}$。</span>
+      <strong>Read the sign of $P''$ at any given $P$:</strong> For example, at $P = 20$, $P' &gt; 0$ and $1 - 0.02(20) = 0.6 &gt; 0 \implies P'' &gt; 0$ (concave up); at $P = 140 &gt; K$, $P' &lt; 0$ and $1 - 0.02(140) = -1.8 &lt; 0 \implies P'' = (-)(-) &gt; 0$ (concave up while decreasing toward $100$).
+      <span class="zh"><strong>直接代入判断凹凸性：</strong>例如 $P = 20$ 时，$P' &gt; 0$ 且 $1 - 0.02(20) = 0.6 &gt; 0$，故 $P'' &gt; 0$（凹向上）；当 $P = 140 &gt; K$ 时，$P' &lt; 0$ 且 $1 - 0.02(140) = -1.8 &lt; 0$，负负得正得 $P'' &gt; 0$（递减同时凹向上趋近 $100$）。</span>
     </li>
   </ol>
 </div>
+
+<details>
+  <summary>Optional symbolic derivation &middot; General template $P'' = k(K - 2P)P'$ (do NOT memorize) &middot; 选读推导：通用字母模板（无需背诵）</summary>
+  <p>
+    Applying the exact same steps to the symbolic form $\dfrac{dP}{dt} = kKP - kP^2$ gives:
+    $$\frac{d^2P}{dt^2} = kK\frac{dP}{dt} - k\left(2P\frac{dP}{dt}\right) = k(K - 2P)\frac{dP}{dt}$$
+    Again, you do <strong>not</strong> need to memorize $k(K - 2P)P'$ or the 4-row table below&mdash;differentiating the concrete equation directly on the exam takes two lines and avoids sign/factor errors.
+  </p>
+  <p class="zh">对带字母的 $\dfrac{dP}{dt} = kKP - kP^2$ 做完全相同的链式法则求导，可得 $\dfrac{d^2P}{dt^2} = k(K - 2P)\dfrac{dP}{dt}$。考纲不要求背诵该字母模板或下表，直接对题目里的数字求导既快又不容易错。</p>
+</details>
+
+<p><em>Summary reference (no need to memorize&mdash;check the signs from your $P'$ and $P''$):</em> <span class="zh-inline"><em>汇总参考（无需死记，考场直接用 $P'$ 与 $P''$ 符号判断）：</em></span></p>
 
 <table class="kp-table">
   <tr>
@@ -780,16 +817,19 @@ $$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right
 <div class="step-box">
   <ol>
     <li>
-      <strong>Read $K$ and $K/2$:</strong> In Form 2 $rP(1 - P/K)$, $r = 0.2$ and $K = 500$, so $K/2 = 250$. Also recall $k = \dfrac{r}{K} = \dfrac{0.2}{500} = 0.0004$, so $P'' = 0.0004(500 - 2P)P'$.
-      <span class="zh"><strong>读出 $K$ 与 $K/2$：</strong>由归一化形式直接得 $r = 0.2$、$K = 500$、$K/2 = 250$，且 $k = \frac{r}{K} = 0.0004$，于是 $P'' = 0.0004(500 - 2P)P'$。</span>
+      <strong>Read $K$, $K/2$, and differentiate $P'$ directly by chain rule:</strong> In Form 2 $rP(1 - P/K)$, $K = 500$ and $K/2 = 250$. Expanding $\dfrac{dP}{dt} = 0.2P - 0.0004P^2$ and differentiating with respect to $t$ gives:
+      <div class="display">
+      $$\frac{d^2P}{dt^2} = 0.2\frac{dP}{dt} - 0.0008P\frac{dP}{dt} = (0.2 - 0.0008P)\frac{dP}{dt}$$
+      </div>
+      <span class="zh"><strong>读出 $K$ 与 $K/2$，并直接用链式法则求 $P''$：</strong>由归一化形式直接得 $K = 500$、$K/2 = 250$。将 $\dfrac{dP}{dt} = 0.2P - 0.0004P^2$ 两边对 $t$ 求导得 $\dfrac{d^2P}{dt^2} = (0.2 - 0.0008P)\dfrac{dP}{dt}$。</span>
     </li>
     <li>
       <strong>Part (a) $P(0) = 100$:</strong>
       <ul>
         <li>Initial rate: $P'(0) = 0.2(100)\!\left(1 - \frac{100}{500}\right) = 20(0.8) = +16 &gt; 0$. <span class="zh">初始变化率：$P'(0) = 20(0.8) = +16 &gt; 0$。</span></li>
-        <li>Concavity at $t = 0$: $500 - 2(100) = +300 &gt; 0$ and $P'(0) &gt; 0 \implies P''(0) &gt; 0$ (<strong>concave up / 凹向上</strong>). <span class="zh">$t = 0$ 时凹凸性：$500 - 200 &gt; 0$ 且 $P' &gt; 0$，所以<strong>凹向上</strong>。</span></li>
+        <li>Concavity at $t = 0$: $0.2 - 0.0008(100) = +0.12 &gt; 0$ and $P'(0) &gt; 0 \implies P''(0) &gt; 0$ (<strong>concave up / 凹向上</strong>). <span class="zh">$t = 0$ 时凹凸性：$0.2 - 0.08 &gt; 0$ 且 $P' &gt; 0$，所以<strong>凹向上</strong>。</span></li>
         <li>Fastest growth for $t \ge 0$: Since $0 &lt; 100 &lt; 250 = K/2$, $P(t)$ passes through $250$, so it grows fastest at <strong>$P = 250$</strong>. <span class="zh">$t \ge 0$ 增长最快点：因为 $0 &lt; 100 &lt; 250$，曲线会经过 $250$，故在 <strong>$P = 250$</strong> 增长最快。</span></li>
-        <li>Maximum growth rate: $P'\Big|_{P=250} = 0.2(250)\!\left(1 - \frac{250}{500}\right) = 50(0.5) = 25$ (matching $\frac{rK}{4} = \frac{0.2 \cdot 500}{4} = 25$). <span class="zh">最大增长率：代入 $P = 250$ 得 $25$（与 $\frac{rK}{4} = 25$ 一致）。</span></li>
+        <li>Maximum growth rate: Plug $P = 250$ directly into the given DE: $P'\Big|_{P=250} = 0.2(250)\!\left(1 - \frac{250}{500}\right) = 50(0.5) = 25$ (no formula memorization needed). <span class="zh">最大增长率：直接把 $P = 250$ 代入原方程得 $25$（无需背公式）。</span></li>
         <li>Limit: $\lim_{t \to \infty} P(t) = 500$. <span class="zh">极限：$\lim_{t \to \infty} P(t) = 500$。</span></li>
       </ul>
     </li>
@@ -797,7 +837,7 @@ $$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right
       <strong>Part (b) $P(0) = 300$:</strong>
       <ul>
         <li>Initial rate: $P'(0) = 0.2(300)\!\left(1 - \frac{300}{500}\right) = 60(0.4) = +24 &gt; 0$. <span class="zh">初始变化率：$P'(0) = 60(0.4) = +24 &gt; 0$。</span></li>
-        <li>Concavity at $t = 0$: $500 - 2(300) = -100 &lt; 0$ and $P'(0) &gt; 0 \implies P''(0) &lt; 0$ (<strong>concave down / 凹向下</strong>). <span class="zh">$t = 0$ 时凹凸性：$500 - 600 &lt; 0$ 且 $P' &gt; 0$，所以<strong>凹向下</strong>。</span></li>
+        <li>Concavity at $t = 0$: $0.2 - 0.0008(300) = -0.04 &lt; 0$ and $P'(0) &gt; 0 \implies P''(0) &lt; 0$ (<strong>concave down / 凹向下</strong>). <span class="zh">$t = 0$ 时凹凸性：$0.2 - 0.24 &lt; 0$ 且 $P' &gt; 0$，所以<strong>凹向下</strong>。</span></li>
         <li>Fastest growth for $t \ge 0$: Since $250 = K/2 &lt; 300 &lt; 500 = K$, $P(t)$ increases from $300$ toward $500$ and <em>never visits $250$</em> for $t \ge 0$. So it grows fastest right at $t = 0$, when <strong>$P = 300$</strong>! <span class="zh">$t \ge 0$ 增长最快点：因为 $250 &lt; 300 &lt; 500$，$P(t)$ 从 $300$ 单调增向 $500$，在 $t \ge 0$ 内不会再经过 $250$，所以增长最快的点就是起点 <strong>$P = 300$</strong>！</span></li>
         <li>Maximum growth rate for $t \ge 0$: $P'(0) = 24$ (at $P = 300$, NOT $25$!). <span class="zh">$t \ge 0$ 最大增长率：$P'(0) = 24$（注意不是 $25$！）。</span></li>
         <li>Limit: $\lim_{t \to \infty} P(t) = 500$. <span class="zh">极限：$\lim_{t \to \infty} P(t) = 500$。</span></li>
@@ -830,8 +870,8 @@ $$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right
         <span class="zh"><strong>(a) 提公因式求 $K$ 与 $y'(0)$：</strong>提出 $0.0015y$ 得 $0.0015y(400 - y)$，故 $K = 400$、$K/2 = 200$；代入 $y = 250$ 得 $y'(0) = 56.25$。</span>
       </li>
       <li>
-        <strong>(b) Check $y''$ and watch the $K/2$ trap:</strong> Using $y'' = 0.0015(400 - 2y)y'$ at $y(0) = 250$: $400 - 2(250) = -100 &lt; 0$ while $y'(0) = 56.25 &gt; 0$, so $y''(0) &lt; 0$ (<strong>concave down</strong>). Because $200 = K/2 &lt; y(0) = 250 &lt; 400 = K$, $y(t)$ is already past $200$ and increases monotonically toward $400$, so for $t \ge 0$ it is always concave down and grows fastest right at $t = 0$, when <strong>$y = 250$</strong> (rate $56.25$).
-        <span class="zh"><strong>(b) 判断凹凸性与识别陷阱：</strong>在 $y(0) = 250$ 处，$400 - 2(250) = -100 &lt; 0$ 且 $y' &gt; 0$，因此 $y''(0) &lt; 0$（<strong>凹向下</strong>）。由于 $200 &lt; y(0) = 250 &lt; 400$，起点已越过拐点 $200$，在 $t \ge 0$ 期间一直凹向下递增趋近 $400$，因此增长最快的点就是起点 <strong>$y = 250$</strong>（速率 $56.25$）。</span>
+        <strong>(b) Differentiate $y'$ directly by chain rule and watch the $K/2$ trap:</strong> Differentiating $\dfrac{dy}{dt} = 0.6y - 0.0015y^2$ with respect to $t$ gives $y'' = (0.6 - 0.003y)y'$. At $y(0) = 250$: $0.6 - 0.003(250) = -0.15 &lt; 0$ while $y'(0) = 56.25 &gt; 0$, so $y''(0) &lt; 0$ (<strong>concave down</strong>). Because $200 = K/2 &lt; y(0) = 250 &lt; 400 = K$, $y(t)$ is already past $200$ and increases monotonically toward $400$, so for $t \ge 0$ it is always concave down and grows fastest right at $t = 0$, when <strong>$y = 250$</strong> (rate $56.25$).
+        <span class="zh"><strong>(b) 直接对 $y'$ 用链式法则求导并识别陷阱：</strong>对 $\dfrac{dy}{dt} = 0.6y - 0.0015y^2$ 两边对 $t$ 求导得 $y'' = (0.6 - 0.003y)y'$。在 $y(0) = 250$ 处，$0.6 - 0.003(250) = -0.15 &lt; 0$ 且 $y' &gt; 0$，因此 $y''(0) &lt; 0$（<strong>凹向下</strong>）。由于 $200 &lt; y(0) = 250 &lt; 400$，起点已越过拐点 $200$，在 $t \ge 0$ 期间一直凹向下递增趋近 $400$，因此增长最快的点就是起点 <strong>$y = 250$</strong>（速率 $56.25$）。</span>
       </li>
       <li>
         <strong>(c) Forward limit:</strong> Since $y(0) = 250 &gt; 0$, $\lim_{t \to \infty} y(t) = 400$.
@@ -842,17 +882,17 @@ $$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right
 </details>
 
 <div class="callout">
-  <p><strong>Optional Bonus Note · Explicit Logistic Formula (Beyond Required BC Derivation · 选读显式解):</strong></p>
+  <p><strong>Optional Bonus Note · Explicit Logistic Formula (Beyond Topic 7.9 / 选读显式解，超出 7.9 必考范围):</strong></p>
   <p>
-    If you separate variables in $\dfrac{dP}{dt} = kP(K - P)$ using <a class="kp-link" href="0005-partial-fractions-linear.html#kp-partial-fractions">partial fractions</a> ($\frac{1}{P(K-P)} = \frac{1/K}{P} + \frac{1/K}{K-P}$), you obtain the explicit formula:
+    CED <strong>FUN-7.H.2</strong> explicitly emphasizes interpreting logistic models <em>without solving</em> the differential equation. If you are curious, separating variables in $\dfrac{dP}{dt} = kP(K - P)$ using <a class="kp-link" href="0005-partial-fractions-linear.html#kp-partial-fractions">partial fractions</a> ($\frac{1}{P(K-P)} = \frac{1/K}{P} + \frac{1/K}{K-P}$) yields the explicit formula:
   </p>
   <div class="display">
   $$P(t) = \frac{K}{1 + Ae^{-rt}}, \qquad r = kK &gt; 0, \qquad A = \frac{K - P_0}{P_0}$$
   </div>
   <p>
-    This optional formula confirms both facts we read from the slope field in Section 4: since $e^{-rt} &gt; 0$ for all finite $t$, $P(t)$ never hits $0$ or $K$ (for $P_0 &gt; 0$, $P_0 \neq K$), and as $t \to \infty$, $e^{-rt} \to 0$, giving $\lim_{t \to \infty} P(t) = \dfrac{K}{1 + 0} = K$. On AP Calculus BC, you do <em>not</em> need to memorize this derivation unless a problem explicitly gives you the formula $P(t)$ and asks you to evaluate it.
+    This optional formula confirms both facts we read from the slope field in Section 4: since $e^{-rt} &gt; 0$ for all finite $t$, $P(t)$ never hits $0$ or $K$ (for $P_0 &gt; 0$, $P_0 \neq K$), and as $t \to \infty$, $e^{-rt} \to 0$, giving $\lim_{t \to \infty} P(t) = \dfrac{K}{1 + 0} = K$. On AP Calculus BC, you do <em>not</em> need to memorize this formula or derivation.
   </p>
-  <p class="zh">如果对 $\dfrac{dP}{dt} = kP(K - P)$ 用分离变量法配合<a class="kp-link" href="0005-partial-fractions-linear.html#kp-partial-fractions">部分分式</a>（拆成 $\frac{1/K}{P} + \frac{1/K}{K-P}$），会得到显式解 $P(t) = \dfrac{K}{1 + Ae^{-rt}}$（$r = kK &gt; 0$，$A = \frac{K - P_0}{P_0}$）。这个选读公式同时印证了第 4 节的两个结论：因为对一切有限 $t$ 都有 $e^{-rt} &gt; 0$，只要 $P_0 &gt; 0$ 且 $P_0 \neq K$，曲线就永远不会碰到 $0$ 或 $K$；当 $t \to \infty$ 时 $e^{-rt} \to 0$，于是 $\lim_{t \to \infty} P(t) = K$。AP 微积分 BC 不要求默写这一推导，重点是直接读懂微分方程。</p>
+  <p class="zh">考纲 <strong>FUN-7.H.2</strong> 明确指出 Topic 7.9 重在<strong>不解方程直接解释模型</strong>。出于好奇可作选读：若用分离变量法配合<a class="kp-link" href="0005-partial-fractions-linear.html#kp-partial-fractions">部分分式</a>求解 $\dfrac{dP}{dt} = kP(K - P)$，会得到显式解 $P(t) = \dfrac{K}{1 + Ae^{-rt}}$（$r = kK &gt; 0$，$A = \frac{K - P_0}{P_0}$）。它从代数上印证了第 4 节的结论，但 AP 微积分 BC <strong>不要求</strong>背诵这个公式或推导。</p>
 </div>
 
 <!-- ===================================================================== -->
@@ -872,7 +912,7 @@ $$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right
     </tr>
     <tr>
       <td>Factoring &amp; Completing Equivalence <span class="zh">提公因式与三种等价形式</span></td>
-      <td>Converting among $kP(K-P)$, $rP(1-P/K)$, and $rP - kP^2$ ($K = r/k$) <span class="zh">三种写法互化与单位区分（$k$ vs. $r$）</span></td>
+      <td>Converting among $kP(K-P)$, $rP(1-P/K)$, and $rP - kP^2$ ($K = r/k$); optional $k$-vs-$r$ unit check <span class="zh">三种写法互化（$k$ 与 $r$ 单位检查为选读）</span></td>
       <td><a class="kp-link" href="../reference/logistic-models.html#kp-ref-forms">Ref: #kp-ref-forms</a></td>
     </tr>
     <tr>
@@ -881,8 +921,8 @@ $$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right
       <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-exp-laws">KP Index: #kp-exp-laws</a></td>
     </tr>
     <tr>
-      <td>Continuity &amp; Intermediate Value Theorem <span class="zh">连续性与介值定理</span></td>
-      <td>Continuous $P(t)$ cannot jump across $P = 0$ or $P = K$ without crossing them <span class="zh">连续解曲线不能跨越平衡解 $P = 0$ 与 $P = K$</span></td>
+      <td>Continuity &amp; Intermediate Value Theorem (Optional Intuition) <span class="zh">连续性与介值定理（选读直觉）</span></td>
+      <td>Optional explanation for why $P(t)$ does not cross $P = 0$ or $P = K$ (not tested as a proof in 7.9) <span class="zh">选读解释为何解曲线不跨越平衡线（7.9 不考证明）</span></td>
       <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-continuity-ivt">KP Index: #kp-continuity-ivt</a></td>
     </tr>
   </table>
@@ -898,17 +938,17 @@ $$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right
     </tr>
     <tr>
       <td>Power Rule &amp; Chain Rule <span class="zh">求导幂次法则与链式法则</span></td>
-      <td>Deriving $\frac{d^2P}{dt^2} = kK\frac{dP}{dt} - 2kP\frac{dP}{dt} = k(K-2P)\frac{dP}{dt}$ <span class="zh">对 $kKP - kP^2$ 关于 $t$ 求二阶导</span></td>
+      <td>Differentiating a given $P'$ w.r.t. $t$ to get $P''$ and check concavity (no canned template memorization needed) <span class="zh">直接对给定 $P'$ 关于 $t$ 求二阶导并判凹凸性（无需背模板）</span></td>
       <td><a class="kp-link" href="../reference/knowledge-point-index.html#kp-chain-rule">KP Index: #kp-chain-rule</a> &middot; <a class="kp-link" href="../reference/knowledge-point-index.html#kp-power-rule-diff">#kp-power-rule-diff</a></td>
     </tr>
     <tr>
       <td>Rate Parabola &amp; $P(0)$ vs. $K/2$ Check <span class="zh">变化率抛物线与 $K/2$ 陷阱</span></td>
-      <td>Inflection point at $P = K/2$ vs. fastest growth at $t = 0$ when $P(0) \ge K/2$ <span class="zh">判断拐点 $P = K/2$ 与起点超半陷阱</span></td>
+      <td>Fastest growth at $P = K/2$ vs. $t = 0$ when $P(0) \ge K/2$ (optional $\frac{kK^2}{4}=\frac{rK}{4}$ formula not required) <span class="zh">判断 $P = K/2$ 与起点超半陷阱（最大速率公式无需背）</span></td>
       <td><a class="kp-link" href="../reference/logistic-models.html#kp-ref-concavity">Ref: #kp-ref-concavity</a> &middot; <a class="kp-link" href="../reference/logistic-models.html#kp-ref-traps">#kp-ref-traps</a></td>
     </tr>
     <tr>
       <td>Partial Fractions (Optional Bonus) <span class="zh">部分分式（选读补充）</span></td>
-      <td>Optional derivation of $P(t) = \frac{K}{1 + Ae^{-rt}}$ from $\frac{1}{P(K-P)}$ <span class="zh">选读显式公式的分式拆分来源</span></td>
+      <td>Optional derivation of $P(t) = \frac{K}{1 + Ae^{-rt}}$ from $\frac{1}{P(K-P)}$ (beyond Topic 7.9) <span class="zh">选读显式公式的分式拆分来源（超出 7.9 必考）</span></td>
       <td><a class="kp-link" href="0005-partial-fractions-linear.html#kp-partial-fractions">Lesson 0005: #kp-partial-fractions</a></td>
     </tr>
   </table>
@@ -923,8 +963,8 @@ $$P = \frac{K}{2}, \qquad R\!\left(\frac{K}{2}\right) = k\left(\frac{K}{2}\right
       <th>Jump to Explanation <span class="zh-inline">直达讲解</span></th>
     </tr>
     <tr>
-      <td>Slope Fields &amp; Equilibrium Barriers <span class="zh">斜率场与平衡解屏障</span></td>
-      <td>Unstable $P = 0$ &amp; stable $P = K$ trap curves in $(0, K)$ or $(K, \infty)$ <span class="zh">判断 $P = 0, K$ 稳定性与直接读 $\lim_{t\to\infty} P(t)$</span></td>
+      <td>Slope Fields &amp; Equilibrium Lines <span class="zh">斜率场与平衡线</span></td>
+      <td>Reading $P'=0$, sign of $P'$, and $\lim_{t\to\infty} P(t) = K$ (<em>unstable/stable</em> labels are optional intuition) <span class="zh">读出 $P'=0$、$P'$ 符号与极限 $K$（“稳定/不稳定”为选读术语）</span></td>
       <td><a class="kp-link" href="0009-slope-fields.html#kp-equilibrium-slope">Lesson 0009: #kp-equilibrium-slope</a> &middot; <a class="kp-link" href="../reference/logistic-models.html#kp-ref-behavior">Ref: #kp-ref-behavior</a></td>
     </tr>
     <tr>

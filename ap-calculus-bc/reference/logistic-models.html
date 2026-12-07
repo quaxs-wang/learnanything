@@ -27,6 +27,19 @@
   </span>
 </nav>
 
+<div class="callout">
+  <p>
+    <strong>CED Scope Note (FUN-7.H.1&ndash;4 &amp; Skill 3.F):</strong>
+    <strong>Exam Core</strong> covers reading the 3 logistic forms and carrying capacity $K$, evaluating/reading $P'$, finding $\lim_{t \to \infty} P(t) = K$ without solving, identifying fastest growth at $P = K/2$ vs. checking $P(0) \ge K/2$ (and $P(0) &gt; K$), computing $P''$ and concavity via the chain rule on a given equation at any valid $P$ (including $P &gt; K$), and Skill 3.F contextual interpretation.
+    <strong>Optional Enrichment (not required to memorize on AP BC):</strong> $k$-vs.-$r$ standalone unit formulas, &ldquo;stable/unstable&rdquo; equilibrium labels, memorizing $\frac{kK^2}{4} = \frac{rK}{4}$ or canned symbolic $P'' = k(K - 2P)P'$, and explicit $P(t) = \frac{K}{1 + Ae^{-rt}}$.
+  </p>
+  <p class="zh">
+    <strong>考纲说明（FUN-7.H.1&ndash;4 与 Skill 3.F）· 考纲必考 vs. 选读理解：</strong>
+    <strong>考纲必考</strong>包括识别三种逻辑斯蒂形式与环境承载力 $K$、代入或读取 $P'$ 的数值与正负、不解方程直接求 $\lim_{t \to \infty} P(t) = K$、判断最快增长点 $P = K/2$ 与先检查 $P(0) \ge K/2$（及 $P(0) &gt; K$）、在给定具体方程上用链式法则求 $P''$ 并判断任意有效 $P$（含 $P &gt; K$）处的凹凸性，以及 Skill 3.F 结合情境的文字解释。
+    <strong>选读理解（AP BC 不要求背诵）：</strong>$k$ 与 $r$ 各自的独立单位公式、“稳定/不稳定平衡解”术语、背诵 $\frac{kK^2}{4} = \frac{rK}{4}$ 或套用符号模板 $P'' = k(K - 2P)P'$，以及显式解 $P(t) = \frac{K}{1 + Ae^{-rt}}$。
+  </p>
+</div>
+
 <h2 id="kp-ref-forms">Three equivalent forms &amp; units (CED FUN-7.H.1) <span class="zh-inline">三种等价写法与单位</span></h2>
 <div class="display">
 $$\frac{dP}{dt} = kP(K - P) \quad=\quad rP\left(1 - \frac{P}{K}\right) \quad=\quad rP - kP^2 \qquad (k &gt; 0,\ K &gt; 0,\ r = kK,\ K = \frac{r}{k})$$
@@ -41,8 +54,8 @@ $$\frac{dP}{dt} = kP(K - P) \quad=\quad rP\left(1 - \frac{P}{K}\right) \quad=\qu
     <span class="zh"><strong>环境承载力 $K$：</strong>令 $P' = 0$ 的非零平衡解。前两种形式可直接读出 $K$；展开式 $rP - kP^2$ 提公因式得 $kP\!\left(\frac{r}{k} - P\right)$，因此 $K = \dfrac{r}{k}$。</span>
   </li>
   <li>
-    <strong>Units of $k$ vs. $r$:</strong> $\dfrac{dP}{dt}$ has units $\frac{\text{units}}{\text{time}}$, while $P(K - P)$ has units $\text{units}^2$, so $k$ has units $\dfrac{1}{\text{units} \cdot \text{time}}$. By contrast, $r = kK$ multiplies by $\text{units}$, so $r$ has units $\dfrac{1}{\text{time}}$.
-    <span class="zh"><strong>$k$ 与 $r$ 的单位区别：</strong>$\dfrac{dP}{dt}$ 的单位是 $\frac{\text{量}}{\text{时间}}$，$P(K - P)$ 的单位是 $\text{量}^2$，故 $k$ 的单位是 $\dfrac{1}{\text{量}\cdot\text{时间}}$；而 $r = kK$ 乘上了“量”，单位是 $\dfrac{1}{\text{时间}}$。</span>
+    <strong>Units of $k$ vs. $r$ (optional enrichment):</strong> $\dfrac{dP}{dt}$ has units $\frac{\text{units}}{\text{time}}$, while $P(K - P)$ has units $\text{units}^2$, so $k$ has units $\dfrac{1}{\text{units} \cdot \text{time}}$. By contrast, $r = kK$ multiplies by $\text{units}$, so $r$ has units $\dfrac{1}{\text{time}}$.
+    <span class="zh"><strong>$k$ 与 $r$ 的单位区别（选读理解）：</strong>$\dfrac{dP}{dt}$ 的单位是 $\frac{\text{量}}{\text{时间}}$，$P(K - P)$ 的单位是 $\text{量}^2$，故 $k$ 的单位是 $\dfrac{1}{\text{量}\cdot\text{时间}}$；而 $r = kK$ 乘上了“量”，单位是 $\dfrac{1}{\text{时间}}$。</span>
   </li>
 </ul>
 
@@ -95,6 +108,15 @@ $$\frac{dP}{dt} = kP(K - P) \quad=\quad rP\left(1 - \frac{P}{K}\right) \quad=\qu
     <td>$K$</td>
   </tr>
 </table>
+<ul>
+  <li>
+    <strong>Skill 3.F contextual interpretation template (with units):</strong>
+    (1) <em>Carrying capacity $K$:</em> &ldquo;As $t \to \infty$, the [quantity] approaches its carrying capacity of $K$ [units].&rdquo;
+    (2) <em>Rate $dP/dt$ at $P = P_0$:</em> &ldquo;When the [quantity] is $P_0$ [units], it is [increasing/decreasing] at a rate of $|P'|$ [units per time].&rdquo;
+    (3) <em>Fastest growth:</em> &ldquo;If $P(0) &lt; K/2$, the [quantity] is increasing most rapidly when $P = K/2$ [units]; if $K/2 \le P(0) &lt; K$, it is increasing most rapidly at $t = 0$.&rdquo;
+    <span class="zh"><strong>Skill 3.F 情境解释模板（务必带单位）：</strong>（1）<em>环境承载力 $K$：</em>“当 $t \to \infty$ 时，[某数量]趋近于其环境承载力 $K$ [单位]。”（2）<em>在 $P = P_0$ 处的变化率 $dP/dt$：</em>“当[某数量]为 $P_0$ [单位]时，它正以 $|P'|$ [单位/时间]的速率[增加/减少]。”（3）<em>最快增长：</em>“若 $P(0) &lt; K/2$，则当 $P = K/2$ [单位]时增长最快；若 $K/2 \le P(0) &lt; K$，则在 $t = 0$ 时增长最快。”</span>
+  </li>
+</ul>
 
 <h2 id="kp-ref-concavity">Fastest growth, second derivative $P''$ &amp; 3 regimes (FUN-7.H.4) <span class="zh-inline">最快增长、二阶导数与三种起始情形</span></h2>
 <div class="display">
@@ -102,8 +124,8 @@ $$\frac{d^2P}{dt^2} = \frac{d}{dt}\!\left(kKP - kP^2\right) = kK\frac{dP}{dt} - 
 </div>
 <ul>
   <li>
-    <strong>Rate parabola $R(P) = kP(K - P)$:</strong> Opens downward with roots at $0$ and $K$, so its vertex is at $P = \dfrac{K}{2}$ with peak rate $\left(\dfrac{dP}{dt}\right)_{\max} = k\left(\dfrac{K}{2}\right)\left(\dfrac{K}{2}\right) = \dfrac{kK^2}{4} = \dfrac{rK}{4}$. <a class="kp-link" href="../lessons/0014-logistic-models.html#step5">Lesson 0014 &sect;5</a> <a class="kp-link" href="knowledge-point-index.html#kp-chain-rule">Chain rule</a>
-    <span class="zh"><strong>变化率抛物线 $R(P) = kP(K - P)$：</strong>开口向下，零点为 $0$ 和 $K$，顶点在 $P = \dfrac{K}{2}$，最大增长率为 $\dfrac{kK^2}{4} = \dfrac{rK}{4}$。</span>
+    <strong>Rate parabola $R(P) = kP(K - P)$:</strong> Opens downward with roots at $0$ and $K$, so its vertex is at $P = \dfrac{K}{2}$; plugging $P = K/2$ into the given DE gives the peak rate $\left(\dfrac{dP}{dt}\right)_{\max} = k\left(\dfrac{K}{2}\right)\left(\dfrac{K}{2}\right) = \dfrac{kK^2}{4} = \dfrac{rK}{4}$ (no need to memorize the peak formula). <a class="kp-link" href="../lessons/0014-logistic-models.html#step5">Lesson 0014 &sect;5</a> <a class="kp-link" href="knowledge-point-index.html#kp-chain-rule">Chain rule</a>
+    <span class="zh"><strong>变化率抛物线 $R(P) = kP(K - P)$：</strong>开口向下，零点为 $0$ 和 $K$，顶点在 $P = \dfrac{K}{2}$；将 $P = K/2$ 代入给定微分方程即可得最大增长率 $\dfrac{kK^2}{4} = \dfrac{rK}{4}$（无需死记峰值公式）。</span>
   </li>
   <li>
     <strong>Regime 1 ($0 &lt; P(0) &lt; K/2$):</strong> S-shaped curve. Concave up for $0 &lt; P &lt; K/2$, inflection point (fastest growth) at <strong>$P = K/2$</strong>, then concave down for $K/2 &lt; P &lt; K$.
