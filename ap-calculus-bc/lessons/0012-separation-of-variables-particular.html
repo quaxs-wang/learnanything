@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0012: Finding Particular Solutions Using Initial Conditions / 第 0012 课：用初始条件与分离变量法求特解</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0012 &middot; Topic 7.7 &middot; about 40 minutes / 大约 40 分钟</p>
+<h1>Finding Particular Solutions Using Initial Conditions</h1>
+<p class="zh-sub">用初始条件与分离变量法求特解</p>
+<p class="lede">A general solution describes an entire family of curves. An initial condition picks out the single curve through one given point—complete with its sign branch and its valid domain.</p>
+<p class="zh">通解描述一整族曲线。初始条件会从中锁定经过给定点的那唯一一条曲线——同时确定它的正负分支和有效定义域。</p>
+
+<h2 id="step1">1. Review: general solution from Lesson 0011 <span class="zh-inline">第 1 节：复习：第 0011 课的通解</span></h2>
+<p>
+  This lesson builds directly on <a href="0011-separation-of-variables-general.html">Lesson 0011</a> (separation of variables for general solutions), <a href="0008-differential-equations-modeling-and-verifying.html">Lesson 0008</a> (initial-value problems), and the Unit 6 Fundamental Theorem of Calculus.
+</p>
+<p class="zh">本课直接衔接<a href="0011-separation-of-variables-general.html">第 0011 课</a>（分离变量法求通解）、<a href="0008-differential-equations-modeling-and-verifying.html">第 0008 课</a>（初值问题）以及第 6 单元的微积分基本定理。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  Use separation of variables from Lesson 0011 to find the <strong>general solution</strong> of $\dfrac{dy}{dx} = xy$.
+</p>
+<p class="zh">用第 0011 课的分离变量法，求 $\dfrac{dy}{dx} = xy$ 的<strong>通解</strong>。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ol>
+    <li><strong>Check $g(y) = 0$:</strong> $y = 0$ is an equilibrium solution. <span class="zh"><strong>检查 $g(y) = 0$：</strong>$y = 0$ 是平衡解。</span></li>
+    <li><strong>Separate ($y \neq 0$):</strong> $\dfrac{1}{y}\,dy = x\,dx$. <span class="zh"><strong>分离变量（$y \neq 0$）：</strong>$\dfrac{1}{y}\,dy = x\,dx$。</span></li>
+    <li><strong>Integrate:</strong> $\ln|y| = \dfrac{1}{2}x^2 + C_1$. <span class="zh"><strong>积分：</strong>$\ln|y| = \dfrac{1}{2}x^2 + C_1$。</span></li>
+    <li><strong>Solve for $y$:</strong> $|y| = e^{C_1}e^{x^2/2} \implies y = Ce^{x^2/2}$ (including $C = 0$ for $y = 0$). <span class="zh"><strong>解出 $y$：</strong>$|y| = e^{C_1}e^{x^2/2} \implies y = Ce^{x^2/2}$（包含 $C = 0$ 时的 $y = 0$）。</span></li>
+  </ol>
+</details>
+
+<h2 id="step2">2. Where a general solution alone is not enough <span class="zh-inline">第 2 节：只求通解还不够的地方</span></h2>
+<p>
+  Suppose a curve solves $\dfrac{dy}{dx} = xy$ and must pass through the point $(0, 2)$—written as the initial condition $y(0) = 2$.
+</p>
+<p class="zh">假设一条曲线满足 $\dfrac{dy}{dx} = xy$，而且必须经过点 $(0, 2)$——也就是初始条件 $y(0) = 2$。</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  (a) The general solution $y = Ce^{x^2/2}$ gives infinitely many curves. How many of them pass through $(0, 2)$?<br>
+  (b) What if we instead had $\dfrac{dy}{dx} = \dfrac{x}{y}$ with $y(0) = -3$, where Lesson 0011 gave $y = \pm\sqrt{x^2 + C}$? Why is $y = \pm\sqrt{x^2 + 9}$ <em>not</em> a valid particular solution?
+</p>
+<p class="zh">(a) 通解 $y = Ce^{x^2/2}$ 给出了无穷多条曲线。其中有几条经过 $(0, 2)$？<br>(b) 如果换成 $\dfrac{dy}{dx} = \dfrac{x}{y}$ 且 $y(0) = -3$，第 0011 课得到 $y = \pm\sqrt{x^2 + C}$。为什么 $y = \pm\sqrt{x^2 + 9}$ <em>不是</em>一个合法的特解？</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <p>
+    (a) <strong>Exactly one.</strong> Substituting $x = 0$ and $y = 2$ forces $2 = Ce^0 = C$, so only $y = 2e^{x^2/2}$ passes through $(0, 2)$.
+  </p>
+  <p class="zh">(a) <strong>恰好一条。</strong>代入 $x = 0$ 和 $y = 2$ 得 $2 = Ce^0 = C$，所以只有 $y = 2e^{x^2/2}$ 经过 $(0, 2)$。</p>
+  <p>
+    (b) A particular solution must be a <strong>single function</strong> passing through the initial point. The $\pm$ symbol describes two different functions—one gives $y(0) = +3$ (wrong!) and only the minus branch gives $y(0) = -3$.
+  </p>
+  <p class="zh">(b) 特解必须是经过初始点的<strong>单个函数</strong>。$\pm$ 代表两条不同的函数曲线，正分支给出 $y(0) = +3$（不符合！），只有负分支才给出 $y(0) = -3$。</p>
+</details>
+<p>
+  Finding a particular solution therefore adds three jobs on top of Lesson 0011: <strong>pin down $C$</strong>, <strong>pick one sign branch</strong>, and <strong>state the valid domain</strong> containing $x_0$.
+</p>
+<p class="zh">因此，求特解在第 0011 课的基础上增加了三件事：<strong>确定常数 $C$</strong>、<strong>选对正负分支</strong>、<strong>写出包含 $x_0$ 的有效定义域</strong>。</p>
+
+<h2 id="step3">3. Pinning down $C$ with an initial condition <span class="zh-inline">第 3 节：用初始条件锁定常数 $C$</span></h2>
+<p>
+  When you solve an initial-value problem, you can substitute $(x_0, y_0)$ either right after integrating or after isolating $y$. Plugging in right after integrating often makes the arithmetic much simpler.
+</p>
+<p class="zh">解初值问题时，既可以在积分完成后立刻代入 $(x_0, y_0)$，也可以在解出 $y$ 之后再代入。积分后尽早代入通常能让算术简单得多。</p>
+
+<p>
+  <strong>Standard worked solution 1.</strong> Solve the initial-value problem $\dfrac{dy}{dx} = xy$ with $y(0) = 2$.
+</p>
+<p class="zh"><strong>标准解法 1。</strong>解初值问题 $\dfrac{dy}{dx} = xy$，$y(0) = 2$。</p>
+<ol>
+  <li><strong>Check equilibrium solutions:</strong> $g(y) = y = 0 \implies y = 0$. Since our initial value is $y(0) = 2 \neq 0$, the equilibrium $y = 0$ is not the solution we want. <span class="zh"><strong>检查平衡解：</strong>$g(y) = y = 0 \implies y = 0$。由于初始值 $y(0) = 2 \neq 0$，平衡解 $y = 0$ 不是我们要的解。</span></li>
+  <li><strong>Separate and integrate ($y \neq 0$):</strong>
+    <div class="display">
+    $$\frac{1}{y}\,dy = x\,dx \implies \ln|y| = \frac{1}{2}x^2 + C_1$$
+    </div>
+  </li>
+  <li><strong>Substitute $x = 0, y = 2$ right away:</strong>
+    <div class="display">
+    $$\ln|2| = \frac{1}{2}(0)^2 + C_1 \implies C_1 = \ln 2$$
+    </div>
+    <p>Also note the sign of $y$: at the starting point $(0, 2)$, $y = 2 &gt; 0$. Because $y$ cannot cross $0$ without hitting the equilibrium $y = 0$, $y$ stays positive, so $|y| = y$.</p>
+    <p class="zh">同时看 $y$ 的符号：起点 $(0, 2)$ 处 $y = 2 &gt; 0$，解曲线不会穿过平衡解 $y = 0$，所以 $y$ 恒为正，可直接去掉绝对值得 $|y| = y$。</p>
+  </li>
+  <li><strong>Solve for $y$:</strong>
+    <div class="display">
+    $$\ln y = \frac{1}{2}x^2 + \ln 2 \implies y = e^{\frac{1}{2}x^2 + \ln 2} = e^{\ln 2}e^{x^2/2} = 2e^{x^2/2}$$
+    </div>
+  </li>
+  <li><strong>Check both requirements (验算):</strong>
+    <ul>
+      <li>Initial condition: $y(0) = 2e^0 = 2$. ✓</li>
+      <li>Differential equation: $y' = 2e^{x^2/2}\cdot x = x(2e^{x^2/2}) = xy$. ✓</li>
+      <li>Domain: defined for all real $x$, i.e., $(-\infty, \infty)$.</li>
+    </ul>
+  </li>
+</ol>
+
+<p class="callout">
+  <strong>Shortcut when $(x_0, y_0)$ sits on an equilibrium:</strong> What if the problem asked for $\dfrac{dy}{dx} = xy$ with $y(0) = 0$? Because $y = 0$ already satisfies both $y' = xy$ and $y(0) = 0$, the unique particular solution is simply $y = 0$—no division or integration needed!
+  <span class="zh"><strong>起点正好在平衡解上的捷径：</strong>如果题目给的是 $\dfrac{dy}{dx} = xy$ 且 $y(0) = 0$ 呢？因为常数函数 $y = 0$ 同时满足方程和 $y(0) = 0$，唯一特解就是 $y = 0$——根本不需要做除法或积分！</span>
+</p>
+
+<p class="step">Practice 1 · 练习 1</p>
+<p>
+  Find the particular solution of $\dfrac{dy}{dx} = 2x(y - 1)$ with $y(0) = 4$. Try substituting $(0, 4)$ right after integrating.
+</p>
+<p class="zh">求 $\dfrac{dy}{dx} = 2x(y - 1)$ 满足 $y(0) = 4$ 的特解。试着在积分完成后立刻代入 $(0, 4)$。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ol>
+    <li><strong>Check equilibrium:</strong> $y - 1 = 0 \implies y = 1$, which does not pass through $(0, 4)$. <span class="zh"><strong>检查平衡解：</strong>$y = 1$ 不经过 $(0, 4)$。</span></li>
+    <li><strong>Separate &amp; integrate:</strong>
+      <div class="display">
+      $$\frac{1}{y - 1}\,dy = 2x\,dx \implies \ln|y - 1| = x^2 + C_1$$
+      </div>
+    </li>
+    <li><strong>Plug in $x = 0, y = 4$:</strong>
+      $$\ln|4 - 1| = 0^2 + C_1 \implies C_1 = \ln 3$$
+      Since $y - 1 = 3 &gt; 0$ at $x = 0$, $|y - 1| = y - 1$. <span class="zh">因为 $x = 0$ 时 $y - 1 = 3 &gt; 0$，所以 $|y - 1| = y - 1$。</span>
+    </li>
+    <li><strong>Solve for $y$:</strong>
+      <div class="display">
+      $$\ln(y - 1) = x^2 + \ln 3 \implies y - 1 = e^{\ln 3}e^{x^2} = 3e^{x^2} \implies y = 3e^{x^2} + 1$$
+      </div>
+    </li>
+    <li><strong>Check (验算):</strong> $y(0) = 3(1) + 1 = 4$ ✓, and $y' = 6xe^{x^2} = 2x(3e^{x^2}) = 2x(y - 1)$ ✓. Domain: $(-\infty, \infty)$.</li>
+  </ol>
+</details>
+
+<h2 id="step4">4. Choosing the right sign branch ($\pm$) <span class="zh-inline">第 4 节：选对正负分支（$\pm$）</span></h2>
+<p>
+  Whenever solving for $y$ involves taking an even root (like $\sqrt{\cdots}$), you get a $+$ branch and a $-$ branch. Always test $x = x_0$ to keep <strong>only</strong> the branch that gives $y(x_0) = y_0$.
+</p>
+<p class="zh">只要解出 $y$ 时需要开偶次根号（如 $\sqrt{\cdots}$），就会出现正分支和负分支。务必代入 $x = x_0$ 检验，<strong>只保留</strong>满足 $y(x_0) = y_0$ 的那一支。</p>
+
+<p>
+  <strong>Standard worked solution 2.</strong> Solve $\dfrac{dy}{dx} = \dfrac{x}{y}$ with $y(0) = -3$.
+</p>
+<p class="zh"><strong>标准解法 2。</strong>解初值问题 $\dfrac{dy}{dx} = \dfrac{x}{y}$，$y(0) = -3$。</p>
+<ol>
+  <li><strong>Separate ($y \neq 0$):</strong> $y\,dy = x\,dx$. <span class="zh"><strong>分离变量（$y \neq 0$）：</strong>$y\,dy = x\,dx$。</span></li>
+  <li><strong>Integrate:</strong> $\dfrac{1}{2}y^2 = \dfrac{1}{2}x^2 + C_1$. <span class="zh"><strong>积分：</strong>$\dfrac{1}{2}y^2 = \dfrac{1}{2}x^2 + C_1$。</span></li>
+  <li><strong>Plug in $x = 0, y = -3$:</strong>
+    <div class="display">
+    $$\frac{1}{2}(-3)^2 = \frac{1}{2}(0)^2 + C_1 \implies \frac{9}{2} = C_1$$
+    </div>
+  </li>
+  <li><strong>Solve for $y$:</strong> Multiply both sides by $2$:
+    $$y^2 = x^2 + 9 \implies y = \pm\sqrt{x^2 + 9}$$
+    Test $x = 0$: $+\sqrt{0 + 9} = +3 \neq -3$, while $-\sqrt{0 + 9} = -3$. Keep the negative branch:
+    <div class="display">
+    $$y = -\sqrt{x^2 + 9}$$
+    </div>
+    <span class="zh">代入 $x = 0$ 检验：$+\sqrt{0+9} = +3 \neq -3$，而 $-\sqrt{0+9} = -3$。所以只取负分支 $y = -\sqrt{x^2 + 9}$。</span>
+  </li>
+  <li><strong>Check (验算):</strong> $y(0) = -\sqrt{9} = -3$ ✓; $y' = -\dfrac{2x}{2\sqrt{x^2 + 9}} = \dfrac{x}{-\sqrt{x^2 + 9}} = \dfrac{x}{y}$ ✓. Since $x^2 + 9 \ge 9 &gt; 0$ everywhere, the domain is $(-\infty, \infty)$.</li>
+</ol>
+
+<h2 id="step5">5. Domain restrictions: one connected open interval <span class="zh-inline">第 5 节：定义域限制：包含 $x_0$ 的最大开区间</span></h2>
+<p>
+  This is one of the most tested details in AP Calculus BC (CED <strong>FUN-7.E.3</strong>): a particular solution must be a <strong>single continuous, differentiable curve</strong> passing through $(x_0, y_0)$. Even if your algebraic formula works on two separate pieces, the solution's domain is <strong>only the largest open interval containing $x_0$</strong> where both $y$ and $\dfrac{dy}{dx}$ are defined.
+</p>
+<p class="zh">这是 AP Calculus BC 非常爱考的细节（大纲 <strong>FUN-7.E.3</strong>）：特解必须是经过 $(x_0, y_0)$ 的<strong>一整条连续、可导的曲线</strong>。即使你的代数公式在两段互不相连的区间上都能算，特解的定义域也<strong>只是包含 $x_0$ 的最大开区间</strong>，且区间内 $y$ 和 $\dfrac{dy}{dx}$ 都要有定义。</p>
+
+<p>
+  <strong>Standard worked solution 3.</strong> Solve $\dfrac{dy}{dx} = y^2$ with $y(0) = 1$, and give the largest interval containing $0$ on which the solution is defined.
+</p>
+<p class="zh"><strong>标准解法 3。</strong>解 $\dfrac{dy}{dx} = y^2$，$y(0) = 1$，并写出包含 $0$ 的最大定义域区间。</p>
+<ol>
+  <li><strong>Check equilibrium:</strong> $y = 0$ does not pass through $(0, 1)$. <span class="zh"><strong>检查平衡解：</strong>$y = 0$ 不经过 $(0, 1)$。</span></li>
+  <li><strong>Separate &amp; integrate ($y \neq 0$):</strong>
+    <div class="display">
+    $$y^{-2}\,dy = dx \implies -\frac{1}{y} = x + C$$
+    </div>
+  </li>
+  <li><strong>Plug in $x = 0, y = 1$:</strong>
+    $$-\frac{1}{1} = 0 + C \implies C = -1$$
+  </li>
+  <li><strong>Solve for $y$:</strong>
+    <div class="display">
+    $$-\frac{1}{y} = x - 1 \implies \frac{1}{y} = 1 - x \implies y = \frac{1}{1 - x}$$
+    </div>
+  </li>
+  <li><strong>Find the domain:</strong> The denominator $1 - x$ equals $0$ at $x = 1$, creating a vertical asymptote that splits the $x$-axis into $(-\infty, 1)$ and $(1, \infty)$. Because $x_0 = 0$ lies in $(-\infty, 1)$, the particular solution lives <strong>only</strong> on:
+    <div class="display">
+    $$y = \frac{1}{1 - x}, \qquad x \in (-\infty, 1)$$
+    </div>
+    <span class="zh"><strong>确定定义域：</strong>分母 $1 - x$ 在 $x = 1$ 处为 $0$，竖直渐近线把数轴切成了 $(-\infty, 1)$ 和 $(1, \infty)$ 两段。因为初始点 $x_0 = 0$ 落在 $(-\infty, 1)$ 里，所以特解的定义域<strong>只能</strong>是 $(-\infty, 1)$（不能写成 $x \neq 1$！）。</span>
+  </li>
+</ol>
+
+<figure class="diagram">
+<svg viewBox="0 0 360 250" role="img" aria-label="Graph of y = 1/(1-x) showing the vertical asymptote at x = 1. The left branch on (-infinity, 1) passes through (0, 1) and is the particular solution. The right branch on (1, infinity) is disconnected and excluded.">
+  <!-- Axes -->
+  <line x1="28" y1="125" x2="346" y2="125" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="160" y1="18" x2="160" y2="232" stroke="#9a9a9a" stroke-width="1"/>
+  <text x="349" y="129" font-size="12" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">x</text>
+  <text x="166" y="24" font-size="12" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">y</text>
+
+  <!-- Tick labels -->
+  <text x="100" y="141" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">−1</text>
+  <text x="220" y="141" font-size="11" text-anchor="middle" fill="#8a3b12" font-family="system-ui" font-weight="bold">1</text>
+  <text x="280" y="141" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">2</text>
+  <text x="152" y="104" font-size="11" text-anchor="end" fill="#6b6b6b" font-family="system-ui">1</text>
+
+  <!-- Vertical asymptote at x = 1 -->
+  <line x1="220" y1="20" x2="220" y2="230" stroke="#8a3b12" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="226" y="36" font-size="11" fill="#8a3b12" font-family="system-ui">asymptote x = 1</text>
+
+  <!-- Left branch: valid particular solution on (-inf, 1) -->
+  <polyline points="40,116.7 100,112.5 130,108.3 160,100.0 175,91.7 190,75.0 199,53.6 205,25.0" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+
+  <!-- Initial point (0, 1) -->
+  <circle cx="160" cy="100" r="4.5" fill="#2f6b3a"/>
+  <text x="148" y="88" font-size="11.5" text-anchor="end" fill="#2f6b3a" font-family="system-ui" font-weight="bold">(0, 1)</text>
+  <text x="42" y="96" font-size="11.5" fill="#2f6b3a" font-family="system-ui">valid branch: (−∞, 1)</text>
+
+  <!-- Right branch: excluded disconnected piece -->
+  <polyline points="235,225.0 241,196.4 250,175.0 265,158.3 280,150.0 310,141.7 340,137.5" fill="none" stroke="#9a9a9a" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="242" y="216" font-size="11" fill="#6b6b6b" font-family="system-ui">excluded (disconnected)</text>
+</svg>
+<figcaption>The formula $y = \frac{1}{1-x}$ has two disconnected branches separated by the vertical asymptote $x = 1$. Because $(0, 1)$ lies on the left branch (green), the particular solution's domain is $(-\infty, 1)$ only. <span class="zh">公式 $y = \frac{1}{1-x}$ 被竖直渐近线 $x = 1$ 分成互不相连的两支。因为初始点 $(0, 1)$ 在左支（绿色）上，所以特解的定义域仅限 $(-\infty, 1)$。</span></figcaption>
+</figure>
+
+<p class="step">Practice 2 · 练习 2</p>
+<p>
+  Solve $\dfrac{dy}{dx} = -\dfrac{x}{y}$ with $y(0) = -3$, and state the largest open interval containing $0$ on which the solution is defined. (Watch the endpoints where $y = 0$!)
+</p>
+<p class="zh">解 $\dfrac{dy}{dx} = -\dfrac{x}{y}$，$y(0) = -3$，并写出包含 $0$ 的最大开区间。（留意 $y = 0$ 的端点！）</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ol>
+    <li><strong>Separate:</strong> $y\,dy = -x\,dx$. <span class="zh"><strong>分离变量：</strong>$y\,dy = -x\,dx$。</span></li>
+    <li><strong>Integrate:</strong> $\dfrac{1}{2}y^2 = -\dfrac{1}{2}x^2 + C_1$. <span class="zh"><strong>积分：</strong>$\dfrac{1}{2}y^2 = -\dfrac{1}{2}x^2 + C_1$。</span></li>
+    <li><strong>Plug in $(0, -3)$:</strong> $\dfrac{9}{2} = 0 + C_1 \implies C_1 = \dfrac{9}{2}$. Multiply by $2$: $y^2 = 9 - x^2$. <span class="zh"><strong>代入 $(0, -3)$：</strong>$C_1 = \frac{9}{2}$，两边乘 $2$ 得 $y^2 = 9 - x^2$。</span></li>
+    <li><strong>Pick the sign branch:</strong> Since $y(0) = -3 &lt; 0$, choose the negative root:
+      <div class="display">
+      $$y = -\sqrt{9 - x^2}$$
+      </div>
+    </li>
+    <li><strong>Domain:</strong> Inside the square root we need $9 - x^2 \ge 0$, i.e., $-3 \le x \le 3$. However, at $x = \pm 3$ we get $y = 0$, which makes $\dfrac{dy}{dx} = -\dfrac{x}{y}$ undefined (vertical tangent lines). Therefore the solution is differentiable only on the <strong>open</strong> interval:
+      <div class="display">
+      $$x \in (-3, 3)$$
+      </div>
+      <span class="zh"><strong>定义域：</strong>根号内需要 $9 - x^2 \ge 0$（即 $-3 \le x \le 3$）。但在端点 $x = \pm 3$ 处 $y = 0$，会导致原微分方程 $\dfrac{dy}{dx} = -\dfrac{x}{y}$ 分母为 $0$（竖直切线，不可导）。所以解的定义域是<strong>开区间</strong> $(-3, 3)$。</span>
+    </li>
+  </ol>
+</details>
+
+<h2 id="step6">6. When no elementary antiderivative exists: FTC form <span class="zh-inline">第 6 节：积不出初等函数时：用定积分写特解</span></h2>
+<p>
+  Now try one more twist (CED <strong>FUN-7.E.2</strong>). Look at:
+</p>
+<p class="zh">再看最后一个考点（大纲 <strong>FUN-7.E.2</strong>）：</p>
+<div class="display">
+$$\frac{dy}{dx} = e^{-x^2}, \qquad y(1) = 3$$
+</div>
+<p>
+  There is not even a $y$ on the right side—yet no elementary formula (polynomial, exponential, trig, log) has derivative $e^{-x^2}$. So normal antidifferentiation gets stuck!
+</p>
+<p class="zh">右边甚至没有 $y$，但没有任何初等函数（多项式、指数、三角、对数）的导数是 $e^{-x^2}$，所以常规求原函数会卡住！</p>
+
+<p class="step">Try first · 先自己想</p>
+<p>
+  Define the accumulation function $F(x) = 3 + \displaystyle\int_1^x e^{-t^2}\,dt$. Using the Fundamental Theorem of Calculus from Unit 6, compute: (a) $F(1)$, and (b) $F'(x)$.
+</p>
+<p class="zh">定义累积函数 $F(x) = 3 + \displaystyle\int_1^x e^{-t^2}\,dt$。用第 6 单元的微积分基本定理计算：(a) $F(1)$；(b) $F'(x)$。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <ul>
+    <li>(a) $F(1) = 3 + \displaystyle\int_1^1 e^{-t^2}\,dt = 3 + 0 = 3$. It hits the initial condition! ✓ <span class="zh">(a) 积分上下限相同时积分为 $0$，得 $F(1) = 3$，满足初始条件！✓</span></li>
+    <li>(b) $F'(x) = 0 + e^{-x^2} = e^{-x^2}$. It satisfies the differential equation! ✓ <span class="zh">(b) 按微积分基本定理求导得 $F'(x) = e^{-x^2}$，满足微分方程！✓</span></li>
+  </ul>
+</details>
+
+<p>
+  In general, whenever $\dfrac{dy}{dx} = f(x)$ and $y(a) = y_0$ (with $f$ continuous on an interval containing $a$), the exact particular solution is:
+</p>
+<p class="zh">一般地，只要 $\dfrac{dy}{dx} = f(x)$ 且 $y(a) = y_0$（$f$ 在包含 $a$ 的区间上连续），精确特解就可以写成：</p>
+<div class="display">
+$$y(x) = y_0 + \int_a^x f(t)\,dt$$
+</div>
+<p>
+  Notice the three pieces: start at $y_0$, put the initial $x$-value $a$ at the <strong>lower limit</strong>, and use a dummy variable like $t$ inside the integral so it does not collide with $x$.
+</p>
+<p class="zh">记住三个位置：前面加 $y_0$，初始横坐标 $a$ 放在<strong>积分下限</strong>，积分号里改用哑变量 $t$ 以免和上限 $x$ 冲突。</p>
+
+<p class="step">Practice 3 · 练习 3</p>
+<p>
+  Write the particular solution of $\dfrac{dy}{dx} = \sin(x^2)$ with $y(2) = -5$ as an integral-defined function.
+</p>
+<p class="zh">用定积分形式写出 $\dfrac{dy}{dx} = \sin(x^2)$ 满足 $y(2) = -5$ 的特解。</p>
+<details>
+  <summary>Show the answer · 显示答案</summary>
+  <div class="display">
+  $$y(x) = -5 + \int_2^x \sin(t^2)\,dt$$
+  </div>
+  <p>Check: $y(2) = -5 + \int_2^2 \sin(t^2)\,dt = -5$ ✓, and $y'(x) = \sin(x^2)$ ✓.</p>
+  <p class="zh">验算：$y(2) = -5 + 0 = -5$ ✓，且 $y'(x) = \sin(x^2)$ ✓。</p>
+</details>
+
+<h2 id="quiz">7. Check yourself <span class="zh-inline">自测</span></h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. What is the particular solution of $\dfrac{dy}{dx} = xy$ with $y(0) = 2$?</p>
+    <p class="zh">1. $\dfrac{dy}{dx} = xy$ 满足 $y(0) = 2$ 的特解是什么？</p>
+    <div class="opts">
+      <button type="button">$y = e^{x^2/2} + 1$</button>
+      <button type="button">$y = 2e^{x^2/2}$</button>
+      <button type="button">$y = 2e^{x^2}$</button>
+      <button type="button">$y = e^{x^2} + 1$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>General solution is $y = Ce^{x^2/2}$. Plugging in $x = 0, y = 2$ gives $2 = Ce^0 = C$, so $y = 2e^{x^2/2}$.
+      <span class="zh">通解是 $y = Ce^{x^2/2}$。代入 $x = 0, y = 2$ 得 $C = 2$，所以 $y = 2e^{x^2/2}$。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>2. For $\dfrac{dy}{dx} = \dfrac{x}{y}$ with $y(0) = -3$, separating gives $y^2 = x^2 + 9$. Which is the particular solution?</p>
+    <p class="zh">2. 对于 $\dfrac{dy}{dx} = \dfrac{x}{y}$ 且 $y(0) = -3$，分离积分得 $y^2 = x^2 + 9$。哪一个是特解？</p>
+    <div class="opts">
+      <button type="button">$y = \sqrt{x^2 + 9}$</button>
+      <button type="button">$y = \pm\sqrt{x^2 + 9}$</button>
+      <button type="button">$y = -\sqrt{x^2 - 9}$</button>
+      <button type="button">$y = -\sqrt{x^2 + 9}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>A particular solution must be one function, and $y(0) = -3 &lt; 0$ selects the negative square root: $y = -\sqrt{x^2 + 9}$.
+      <span class="zh">特解必须是单个函数，且 $y(0) = -3 &lt; 0$ 决定了必须取负根号：$y = -\sqrt{x^2 + 9}$。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. The particular solution of $\dfrac{dy}{dx} = y^2$ with $y(0) = 1$ is $y = \dfrac{1}{1 - x}$. What is its domain?</p>
+    <p class="zh">3. $\dfrac{dy}{dx} = y^2$、$y(0) = 1$ 的特解是 $y = \dfrac{1}{1 - x}$。它的定义域是什么？</p>
+    <div class="opts">
+      <button type="button">$(-\infty, 1)$</button>
+      <button type="button">$(1, \infty)$</button>
+      <button type="button">$(-\infty, 1) \cup (1, \infty)$</button>
+      <button type="button">$(-\infty, \infty)$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The vertical asymptote $x = 1$ splits the graph into two disconnected pieces. The domain is only the single open interval containing $x_0 = 0$, which is $(-\infty, 1)$.
+      <span class="zh">竖直渐近线 $x = 1$ 把图像切成了不相连的两支。定义域只能是包含 $x_0 = 0$ 的那一个开区间，即 $(-\infty, 1)$。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>4. Which function is the particular solution of $\dfrac{dy}{dx} = \cos(x^3)$ with $y(4) = 7$?</p>
+    <p class="zh">4. 哪一个函数是 $\dfrac{dy}{dx} = \cos(x^3)$ 且 $y(4) = 7$ 的特解？</p>
+    <div class="opts">
+      <button type="button">$y(x) = 4 + \int_7^x \cos(t^3)\,dt$</button>
+      <button type="button">$y(x) = 7 + \int_0^x \cos(t^3)\,dt$</button>
+      <button type="button">$y(x) = 7 + \int_4^x \cos(t^3)\,dt$</button>
+      <button type="button">$y(x) = 7 + \int_x^4 \cos(t^3)\,dt$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Using $y(x) = y_0 + \int_a^x f(t)\,dt$ with $a = 4$ and $y_0 = 7$ gives $y(x) = 7 + \int_4^x \cos(t^3)\,dt$. Check: $y(4) = 7$ and $y'(x) = \cos(x^3)$.
+      <span class="zh">套用 $y(x) = y_0 + \int_a^x f(t)\,dt$，代入 $a = 4, y_0 = 7$ 得 $y(x) = 7 + \int_4^x \cos(t^3)\,dt$。验算：$y(4) = 7$ 且 $y'(x) = \cos(x^3)$。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>5. What is the particular solution of $\dfrac{dy}{dx} = x(y - 5)$ with $y(2) = 5$?</p>
+    <p class="zh">5. $\dfrac{dy}{dx} = x(y - 5)$ 满足 $y(2) = 5$ 的特解是什么？</p>
+    <div class="opts">
+      <button type="button">$y = 5e^{x^2/2 - 2}$ for all $x$</button>
+      <button type="button">$y = 5$ for all real $x$</button>
+      <button type="button">$y = 5 + e^{x^2/2 - 2}$ for all $x$</button>
+      <button type="button">No solution exists at $y = 5$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$y = 5$ makes $g(y) = y - 5 = 0$, so $y(x) = 5$ is an equilibrium solution that satisfies both $y' = 0 = x(5 - 5)$ and $y(2) = 5$.
+      <span class="zh">$y = 5$ 使 $g(y) = y - 5 = 0$，所以常数函数 $y(x) = 5$ 是平衡解，同时满足 $y' = 0 = x(5-5)$ 和 $y(2) = 5$。</span></p>
+  </div>
+
+</div>
+
+<h2 id="source">Primary source &amp; next step <span class="zh-inline">主要来源与下一步</span></h2>
+<p class="callout">
+  Read the &ldquo;Initial-Value Problems&rdquo; portion (including Example 4.11) of &ldquo;4.3 Separable Equations&rdquo; in <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2</a> (open textbook, CC BY). For the integral form $y(x) = y_0 + \int_a^x f(t)\,dt$, review the Fundamental Theorem of Calculus in <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Calculus Volume 1, Section 5.3</a>.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-2/pages/4-3-separable-equations">OpenStax Calculus Volume 2</a> &ldquo;4.3 Separable Equations&rdquo; 中的初值问题部分（含例 4.11，开放教材，CC BY）。关于积分形式 $y(x) = y_0 + \int_a^x f(t)\,dt$，可回顾 <a href="https://openstax.org/books/calculus-volume-1/pages/5-3-the-fundamental-theorem-of-calculus">OpenStax Calculus Volume 1 第 5.3 节</a>的微积分基本定理。</span>
+</p>
+
+<p>
+  One-page summary (covers Topics 7.6 and 7.7 together): <a href="../reference/separation-of-variables.html">Separation of variables reference sheet</a>. Next up: Topic 7.8 applies separation of variables to <strong>exponential growth, decay, and cooling models</strong> in context.
+</p>
+<p class="zh">一页摘要（合并 7.6 与 7.7）：<a href="../reference/separation-of-variables.html">分离变量法参考表</a>。下一课（7.8 节）会把分离变量法应用到<strong>指数增长、衰减与冷却模型</strong>中。</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Tell me which step felt too fast, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。告诉我哪一步太快了，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

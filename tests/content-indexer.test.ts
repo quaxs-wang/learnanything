@@ -173,7 +173,7 @@ describe('buildPortalCatalog', () => {
 
     const calc = catalog.topics.find((t) => t.slug === 'ap-calculus-bc');
     expect(calc?.title).toBe('AP Calculus BC');
-    expect(calc?.lessons.map((l) => l.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    expect(calc?.lessons.map((l) => l.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     expect(calc?.referenceSheets).toHaveLength(7);
 
     const micro = catalog.topics.find((t) => t.slug === 'ap-microeconomics');
