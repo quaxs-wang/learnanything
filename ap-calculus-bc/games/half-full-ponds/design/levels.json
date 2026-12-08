@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sessionMinutes": 6,
+  "beats": [
+    {
+      "id": "spring",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "rules": ["K1", "K2", "K3"],
+      "newConcepts": ["Carrying capacity K", "Inflection peak K/2"],
+      "goal": "Scoop the upper pond toward K/2 and boost the new small pond without overflowing K.",
+      "minutes": 2
+    },
+    {
+      "id": "summer",
+      "kind": "practise",
+      "intendedDifficulty": 3,
+      "rules": ["K1", "K2", "K3"],
+      "newConcepts": ["Three equation forms"],
+      "goal": "Rescue the overcrowded third pond (P > K) and read K = r/k across all three plaques.",
+      "minutes": 2
+    },
+    {
+      "id": "harvest",
+      "kind": "test",
+      "intendedDifficulty": 5,
+      "rules": ["K1", "K2", "K3"],
+      "newConcepts": [],
+      "goal": "Keep all three ponds pulsing near K/2 to hit the market quota before dusk of the final day.",
+      "minutes": 2
+    }
+  ]
+}

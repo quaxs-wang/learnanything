@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN" data-ga-turn="day" data-ga-flow="off" data-ga-state="ready">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title data-i18n="title"></title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="world" data-ga-world data-ga-art-stage data-i18n-label="a11y.world">
+    <canvas id="stage"></canvas>
+    <div id="plaques"></div>
+    <div id="hotspots"></div>
+    <div id="prompts"></div>
+    <div id="bubbles"></div>
+  </main>
+
+  <header class="band top" data-ga-hud>
+    <div class="hud-group">
+      <span class="ga-hud" data-ga-hud="critical" data-ga-copy="title" data-i18n="title"></span>
+      <span class="ga-hud" data-ga-copy="subtitle" data-i18n="subtitle"></span>
+      <span class="ga-hud goal" data-ga-hud="critical" data-ga-goal id="goal-line"></span>
+    </div>
+    <div class="hud-group">
+      <span class="ga-hud" id="hud-day"></span>
+      <div class="ga-hud" id="meter-basket" data-ga-meter="basket" data-ga-min="0" data-ga-max="400" data-ga-deadline="day" data-ga-due="9" data-ga-target="400" data-ga-deadline-display="last-turn" aria-describedby="hud-day">
+        <span data-ga-meter-label data-i18n="hud.basket"></span>
+        <span id="basket-val">0 / 400</span>
+        <strong data-ga-warning id="basket-warn" hidden></strong>
+      </div>
+      <div class="ga-hud" id="meter-clarity" data-ga-meter="clarity" data-ga-min="0" data-ga-max="100" data-ga-threshold="0" data-ga-fail="below" data-ga-level="ok">
+        <span data-ga-meter-label data-i18n="hud.clarity"></span>
+        <span id="clarity-val">100 / 100</span>
+        <strong data-ga-warning id="clarity-warn" hidden></strong>
+      </div>
+      <span class="ga-hud" id="hud-ap"></span>
+      <span class="ga-hud" id="hud-fry"></span>
+    </div>
+  </header>
+
+  <footer class="band bottom" data-ga-hud>
+    <div class="hud-group" id="status-strip">
+      <span class="ga-hud" data-ga-feedback id="feedback-line" role="status"></span>
+      <p class="ending-cause" id="loss-cause" data-ga-cause="basket" hidden></p>
+      <p class="ending-win" id="win-banner" hidden></p>
+    </div>
+    <div class="hud-group">
+      <div id="hud-actions"></div>
+      <button class="ga-button" id="locale-switch" type="button" data-ga-locale-switch data-i18n="action.lang" data-i18n-label="a11y.langSwitch"></button>
+      <button class="ga-button" id="end-reset" type="button" data-ga-ui="reset" data-i18n="flow.backStart" hidden></button>
+      <button class="ga-button" id="pause" type="button" data-ga-ui="pause" data-i18n="flow.pause" hidden></button>
+    </div>
+  </footer>
+
+  <dialog class="flow-dialog" id="ready-dialog" open data-ga-run-ready>
+    <h2 data-i18n="flow.readyTitle"></h2>
+    <p id="ready-goal"></p>
+    <p data-i18n="flow.readyRules"></p>
+    <div class="flow-actions">
+      <button class="ga-button primary" id="start-btn" type="button" data-ga-ui="start" data-i18n="flow.start"></button>
+    </div>
+  </dialog>
+
+  <dialog class="flow-dialog" id="pause-dialog" hidden>
+    <h2 data-i18n="flow.pausedTitle"></h2>
+    <div class="flow-actions">
+      <button class="ga-button primary" id="resume-btn" type="button" data-ga-ui="resume" data-i18n="flow.resume"></button>
+      <button class="ga-button" id="reset-btn" type="button" data-ga-ui="reset" data-i18n="flow.reset"></button>
+    </div>
+  </dialog>
+
+  <div id="ceremony" role="status" aria-live="polite" hidden></div>
+
+  <script src="ga-kernel.js"></script>
+  <script src="rules.js"></script>
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

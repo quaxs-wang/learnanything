@@ -1,0 +1,31 @@
+{
+  "palette": {
+    "paper": "#f4ead6",
+    "paper-warm": "#e8d9b8",
+    "meadow": "#8fa876",
+    "pine": "#2f4a4a",
+    "water": "#497a7e",
+    "water-light": "#7fb0ab",
+    "water-over": "#7c4b47",
+    "vermilion": "#b4442f",
+    "gold": "#e8b04b",
+    "ochre": "#c7834b",
+    "slate": "#59626e",
+    "ink": "#232d2b",
+    "cream": "#fffaf0",
+    "danger": "#9e2f24",
+    "success": "#3b6948"
+  },
+  "properties": {
+    "--fs-base": "clamp(16px, 1.1vw, 20px)",
+    "--fs-sm": "clamp(16px, 1.05vw, 19px)",
+    "--fs-lg": "clamp(18px, 1.3vw, 26px)",
+    "--fs-title": "clamp(20px, 1.6vw, 32px)",
+    "--font-display": "\"Georgia\", \"Songti SC\", \"Noto Serif CJK SC\", \"Microsoft YaHei\", serif",
+    "--font-ui": "\"Trebuchet MS\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "--border-w": "2px",
+    "--radius-sm": "6px",
+    "--radius-md": "12px",
+    "--radius-pill": "999px"
+  }
+}

@@ -41,6 +41,8 @@
   Open textbook (CC BY-NC-SA). Covers exponential growth ($y = y_0 e^{kt}$), doubling time ($\ln 2 / k$), exponential decay, half-life ($\ln 2 / |k|$), and Newton's Law of Cooling. Primary source for lesson 0013 (topic 7.8).
 - [OpenStax Calculus Volume 2, Section 4.4: The Logistic Equation](https://openstax.org/books/calculus-volume-2/pages/4-4-the-logistic-equation)
   Open textbook (CC BY). Covers environmental carrying capacity, the logistic differential equation $dP/dt = rP(1 - P/K)$, equilibrium and direction-field interpretation without solving, fastest growth at $P = K/2$, and solving via separation of variables and partial fractions. Primary source for lesson 0014 (topic 7.9, BC only).
+- [Mr. Bean Calculus: Logistic Growth Differential Equations (YouTube)](https://youtu.be/DaBVapQZ948)
+  Video lesson covering carrying capacity ($L$), inflection point maximum growth rate ($L/2$), concavity regimes before and after $L/2$, converting between $kP(1 - P/L)$ and $\frac{k}{L}P(L - P)$ and $rP - kP^2$ ($L = r/k$), and fitting $k$ from rate data. Source transcript used for interactive game `games/half-full-ponds/`.
 
 ## Wisdom (Communities)
 

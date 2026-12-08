@@ -1,0 +1,179 @@
+{
+  "id": "half-full-ponds",
+  "title": "Half-Full Ponds",
+  "domain": "AP Calculus BC Topic 7.9: Logistic Differential Equations",
+  "knowledgeGoal": "Read carrying capacity K from all three logistic forms, harvest toward the inflection peak K/2, and prevent overcrowding above K.",
+  "genre": {
+    "en": "Turn-based fishery management",
+    "zh-CN": "回合制山溪渔场经营"
+  },
+  "minutes": 6,
+  "entry": "game/index.html",
+  "version": "0.1.0",
+  "engine": "plain",
+  "platforms": ["desktop"],
+  "orientation": "landscape",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "i18n": {
+    "locales": ["zh-CN", "en"],
+    "default": "zh-CN",
+    "dir": "game/i18n",
+    "seeds": [1001]
+  },
+  "style": {
+    "source": "project",
+    "artBible": "design/art.md",
+    "palette": "design/palette.json",
+    "fonts": []
+  },
+  "look": {
+    "dimension": "2.5d",
+    "style": "cut-paper-wash",
+    "stylisation": "Warm paper-wash and cut-paper terraced mountain fishery diorama with brass sluice gauges and living fish schools.",
+    "palette": ["#f4ead6", "#e8d9b8", "#8fa876", "#2f4a4a", "#497a7e", "#b4442f", "#e8b04b"],
+    "camera": "Raised 3/4 front diorama looking across three terraced stone-and-cedar ponds toward the market weir.",
+    "conceit": "A terraced valley fishery where each pond obeys an exact logistic differential equation."
+  },
+  "life": {
+    "cast": "ensemble",
+    "dialogue": "npc-exchange",
+    "depth": "spatial"
+  },
+  "onboarding": {
+    "firstAction": "scoop-0",
+    "maxStartActions": 4
+  },
+  "ux": {
+    "consequences": "preview",
+    "numericMeters": true,
+    "turnLimits": true,
+    "loss": "meter"
+  },
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 120,
+    "minWinSteps": 16,
+    "rollouts": 4,
+    "rolloutDepth": 24
+  },
+  "art": {
+    "staging": {
+      "cases": [
+        { "id": "opening-scoop", "actor": "lin", "action": "scoop-0", "seed": 1001, "prefix": [] },
+        { "id": "talk-mei", "actor": "mei", "action": "talk", "seed": 1001, "prefix": ["scoop-0"] },
+        { "id": "day2-stock", "actor": "lin", "action": "stock-1", "seed": 1001, "prefix": ["scoop-0", "end-day"] },
+        { "id": "day3-rescue", "actor": "lin", "action": "scoop-2", "seed": 1001, "prefix": ["scoop-0", "end-day", "stock-1", "scoop-0", "end-day"] }
+      ]
+    }
+  },
+  "anim": {
+    "cases": [
+      { "id": "spring-scoop-0", "seed": 1001, "prefix": [], "action": "scoop-0" },
+      { "id": "spring-stock-0", "seed": 1001, "prefix": [], "action": "stock-0" },
+      { "id": "spring-talk", "seed": 1001, "prefix": ["scoop-0"], "action": "talk" },
+      { "id": "spring-scoop-1", "seed": 1001, "prefix": ["scoop-0", "end-day"], "action": "scoop-1" },
+      { "id": "spring-stock-1", "seed": 1001, "prefix": ["scoop-0", "end-day"], "action": "stock-1" },
+      { "id": "summer-scoop-2", "seed": 1001, "prefix": ["scoop-0", "end-day", "stock-1", "scoop-0", "end-day"], "action": "scoop-2" },
+      { "id": "summer-stock-2", "seed": 1001, "prefix": ["scoop-0", "end-day", "stock-1", "scoop-0", "end-day"], "action": "stock-2" },
+      { "id": "summer-scoop-0", "seed": 1001, "prefix": ["scoop-0", "end-day", "stock-1", "scoop-0", "end-day"], "action": "scoop-0" },
+      { "id": "summer-stock-0", "seed": 1001, "prefix": ["scoop-0", "end-day", "stock-1", "scoop-0", "end-day", "scoop-2"], "action": "stock-0" },
+      { "id": "summer-scoop-1", "seed": 1001, "prefix": ["scoop-0", "end-day", "stock-1", "scoop-0", "end-day", "scoop-2"], "action": "scoop-1" },
+      { "id": "summer-stock-1", "seed": 1001, "prefix": ["scoop-0", "end-day", "stock-1", "scoop-0", "end-day", "scoop-2", "scoop-1", "end-day"], "action": "stock-1" },
+      { "id": "summer-talk", "seed": 1001, "prefix": ["scoop-0", "end-day", "stock-1", "scoop-0", "end-day"], "action": "talk" }
+    ]
+  },
+  "shots": {
+    "seeds": [1001]
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "firstlook": {
+    "en": {
+      "about": "managing three fish ponds using logistic growth and carrying capacity",
+      "goal": "harvest enough fish by the end of the season while keeping water clarity safe",
+      "firstAction": "scoop fish from the upper pond toward K/2",
+      "confirmed": "harvested 25 fish into the basket and lowered the pond toward K/2",
+      "nextAction": "ask Mei about the logistic equations or end the day"
+    },
+    "zh-CN": {
+      "about": "管理三座山溪鱼池，利用逻辑斯蒂增长规律与承载力安排捞鱼和放苗",
+      "goal": "在渔季结束前收获目标尾数成鱼并守住池水清澈度",
+      "firstAction": "点击捞网从高于 K/2 的上泉池捞鱼",
+      "confirmed": "鱼筐增加了25尾成鱼，鱼池向半池拐点 K/2 回落",
+      "nextAction": "点击阿梅查看各池方程与拐点"
+    }
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "required": ["day", "days", "phase", "basket", "target", "clarity", "ap", "maxAp", "fry", "ponds"],
+      "properties": {
+        "day": { "type": "integer", "minimum": 1 },
+        "days": { "type": "integer", "minimum": 1 },
+        "phase": { "enum": ["spring", "summer", "harvest"] },
+        "basket": { "type": "integer", "minimum": 0 },
+        "target": { "type": "integer", "minimum": 1 },
+        "clarity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "ap": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "maxAp": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "fry": { "type": "integer", "minimum": 0 },
+        "ponds": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["open", "P", "form", "coeffA", "coeffB", "acted"],
+            "properties": {
+              "open": { "type": "boolean" },
+              "P": { "type": "number", "minimum": 0 },
+              "form": { "enum": ["factored", "normalized", "expanded"] },
+              "coeffA": { "type": "number", "minimum": 0 },
+              "coeffB": { "type": "number", "minimum": 0 },
+              "acted": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "actionSpace": {
+      "scoop-0": {},
+      "scoop-1": {},
+      "scoop-2": {},
+      "stock-0": {},
+      "stock-1": {},
+      "stock-2": {},
+      "talk": {},
+      "end-day": {}
+    },
+    "tasks": {
+      "difficulties": [1, 2, 3],
+      "defaultDifficulty": 2,
+      "scenarios": ["solo"],
+      "splits": {
+        "train": { "from": 100000, "to": 199999 },
+        "heldout": { "from": 400000, "to": 499999 },
+        "showcase": { "from": 700000, "to": 709999 }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "logistic-yield-control",
+        "description": "Infer carrying capacity K from three logistic equation forms, harvest ponds above K/2 to maximize compounding rate, stock slow ponds without overflowing K, and rescue overcrowded basins.",
+        "eval": {
+          "split": "heldout",
+          "difficulties": [1, 2, 3],
+          "metrics": ["success", "basket", "clarity"]
+        },
+        "leakCheck": "Vary reset seed, kernel RNG and hidden future fry deliveries independently while keeping current pond populations, equations, basket, clarity, fry and day fixed."
+      }
+    ]
+  }
+}
