@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0015: Area Between Curves (x) / 第 0015 课：两曲线之间的面积（以 x 为变量）</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0015 &middot; Topic 8.4 &middot; about 30 minutes / 大约 30 分钟</p>
+<h1>Area Between Curves (x as the Variable)</h1>
+<p class="zh-sub">两条曲线之间的面积（以 $x$ 为变量）</p>
+<p class="lede">A single integral gives the area under one curve. To get the area between two curves, subtract the lower curve from the upper curve, then find where the two curves meet to set the limits.</p>
+<p class="zh">一个定积分求的是一条曲线下方的面积。要求两条曲线之间的面积，就用上方曲线减去下方曲线，再找两条曲线的交点来确定积分上下限。</p>
+
+<nav class="lesson-nav" aria-label="Lesson navigation">
+  <span>&larr; <a href="0014-logistic-models.html">Lesson 0014 (Topic 7.9)</a></span>
+  <span>
+    <a href="#step1">1. Review</a> &middot;
+    <a href="#step2">2. Subtract</a> &middot;
+    <a href="#step3">3. Intersections</a> &middot;
+    <a href="#step4">4. Top minus bottom</a> &middot;
+    <a href="#step5">5. Worked</a> &middot;
+    <a href="#quiz">Quiz</a> &middot;
+    <a href="#source">Source</a> &middot;
+    <a href="../reference/area-between-curves.html">Ref Sheet</a>
+  </span>
+</nav>
+
+<div class="callout" id="scope">
+  <p><strong>Scope for this lesson (Topic 8.4) &middot; 本课范围：</strong></p>
+  <ul>
+    <li>Two curves written as functions of $x$, meeting at two points, with one curve above the other between them (CHA-5.A.2, CHA-5.A.3). <span class="zh">两条以 $x$ 表示的曲线，在两点相交，区间内一条始终在另一条上方。</span></li>
+    <li>Topic 8.5 switches to functions of $y$. Topic 8.6 covers curves that cross more than twice. Those come later. <span class="zh">8.5 改用 $y$ 表示；8.6 处理相交超过两次的情况，留到后面。</span></li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="step1">1. Review &middot; 复习</h2>
+<p>
+  Unit 6 gave you the definite integral $\int_a^b f(x)\,dx$. When $f(x) \ge 0$ on $[a,b]$, it is the area between the graph of $f$ and the $x$-axis.
+</p>
+<p class="zh">第 6 单元给出了定积分 $\int_a^b f(x)\,dx$。当 $f(x) \ge 0$ 时，它表示 $f$ 的图像与 $x$ 轴之间的面积。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>Compute $\displaystyle\int_0^1 x^2\,dx$. What area does it give?</p>
+<p class="zh">计算 $\displaystyle\int_0^1 x^2\,dx$。它表示什么面积？</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <p>$\displaystyle\int_0^1 x^2\,dx = \left[\tfrac{x^3}{3}\right]_0^1 = \tfrac13$. It is the area between $y = x^2$ and the $x$-axis on $[0,1]$.</p>
+    <p class="zh">$\displaystyle\int_0^1 x^2\,dx = \left[\tfrac{x^3}{3}\right]_0^1 = \tfrac13$。它是 $y = x^2$ 与 $x$ 轴在 $[0,1]$ 上的面积。</p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step2">2. The old method sees only one curve &middot; 旧方法只看一条曲线</h2>
+<p>
+  The integral above measures the area between one curve and the $x$-axis. Now take two curves, $y = x$ and $y = x^2$, and look at the region between them on $[0,1]$.
+</p>
+<p class="zh">上面的积分量的是一条曲线与 $x$ 轴之间的面积。现在看两条曲线 $y = x$ 与 $y = x^2$，以及它们在 $[0,1]$ 上围成的区域。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  Find the area under $y = x$ on $[0,1]$, and the area under $y = x^2$ on $[0,1]$. Then subtract. Is the result the area between the two curves?
+</p>
+<p class="zh">分别求 $y = x$ 与 $y = x^2$ 在 $[0,1]$ 上的面积，然后相减。结果是两条曲线之间的面积吗？</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <p>
+      Under $y = x$: $\displaystyle\int_0^1 x\,dx = \tfrac12$. Under $y = x^2$: $\displaystyle\int_0^1 x^2\,dx = \tfrac13$.
+      The difference is $\tfrac12 - \tfrac13 = \tfrac16$.
+    </p>
+    <p>
+      Yes. The area under the lower curve is part of the area under the upper curve. Subtracting removes that shared part and leaves the strip between the two curves.
+    </p>
+    <p class="zh">
+      $y = x$ 下方：$\displaystyle\int_0^1 x\,dx = \tfrac12$；$y = x^2$ 下方：$\displaystyle\int_0^1 x^2\,dx = \tfrac13$。两者之差是 $\tfrac12 - \tfrac13 = \tfrac16$。
+      是的。下方曲线下的面积是上方曲线下面积的一部分，相减后去掉了这部分，剩下的就是两条曲线之间的带状区域。
+    </p>
+  </div>
+</details>
+
+<p>
+  So the idea is: <strong>area between curves = (area under the top curve) minus (area under the bottom curve)</strong>, on the same interval. But the problem gave you $0$ and $1$. In most problems, it does not. Where should the region start and stop?
+</p>
+<p class="zh">
+  所以思路是：<strong>两曲线之间的面积 = 上方曲线下的面积 减去 下方曲线下的面积</strong>，且两者取同一区间。但题目直接给出了 $0$ 和 $1$。大多数题目不会直接给出。区域应该从哪里开始、到哪里结束呢？
+</p>
+
+<!-- ===================================================================== -->
+<h2 id="step3">3. The intersections set the limits &middot; 交点决定上下限</h2>
+<p>
+  Where two curves meet, they have the same $y$-value. So the region starts and stops at the $x$-values where $f(x) = g(x)$. Solve that equation for $x$.
+</p>
+<p class="zh">两条曲线相交的地方，$y$ 值相同。所以区域从 $f(x) = g(x)$ 的解开始，到另一个解结束。解这个方程求出 $x$。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  Where do $y = x + 2$ and $y = x^2$ meet? Find both $x$-values.
+</p>
+<p class="zh">$y = x + 2$ 与 $y = x^2$ 在哪里相交？求出两个 $x$ 值。</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <ol>
+      <li>Set them equal: $x + 2 = x^2$. <span class="zh">令两式相等：$x + 2 = x^2$。</span></li>
+      <li>Move everything to one side: $x^2 - x - 2 = 0$. <span class="zh">移项：$x^2 - x - 2 = 0$。</span></li>
+      <li>Factor: $(x - 2)(x + 1) = 0$, so $x = 2$ or $x = -1$. <span class="zh">因式分解：$(x-2)(x+1) = 0$，所以 $x = 2$ 或 $x = -1$。</span></li>
+    </ol>
+  </div>
+</details>
+
+<p class="callout">
+  <strong>Why this matters.</strong> The two intersection points are your limits $a$ and $b$. Read them from a sketch only as a check. The algebra gives the exact values.
+  <span class="zh"><strong>为什么重要。</strong>两个交点就是积分的上下限 $a$ 和 $b$。图形只用来检查，精确值要靠代数求出。</span>
+</p>
+
+<!-- ===================================================================== -->
+<h2 id="step4">4. Top minus bottom &middot; 上方减下方</h2>
+<p>
+  Take a thin vertical strip at $x$, with width $\Delta x$. Its top is on the upper curve $f(x)$ and its bottom is on the lower curve $g(x)$. Its height is $f(x) - g(x)$. Adding all the strips and letting $\Delta x \to 0$ gives the theorem below (OpenStax, Theorem 6.1).
+</p>
+<p class="zh">在 $x$ 处取一个宽为 $\Delta x$ 的细竖条。竖条顶端在上方曲线 $f(x)$ 上，底端在下方曲线 $g(x)$ 上，高为 $f(x) - g(x)$。把所有竖条加起来，并让 $\Delta x \to 0$，就得到下面的定理（OpenStax 定理 6.1）。</p>
+
+<figure class="diagram">
+<svg id="fig-strip-between" viewBox="0 0 430 260" role="img" aria-label="Region between f(x) = square root of x (upper curve) and g(x) = x squared (lower curve) on the interval from 0 to 1. A thin vertical strip at x = 0.5 runs from the lower curve to the upper curve, labeled delta x for its width.">
+  <polygon points="60,220 85,169.4 110,148.4 135,132.4 160,118.8 185,106.9 210,96.1 235,86.1 260,76.9 285,68.2 310,60 285,90.4 260,117.6 235,141.6 210,162.4 185,180 160,194.4 135,205.6 110,213.6 85,218.4 60,220" fill="#2f6b3a" fill-opacity="0.14"/>
+  <line x1="50" y1="220" x2="335" y2="220" stroke="#9a9a9a" stroke-width="1"/>
+  <line x1="60" y1="28" x2="60" y2="220" stroke="#9a9a9a" stroke-width="1"/>
+  <polyline points="60,220 85,169.4 110,148.4 135,132.4 160,118.8 185,106.9 210,96.1 235,86.1 260,76.9 285,68.2 310,60" fill="none" stroke="#8a3b12" stroke-width="2.2"/>
+  <polyline points="60,220 85,218.4 110,213.6 135,205.6 160,194.4 185,180 210,162.4 235,141.6 260,117.6 285,90.4 310,60" fill="none" stroke="#2f6b3a" stroke-width="2.2"/>
+  <line x1="185" y1="106.9" x2="185" y2="180" stroke="#1f1f1f" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <text x="140" y="100" font-size="11.5" fill="#8a3b12" font-family="system-ui" font-weight="bold">f(x) = √x</text>
+  <text x="222" y="200" font-size="11.5" fill="#2f6b3a" font-family="system-ui" font-weight="bold">g(x) = x²</text>
+  <text x="192" y="132" font-size="10.5" fill="#1f1f1f" font-family="system-ui">f(x) − g(x)</text>
+  <text x="60" y="240" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">a = 0</text>
+  <text x="310" y="240" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">b = 1</text>
+  <text x="185" y="240" font-size="10.5" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">x</text>
+  <text x="338" y="224" font-size="11" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">x</text>
+  <text x="50" y="26" font-size="11" text-anchor="end" fill="#6b6b6b" font-family="Georgia, serif" font-style="italic">y</text>
+</svg>
+<figcaption>The shaded region lies between the upper curve $f(x) = \sqrt{x}$ and the lower curve $g(x) = x^2$ on $[0,1]$. The dashed strip at $x$ has height $f(x) - g(x)$ and width $\Delta x$. <span class="zh">阴影区域位于上方曲线 $f(x) = \sqrt{x}$ 与下方曲线 $g(x) = x^2$ 之间，区间为 $[0,1]$。虚线竖条高为 $f(x) - g(x)$，宽为 $\Delta x$。</span></figcaption>
+</figure>
+
+<div class="display" id="kp-area-between">
+$$A = \int_a^b \bigl[f(x) - g(x)\bigr]\,dx \qquad \text{when } f(x) \ge g(x) \text{ on } [a,b]$$
+</div>
+<p class="callout">
+  <strong>Rule.</strong> Write <em>top minus bottom</em>, every time. Use the same $a$ and $b$, the intersection points, and the same top curve across the whole interval.
+  <span class="zh"><strong>规则。</strong>每次都写<em>上方减下方</em>。在整个区间上使用同一组 $a$、$b$（即交点），并且上方曲线不变。</span>
+</p>
+
+<!-- ===================================================================== -->
+<h2 id="step5">5. Worked example &middot; 完整例题</h2>
+<p>Find the area of the region between $y = \sqrt{x}$ and $y = x^2$.</p>
+<p class="zh">求 $y = \sqrt{x}$ 与 $y = x^2$ 之间区域的面积。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>Before you look: which curve is on top between the intersection points? Pick a test $x$-value and check.</p>
+<p class="zh">先别看答案：两个交点之间，哪条曲线在上面？选一个测试的 $x$ 值检验一下。</p>
+
+<details>
+<summary>Show the worked solution &middot; 显示完整解答</summary>
+<div class="step-box">
+  <ol>
+    <li>
+      <strong>Find the intersections.</strong> Set $\sqrt{x} = x^2$. Square both sides: $x = x^4$, so $x^4 - x = 0$, and $x(x^3 - 1) = 0$. The solutions are $x = 0$ and $x = 1$.
+      <span class="zh"><strong>求交点。</strong>令 $\sqrt{x} = x^2$，两边平方得 $x = x^4$，即 $x^4 - x = 0$，$x(x^3 - 1) = 0$。解得 $x = 0$ 或 $x = 1$。</span>
+      <p>Squaring can add false solutions, so check each one in the original equation: $\sqrt{0} = 0^2$ and $\sqrt{1} = 1^2$. Both work. So $a = 0$ and $b = 1$.</p>
+      <p class="zh">平方可能引入假解，所以要回代原方程检验：$\sqrt{0} = 0^2$，$\sqrt{1} = 1^2$，两个都成立。所以 $a = 0$，$b = 1$。</p>
+    </li>
+    <li>
+      <strong>Pick the top curve.</strong> Test $x = \tfrac14$: $\sqrt{\tfrac14} = \tfrac12$ and $\left(\tfrac14\right)^2 = \tfrac{1}{16}$. So $\sqrt{x}$ is on top: $f(x) = \sqrt{x}$, $g(x) = x^2$.
+      <span class="zh"><strong>判断上方曲线。</strong>取 $x = \tfrac14$：$\sqrt{\tfrac14} = \tfrac12$，$\left(\tfrac14\right)^2 = \tfrac{1}{16}$。所以 $\sqrt{x}$ 在上方：$f(x) = \sqrt{x}$，$g(x) = x^2$。</span>
+    </li>
+    <li>
+      <strong>Set up the integral.</strong>
+      $$A = \int_0^1 \left(\sqrt{x} - x^2\right)\,dx = \int_0^1 \left(x^{1/2} - x^2\right)\,dx$$
+      <span class="zh"><strong>列出积分。</strong>如上式。</span>
+    </li>
+    <li>
+      <strong>Antiderivative.</strong> $\displaystyle\int x^{1/2}\,dx = \frac{x^{3/2}}{3/2} = \tfrac23 x^{3/2}$ and $\displaystyle\int x^2\,dx = \tfrac13 x^3$. So $F(x) = \tfrac23 x^{3/2} - \tfrac13 x^3$.
+      <span class="zh"><strong>原函数。</strong>$\displaystyle\int x^{1/2}\,dx = \frac{x^{3/2}}{3/2} = \tfrac23 x^{3/2}$，$\displaystyle\int x^2\,dx = \tfrac13 x^3$。所以 $F(x) = \tfrac23 x^{3/2} - \tfrac13 x^3$。</span>
+    </li>
+    <li>
+      <strong>Evaluate.</strong> $F(1) = \tfrac23 - \tfrac13 = \tfrac13$, and $F(0) = 0$. So $A = \tfrac13 - 0 = \tfrac13$.
+      <span class="zh"><strong>代入计算。</strong>$F(1) = \tfrac23 - \tfrac13 = \tfrac13$，$F(0) = 0$。所以 $A = \tfrac13 - 0 = \tfrac13$。</span>
+    </li>
+  </ol>
+  <p><strong>Answer: $\tfrac13$ square units.</strong> <span class="zh"><strong>答案：$\tfrac13$ 平方单位。</strong></span></p>
+</div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="wrong-order">6. Wrong order gives a negative number &middot; 顺序反了会得到负数</h2>
+<p>
+  Suppose you wrote the bottom curve first by mistake: $\displaystyle\int_0^1 \left(x^2 - \sqrt{x}\right)\,dx$.
+</p>
+<p class="zh">假设你错把下方曲线放在前面：$\displaystyle\int_0^1 \left(x^2 - \sqrt{x}\right)\,dx$。</p>
+<p class="step">Try first &middot; 先自己想</p>
+<p>Evaluate that integral. Is the answer a sensible area?</p>
+<p class="zh">计算这个积分。结果是合理的面积吗？</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <p>$\displaystyle\int_0^1 \left(x^2 - \sqrt{x}\right)\,dx = \tfrac13 - \tfrac23 = -\tfrac13$.</p>
+    <p>An area cannot be negative. Negative means top and bottom were swapped. The area is $\tfrac13$.</p>
+    <p class="zh">$\displaystyle\int_0^1 \left(x^2 - \sqrt{x}\right)\,dx = \tfrac13 - \tfrac23 = -\tfrac13$。</p>
+    <p class="zh">面积不能是负数。负数说明上下顺序反了。面积是 $\tfrac13$。</p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="practice">7. Practice &middot; 练习</h2>
+<p>
+  Find the area of the region between $y = x + 2$ (top) and $y = x^2$ (bottom). The intersections are $x = -1$ and $x = 2$, as found in Section 3. Check first that the line is on top on $(-1, 2)$.
+</p>
+<p class="zh">求 $y = x + 2$（上方）与 $y = x^2$（下方）之间区域的面积。交点为 $x = -1$ 和 $x = 2$（第 3 节已求出）。先检验在 $(-1, 2)$ 上直线确实在上方。</p>
+<details>
+  <summary>Show the solution &middot; 显示解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>Top check: at $x = 0$, the line gives $2$ and the parabola gives $0$. So $x + 2 \ge x^2$ on $[-1,2]$. <span class="zh">上方检验：$x = 0$ 时直线为 $2$，抛物线为 $0$，所以在 $[-1,2]$ 上 $x + 2 \ge x^2$。</span></li>
+      <li>Set up: $A = \displaystyle\int_{-1}^{2} \left(x + 2 - x^2\right)\,dx$. <span class="zh">列式：$A = \displaystyle\int_{-1}^{2} \left(x + 2 - x^2\right)\,dx$。</span></li>
+      <li>Antiderivative: $F(x) = \dfrac{x^2}{2} + 2x - \dfrac{x^3}{3}$. <span class="zh">原函数：$F(x) = \dfrac{x^2}{2} + 2x - \dfrac{x^3}{3}$。</span></li>
+      <li>At $x = 2$: $F(2) = 2 + 4 - \tfrac83 = \tfrac{10}{3}$. <span class="zh">$x = 2$ 时：$F(2) = 2 + 4 - \tfrac83 = \tfrac{10}{3}$。</span></li>
+      <li>At $x = -1$: $F(-1) = \tfrac12 - 2 + \tfrac13 = -\tfrac76$. <span class="zh">$x = -1$ 时：$F(-1) = \tfrac12 - 2 + \tfrac13 = -\tfrac76$。</span></li>
+      <li>Subtract: $A = \tfrac{10}{3} - \left(-\tfrac76\right) = \tfrac{20}{6} + \tfrac76 = \tfrac{27}{6} = \tfrac92$. <span class="zh">相减：$A = \tfrac{10}{3} - \left(-\tfrac76\right) = \tfrac{20}{6} + \tfrac76 = \tfrac{27}{6} = \tfrac92$。</span></li>
+    </ol>
+    <p><strong>Answer: $\tfrac92$.</strong> <span class="zh"><strong>答案：$\tfrac92$。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="mistakes">8. Common mistakes &middot; 常见错误</h2>
+<ul>
+  <li>
+    Reading the limits from a sketch instead of solving $f(x) = g(x)$.
+    <span class="zh">凭草图读取上下限，而不解 $f(x) = g(x)$。</span>
+  </li>
+  <li>
+    Subtracting in the wrong order, which gives a negative area.
+    <span class="zh">减的顺序反了，得到负面积。</span>
+  </li>
+  <li>
+    Skipping the check of which curve is on top.
+    <span class="zh">不检验哪条曲线在上方。</span>
+  </li>
+  <li>
+    Keeping a squared equation's solutions without checking them in the original.
+    <span class="zh">平方后得到的解不回代原方程检验。</span>
+  </li>
+</ul>
+
+<!-- ===================================================================== -->
+<h2 id="quiz">9. Check yourself &middot; 自测</h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. Which integral gives the area between $y = x$ and $y = x^2$ on $[0,1]$?</p>
+    <p class="zh">1. 下面哪个积分表示 $y = x$ 与 $y = x^2$ 在 $[0,1]$ 上之间的面积？</p>
+    <div class="opts">
+      <button type="button">$\displaystyle\int_0^1 (x^2 - x)\,dx$</button>
+      <button type="button">$\displaystyle\int_0^1 (x - x^2)\,dx$</button>
+      <button type="button">$\displaystyle\int_0^1 (x + x^2)\,dx$</button>
+      <button type="button">$\displaystyle\int_0^1 x\cdot x^2\,dx$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>On $[0,1]$, $x \ge x^2$, so the top minus bottom is $x - x^2$. The other order gives a negative number.
+      <span class="zh">在 $[0,1]$ 上 $x \ge x^2$，所以上方减下方是 $x - x^2$。另一种顺序得到负数。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>2. Where do $y = x + 2$ and $y = x^2$ intersect?</p>
+    <p class="zh">2. $y = x + 2$ 与 $y = x^2$ 在哪里相交？</p>
+    <div class="opts">
+      <button type="button">$x = 0$ and $x = 2$</button>
+      <button type="button">$x = -2$ and $x = 1$</button>
+      <button type="button">$x = 1$ and $x = 2$</button>
+      <button type="button">$x = -1$ and $x = 2$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$x + 2 = x^2$ gives $x^2 - x - 2 = 0$, so $(x-2)(x+1) = 0$.
+      <span class="zh">$x + 2 = x^2$ 得 $x^2 - x - 2 = 0$，所以 $(x-2)(x+1) = 0$。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. What is the area between $y = \sqrt{x}$ (top) and $y = x^2$ (bottom) on $[0,1]$?</p>
+    <p class="zh">3. $y = \sqrt{x}$（上方）与 $y = x^2$（下方）在 $[0,1]$ 上之间的面积是多少？</p>
+    <div class="opts">
+      <button type="button">$\tfrac13$</button>
+      <button type="button">$-\tfrac16$</button>
+      <button type="button">$\tfrac16$</button>
+      <button type="button">$\tfrac23$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\int_0^1 (\sqrt{x} - x^2)\,dx = \tfrac23 - \tfrac13 = \tfrac13$.
+      <span class="zh">$\int_0^1 (\sqrt{x} - x^2)\,dx = \tfrac23 - \tfrac13 = \tfrac13$。</span></p>
+  </div>
+
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="source">Primary source &middot; 主要来源</h2>
+<p class="callout">
+  Read <a href="https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves">OpenStax Calculus Volume 1, Section 6.1: Areas between Curves</a>. Theorem 6.1 states the top-minus-bottom formula, and Example 6.2 finds the intersections first and then sets up the integral, the same steps as Sections 3 to 5 here. Read it after you have tried Section 3.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves">OpenStax Calculus Volume 1，第 6.1 节：Areas between Curves</a>。定理 6.1 给出上方减下方的公式，例题 6.2 先求交点再列积分，步骤与本课第 3 至 5 节相同。请在自己做完第 3 节之后再读。</span>
+</p>
+<p>
+  Reference sheet: <a href="../reference/area-between-curves.html">one-page reference: area between curves</a>.
+</p>
+<p class="zh">参考页：<a href="../reference/area-between-curves.html">两曲线之间面积一页速查表</a>。</p>
+
+<h2 id="next">Next time &middot; 下次课</h2>
+<p>
+  Next topic: Topic 8.5, the area between curves written as functions of $y$. Some regions are easier to measure by slicing horizontally.
+</p>
+<p class="zh">
+  下次课：8.5，以 $y$ 表示的曲线之间的面积。有些区域用水平切片更容易求。
+</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

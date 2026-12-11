@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Area Between Curves (x) / 参考：两曲线之间的面积（以 x 为变量）</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference / 参考页</p>
+<h1>Area Between Curves (x)</h1>
+<p class="zh-sub">两曲线之间的面积（以 $x$ 为变量）</p>
+<p class="lede">From <a href="../lessons/0015-area-between-curves-dx.html">Lesson 0015</a> (Topic 8.4).</p>
+<p class="zh">来自<a href="../lessons/0015-area-between-curves-dx.html">第 0015 课</a>（8.4）。</p>
+
+<h2>Formula <span class="zh-inline">公式</span></h2>
+<div class="display">
+$$A = \int_a^b \bigl[f(x) - g(x)\bigr]\,dx \qquad f(x) \ge g(x) \text{ on } [a,b]$$
+</div>
+<p>Top minus bottom. Same interval $[a,b]$ for both curves.</p>
+<p class="zh">上方减下方。两条曲线取同一区间 $[a,b]$。</p>
+
+<h2>Four steps <span class="zh-inline">四步法</span></h2>
+<ol>
+  <li>Solve $f(x) = g(x)$. These $x$-values are $a$ and $b$. Check each one in the original equation. <span class="zh">解 $f(x) = g(x)$，得到 $a$、$b$，并回代检验。</span></li>
+  <li>Test a point between $a$ and $b$ to see which curve is on top. <span class="zh">在 $a$ 与 $b$ 之间取一点，判断哪条曲线在上方。</span></li>
+  <li>Write $\int_a^b (\text{top} - \text{bottom})\,dx$. <span class="zh">写出 $\int_a^b (\text{上方} - \text{下方})\,dx$。</span></li>
+  <li>Antiderivative, then $F(b) - F(a)$. <span class="zh">求原函数，再算 $F(b) - F(a)$。</span></li>
+</ol>
+
+<h2>Worked forms <span class="zh-inline">例题结果</span></h2>
+<div class="display">
+$$y = x \text{ and } y = x^2 \text{ on } [0,1]: \quad \int_0^1 (x - x^2)\,dx = \tfrac16$$
+</div>
+<div class="display">
+$$y = \sqrt{x} \text{ and } y = x^2 \text{ on } [0,1]: \quad \int_0^1 (\sqrt{x} - x^2)\,dx = \tfrac13$$
+</div>
+<div class="display">
+$$y = x + 2 \text{ and } y = x^2 \text{ on } [-1,2]: \quad \int_{-1}^2 (x + 2 - x^2)\,dx = \tfrac92$$
+</div>
+
+<h2>Traps <span class="zh-inline">陷阱</span></h2>
+<ul>
+  <li>
+    Negative answer: top and bottom are swapped. Area is never negative.
+    <span class="zh">结果为负：上下顺序反了。面积不会是负数。</span>
+  </li>
+  <li>
+    Limits read from a sketch without solving $f = g$.
+    <span class="zh">凭草图定上下限，而没有解 $f = g$。</span>
+  </li>
+  <li>
+    Squaring both sides adds false roots. Check them in the original.
+    <span class="zh">两边平方会引入假根，要回代原方程检验。</span>
+  </li>
+  <li>
+    The top curve changes inside $[a,b]$. Split the integral at the crossing point (Topic 8.6).
+    <span class="zh">区间内上方曲线发生变化：在交点处拆分积分（8.6）。</span>
+  </li>
+</ul>
+
+<footer>
+  Method source: <a href="https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves">OpenStax Calculus Volume 1, Section 6.1</a> &middot; <a class="kp-link" href="knowledge-point-index.html">Knowledge-Point Index 知识点索引</a>. Check results against your course formula sheet.
+  <span class="zh">方法来源：OpenStax Calculus Volume 1，第 6.1 节。请与你们课程的公式表核对。</span>
+</footer>
+
+</body>
+</html>

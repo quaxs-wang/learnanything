@@ -44,6 +44,9 @@
 - [Mr. Bean Calculus: Logistic Growth Differential Equations (YouTube)](https://youtu.be/DaBVapQZ948)
   Video lesson covering carrying capacity ($L$), inflection point maximum growth rate ($L/2$), concavity regimes before and after $L/2$, converting between $kP(1 - P/L)$ and $\frac{k}{L}P(L - P)$ and $rP - kP^2$ ($L = r/k$), and fitting $k$ from rate data. Source transcript used for interactive game `games/half-full-ponds/`.
 
+- [OpenStax Calculus Volume 1, Section 6.1: Areas between Curves](https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves)
+  Open textbook (CC BY-NC-SA). Theorem 6.1 gives $A = \int_a^b [f(x) - g(x)]\,dx$ for $f \ge g$ on $[a,b]$, derived from a Riemann sum of vertical strips. Example 6.2 finds the intersections first to set the limits. Use for: the top-minus-bottom formula and the intersection step. Primary source for lesson 0015 (topic 8.4).
+
 ## Wisdom (Communities)
 
 - None listed yet. Ask the user before adding any.
