@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0017: Washer Method / 第 0017 课：垫圈法</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0017 &middot; Topic 8.11 &middot; about 30 minutes / 大约 30 分钟</p>
+<h1>The Washer Method (Solids with a Hole)</h1>
+<p class="zh-sub">垫圈法（带空心的旋转体）</p>
+<p class="lede">If the region does not touch the axis of rotation, the solid has a hole through its middle. Each slice is then a ring, called a washer. Subtract the inner disc from the outer disc.</p>
+<p class="zh">如果区域不与旋转轴接触，立体中间就有一个孔。此时每个切片是一个环，叫做垫圈。用外圆盘面积减去内圆盘面积。</p>
+
+<nav class="lesson-nav" aria-label="Lesson navigation">
+  <span>&larr; <a href="0016-disc-method.html">Lesson 0016 (Topic 8.9)</a></span>
+  <span>
+    <a href="#step1">1. The hole</a> &middot;
+    <a href="#step2">2. Washer rule</a> &middot;
+    <a href="#step3">3. Worked</a> &middot;
+    <a href="#step4">4. Textbook example</a> &middot;
+    <a href="#step5">5. Practice</a> &middot;
+    <a href="#step6">6. y-axis</a> &middot;
+    <a href="#quiz">Quiz</a> &middot;
+    <a href="#source">Source</a> &middot;
+    <a href="../reference/disc-and-washer.html">Ref Sheet</a>
+  </span>
+</nav>
+
+<div class="callout" id="scope">
+  <p><strong>Scope for this lesson (Topic 8.11) &middot; 本课范围：</strong></p>
+  <ul>
+    <li>Regions between two curves, revolved around the $x$-axis or the $y$-axis, with the inner curve not touching the axis (CHA-5.C.3). <span class="zh">两条曲线之间的区域绕 $x$ 轴或 $y$ 轴旋转，内侧曲线不接触旋转轴（CHA-5.C.3）。</span></li>
+    <li>Rotating around $y = 3$ or $x = -1$ is Topic 8.12. <span class="zh">绕 $y = 3$ 或 $x = -1$ 旋转属于 8.12。</span></li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="step1">1. The hole &middot; 中间的空心</h2>
+<p>
+  Take the region between $y = 2$ (top) and $y = x$ (bottom) on $[0,2]$. The line $y = x$ does not touch the $x$-axis, except at the origin. Spin the region around the $x$-axis.
+</p>
+<p class="zh">取区域：在 $[0,2]$ 上，$y = 2$（上方）与 $y = x$（下方）之间的部分。直线 $y = x$ 除原点外不接触 $x$ 轴。绕 $x$ 轴旋转这个区域。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  Use the disc method from Lesson 0016 with radius $2$. What volume do you get? Does that solid contain the empty space near the $x$-axis?
+</p>
+<p class="zh">用第 0016 课的圆盘法，半径取 $2$。得到什么体积？这个立体是否包含 $x$ 轴附近的空隙？</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <p>$\pi\displaystyle\int_0^2 2^2\,dx = \pi\int_0^2 4\,dx = 8\pi$.</p>
+    <p>This is wrong. The disc rule fills the whole circle of radius $2$, including the hole near the axis. The true solid is smaller, because the hole has no material.</p>
+    <p class="zh">$\pi\displaystyle\int_0^2 2^2\,dx = \pi\int_0^2 4\,dx = 8\pi$。</p>
+    <p class="zh">这是错的。圆盘法把半径为 $2$ 的整个圆都当成实心，包括靠近轴的空隙。真实的立体更小，因为空隙里没有材料。</p>
+  </div>
+</details>
+
+<p>
+  Look at one slice, perpendicular to the $x$-axis at a point $x$. Its outer radius is $2$, from the axis to the top curve. Its inner radius is $x$, from the axis to the bottom curve. The slice is a ring with a hole. This is a washer.
+</p>
+<p class="zh">看垂直于 $x$ 轴、位于 $x$ 处的一个切片。它的外半径是 $2$（轴到上方曲线），内半径是 $x$（轴到下方曲线）。切片是一个带孔的环，这就是垫圈。</p>
+
+<!-- ===================================================================== -->
+<h2 id="step2">2. Washer rule &middot; 垫圈法公式</h2>
+<figure class="diagram">
+<svg id="fig-washer-slice" viewBox="0 0 320 220" role="img" aria-label="Cross-section of a washer: two concentric circles. The outer radius R is marked on the outer circle, and the inner radius r is marked on the inner circle.">
+  <circle cx="160" cy="110" r="90" fill="#2f6b3a" fill-opacity="0.14" stroke="#2f6b3a" stroke-width="2"/>
+  <circle cx="160" cy="110" r="40" fill="#ffffff" stroke="#8a3b12" stroke-width="2"/>
+  <line x1="160" y1="110" x2="250" y2="110" stroke="#1f1f1f" stroke-width="1.5"/>
+  <line x1="160" y1="110" x2="120" y2="110" stroke="#1f1f1f" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="205" y="104" font-size="13" font-family="Georgia, serif" font-style="italic" fill="#1f1f1f">R = f(x)</text>
+  <text x="112" y="104" font-size="13" text-anchor="end" font-family="Georgia, serif" font-style="italic" fill="#8a3b12">r = g(x)</text>
+  <circle cx="160" cy="110" r="2.5" fill="#1f1f1f"/>
+  <text x="160" y="212" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">the axis of rotation is the point at the center, seen end-on</text>
+</svg>
+<figcaption>One slice of the solid, seen end-on. The area is the outer disc minus the inner disc. <span class="zh">立体的一个切片，从端面看。面积等于外圆盘减去内圆盘。</span></figcaption>
+</figure>
+
+<div class="display" id="kp-washer-x">
+$$A(x) = \pi\,\bigl([f(x)]^2 - [g(x)]^2\bigr) \qquad V = \int_a^b \pi\bigl([f(x)]^2 - [g(x)]^2\bigr)\,dx$$
+</div>
+<p class="callout">
+  <strong>Rule.</strong> $f$ is the outer curve (farther from the axis) and $g$ is the inner curve. Square each radius first, then subtract.
+  <span class="zh"><strong>规则。</strong>$f$ 是外侧曲线（离轴远），$g$ 是内侧曲线（离轴近）。先分别平方两个半径，再相减。</span>
+</p>
+<p>
+  Notice what is squared: the radii, not the thickness. Writing $\pi(R - r)^2$ is a common mistake (Section 6).
+</p>
+<p class="zh">注意平方的是半径，而不是厚度。写成 $\pi(R - r)^2$ 是常见错误（见第 6 节）。</p>
+
+<!-- ===================================================================== -->
+<h2 id="step3">3. Worked example &middot; 完整例题</h2>
+<p>Find the volume from Section 1: the region between $y = 2$ (outer) and $y = x$ (inner) on $[0,2]$, revolved around the $x$-axis.</p>
+<p class="zh">求第 1 节的立体体积：在 $[0,2]$ 上，$y = 2$（外侧）与 $y = x$（内侧）之间的区域绕 $x$ 轴旋转。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>Write $[f(x)]^2$ and $[g(x)]^2$, then the integral.</p>
+<p class="zh">写出 $[f(x)]^2$ 和 $[g(x)]^2$，然后列出积分。</p>
+
+<details>
+<summary>Show the worked solution &middot; 显示完整解答</summary>
+<div class="step-box">
+  <ol>
+    <li>
+      <strong>Outer and inner.</strong> On $[0,2]$, $2 \ge x \ge 0$, so $f(x) = 2$ is outer and $g(x) = x$ is inner.
+      <span class="zh"><strong>确定内外。</strong>在 $[0,2]$ 上 $2 \ge x \ge 0$，所以 $f(x) = 2$ 是外侧，$g(x) = x$ 是内侧。</span>
+    </li>
+    <li>
+      <strong>Square.</strong> $[f(x)]^2 = 4$ and $[g(x)]^2 = x^2$.
+      <span class="zh"><strong>平方。</strong>$[f(x)]^2 = 4$，$[g(x)]^2 = x^2$。</span>
+    </li>
+    <li>
+      <strong>Set up.</strong> $V = \displaystyle\int_0^2 \pi\left(4 - x^2\right)\,dx$.
+      <span class="zh"><strong>列式。</strong>$V = \displaystyle\int_0^2 \pi\left(4 - x^2\right)\,dx$。</span>
+    </li>
+    <li>
+      <strong>Antiderivative.</strong> $\displaystyle\int (4 - x^2)\,dx = 4x - \frac{x^3}{3}$.
+      <span class="zh"><strong>原函数。</strong>$\displaystyle\int (4 - x^2)\,dx = 4x - \frac{x^3}{3}$。</span>
+    </li>
+    <li>
+      <strong>Evaluate.</strong> $V = \pi\left[4x - \dfrac{x^3}{3}\right]_0^2 = \pi\left(8 - \dfrac{8}{3}\right) = \dfrac{16\pi}{3}$.
+      <span class="zh"><strong>代入。</strong>$V = \pi\left[4x - \dfrac{x^3}{3}\right]_0^2 = \pi\left(8 - \dfrac{8}{3}\right) = \dfrac{16\pi}{3}$。</span>
+    </li>
+  </ol>
+  <p><strong>Answer: $\dfrac{16\pi}{3}$ cubic units.</strong> This is less than the $8\pi$ from the disc method, as expected. <span class="zh"><strong>答案：$\dfrac{16\pi}{3}$ 立方单位。</strong>比圆盘法的 $8\pi$ 小，符合预期。</span></p>
+</div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step4">4. Textbook example &middot; 教材例题</h2>
+<p>
+  OpenStax Example 6.10: revolve the region between $f(x) = x$ (outer) and $g(x) = \dfrac{1}{x}$ (inner) on $[1,4]$ around the $x$-axis. Read the steps, then check each one.
+</p>
+<p class="zh">OpenStax 例题 6.10：将 $f(x) = x$（外侧）与 $g(x) = \dfrac{1}{x}$（内侧）在 $[1,4]$ 上的区域绕 $x$ 轴旋转。先读步骤，再逐步检验。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>On $[1,4]$, which curve is outer? Test $x = 2$.</p>
+<p class="zh">在 $[1,4]$ 上，哪条曲线在外侧？用 $x = 2$ 检验。</p>
+<details>
+<summary>Show the worked solution &middot; 显示完整解答</summary>
+<div class="step-box">
+  <ol>
+    <li>
+      <strong>Outer.</strong> At $x = 2$: $f = 2$ and $g = \tfrac12$. So $f$ is outer on $[1,4]$.
+      <span class="zh"><strong>外侧。</strong>$x = 2$ 时：$f = 2$，$g = \tfrac12$。所以在 $[1,4]$ 上 $f$ 在外侧。</span>
+    </li>
+    <li>
+      <strong>Set up.</strong> $V = \displaystyle\pi\int_1^4 \left[x^2 - \left(\tfrac1x\right)^2\right]dx = \pi\int_1^4 \left(x^2 - x^{-2}\right)dx$.
+      <span class="zh"><strong>列式。</strong>$V = \displaystyle\pi\int_1^4 \left(x^2 - x^{-2}\right)dx$。</span>
+    </li>
+    <li>
+      <strong>Antiderivative.</strong> $\displaystyle\int x^2\,dx = \frac{x^3}{3}$ and $\displaystyle\int -x^{-2}\,dx = \frac{1}{x}$. So $F(x) = \dfrac{x^3}{3} + \dfrac{1}{x}$.
+      <span class="zh"><strong>原函数。</strong>$\displaystyle\int x^2\,dx = \frac{x^3}{3}$，$\displaystyle\int -x^{-2}\,dx = \frac{1}{x}$。所以 $F(x) = \dfrac{x^3}{3} + \dfrac{1}{x}$。</span>
+    </li>
+    <li>
+      <strong>Evaluate at $4$.</strong> $\dfrac{64}{3} + \dfrac14 = \dfrac{259}{12}$.
+      <span class="zh"><strong>代入 $4$。</strong>$\dfrac{64}{3} + \dfrac14 = \dfrac{259}{12}$。</span>
+    </li>
+    <li>
+      <strong>Evaluate at $1$.</strong> $\dfrac13 + 1 = \dfrac43 = \dfrac{16}{12}$.
+      <span class="zh"><strong>代入 $1$。</strong>$\dfrac13 + 1 = \dfrac43 = \dfrac{16}{12}$。</span>
+    </li>
+    <li>
+      <strong>Subtract.</strong> $\dfrac{259}{12} - \dfrac{16}{12} = \dfrac{243}{12} = \dfrac{81}{4}$, so $V = \dfrac{81\pi}{4}$.
+      <span class="zh"><strong>相减。</strong>$\dfrac{259}{12} - \dfrac{16}{12} = \dfrac{243}{12} = \dfrac{81}{4}$，所以 $V = \dfrac{81\pi}{4}$。</span>
+    </li>
+  </ol>
+  <p><strong>Answer: $\dfrac{81\pi}{4}$ cubic units.</strong> <span class="zh"><strong>答案：$\dfrac{81\pi}{4}$ 立方单位。</strong></span></p>
+</div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step5">5. Practice &middot; 练习</h2>
+<p>Find the volume made by revolving the region between $y = x$ (outer) and $y = x^2$ (inner) on $[0,1]$ around the $x$-axis.</p>
+<p class="zh">求在 $[0,1]$ 上，$y = x$（外侧）与 $y = x^2$（内侧）之间的区域绕 $x$ 轴旋转形成的体积。</p>
+<p class="step">Try first &middot; 先自己想</p>
+<p>Check first that $x \ge x^2$ on $[0,1]$. Then square each radius and subtract.</p>
+<p class="zh">先检验在 $[0,1]$ 上 $x \ge x^2$。然后分别平方两个半径再相减。</p>
+<details>
+  <summary>Show the solution &middot; 显示解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>Check: at $x = \tfrac12$, $\tfrac12 \ge \tfrac14$. So $y = x$ is outer. <span class="zh">检验：$x = \tfrac12$ 时，$\tfrac12 \ge \tfrac14$，所以 $y = x$ 在外侧。</span></li>
+      <li>Squares: $[f]^2 = x^2$ and $[g]^2 = x^4$. <span class="zh">平方：$[f]^2 = x^2$，$[g]^2 = x^4$。</span></li>
+      <li>Set up: $V = \displaystyle\pi\int_0^1 \left(x^2 - x^4\right)dx$. <span class="zh">列式：$V = \displaystyle\pi\int_0^1 \left(x^2 - x^4\right)dx$。</span></li>
+      <li>Evaluate: $\pi\left[\dfrac{x^3}{3} - \dfrac{x^5}{5}\right]_0^1 = \pi\left(\dfrac13 - \dfrac15\right) = \dfrac{2\pi}{15}$. <span class="zh">代入：$\pi\left[\dfrac{x^3}{3} - \dfrac{x^5}{5}\right]_0^1 = \pi\left(\dfrac13 - \dfrac15\right) = \dfrac{2\pi}{15}$。</span></li>
+    </ol>
+    <p><strong>Answer: $\dfrac{2\pi}{15}$.</strong> <span class="zh"><strong>答案：$\dfrac{2\pi}{15}$。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step6">6. Revolving around the $y$-axis &middot; 绕 $y$ 轴旋转</h2>
+<p>
+  Around the $y$-axis, slices are horizontal and the radii are distances from the $y$-axis, written as functions of $y$. Outer radius $R(y)$ is the farther curve; inner radius $r(y)$ is the nearer one.
+</p>
+<p class="zh">绕 $y$ 轴旋转时，切片是水平的，半径是到 $y$ 轴的距离，用 $y$ 的函数表示。外半径 $R(y)$ 是较远的曲线，内半径 $r(y)$ 是较近的曲线。</p>
+
+<div class="display" id="kp-washer-y">
+$$V = \int_c^d \pi\bigl([R(y)]^2 - [r(y)]^2\bigr)\,dy$$
+</div>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>Region: between $x = 2$ (outer) and $x = 1$ (inner) for $0 \le y \le 3$. Revolve it around the $y$-axis. Find the volume.</p>
+<p class="zh">区域：在 $x = 2$（外侧）与 $x = 1$（内侧）之间，$0 \le y \le 3$。绕 $y$ 轴旋转。求体积。</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <p>$R = 2$ and $r = 1$, so $V = \pi\displaystyle\int_0^3 (4 - 1)\,dy = \pi\int_0^3 3\,dy = 9\pi$.</p>
+    <p class="zh">$R = 2$，$r = 1$，所以 $V = \pi\displaystyle\int_0^3 (4 - 1)\,dy = \pi\int_0^3 3\,dy = 9\pi$。</p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="mistakes">7. Common mistakes &middot; 常见错误</h2>
+<ul>
+  <li>
+    Squaring the thickness, $\pi(R-r)^2$, instead of squaring each radius, $\pi(R^2 - r^2)$.
+    <span class="zh">平方的是厚度 $\pi(R-r)^2$，而不是分别平方半径 $\pi(R^2 - r^2)$。</span>
+  </li>
+  <li>
+    Subtracting in the wrong order. Inner minus outer gives a negative volume.
+    <span class="zh">减的顺序反了。内减外会得到负的体积。</span>
+  </li>
+  <li>
+    Using the disc method when the region has a gap from the axis. That fills the hole.
+    <span class="zh">区域与轴之间有空隙时却用圆盘法，这样会把空心当成实心。</span>
+  </li>
+  <li>
+    Forgetting that the radius is measured from the axis, not from $y = 0$ or $x = 0$. This matters once the axis moves (Topic 8.12).
+    <span class="zh">忘记半径是从旋转轴量起的，而不是从 $y=0$ 或 $x=0$ 量起。轴移动后这一点很重要（8.12）。</span>
+  </li>
+</ul>
+
+<!-- ===================================================================== -->
+<h2 id="quiz">8. Check yourself &middot; 自测</h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="0">
+    <p>1. Region between $y = 2$ (outer) and $y = x$ (inner) on $[0,2]$, rotated around the $x$-axis. Which integral gives the volume?</p>
+    <p class="zh">1. 在 $[0,2]$ 上，$y = 2$（外侧）与 $y = x$（内侧）之间的区域绕 $x$ 轴旋转。哪个积分给出体积？</p>
+    <div class="opts">
+      <button type="button">$\displaystyle\pi\int_0^2 (4 - x^2)\,dx$</button>
+      <button type="button">$\displaystyle\pi\int_0^2 (2 - x)^2\,dx$</button>
+      <button type="button">$\displaystyle\pi\int_0^2 (4 - x)\,dx$</button>
+      <button type="button">$\displaystyle\pi\int_0^2 (x^2 - 4)\,dx$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The outer radius is $2$ and the inner radius is $x$. Square each one: $4 - x^2$.
+      <span class="zh">外半径是 $2$，内半径是 $x$。分别平方：$4 - x^2$。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>2. Region between $y = x$ (outer) and $y = x^2$ (inner) on $[0,1]$, rotated around the $x$-axis. What is the volume?</p>
+    <p class="zh">2. 在 $[0,1]$ 上，$y = x$（外侧）与 $y = x^2$（内侧）之间的区域绕 $x$ 轴旋转，体积是多少？</p>
+    <div class="opts">
+      <button type="button">$\tfrac{2\pi}{3}$</button>
+      <button type="button">$\tfrac{\pi}{15}$</button>
+      <button type="button">$\tfrac{2\pi}{15}$</button>
+      <button type="button">$\tfrac{8\pi}{15}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\pi\int_0^1 (x^2 - x^4)\,dx = \pi\left(\tfrac13 - \tfrac15\right) = \tfrac{2\pi}{15}$.
+      <span class="zh">$\pi\int_0^1 (x^2 - x^4)\,dx = \pi\left(\tfrac13 - \tfrac15\right) = \tfrac{2\pi}{15}$。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>3. Which expression is the area of a washer with outer radius $R$ and inner radius $r$?</p>
+    <p class="zh">3. 外半径为 $R$、内半径为 $r$ 的垫圈，面积是哪个表达式？</p>
+    <div class="opts">
+      <button type="button">$\pi(R - r)^2$</button>
+      <button type="button">$\pi(R^2 - r^2)$</button>
+      <button type="button">$\pi(R^2 + r^2)$</button>
+      <button type="button">$\pi R^2 - r$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The washer is the outer disc minus the inner disc: $\pi R^2 - \pi r^2 = \pi(R^2 - r^2)$.
+      <span class="zh">垫圈 = 外圆盘减内圆盘：$\pi R^2 - \pi r^2 = \pi(R^2 - r^2)$。</span></p>
+  </div>
+
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="source">Primary source &middot; 主要来源</h2>
+<p class="callout">
+  Read <a href="https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing">OpenStax Calculus Volume 1, Section 6.2: Determining Volumes by Slicing</a>, the part "The Washer Method" (formula 6.5), Example 6.10, and the y-axis rule for washers. Read it after you have tried Sections 1 to 3.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing">OpenStax Calculus Volume 1，第 6.2 节：Determining Volumes by Slicing</a> 中的 "The Washer Method"（公式 6.5）、例题 6.10，以及垫圈法绕 $y$ 轴的规则。请在自己做完第 1 至 3 节之后再读。</span>
+</p>
+<p>
+  Reference sheet: <a href="../reference/disc-and-washer.html">one-page reference: disc and washer methods</a>.
+</p>
+<p class="zh">参考页：<a href="../reference/disc-and-washer.html">圆盘法与垫圈法一页速查表</a>。</p>
+
+<h2 id="next">Next time &middot; 下次课</h2>
+<p>
+  Next: the axis moves. Topics 8.10 and 8.12 cover rotation around lines such as $y = 3$ or $x = -1$. The radius changes, but the rule stays the same.
+</p>
+<p class="zh">下次课：轴会移动。8.10 与 8.12 讨论绕 $y = 3$ 或 $x = -1$ 等直线旋转。半径会改变，但公式形式不变。</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

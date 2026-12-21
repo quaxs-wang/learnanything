@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0016: Disc Method / 第 0016 课：圆盘法</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0016 &middot; Topic 8.9 &middot; about 30 minutes / 大约 30 分钟</p>
+<h1>The Disc Method (Solids of Revolution)</h1>
+<p class="zh-sub">圆盘法（旋转体）</p>
+<p class="lede">When a region spins around an axis, each slice across the axis is a flat disc. Find the area of one disc, then add up all the discs with an integral.</p>
+<p class="zh">区域绕一条轴旋转时，垂直于轴的每个切片都是一个扁平的圆盘。先求一个圆盘的面积，再用定积分把所有圆盘加起来。</p>
+
+<nav class="lesson-nav" aria-label="Lesson navigation">
+  <span>&larr; <a href="0015-area-between-curves-dx.html">Lesson 0015 (Topic 8.4)</a></span>
+  <span>
+    <a href="#step1">1. Review</a> &middot;
+    <a href="#step2">2. Area is not volume</a> &middot;
+    <a href="#step3">3. Disc rule</a> &middot;
+    <a href="#step4">4. Worked</a> &middot;
+    <a href="#step5">5. Practice</a> &middot;
+    <a href="#step6">6. y-axis</a> &middot;
+    <a href="#quiz">Quiz</a> &middot;
+    <a href="#source">Source</a> &middot;
+    <a href="../reference/disc-and-washer.html">Ref Sheet</a>
+  </span>
+</nav>
+
+<div class="callout" id="scope">
+  <p><strong>Scope for this lesson (Topic 8.9) &middot; 本课范围：</strong></p>
+  <ul>
+    <li>Regions with one edge on the axis of rotation, spun around the $x$-axis or the $y$-axis (CHA-5.C.1). <span class="zh">区域的一边在旋转轴上，绕 $x$ 轴或 $y$ 轴旋转（CHA-5.C.1）。</span></li>
+    <li>Other axes, such as $y = 3$ or $x = -1$, come in Topic 8.10. <span class="zh">绕其他直线旋转（如 $y = 3$）属于 8.10。</span></li>
+    <li>A hole in the solid needs the washer method, the next lesson (0017). <span class="zh">有空心的立体用垫圈法，见下一课（0017）。</span></li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="step1">1. Review &middot; 复习</h2>
+<p>
+  Lesson 0015 found areas by adding thin strips. Unit 6 found volumes of solids by adding thin slices. Warm up with the area you already know how to get.
+</p>
+<p class="zh">第 0015 课用细竖条求面积。第 6 单元用细切片求立体的体积。先热身：算一个你已经会的面积。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>Compute $\displaystyle\int_0^4 \sqrt{x}\,dx$.</p>
+<p class="zh">计算 $\displaystyle\int_0^4 \sqrt{x}\,dx$。</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <ol>
+      <li>Rewrite: $\sqrt{x} = x^{1/2}$. <span class="zh">改写：$\sqrt{x} = x^{1/2}$。</span></li>
+      <li>Antiderivative: $\displaystyle\frac{x^{3/2}}{3/2} = \tfrac23 x^{3/2}$. <span class="zh">原函数：$\displaystyle\frac{x^{3/2}}{3/2} = \tfrac23 x^{3/2}$。</span></li>
+      <li>Evaluate: $\tfrac23 \cdot 4^{3/2} - 0 = \tfrac23 \cdot 8 = \tfrac{16}{3}$. <span class="zh">代入：$\tfrac23 \cdot 4^{3/2} - 0 = \tfrac23 \cdot 8 = \tfrac{16}{3}$。</span></li>
+    </ol>
+    <p>The answer is $\tfrac{16}{3}$ square units. <span class="zh">答案是 $\tfrac{16}{3}$ 平方单位。</span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step2">2. Area is not volume &middot; 面积不是体积</h2>
+<p>
+  Take the region under $y = \sqrt{x}$ on $[0,4]$, the one you just integrated. Spin it around the $x$-axis. It sweeps out a bowl-shaped solid.
+</p>
+<p class="zh">取刚才积分过的区域：$y = \sqrt{x}$ 在 $[0,4]$ 上与 $x$ 轴之间的部分。绕 $x$ 轴旋转，它扫出一个碗形的立体。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  Is $\tfrac{16}{3}$ the volume of that solid? Think about the units. Then describe one slice of the solid, perpendicular to the $x$-axis. What shape is it?
+</p>
+<p class="zh">$\tfrac{16}{3}$ 是这个立体的体积吗？想一想单位。然后描述一个垂直于 $x$ 轴的切片，它是什么形状？</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <p>No. $\tfrac{16}{3}$ is a flat area, measured in square units. A solid needs cubic units.</p>
+    <p>Each slice is a disc: a circle of radius $\sqrt{x}$. Its area is $\pi(\sqrt{x})^2 = \pi x$.</p>
+    <p class="zh">不是。$\tfrac{16}{3}$ 是平面面积，单位是平方单位。立体需要立方单位。</p>
+    <p class="zh">每个切片都是圆盘：半径为 $\sqrt{x}$ 的圆。面积是 $\pi(\sqrt{x})^2 = \pi x$。</p>
+  </div>
+</details>
+
+<p>
+  So the old method gives the area of a flat region. It does not give the volume of the solid. Each slice is a disc, so the new idea is to find the area of one disc and then add the discs up.
+</p>
+<p class="zh">所以旧方法求的是平面区域的面积，不是立体的体积。每个切片是圆盘，新思路是：先求一个圆盘的面积，再把所有圆盘加起来。</p>
+
+<!-- ===================================================================== -->
+<h2 id="step3">3. The disc rule &middot; 圆盘法公式</h2>
+<p>
+  Slice the solid perpendicular to the $x$-axis, at a point $x$. The slice is a disc whose radius is the distance from the axis to the curve. For $y = f(x)$, that radius is $f(x)$.
+</p>
+<p class="zh">沿垂直于 $x$ 轴的方向在点 $x$ 处切开立体。切片是一个圆盘，半径是轴到曲线的距离。对于 $y = f(x)$，半径就是 $f(x)$。</p>
+
+<div class="display" id="kp-disc-x">
+$$A(x) = \pi\,[f(x)]^2 \qquad V = \int_a^b \pi\,[f(x)]^2\,dx$$
+</div>
+<p class="callout">
+  <strong>Rule.</strong> Use $\pi r^2$ with $r = f(x)$. The disc area is $\pi[f(x)]^2$, not $\pi f(x)$.
+  <span class="zh"><strong>规则。</strong>用 $\pi r^2$，其中 $r = f(x)$。圆盘面积是 $\pi[f(x)]^2$，不是 $\pi f(x)$。</span>
+</p>
+<p>
+  The rule needs $f$ to be continuous and nonnegative on $[a,b]$, and the region to lie between the curve and the $x$-axis. OpenStax calls this rule (6.3) and derives it with the slicing method from Lesson 0015's strip idea.
+</p>
+<p class="zh">该公式要求 $f$ 在 $[a,b]$ 上连续且非负，并且区域位于曲线与 $x$ 轴之间。OpenStax 把它记为公式 (6.3)，并用上一节的切片法推出。</p>
+
+<!-- ===================================================================== -->
+<h2 id="step4">4. Worked example &middot; 完整例题</h2>
+<p>Find the volume of the solid from Section 2: $y = \sqrt{x}$ on $[0,4]$, revolved around the $x$-axis.</p>
+<p class="zh">求第 2 节的立体体积：$y = \sqrt{x}$ 在 $[0,4]$ 上绕 $x$ 轴旋转。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>Write the integral. Which function goes inside the brackets, and what is the square of it?</p>
+<p class="zh">写出积分。括号里放哪个函数？它的平方是什么？</p>
+
+<details>
+<summary>Show the worked solution &middot; 显示完整解答</summary>
+<div class="step-box">
+  <ol>
+    <li>
+      <strong>Radius.</strong> $f(x) = \sqrt{x}$, so $r = \sqrt{x}$.
+      <span class="zh"><strong>半径。</strong>$f(x) = \sqrt{x}$，所以 $r = \sqrt{x}$。</span>
+    </li>
+    <li>
+      <strong>Square the radius.</strong> $[f(x)]^2 = (\sqrt{x})^2 = x$.
+      <span class="zh"><strong>平方半径。</strong>$[f(x)]^2 = (\sqrt{x})^2 = x$。</span>
+    </li>
+    <li>
+      <strong>Set up.</strong> $V = \displaystyle\int_0^4 \pi x\,dx$.
+      <span class="zh"><strong>列式。</strong>$V = \displaystyle\int_0^4 \pi x\,dx$。</span>
+    </li>
+    <li>
+      <strong>Antiderivative.</strong> $\displaystyle\int \pi x\,dx = \pi\cdot\frac{x^2}{2}$.
+      <span class="zh"><strong>原函数。</strong>$\displaystyle\int \pi x\,dx = \pi\cdot\frac{x^2}{2}$。</span>
+    </li>
+    <li>
+      <strong>Evaluate.</strong> $V = \pi\left[\dfrac{x^2}{2}\right]_0^4 = \pi\left(\dfrac{16}{2} - 0\right) = 8\pi$.
+      <span class="zh"><strong>代入。</strong>$V = \pi\left[\dfrac{x^2}{2}\right]_0^4 = \pi\left(\dfrac{16}{2} - 0\right) = 8\pi$。</span>
+    </li>
+  </ol>
+  <p><strong>Answer: $8\pi$ cubic units.</strong> <span class="zh"><strong>答案：$8\pi$ 立方单位。</strong></span></p>
+</div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step5">5. Practice &middot; 练习</h2>
+<p>Find the volume of the solid made by revolving $y = x^2$ on $[0,2]$ around the $x$-axis.</p>
+<p class="zh">求 $y = x^2$ 在 $[0,2]$ 上绕 $x$ 轴旋转形成的立体体积。</p>
+<p class="step">Try first &middot; 先自己想</p>
+<p>Find the radius, square it, and integrate. Check your answer against the steps above.</p>
+<p class="zh">先求半径，再平方，然后积分。对照上面的步骤检查。</p>
+<details>
+  <summary>Show the solution &middot; 显示解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>Radius: $r = x^2$, so $r^2 = x^4$. <span class="zh">半径：$r = x^2$，所以 $r^2 = x^4$。</span></li>
+      <li>Set up: $V = \displaystyle\int_0^2 \pi x^4\,dx$. <span class="zh">列式：$V = \displaystyle\int_0^2 \pi x^4\,dx$。</span></li>
+      <li>Antiderivative: $\pi\dfrac{x^5}{5}$. <span class="zh">原函数：$\pi\dfrac{x^5}{5}$。</span></li>
+      <li>Evaluate: $\pi\left(\dfrac{32}{5} - 0\right) = \dfrac{32\pi}{5}$. <span class="zh">代入：$\pi\left(\dfrac{32}{5} - 0\right) = \dfrac{32\pi}{5}$。</span></li>
+    </ol>
+    <p><strong>Answer: $\dfrac{32\pi}{5}$.</strong> <span class="zh"><strong>答案：$\dfrac{32\pi}{5}$。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step6">6. Revolving around the $y$-axis &middot; 绕 $y$ 轴旋转</h2>
+<p>
+  When the axis is the $y$-axis, the slices run perpendicular to it, so they are horizontal. Each disc's radius is the distance from the $y$-axis, which is $x$. Write $x$ as a function of $y$ and integrate in $y$.
+</p>
+<p class="zh">绕 $y$ 轴旋转时，切片垂直于 $y$ 轴，所以是水平的。每个圆盘的半径是到 $y$ 轴的距离，也就是 $x$。把 $x$ 写成 $y$ 的函数，然后对 $y$ 积分。</p>
+
+<div class="display" id="kp-disc-y">
+$$V = \int_c^d \pi\,[x(y)]^2\,dy$$
+</div>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  Region: between the $y$-axis ($x = 0$) and the curve $x = \sqrt{y}$, for $0 \le y \le 2$. Revolve it around the $y$-axis. What is the radius of one disc? Then find the volume.
+</p>
+<p class="zh">区域：在 $y$ 轴（$x = 0$）与曲线 $x = \sqrt{y}$ 之间，$0 \le y \le 2$。绕 $y$ 轴旋转。一个圆盘的半径是多少？然后求体积。</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <ol>
+      <li>Radius: $r = x = \sqrt{y}$, so $r^2 = y$. <span class="zh">半径：$r = x = \sqrt{y}$，所以 $r^2 = y$。</span></li>
+      <li>Set up: $V = \displaystyle\int_0^2 \pi y\,dy$. <span class="zh">列式：$V = \displaystyle\int_0^2 \pi y\,dy$。</span></li>
+      <li>Evaluate: $\pi\left[\dfrac{y^2}{2}\right]_0^2 = \pi\left(2 - 0\right) = 2\pi$. <span class="zh">代入：$\pi\left[\dfrac{y^2}{2}\right]_0^2 = \pi(2 - 0) = 2\pi$。</span></li>
+    </ol>
+    <p><strong>Answer: $2\pi$ cubic units.</strong> <span class="zh"><strong>答案：$2\pi$ 立方单位。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="mistakes">7. Common mistakes &middot; 常见错误</h2>
+<ul>
+  <li>
+    Using $\pi f(x)$ instead of $\pi[f(x)]^2$.
+    <span class="zh">用 $\pi f(x)$ 代替 $\pi[f(x)]^2$。</span>
+  </li>
+  <li>
+    Using $x = \sqrt{y}$ when the axis is the $x$-axis. Revolving around the $x$-axis always uses $y = f(x)$.
+    <span class="zh">绕 $x$ 轴时却用 $x = \sqrt{y}$。绕 $x$ 轴时总是用 $y = f(x)$。</span>
+  </li>
+  <li>
+    Forgetting the $\pi$, or writing square units for a solid.
+    <span class="zh">漏掉 $\pi$，或者给立体写平方单位。</span>
+  </li>
+  <li>
+    Measuring the radius from the wrong line. The radius is always the distance to the axis of rotation.
+    <span class="zh">半径量错了直线。半径永远是到旋转轴的距离。</span>
+  </li>
+</ul>
+
+<!-- ===================================================================== -->
+<h2 id="quiz">8. Check yourself &middot; 自测</h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. Region: $y = x^2$ rotated around the $x$-axis. Which expression is the area of one disc at $x$?</p>
+    <p class="zh">1. 区域：$y = x^2$ 绕 $x$ 轴旋转。在 $x$ 处，一个圆盘的面积是哪个表达式？</p>
+    <div class="opts">
+      <button type="button">$\pi x^2$</button>
+      <button type="button">$\pi x^4$</button>
+      <button type="button">$2\pi x^2$</button>
+      <button type="button">$\pi x^3$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The radius is $x^2$. Its square is $x^4$, so the disc area is $\pi x^4$.
+      <span class="zh">半径是 $x^2$，平方是 $x^4$，所以圆盘面积是 $\pi x^4$。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>2. What is the volume of $y = \sqrt{x}$ on $[0,4]$ rotated around the $x$-axis?</p>
+    <p class="zh">2. $y = \sqrt{x}$ 在 $[0,4]$ 上绕 $x$ 轴旋转，体积是多少？</p>
+    <div class="opts">
+      <button type="button">$\tfrac{16\pi}{3}$</button>
+      <button type="button">$4\pi$</button>
+      <button type="button">$16\pi$</button>
+      <button type="button">$8\pi$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$V = \pi\int_0^4 x\,dx = \pi\left[\tfrac{x^2}{2}\right]_0^4 = 8\pi$.
+      <span class="zh">$V = \pi\int_0^4 x\,dx = \pi\left[\tfrac{x^2}{2}\right]_0^4 = 8\pi$。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. Region: between $x = 0$ and $x = \sqrt{y}$, for $0 \le y \le 2$, rotated around the $y$-axis. Which integral gives the volume?</p>
+    <p class="zh">3. 区域：在 $x = 0$ 与 $x = \sqrt{y}$ 之间，$0 \le y \le 2$，绕 $y$ 轴旋转。哪个积分给出体积？</p>
+    <div class="opts">
+      <button type="button">$\displaystyle\pi\int_0^2 y\,dy$</button>
+      <button type="button">$\displaystyle\pi\int_0^2 \sqrt{y}\,dy$</button>
+      <button type="button">$\displaystyle\pi\int_0^2 y^2\,dy$</button>
+      <button type="button">$\displaystyle 2\pi\int_0^2 \sqrt{y}\,dy$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>The radius is $x = \sqrt{y}$. Squaring gives $y$, so the integrand is $\pi y$.
+      <span class="zh">半径是 $x = \sqrt{y}$，平方得 $y$，所以被积函数是 $\pi y$。</span></p>
+  </div>
+
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="source">Primary source &middot; 主要来源</h2>
+<p class="callout">
+  Read <a href="https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing">OpenStax Calculus Volume 1, Section 6.2: Determining Volumes by Slicing</a>, the parts "The Disk Method" (Rule, formula 6.3) and Examples 6.8 and 6.9. Read it after you have tried Sections 2 to 4.
+  <span class="zh">请阅读 <a href="https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing">OpenStax Calculus Volume 1，第 6.2 节：Determining Volumes by Slicing</a> 中的 "The Disk Method"（公式 6.3）以及例题 6.8 和 6.9。请在自己做完第 2 至 4 节之后再读。</span>
+</p>
+<p>
+  Reference sheet: <a href="../reference/disc-and-washer.html">one-page reference: disc and washer methods</a>.
+</p>
+<p class="zh">参考页：<a href="../reference/disc-and-washer.html">圆盘法与垫圈法一页速查表</a>。</p>
+
+<h2 id="next">Next time &middot; 下次课</h2>
+<p>
+  Next: Lesson 0017, the washer method. A region that does not touch the axis leaves a hole, and the disc rule must be changed to handle it.
+</p>
+<p class="zh">下次课：第 0017 课，垫圈法。区域与旋转轴之间有空隙时会留下空心，需要修改圆盘法来处理。</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

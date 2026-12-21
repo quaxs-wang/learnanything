@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Disc and Washer Methods / 参考：圆盘法与垫圈法</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference / 参考页</p>
+<h1>Disc and Washer Methods</h1>
+<p class="zh-sub">圆盘法与垫圈法</p>
+<p class="lede">From <a href="../lessons/0016-disc-method.html">Lesson 0016</a> (Topic 8.9) and <a href="../lessons/0017-washer-method.html">Lesson 0017</a> (Topic 8.11).</p>
+<p class="zh">来自<a href="../lessons/0016-disc-method.html">第 0016 课</a>（8.9）和<a href="../lessons/0017-washer-method.html">第 0017 课</a>（8.11）。</p>
+
+<h2>Disc method <span class="zh-inline">圆盘法</span></h2>
+<div class="display">
+$$\text{Around the } x\text{-axis: }\quad V = \int_a^b \pi\,[f(x)]^2\,dx$$
+$$\text{Around the } y\text{-axis: }\quad V = \int_c^d \pi\,[x(y)]^2\,dy$$
+</div>
+<p>Radius = distance from the axis to the curve. Square the radius, then multiply by $\pi$.</p>
+<p class="zh">半径 = 轴到曲线的距离。先平方半径，再乘 $\pi$。</p>
+
+<h2>Washer method <span class="zh-inline">垫圈法</span></h2>
+<div class="display">
+$$\text{Around the } x\text{-axis: }\quad V = \int_a^b \pi\bigl([f(x)]^2 - [g(x)]^2\bigr)\,dx$$
+$$\text{Around the } y\text{-axis: }\quad V = \int_c^d \pi\bigl([R(y)]^2 - [r(y)]^2\bigr)\,dy$$
+</div>
+<p>Outer radius $f$ (or $R$) minus inner radius $g$ (or $r$). Square each radius first, then subtract.</p>
+<p class="zh">外半径 $f$（或 $R$）减内半径 $g$（或 $r$）。先分别平方，再相减。</p>
+
+<h2>Which method? <span class="zh-inline">用哪种方法？</span></h2>
+<ol>
+  <li>Does the region touch the axis of rotation? Yes: disc. No (there is a gap): washer. <span class="zh">区域是否接触旋转轴？接触：圆盘法。不接触（有空隙）：垫圈法。</span></li>
+  <li>Are the slices perpendicular to the $x$-axis or the $y$-axis? Write the radii in terms of that variable. <span class="zh">切片垂直于 $x$ 轴还是 $y$ 轴？把半径写成该变量的函数。</span></li>
+  <li>Is the answer positive? If not, the outer and inner radii were swapped. <span class="zh">答案是否为正？若为负，说明外、内半径调换了。</span></li>
+</ol>
+
+<h2>Checked results <span class="zh-inline">已验算结果</span></h2>
+<div class="display">
+$$y = \sqrt{x},\ [0,4],\ x\text{-axis (disc)}: \quad \pi\int_0^4 x\,dx = 8\pi$$
+$$y = x^2,\ [0,2],\ x\text{-axis (disc)}: \quad \pi\int_0^2 x^4\,dx = \tfrac{32\pi}{5}$$
+$$x = \sqrt{y},\ [0,2],\ y\text{-axis (disc)}: \quad \pi\int_0^2 y\,dy = 2\pi$$
+$$y = 2 \text{ outer},\ y = x \text{ inner},\ [0,2],\ x\text{-axis (washer)}: \quad \pi\int_0^2 (4 - x^2)\,dx = \tfrac{16\pi}{3}$$
+$$y = x \text{ outer},\ y = x^2 \text{ inner},\ [0,1],\ x\text{-axis (washer)}: \quad \pi\int_0^1 (x^2 - x^4)\,dx = \tfrac{2\pi}{15}$$
+$$y = x \text{ outer},\ y = 1/x \text{ inner},\ [1,4],\ x\text{-axis (washer)}: \quad \pi\int_1^4 (x^2 - x^{-2})\,dx = \tfrac{81\pi}{4}$$
+</div>
+
+<h2>Traps <span class="zh-inline">陷阱</span></h2>
+<ul>
+  <li>
+    Area ($\int f\,dx$) is not volume. Volume needs $\pi$ and a squared radius.
+    <span class="zh">面积（$\int f\,dx$）不是体积。体积需要 $\pi$ 和平方后的半径。</span>
+  </li>
+  <li>
+    Writing $\pi(R-r)^2$ for a washer. Square the radii, not the thickness.
+    <span class="zh">把垫圈写成 $\pi(R-r)^2$。要平方半径，而不是厚度。</span>
+  </li>
+  <li>
+    Using the disc method with a gap. That counts the hole as solid.
+    <span class="zh">有空隙时用圆盘法，会把空心算成实心。</span>
+  </li>
+  <li>
+    Revolving around the $y$-axis but integrating in $x$. Write the radius as a function of $y$ and integrate in $y$.
+    <span class="zh">绕 $y$ 轴旋转却对 $x$ 积分。要把半径写成 $y$ 的函数，并对 $y$ 积分。</span>
+  </li>
+</ul>
+
+<footer>
+  Method source: <a href="https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing">OpenStax Calculus Volume 1, Section 6.2</a>. Check results against your course formula sheet.
+  <span class="zh">方法来源：OpenStax Calculus Volume 1，第 6.2 节。请与你们课程的公式表核对。</span>
+</footer>
+
+</body>
+</html>

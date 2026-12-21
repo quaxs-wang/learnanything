@@ -47,6 +47,9 @@
 - [OpenStax Calculus Volume 1, Section 6.1: Areas between Curves](https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves)
   Open textbook (CC BY-NC-SA). Theorem 6.1 gives $A = \int_a^b [f(x) - g(x)]\,dx$ for $f \ge g$ on $[a,b]$, derived from a Riemann sum of vertical strips. Example 6.2 finds the intersections first to set the limits. Use for: the top-minus-bottom formula and the intersection step. Primary source for lesson 0015 (topic 8.4).
 
+- [OpenStax Calculus Volume 1, Section 6.2: Determining Volumes by Slicing](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing)
+  Open textbook (CC BY-NC-SA). Covers the slicing method, the disk method (formula 6.3, Examples 6.8 and 6.9, y-axis rule), and the washer method (formula 6.5, Example 6.10, y-axis rule). Use for: disc and washer rules and worked examples. Primary source for lessons 0016 (topic 8.9) and 0017 (topic 8.11).
+
 ## Wisdom (Communities)
 
 - None listed yet. Ask the user before adding any.
