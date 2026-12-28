@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0020: Integrating Vector Functions and Planar Motion / 第 0020 课：向量值函数的积分与平面运动</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0020 &middot; Topics 9.5&ndash;9.6 &middot; about 30 minutes / 大约 30 分钟</p>
+<h1>Integrating Vector Functions and Planar Motion</h1>
+<p class="zh-sub">向量值函数的积分与平面运动</p>
+<p class="lede">Lesson 0019 took position to velocity and acceleration by differentiating each component. Now run it backward: from acceleration to velocity to position, one component at a time. Then ask two questions about a moving point: where did it end up, and how far did it travel?</p>
+<p class="zh">第 0019 课把位置求导得到速度和加速度。现在反过来：从加速度到速度再到位置，每次处理一个分量。然后问动点两个问题：它最后到了哪里？它一共走了多远？</p>
+
+<nav class="lesson-nav" aria-label="Lesson navigation">
+  <span>&larr; <a href="0019-parametric-arc-length-and-vectors.html">Lesson 0019 (Topics 9.3&ndash;9.4)</a></span>
+  <span>
+    <a href="#step1">1. Undo a derivative</a> &middot;
+    <a href="#step2">2. Component by component</a> &middot;
+    <a href="#step3">3. Displacement</a> &middot;
+    <a href="#step4">4. Distance vs displacement</a> &middot;
+    <a href="#step5">5. Speeding up?</a> &middot;
+    <a href="#quiz">Quiz</a> &middot;
+    <a href="#source">Source</a> &middot;
+    <a href="../reference/parametric-and-vectors.html">Ref Sheet</a>
+  </span>
+</nav>
+
+<div class="callout" id="scope">
+  <p><strong>Scope for this lesson (Topics 9.5 and 9.6) &middot; 本课范围：</strong></p>
+  <ul>
+    <li>Find $\vec r(t)$ from $\vec v(t)$ or $\vec a(t)$ and a given value, by integrating each component (FUN-8.A.1). <span class="zh">已知 $\vec v(t)$ 或 $\vec a(t)$ 及某时刻的值，逐分量积分求 $\vec r(t)$（FUN-8.A.1）。</span></li>
+    <li>Displacement as $\int v\,dt$, total distance as $\int \|\vec v\|\,dt$, and whether speed is increasing (FUN-8.B.1, FUN-8.B.2). <span class="zh">位移为 $\int \vec v\,dt$，路程为 $\int \|\vec v\|\,dt$，以及速率是增还是减（FUN-8.B.1、FUN-8.B.2）。</span></li>
+    <li>Tangential and normal components of acceleration are outside the AP BC scope. Skip them. <span class="zh">切向与法向加速度分量不在 AP BC 范围内，跳过。</span></li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="step1">1. Undo a derivative &middot; 反过来：还原导数</h2>
+<p>
+  In Unit 6 you undid a derivative with an antiderivative. In Lesson 0008 you saw that a differential equation needs a starting value to pick out one answer. The same is true here. Start with a question that has no single answer.
+</p>
+<p class="zh">第 6 单元你用原函数还原了导数。第 0008 课你看到，微分方程需要一个起始值才能确定唯一解。这里也一样。先看一个没有唯一答案的问题。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  A particle has velocity $\vec v(t) = \langle 2t,\ 3\rangle$. Find a position function $\vec r(t)$ with $\vec r'(t) = \vec v(t)$. How many answers are there?
+</p>
+<p class="zh">一个质点的速度是 $\vec v(t) = \langle 2t,\ 3\rangle$。求一个位置函数 $\vec r(t)$，使 $\vec r'(t) = \vec v(t)$。答案有几个？</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <p>Integrate each component separately. The first component $2t$ gives $t^2 + C_1$, and the second component $3$ gives $3t + C_2$. So $\vec r(t) = \langle t^2 + C_1,\ 3t + C_2\rangle$.</p>
+    <p>There are infinitely many answers: every choice of $C_1$ and $C_2$ gives a different position function. All of them have the same velocity, because constants disappear when you differentiate.</p>
+    <p class="zh">逐分量积分。第一个分量 $2t$ 的原函数是 $t^2 + C_1$，第二个分量 $3$ 的原函数是 $3t + C_2$。所以 $\vec r(t) = \langle t^2 + C_1,\ 3t + C_2\rangle$。</p>
+    <p class="zh">答案有无穷多个：每组 $C_1$、$C_2$ 都给出不同的位置函数。它们的速度都相同，因为常数求导后为 $0$。</p>
+  </div>
+</details>
+
+<p>
+  To pick one answer, you need one known position. For example, "at $t = 1$ the particle is at $\langle 4,5\rangle$." This is an initial condition (初始条件). It is enough to fix both constants.
+</p>
+<p class="zh">要确定唯一答案，需要一个已知的位置，例如“$t = 1$ 时质点在 $\langle 4,5\rangle$”。这就是初始条件（初始条件），它足以同时确定两个常数。</p>
+
+<!-- ===================================================================== -->
+<h2 id="step2">2. Integrate component by component &middot; 逐分量积分</h2>
+<p>
+  The rule is the same as for derivatives. Integrate each component, then add one constant vector $\vec C = \langle C_1, C_2\rangle$. The Chinese term for antiderivative is 原函数.
+</p>
+<p class="zh">规则与求导相同：逐个分量积分，再加上一个常向量 $\vec C = \langle C_1, C_2\rangle$。原函数的英文是 antiderivative。</p>
+<div class="display" id="kp-vector-antiderivative">
+$$\int \langle f(t),\ g(t)\rangle\,dt = \left\langle \int f(t)\,dt,\ \int g(t)\,dt\right\rangle = \langle F(t) + C_1,\ G(t) + C_2\rangle$$
+</div>
+<p>
+  Each component gets its own constant. The usual method: find $\vec v$ from $\vec a$ with $\vec v(0)$, then find $\vec r$ from $\vec v$ with $\vec r(0)$.
+</p>
+<p class="zh">每个分量有自己的常数。常用做法：先由 $\vec a$ 和 $\vec v(0)$ 求 $\vec v$，再由 $\vec v$ 和 $\vec r(0)$ 求 $\vec r$。</p>
+
+<h3 id="worked-chain">Worked example &middot; 完整例题</h3>
+<p>
+  A particle has $\vec a(t) = \langle 6t,\ -2\rangle$, $\vec v(0) = \langle 1,\ 4\rangle$, and $\vec r(0) = \langle 2,\ -1\rangle$. Find $\vec r(t)$.
+</p>
+<p class="zh">质点有 $\vec a(t) = \langle 6t,\ -2\rangle$，$\vec v(0) = \langle 1,\ 4\rangle$，$\vec r(0) = \langle 2,\ -1\rangle$。求 $\vec r(t)$。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>Integrate $\vec a$ once to get $\vec v$. Use $\vec v(0)$ to find the constant. Then repeat for $\vec r$.</p>
+<p class="zh">对 $\vec a$ 积分一次得到 $\vec v$，用 $\vec v(0)$ 求常数。然后对 $\vec r$ 重复一次。</p>
+<details>
+  <summary>Show the worked solution &middot; 显示完整解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        <strong>Velocity, general form.</strong> $\vec v(t) = \displaystyle\int \langle 6t,\ -2\rangle\,dt = \langle 3t^2,\ -2t\rangle + \vec C$.
+        <span class="zh"><strong>速度，通式。</strong>$\vec v(t) = \displaystyle\int \langle 6t,\ -2\rangle\,dt = \langle 3t^2,\ -2t\rangle + \vec C$。</span>
+      </li>
+      <li>
+        <strong>Use $\vec v(0)$.</strong> At $t = 0$: $\langle 0,\ 0\rangle + \vec C = \langle 1,\ 4\rangle$, so $\vec C = \langle 1,\ 4\rangle$. Therefore $\vec v(t) = \langle 3t^2 + 1,\ -2t + 4\rangle$.
+        <span class="zh"><strong>代入 $\vec v(0)$。</strong>$t = 0$ 时：$\langle 0,\ 0\rangle + \vec C = \langle 1,\ 4\rangle$，所以 $\vec C = \langle 1,\ 4\rangle$。于是 $\vec v(t) = \langle 3t^2 + 1,\ -2t + 4\rangle$。</span>
+      </li>
+      <li>
+        <strong>Position, general form.</strong> $\vec r(t) = \displaystyle\int \langle 3t^2 + 1,\ -2t + 4\rangle\,dt = \langle t^3 + t,\ -t^2 + 4t\rangle + \vec D$.
+        <span class="zh"><strong>位置，通式。</strong>$\vec r(t) = \displaystyle\int \langle 3t^2 + 1,\ -2t + 4\rangle\,dt = \langle t^3 + t,\ -t^2 + 4t\rangle + \vec D$。</span>
+      </li>
+      <li>
+        <strong>Use $\vec r(0)$.</strong> At $t = 0$: $\vec D = \langle 2,\ -1\rangle$. So $\vec r(t) = \langle t^3 + t + 2,\ -t^2 + 4t - 1\rangle$.
+        <span class="zh"><strong>代入 $\vec r(0)$。</strong>$t = 0$ 时：$\vec D = \langle 2,\ -1\rangle$。所以 $\vec r(t) = \langle t^3 + t + 2,\ -t^2 + 4t - 1\rangle$。</span>
+      </li>
+      <li>
+        <strong>Check.</strong> $\vec r'(t) = \langle 3t^2 + 1,\ -2t + 4\rangle = \vec v(t)$, and $\vec r''(t) = \langle 6t,\ -2\rangle = \vec a(t)$. Both match.
+        <span class="zh"><strong>检验。</strong>$\vec r'(t) = \langle 3t^2 + 1,\ -2t + 4\rangle = \vec v(t)$，$\vec r''(t) = \langle 6t,\ -2\rangle = \vec a(t)$。两者都吻合。</span>
+      </li>
+    </ol>
+    <p><strong>Answer: $\vec r(t) = \langle t^3 + t + 2,\ -t^2 + 4t - 1\rangle$.</strong> <span class="zh"><strong>答案：$\vec r(t) = \langle t^3 + t + 2,\ -t^2 + 4t - 1\rangle$。</strong></span></p>
+  </div>
+</details>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  Given $\vec v(t) = \langle 2t,\ 3\rangle$ and $\vec r(1) = \langle 4,\ 5\rangle$, find $\vec r(t)$ and then $\vec r(3)$.
+</p>
+<p class="zh">已知 $\vec v(t) = \langle 2t,\ 3\rangle$ 和 $\vec r(1) = \langle 4,\ 5\rangle$，求 $\vec r(t)$，再求 $\vec r(3)$。</p>
+<details>
+  <summary>Show the solution &middot; 显示解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>$\vec r(t) = \langle t^2 + C_1,\ 3t + C_2\rangle$ (from Section 1). <span class="zh">$\vec r(t) = \langle t^2 + C_1,\ 3t + C_2\rangle$（见第 1 节）。</span></li>
+      <li>Use $t = 1$: $\langle 1 + C_1,\ 3 + C_2\rangle = \langle 4,\ 5\rangle$, so $C_1 = 3$ and $C_2 = 2$. <span class="zh">代入 $t = 1$：$\langle 1 + C_1,\ 3 + C_2\rangle = \langle 4,\ 5\rangle$，所以 $C_1 = 3$，$C_2 = 2$。</span></li>
+      <li>$\vec r(t) = \langle t^2 + 3,\ 3t + 2\rangle$, so $\vec r(3) = \langle 12,\ 11\rangle$. <span class="zh">$\vec r(t) = \langle t^2 + 3,\ 3t + 2\rangle$，所以 $\vec r(3) = \langle 12,\ 11\rangle$。</span></li>
+    </ol>
+    <p><strong>Answer: $\vec r(t) = \langle t^2 + 3,\ 3t + 2\rangle$, $\vec r(3) = \langle 12,\ 11\rangle$.</strong> <span class="zh"><strong>答案：$\vec r(t) = \langle t^2 + 3,\ 3t + 2\rangle$，$\vec r(3) = \langle 12,\ 11\rangle$。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step3">3. Definite integral and displacement &middot; 定积分与位移</h2>
+<p>
+  Now take a definite integral of velocity from $t = a$ to $t = b$. Each component is integrated over the same interval, so the result is a vector. It is the net change in position, called displacement (位移).
+</p>
+<p class="zh">现在对速度从 $t = a$ 到 $t = b$ 求定积分。每个分量在同一区间上积分，所以结果是一个向量。它是位置的净变化，叫做位移（位移）。</p>
+<div class="display" id="kp-displacement">
+$$\int_a^b \vec v(t)\,dt = \vec r(b) - \vec r(a)$$
+</div>
+<p>
+  A definite integral gives the change, not the final position. To get the final position, add the starting position: $\vec r(b) = \vec r(a) + \displaystyle\int_a^b \vec v(t)\,dt$.
+</p>
+<p class="zh">定积分给出的是变化量，不是终点位置。要得到终点，要再加上起点：$\vec r(b) = \vec r(a) + \displaystyle\int_a^b \vec v(t)\,dt$。</p>
+
+<h3 id="worked-displacement">Worked example &middot; 完整例题</h3>
+<p>Using $\vec v(t) = \langle 2t,\ 3\rangle$ from Section 2, find the displacement from $t = 1$ to $t = 3$. Then check it against $\vec r(3) - \vec r(1)$.</p>
+<p class="zh">使用第 2 节的 $\vec v(t) = \langle 2t,\ 3\rangle$，求从 $t = 1$ 到 $t = 3$ 的位移。再用 $\vec r(3) - \vec r(1)$ 验算。</p>
+<p class="step">Try first &middot; 先自己想</p>
+<p>Integrate each component over $[1,3]$. Use the antiderivatives $t^2$ and $3t$.</p>
+<p class="zh">对每个分量在 $[1,3]$ 上积分。用原函数 $t^2$ 和 $3t$。</p>
+<details>
+  <summary>Show the worked solution &middot; 显示完整解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        <strong>Integrate.</strong> $\displaystyle\int_1^3 \langle 2t,\ 3\rangle\,dt = \left\langle \left[t^2\right]_1^3,\ \left[3t\right]_1^3 \right\rangle$.
+        <span class="zh"><strong>积分。</strong>$\displaystyle\int_1^3 \langle 2t,\ 3\rangle\,dt = \left\langle \left[t^2\right]_1^3,\ \left[3t\right]_1^3 \right\rangle$。</span>
+      </li>
+      <li>
+        <strong>Evaluate.</strong> First component: $9 - 1 = 8$. Second component: $9 - 3 = 6$. So the displacement is $\langle 8,\ 6\rangle$.
+        <span class="zh"><strong>代入。</strong>第一分量：$9 - 1 = 8$。第二分量：$9 - 3 = 6$。所以位移是 $\langle 8,\ 6\rangle$。</span>
+      </li>
+      <li>
+        <strong>Check.</strong> $\vec r(3) - \vec r(1) = \langle 12,\ 11\rangle - \langle 4,\ 5\rangle = \langle 8,\ 6\rangle$. It matches.
+        <span class="zh"><strong>检验。</strong>$\vec r(3) - \vec r(1) = \langle 12,\ 11\rangle - \langle 4,\ 5\rangle = \langle 8,\ 6\rangle$。一致。</span>
+      </li>
+    </ol>
+    <p><strong>Answer: displacement $\langle 8,\ 6\rangle$.</strong> <span class="zh"><strong>答案：位移为 $\langle 8,\ 6\rangle$。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step4">4. Distance vs displacement &middot; 路程与位移</h2>
+<p>
+  Displacement is the straight change from start to end. It can be zero even when the particle moved a lot. Distance traveled (路程) counts the whole path, so it uses speed, not velocity. Each piece of path has length $\|\vec v(t)\|\,dt$.
+</p>
+<p class="zh">位移是从起点到终点的直线变化。即使质点走了很远，位移也可能为零。路程（路程）计算整条路径，所以用速率而不是速度。路径上每一小段的长度是 $\|\vec v(t)\|\,dt$。</p>
+
+<div class="display" id="kp-distance">
+$$\text{Displacement} = \int_a^b \vec v(t)\,dt \qquad\qquad \text{Distance traveled} = \int_a^b \|\vec v(t)\|\,dt$$
+$$\text{Average velocity} = \frac{\text{displacement}}{b-a} \qquad\qquad \text{Average speed} = \frac{\text{distance}}{b-a}$$
+</div>
+<p class="zh">平均速度 = 位移 / 时间；平均速率 = 路程 / 时间。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  A particle moves along $\vec r(t) = \langle \cos t,\ \sin t\rangle$ for $0 \le t \le \pi$. Find its displacement, its distance traveled, and its average velocity. Sketch the path first.
+</p>
+<p class="zh">质点沿 $\vec r(t) = \langle \cos t,\ \sin t\rangle$ 运动，$0 \le t \le \pi$。求它的位移、路程和平均速度。先画出路径。</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        <strong>Endpoints.</strong> $\vec r(0) = \langle 1,\ 0\rangle$ and $\vec r(\pi) = \langle -1,\ 0\rangle$. Displacement $= \vec r(\pi) - \vec r(0) = \langle -2,\ 0\rangle$. Its length is $2$.
+        <span class="zh"><strong>端点。</strong>$\vec r(0) = \langle 1,\ 0\rangle$，$\vec r(\pi) = \langle -1,\ 0\rangle$。位移 $= \vec r(\pi) - \vec r(0) = \langle -2,\ 0\rangle$，长度为 $2$。</span>
+      </li>
+      <li>
+        <strong>Speed.</strong> $\vec v(t) = \langle -\sin t,\ \cos t\rangle$, so $\|\vec v(t)\| = \sqrt{\sin^2 t + \cos^2 t} = 1$.
+        <span class="zh"><strong>速率。</strong>$\vec v(t) = \langle -\sin t,\ \cos t\rangle$，所以 $\|\vec v(t)\| = \sqrt{\sin^2 t + \cos^2 t} = 1$。</span>
+      </li>
+      <li>
+        <strong>Distance.</strong> $\displaystyle\int_0^\pi 1\,dt = \pi$. This is the length of the upper half of the unit circle.
+        <span class="zh"><strong>路程。</strong>$\displaystyle\int_0^\pi 1\,dt = \pi$。这是单位圆上半圆的长度。</span>
+      </li>
+      <li>
+        <strong>Average velocity.</strong> $\dfrac{\langle -2,\ 0\rangle}{\pi - 0} = \left\langle -\dfrac{2}{\pi},\ 0\right\rangle$.
+        <span class="zh"><strong>平均速度。</strong>$\dfrac{\langle -2,\ 0\rangle}{\pi - 0} = \left\langle -\dfrac{2}{\pi},\ 0\right\rangle$。</span>
+      </li>
+    </ol>
+    <p><strong>Answer: displacement $\langle -2,0\rangle$ (length $2$), distance $\pi$, average velocity $\langle -\tfrac{2}{\pi},0\rangle$.</strong> <span class="zh"><strong>答案：位移 $\langle -2,0\rangle$（长度 $2$），路程 $\pi$，平均速度 $\langle -\tfrac{2}{\pi},0\rangle$。</strong></span></p>
+  </div>
+</details>
+
+<figure class="diagram">
+<svg id="fig-disp-dist" viewBox="0 0 340 200" role="img" aria-label="Upper half of a unit circle from point (1,0) on the right to point (-1,0) on the left. The arc is labeled distance pi. A straight arrow along the diameter from right to left is labeled displacement, length 2.">
+  <path d="M250 120 A80 80 0 0 0 90 120" fill="none" stroke="#8a3b12" stroke-width="2.2"/>
+  <line x1="250" y1="120" x2="100" y2="120" stroke="#2f6b3a" stroke-width="2" stroke-dasharray="5 3"/>
+  <polygon points="90,120 102,114 102,126" fill="#2f6b3a"/>
+  <circle cx="250" cy="120" r="3.5" fill="#1f1f1f"/>
+  <circle cx="90" cy="120" r="3.5" fill="#1f1f1f"/>
+  <text x="250" y="142" font-size="12" text-anchor="middle" font-family="Georgia, serif" fill="#1f1f1f">t = 0, (1,0)</text>
+  <text x="90" y="142" font-size="12" text-anchor="middle" font-family="Georgia, serif" fill="#1f1f1f">t = π, (−1,0)</text>
+  <text x="170" y="28" font-size="12" text-anchor="middle" font-family="Georgia, serif" font-style="italic" fill="#8a3b12">distance = arc length = π</text>
+  <text x="170" y="108" font-size="12" text-anchor="middle" font-family="Georgia, serif" font-style="italic" fill="#2f6b3a">displacement = 2 (to the left)</text>
+  <text x="170" y="182" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">the path goes up and over; the arrow goes straight across</text>
+</svg>
+<figcaption>Same trip, two measures. The arrow is displacement; the curved path is distance. <span class="zh">同一段旅程，两种量。箭头是位移，曲线路径是路程。</span></figcaption>
+</figure>
+
+<!-- ===================================================================== -->
+<h2 id="step5">5. Speeding up or slowing down &middot; 加速还是减速</h2>
+<p>
+  Speed is $\|\vec v\|$. Its rate of change tells you whether the particle is speeding up (加速) or slowing down (减速). Start from $\|\vec v\|^2 = \vec v\cdot\vec v$, differentiate, and divide by $2\|\vec v\|$:
+</p>
+<p class="zh">速率是 $\|\vec v\|$。它的变化率告诉你质点是在加速还是减速。从 $\|\vec v\|^2 = \vec v\cdot\vec v$ 出发，求导，再除以 $2\|\vec v\|$：</p>
+<div class="display" id="kp-speed-change">
+$$\frac{d}{dt}\|\vec v(t)\| = \frac{\vec v(t)\cdot\vec a(t)}{\|\vec v(t)\|}, \qquad \|\vec v(t)\| \ne 0$$
+</div>
+<p>
+  Since $\|\vec v\| > 0$, the sign of the dot product $\vec v\cdot\vec a$ decides it. Positive: speed is increasing. Negative: speed is decreasing.
+</p>
+<p class="zh">因为 $\|\vec v\| > 0$，所以由点积 $\vec v\cdot\vec a$ 的符号决定。为正：速率在增加。为负：速率在减小。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  For $\vec v(t) = \langle t,\ 1 - t\rangle$, find $\vec a(t)$. Decide whether the speed is increasing or decreasing at $t = 0$ and at $t = 1$.
+</p>
+<p class="zh">对于 $\vec v(t) = \langle t,\ 1 - t\rangle$，求 $\vec a(t)$。判断 $t = 0$ 和 $t = 1$ 时速率是增加还是减小。</p>
+<details>
+  <summary>Show the worked solution &middot; 显示完整解答</summary>
+  <div class="step-box">
+    <ol>
+      <li><strong>Acceleration.</strong> $\vec a(t) = \vec v'(t) = \langle 1,\ -1\rangle$. <span class="zh"><strong>加速度。</strong>$\vec a(t) = \vec v'(t) = \langle 1,\ -1\rangle$。</span></li>
+      <li>
+        <strong>At $t = 0$.</strong> $\vec v(0) = \langle 0,\ 1\rangle$, so $\vec v\cdot\vec a = 0\cdot 1 + 1\cdot(-1) = -1 < 0$. Speed is decreasing.
+        <span class="zh"><strong>$t = 0$ 时。</strong>$\vec v(0) = \langle 0,\ 1\rangle$，所以 $\vec v\cdot\vec a = 0\cdot 1 + 1\cdot(-1) = -1 < 0$。速率在减小。</span>
+      </li>
+      <li>
+        <strong>At $t = 1$.</strong> $\vec v(1) = \langle 1,\ 0\rangle$, so $\vec v\cdot\vec a = 1\cdot 1 + 0\cdot(-1) = 1 > 0$. Speed is increasing.
+        <span class="zh"><strong>$t = 1$ 时。</strong>$\vec v(1) = \langle 1,\ 0\rangle$，所以 $\vec v\cdot\vec a = 1\cdot 1 + 0\cdot(-1) = 1 > 0$。速率在增加。</span>
+      </li>
+    </ol>
+    <p>Check with the speed itself: $\|\vec v(t)\|^2 = t^2 + (1-t)^2 = 2t^2 - 2t + 1$. This is $1$ at $t=0$, drops to $\tfrac12$ at $t = \tfrac12$ (speed $\tfrac{\sqrt2}{2}$), then rises back to $1$ at $t = 1$. The sign changes at $t = \tfrac12$, where $\vec v\cdot\vec a = 2t - 1 = 0$.</p>
+    <p class="zh">用速率本身检验：$\|\vec v(t)\|^2 = t^2 + (1-t)^2 = 2t^2 - 2t + 1$。$t = 0$ 时为 $1$，在 $t = \tfrac12$ 时降到 $\tfrac12$（速率 $\tfrac{\sqrt2}{2}$），再回升到 $t = 1$ 时的 $1$。符号在 $t = \tfrac12$ 处改变，此时 $\vec v\cdot\vec a = 2t - 1 = 0$。</p>
+    <p><strong>Answer: decreasing at $t=0$, increasing at $t=1$.</strong> <span class="zh"><strong>答案：$t=0$ 时减速，$t=1$ 时加速。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="mistakes">6. Common mistakes &middot; 常见错误</h2>
+<ul>
+  <li>
+    Using one constant for both components. Each component needs its own constant, so $\vec C = \langle C_1, C_2\rangle$.
+    <span class="zh">两个分量用同一个常数。每个分量需要自己的常数，所以 $\vec C = \langle C_1, C_2\rangle$。</span>
+  </li>
+  <li>
+    Applying the initial condition at the wrong time. If the given value is $\vec r(1)$, substitute $t = 1$, not $t = 0$.
+    <span class="zh">把初始条件用在错误的时刻。如果给的是 $\vec r(1)$，就代入 $t = 1$，而不是 $t = 0$。</span>
+  </li>
+  <li>
+    Calling $\int_a^b \vec v\,dt$ the final position. It is the change; add the starting position.
+    <span class="zh">把 $\int_a^b \vec v\,dt$ 当成终点位置。它是变化量，还要加上起点。</span>
+  </li>
+  <li>
+    Using $\int_a^b \vec v\,dt$ for distance. Distance uses speed: $\int_a^b \|\vec v\|\,dt$.
+    <span class="zh">用 $\int_a^b \vec v\,dt$ 求路程。路程要用速率：$\int_a^b \|\vec v\|\,dt$。</span>
+  </li>
+  <li>
+    Deciding speed changes from $\vec a$ alone. Check the sign of $\vec v\cdot\vec a$.
+    <span class="zh">只看 $\vec a$ 判断速率变化。要检查 $\vec v\cdot\vec a$ 的符号。</span>
+  </li>
+</ul>
+
+<!-- ===================================================================== -->
+<h2 id="quiz">7. Check yourself &middot; 自测</h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="1">
+    <p>1. Evaluate $\displaystyle\int_0^2 \langle 3t^2,\ 1\rangle\,dt$.</p>
+    <p class="zh">1. 计算 $\displaystyle\int_0^2 \langle 3t^2,\ 1\rangle\,dt$。</p>
+    <div class="opts">
+      <button type="button">$\langle 6,\ 2\rangle$</button>
+      <button type="button">$\langle 8,\ 2\rangle$</button>
+      <button type="button">$\langle 8,\ 4\rangle$</button>
+      <button type="button">$\langle 2,\ 2\rangle$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>First component: $\int_0^2 3t^2\,dt = [t^3]_0^2 = 8$. Second component: $\int_0^2 1\,dt = 2$. So $\langle 8,\ 2\rangle$.
+      <span class="zh">第一分量：$\int_0^2 3t^2\,dt = [t^3]_0^2 = 8$。第二分量：$\int_0^2 1\,dt = 2$。所以是 $\langle 8,\ 2\rangle$。</span></p>
+  </div>
+
+  <div class="q" data-answer="3">
+    <p>2. A particle moves along $\vec r(t) = \langle \cos t,\ \sin t\rangle$ for $0 \le t \le \pi$. What is its distance traveled?</p>
+    <p class="zh">2. 质点沿 $\vec r(t) = \langle \cos t,\ \sin t\rangle$ 运动，$0 \le t \le \pi$。它的路程是多少？</p>
+    <div class="opts">
+      <button type="button">$2$</button>
+      <button type="button">$2\pi$</button>
+      <button type="button">$0$</button>
+      <button type="button">$\pi$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Speed is $1$ everywhere, so distance $= \int_0^\pi 1\,dt = \pi$. The displacement is $\langle -2,0\rangle$, length $2$, which is not the distance.
+      <span class="zh">速率处处为 $1$，所以路程 $= \int_0^\pi 1\,dt = \pi$。位移是 $\langle -2,0\rangle$，长度为 $2$，但它不是路程。</span></p>
+  </div>
+
+  <div class="q" data-answer="0">
+    <p>3. For $\vec v(t) = \langle t,\ 1 - t\rangle$ at $t = 0$, is the speed increasing or decreasing?</p>
+    <p class="zh">3. 对于 $\vec v(t) = \langle t,\ 1 - t\rangle$，在 $t = 0$ 时速率是增加还是减小？</p>
+    <div class="opts">
+      <button type="button">Decreasing</button>
+      <button type="button">Increasing</button>
+      <button type="button">Constant</button>
+      <button type="button">Cannot tell</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\vec a = \langle 1,-1\rangle$ and $\vec v(0) = \langle 0,1\rangle$. Then $\vec v\cdot\vec a = -1 < 0$, so the speed is decreasing.
+      <span class="zh">$\vec a = \langle 1,-1\rangle$，$\vec v(0) = \langle 0,1\rangle$。于是 $\vec v\cdot\vec a = -1 < 0$，所以速率在减小。</span></p>
+  </div>
+
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="source">Primary source &middot; 主要来源</h2>
+<p class="callout">
+  Read <a href="https://tutorial.math.lamar.edu/classes/calcii/velocity_acceleration.aspx">Paul's Online Math Notes: Velocity and Acceleration</a>, Example 1. It integrates an acceleration vector twice, using an initial velocity and an initial position. Skip its tangential and normal components. For definite integrals of vector functions, see <a href="https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions">OpenStax Calculus Volume 3, Section 3.2</a>, which states the componentwise rule (formula 3.8). For distance as $\int\|\vec r'\|\,dt$, see <a href="https://tutorial.math.lamar.edu/classes/calcii/vectorarclength.aspx">Paul's: Arc Length with Vector Functions</a>. Read after you have tried Sections 1 to 5.
+  <span class="zh">请阅读 <a href="https://tutorial.math.lamar.edu/classes/calcii/velocity_acceleration.aspx">Paul's Online Math Notes：Velocity and Acceleration</a> 的例 1。它用初始速度和初始位置，对加速度向量积分两次。其中的切向与法向分量请跳过。向量值函数的定积分见 <a href="https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions">OpenStax Calculus Volume 3，第 3.2 节</a>（公式 3.8，逐分量积分规则）。路程 $\int\|\vec r'\|\,dt$ 见 <a href="https://tutorial.math.lamar.edu/classes/calcii/vectorarclength.aspx">Paul's：Arc Length with Vector Functions</a>。请在自己做完第 1 至 5 节之后再读。</span>
+</p>
+<p>
+  Reference sheet: <a href="../reference/parametric-and-vectors.html">one-page reference: parametric equations, vector-valued functions, and motion</a>.
+</p>
+<p class="zh">参考页：<a href="../reference/parametric-and-vectors.html">参数方程、向量值函数与运动一页速查表</a>。</p>
+
+<h2 id="next">Next time &middot; 下次课</h2>
+<p>
+  Topic 9.7 moves to polar coordinates: a curve given by $r = f(\theta)$, and its derivatives in polar form. The same idea of converting to $x$ and $y$ returns there.
+</p>
+<p class="zh">9.7 进入极坐标：用 $r = f(\theta)$ 表示的曲线，以及它的极坐标形式导数。把极坐标转换成 $x$ 和 $y$ 的思路会再次用到。</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

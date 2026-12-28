@@ -63,6 +63,13 @@
 - [Paul's Online Math Notes: Velocity and Acceleration](https://tutorial.math.lamar.edu/classes/calcii/velocity_acceleration.aspx)
   Defines $\vec v(t) = \vec r'(t)$, $\vec a(t) = \vec r''(t)$, and speed as $v = \|\vec v(t)\|$. Use for: the motion meaning in Topic 9.4 (lesson 0019). Its tangential/normal acceleration and curvature sections are outside the AP scope.
 
+- [Paul's Online Math Notes: Velocity and Acceleration](https://tutorial.math.lamar.edu/classes/calcii/velocity_acceleration.aspx) (also listed above for 9.4)
+  Example 1 integrates an acceleration vector to get velocity and position, using an initial velocity and an initial position. Primary source for lesson 0020 (Topic 9.5). Its tangential and normal acceleration components are outside the AP BC scope.
+- [OpenStax Calculus Volume 3, Section 3.2: Calculus of Vector-Valued Functions](https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions)
+  Open textbook (CC BY). States the indefinite and definite integrals of vector-valued functions componentwise (formula 3.8), and that each component of an indefinite integral has its own constant. Secondary source for lesson 0020 (Topic 9.5). It does not discuss displacement versus distance.
+- [Paul's Online Math Notes: Arc Length with Vector Functions](https://tutorial.math.lamar.edu/classes/calcii/vectorarclength.aspx)
+  Gives arc length as $L = \int_a^b \|\vec r\,'(t)\|\,dt$. Use for: distance traveled in Topic 9.6 (lesson 0020), since distance equals arc length for a path traced once.
+
 ## Wisdom (Communities)
 
 - None listed yet. Ask the user before adding any.
