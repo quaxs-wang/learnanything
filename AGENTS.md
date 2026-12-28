@@ -45,6 +45,7 @@ After you create or change a lesson, reference sheet, mission, or shared asset:
 2. Stage those files with `git add <path>`. Do not use `git add -A` if something unrelated is in the folder.
 3. Commit with a short English message that names the topic, for example `Add lesson 0002: partial fractions` or `Add AP Statistics course outline`.
 4. Push to `origin` on the current branch.
+5. Confirm the GitHub Pages deployment finished successfully (`gh run list --limit 1`). The `Deploy Learning Portal to GitHub Pages` workflow runs on every push to `main`. If the test step fails after adding lessons or reference sheets, update the expected lesson numbers and reference count in `tests/content-indexer.test.ts`, then push again. Live site: https://quaxs-wang.github.io/learnanything/.
 
 Do this once at the end of a turn that changed files. Do not commit after every single edit.
 
