@@ -50,6 +50,19 @@
 - [OpenStax Calculus Volume 1, Section 6.2: Determining Volumes by Slicing](https://openstax.org/books/calculus-volume-1/pages/6-2-determining-volumes-by-slicing)
   Open textbook (CC BY-NC-SA). Covers the slicing method, the disk method (formula 6.3, Examples 6.8 and 6.9, y-axis rule), and the washer method (formula 6.5, Example 6.10, y-axis rule). Use for: disc and washer rules and worked examples. Primary source for lessons 0016 (topic 8.9) and 0017 (topic 8.11).
 
+- [OpenStax Calculus Volume 3, Section 1.1: Parametric Equations](https://openstax.org/books/calculus-volume-3/pages/1-1-parametric-equations)
+  Open textbook (CC BY). Defines parametric equations, graphs them, eliminates the parameter, and parametrizes a curve. Use for: the definition of a parameter and the "old way" of eliminating it (lesson 0018). It does not contain the parametric derivative formulas; use Paul's page below for those.
+- [Paul's Online Math Notes: Tangents with Parametric Equations](https://tutorial.math.lamar.edu/classes/calcii/paratangent.aspx)
+  Derives $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$ from the chain rule, then $\dfrac{d^2y}{dx^2} = \dfrac{\frac{d}{dt}(dy/dx)}{dx/dt}$. It explicitly warns that $\dfrac{d^2y}{dx^2} \ne \dfrac{d^2y/dt^2}{d^2x/dt^2}$. Primary source for lesson 0018 (Topics 9.1 and 9.2).
+- [Paul's Online Math Notes: Arc Length with Parametric Equations](https://tutorial.math.lamar.edu/classes/calcii/paraarclength.aspx)
+  Derives $L = \displaystyle\int_\alpha^\beta \sqrt{(dx/dt)^2 + (dy/dt)^2}\,dt$ and states the assumption that the curve is traced exactly once as $t$ increases. Primary source for Topic 9.3 in lesson 0019.
+- [Paul's Online Math Notes: Vector Functions](https://tutorial.math.lamar.edu/classes/calcii/vectorfunctions.aspx)
+  Defines vector-valued functions $\vec r(t) = \langle f(t),g(t)\rangle$, their domains, and graphs; explains that a vector function can be split into parametric equations. Use for: the definition in Topic 9.4 (lesson 0019).
+- [Paul's Online Math Notes: Calculus with Vector Functions](https://tutorial.math.lamar.edu/classes/calcii/vectorfcnscalculus.aspx)
+  Gives the component-by-component derivative $\vec r'(t) = \langle f'(t),g'(t),h'(t)\rangle$ and the standard differentiation rules for vector functions. Use for: Topic 9.4 derivatives (lesson 0019). The integral part belongs to Topic 9.5, not yet taught.
+- [Paul's Online Math Notes: Velocity and Acceleration](https://tutorial.math.lamar.edu/classes/calcii/velocity_acceleration.aspx)
+  Defines $\vec v(t) = \vec r'(t)$, $\vec a(t) = \vec r''(t)$, and speed as $v = \|\vec v(t)\|$. Use for: the motion meaning in Topic 9.4 (lesson 0019). Its tangential/normal acceleration and curvature sections are outside the AP scope.
+
 ## Wisdom (Communities)
 
 - None listed yet. Ask the user before adding any.

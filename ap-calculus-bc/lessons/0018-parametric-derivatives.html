@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0018: Parametric Equations: Slope and Concavity / 第 0018 课：参数方程的斜率与凹性</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0018 &middot; Topics 9.1&ndash;9.2 &middot; about 30 minutes / 大约 30 分钟</p>
+<h1>Parametric Equations: Slope and Concavity</h1>
+<p class="zh-sub">参数方程：切线的斜率与曲线的凹性</p>
+<p class="lede">A parametric curve is traced by a moving point: $x(t)$ is where it is horizontally, $y(t)$ is where it is vertically. The slope of the tangent is a ratio of two rates, and the second derivative tells you which way the curve bends.</p>
+<p class="zh">参数曲线由一个动点描出：$x(t)$ 给出水平位置，$y(t)$ 给出竖直位置。切线的斜率是两个变化率的比，二阶导数则告诉你曲线向哪边弯。</p>
+
+<nav class="lesson-nav" aria-label="Lesson navigation">
+  <span>&larr; <a href="0017-washer-method.html">Lesson 0017 (Topic 8.11)</a></span>
+  <span>
+    <a href="#step1">1. Old way stalls</a> &middot;
+    <a href="#step2">2. Slope rule</a> &middot;
+    <a href="#step3">3. Tangents</a> &middot;
+    <a href="#step4">4. Second derivative</a> &middot;
+    <a href="#step5">5. Practice</a> &middot;
+    <a href="#quiz">Quiz</a> &middot;
+    <a href="#source">Source</a> &middot;
+    <a href="../reference/parametric-and-vectors.html">Ref Sheet</a>
+  </span>
+</nav>
+
+<div class="callout" id="scope">
+  <p><strong>Scope for this lesson (Topics 9.1 and 9.2) &middot; 本课范围：</strong></p>
+  <ul>
+    <li>First derivative $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$, horizontal and vertical tangents, and tangent lines (CHA-3.G.1, CHA-3.G.2). <span class="zh">一阶导数 $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$、水平切线、竖直切线和切线方程（CHA-3.G.1、CHA-3.G.2）。</span></li>
+    <li>Second derivative $\dfrac{d^2y}{dx^2} = \dfrac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt}$ and concavity (CHA-3.G.3). <span class="zh">二阶导数 $\dfrac{d^2y}{dx^2} = \dfrac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt}$ 与凹性（CHA-3.G.3）。</span></li>
+    <li>Arc length is Lesson 0019 (Topic 9.3). Vector-valued functions are Topic 9.4, also in Lesson 0019. <span class="zh">弧长在第 0019 课（9.3）。向量值函数是 9.4，也在第 0019 课。</span></li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="step1">1. The old way: eliminate the parameter &middot; 旧方法：消去参数</h2>
+<p>
+  You already know how to find a slope when $y$ is a function of $x$. So the old plan is: solve $x(t)$ for $t$, substitute into $y(t)$, then differentiate. The parameter $t$ is gone, so this is called eliminating the parameter. The Chinese term is 消去参数.
+</p>
+<p class="zh">你已经会求 $y$ 作为 $x$ 的函数时的斜率。所以旧计划是：从 $x(t)$ 解出 $t$，代入 $y(t)$，再求导。参数 $t$ 被消掉了，所以叫消去参数。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  For $x = 2t$, $y = t^2 - 1$, eliminate $t$, then find $\dfrac{dy}{dx}$ at $t = 2$. Also find the point $(x,y)$ at $t = 2$.
+</p>
+<p class="zh">对于 $x = 2t$，$y = t^2 - 1$，先消去 $t$，再求 $t = 2$ 时的 $\dfrac{dy}{dx}$。同时求 $t = 2$ 时的点 $(x,y)$。</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <ol>
+      <li>Solve $x = 2t$: $t = \dfrac{x}{2}$. <span class="zh">由 $x = 2t$ 得 $t = \dfrac{x}{2}$。</span></li>
+      <li>Substitute: $y = \left(\dfrac{x}{2}\right)^2 - 1 = \dfrac{x^2}{4} - 1$. <span class="zh">代入：$y = \left(\dfrac{x}{2}\right)^2 - 1 = \dfrac{x^2}{4} - 1$。</span></li>
+      <li>Differentiate: $\dfrac{dy}{dx} = \dfrac{x}{2}$. At $t = 2$, $x = 4$, so the slope is $2$. <span class="zh">求导：$\dfrac{dy}{dx} = \dfrac{x}{2}$。$t = 2$ 时 $x = 4$，所以斜率是 $2$。</span></li>
+      <li>Point: $x = 4$, $y = 2^2 - 1 = 3$. The point is $(4,3)$. <span class="zh">点：$x = 4$，$y = 2^2 - 1 = 3$，即 $(4,3)$。</span></li>
+    </ol>
+  </div>
+</details>
+
+<p>
+  Now try the same plan on $x = t + \sin t$, $y = t^2 + e^t$. You must solve $t + \sin t = x$ for $t$. There is no formula for that. The old way stops here.
+</p>
+<p class="zh">现在对 $x = t + \sin t$，$y = t^2 + e^t$ 用同一个计划。你必须从 $t + \sin t = x$ 解出 $t$，但没有这样的公式。旧方法在这里停住了。</p>
+<p>
+  We do not need $t$ as a function of $x$. We only need the two rates $\dfrac{dx}{dt}$ and $\dfrac{dy}{dt}$, and both are easy to find. That is the new method.
+</p>
+<p class="zh">我们不需要把 $t$ 写成 $x$ 的函数，只需要两个变化率 $\dfrac{dx}{dt}$ 和 $\dfrac{dy}{dt}$，而它们都容易求。这就是新方法。</p>
+
+<!-- ===================================================================== -->
+<h2 id="step2">2. The slope rule &middot; 斜率公式</h2>
+<p>
+  Think of $\dfrac{dy}{dt}$ as the vertical rate (rise per unit time) and $\dfrac{dx}{dt}$ as the horizontal rate (run per unit time). Slope is rise over run, so the slope is the ratio of the two rates.
+</p>
+<p class="zh">把 $\dfrac{dy}{dt}$ 看成竖直方向的变化率（每单位时间的上升量），把 $\dfrac{dx}{dt}$ 看成水平方向的变化率（每单位时间的水平增量）。斜率就是上升量比水平增量，所以斜率是两个变化率的比。</p>
+
+<figure class="diagram">
+<svg id="fig-rates" viewBox="0 0 340 210" role="img" aria-label="A parametric curve with a point. A small right triangle shows horizontal run dx/dt and vertical rise dy/dt. The tangent line passes through the point.">
+  <path d="M30 170 C 90 165, 120 120, 170 95 S 260 45, 305 30" fill="none" stroke="#8a3b12" stroke-width="2"/>
+  <line x1="95" y1="170" x2="270" y2="25" stroke="#2f6b3a" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <circle cx="170" cy="95" r="3.5" fill="#1f1f1f"/>
+  <line x1="170" y1="95" x2="235" y2="95" stroke="#1f1f1f" stroke-width="1.3"/>
+  <line x1="235" y1="95" x2="235" y2="55" stroke="#1f1f1f" stroke-width="1.3"/>
+  <line x1="170" y1="95" x2="235" y2="55" stroke="#1f1f1f" stroke-width="1.3"/>
+  <text x="202" y="110" font-size="12" text-anchor="middle" font-family="Georgia, serif" font-style="italic" fill="#1f1f1f">run = dx/dt</text>
+  <text x="244" y="78" font-size="12" font-family="Georgia, serif" font-style="italic" fill="#1f1f1f">rise = dy/dt</text>
+  <text x="150" y="88" font-size="12" text-anchor="end" font-family="Georgia, serif" fill="#1f1f1f">(x(t), y(t))</text>
+  <text x="285" y="22" font-size="12" font-family="Georgia, serif" fill="#2f6b3a">tangent</text>
+  <text x="170" y="200" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">slope = rise / run = (dy/dt) / (dx/dt)</text>
+</svg>
+<figcaption>The slope is a ratio of rates. <span class="zh">斜率是两个变化率的比。</span></figcaption>
+</figure>
+
+<div class="display" id="kp-param-slope">
+$$\frac{dy}{dx} = \frac{\dfrac{dy}{dt}}{\dfrac{dx}{dt}} = \frac{y'(t)}{x'(t)}, \qquad \frac{dx}{dt} \ne 0$$
+</div>
+<p>
+  Why it works: if $y$ is really a function of $x$, then $y(t) = F(x(t))$. The chain rule gives $\dfrac{dy}{dt} = F'(x)\dfrac{dx}{dt}$, and $F'(x)$ is exactly $\dfrac{dy}{dx}$. Divide both sides by $\dfrac{dx}{dt}$.
+</p>
+<p class="zh">为什么成立：如果 $y$ 实际上是 $x$ 的函数，那么 $y(t) = F(x(t))$。链式法则给出 $\dfrac{dy}{dt} = F'(x)\dfrac{dx}{dt}$，而 $F'(x)$ 就是 $\dfrac{dy}{dx}$。两边同除以 $\dfrac{dx}{dt}$。</p>
+
+<h3 id="worked-slope">Worked example &middot; 完整例题</h3>
+<p>For $x = t^2 + 1$, $y = t^3 - 3t$, find the point and the slope at $t = 2$. Then write the tangent line.</p>
+<p class="zh">对于 $x = t^2 + 1$，$y = t^3 - 3t$，求 $t = 2$ 时的点和斜率，再写出切线。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>Find $\dfrac{dx}{dt}$ and $\dfrac{dy}{dt}$ first. Then divide.</p>
+<p class="zh">先求 $\dfrac{dx}{dt}$ 和 $\dfrac{dy}{dt}$，再相除。</p>
+<details>
+  <summary>Show the worked solution &middot; 显示完整解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        <strong>Point.</strong> $x(2) = 2^2 + 1 = 5$ and $y(2) = 2^3 - 3(2) = 8 - 6 = 2$. The point is $(5,2)$.
+        <span class="zh"><strong>点。</strong>$x(2) = 2^2 + 1 = 5$，$y(2) = 2^3 - 3(2) = 8 - 6 = 2$。点是 $(5,2)$。</span>
+      </li>
+      <li>
+        <strong>Rates.</strong> $\dfrac{dx}{dt} = 2t$, so $\dfrac{dx}{dt}\Big|_{t=2} = 4$. Also $\dfrac{dy}{dt} = 3t^2 - 3$, so $\dfrac{dy}{dt}\Big|_{t=2} = 12 - 3 = 9$.
+        <span class="zh"><strong>变化率。</strong>$\dfrac{dx}{dt} = 2t$，所以 $\dfrac{dx}{dt}\Big|_{t=2} = 4$。又 $\dfrac{dy}{dt} = 3t^2 - 3$，所以 $\dfrac{dy}{dt}\Big|_{t=2} = 12 - 3 = 9$。</span>
+      </li>
+      <li>
+        <strong>Slope.</strong> $\dfrac{dy}{dx} = \dfrac{9}{4}$. The denominator is $4 \ne 0$, so the formula applies.
+        <span class="zh"><strong>斜率。</strong>$\dfrac{dy}{dx} = \dfrac{9}{4}$。分母是 $4 \ne 0$，所以公式可用。</span>
+      </li>
+      <li>
+        <strong>Tangent line.</strong> $y - 2 = \dfrac{9}{4}(x - 5)$.
+        <span class="zh"><strong>切线。</strong>$y - 2 = \dfrac{9}{4}(x - 5)$。</span>
+      </li>
+    </ol>
+    <p><strong>Answer: point $(5,2)$, slope $\dfrac{9}{4}$, tangent $y - 2 = \dfrac{9}{4}(x - 5)$.</strong> <span class="zh"><strong>答案：点 $(5,2)$，斜率 $\dfrac{9}{4}$，切线 $y - 2 = \dfrac{9}{4}(x - 5)$。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step3">3. Horizontal and vertical tangents &middot; 水平切线与竖直切线</h2>
+<p>
+  The slope is a fraction. A zero numerator gives slope $0$, a horizontal tangent. A zero denominator makes the slope undefined, and the tangent is usually vertical. The word "usually" matters: the other rate must not be zero at the same time.
+</p>
+<p class="zh">斜率是一个分式。分子为 $0$ 时斜率为 $0$，得到水平切线。分母为 $0$ 时斜率无定义，通常是竖直切线。注意“通常”这个词：另一个变化率不能同时为 $0$。</p>
+
+<div class="display" id="kp-param-tangents">
+$$\text{Horizontal: } \frac{dy}{dt} = 0 \ \text{and}\ \frac{dx}{dt} \ne 0 \qquad\qquad \text{Vertical: } \frac{dx}{dt} = 0 \ \text{and}\ \frac{dy}{dt} \ne 0$$
+</div>
+
+<p>
+  Example: the ellipse $x = 2\cos t$, $y = 3\sin t$. Here $\dfrac{dx}{dt} = -2\sin t$ and $\dfrac{dy}{dt} = 3\cos t$. At $t = \dfrac{\pi}{2}$:
+</p>
+<p class="zh">例：椭圆 $x = 2\cos t$，$y = 3\sin t$。这里 $\dfrac{dx}{dt} = -2\sin t$，$\dfrac{dy}{dt} = 3\cos t$。在 $t = \dfrac{\pi}{2}$ 时：</p>
+<div class="step-box">
+  <p>Point: $(2\cos\frac{\pi}{2}, 3\sin\frac{\pi}{2}) = (0,3)$. Rates: $\dfrac{dx}{dt} = -2$, $\dfrac{dy}{dt} = 0$.</p>
+  <p>So the tangent is horizontal: $y = 3$. Also $\dfrac{dx}{dt} = -2 < 0$, so the point is moving left there.</p>
+  <p class="zh">点：$(2\cos\frac{\pi}{2}, 3\sin\frac{\pi}{2}) = (0,3)$。变化率：$\dfrac{dx}{dt} = -2$，$\dfrac{dy}{dt} = 0$。</p>
+  <p class="zh">所以切线是水平的：$y = 3$。又因为 $\dfrac{dx}{dt} = -2 < 0$，该点正在向左运动。</p>
+</div>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  For $x = t^2$, $y = t$ at $t = 0$: is the tangent horizontal, vertical, or neither? Find the rates first. Then eliminate $t$ to check.
+</p>
+<p class="zh">对于 $x = t^2$，$y = t$ 在 $t = 0$ 时：切线是水平的、竖直的，还是都不是？先求变化率，再消去参数检验。</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <p>$\dfrac{dx}{dt} = 2t = 0$ and $\dfrac{dy}{dt} = 1 \ne 0$. So the tangent is vertical. The point is $(0,0)$, and the tangent line is $x = 0$.</p>
+    <p>Check: $t = y$, so $x = y^2$. At the origin this sideways parabola has a vertical tangent.</p>
+    <p class="zh">$\dfrac{dx}{dt} = 2t = 0$，$\dfrac{dy}{dt} = 1 \ne 0$，所以切线是竖直的。点是 $(0,0)$，切线为 $x = 0$。</p>
+    <p class="zh">检验：$t = y$，所以 $x = y^2$。这条侧放的抛物线在原点有竖直切线。</p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step4">4. Second derivative and concavity &middot; 二阶导数与凹性</h2>
+<p>
+  The second derivative means the same thing as before: $\dfrac{d^2y}{dx^2} = \dfrac{d}{dx}\left(\dfrac{dy}{dx}\right)$. It measures how the slope changes as $x$ changes. To use it with parametric equations, apply the same slope rule to the function $\dfrac{dy}{dx}$.
+</p>
+<p class="zh">二阶导数的含义和以前一样：$\dfrac{d^2y}{dx^2} = \dfrac{d}{dx}\left(\dfrac{dy}{dx}\right)$。它衡量斜率随 $x$ 的变化。用于参数方程时，把同一个斜率公式套到函数 $\dfrac{dy}{dx}$ 上。</p>
+
+<div class="display" id="kp-param-second">
+$$\frac{d^2y}{dx^2} = \frac{\dfrac{d}{dt}\left(\dfrac{dy}{dx}\right)}{\dfrac{dx}{dt}}, \qquad \frac{dx}{dt} \ne 0$$
+</div>
+
+<p class="callout">
+  <strong>Trap.</strong> $\dfrac{d^2y}{dx^2} \ne \dfrac{d^2y/dt^2}{d^2x/dt^2}$. Differentiate the slope $\dfrac{dy}{dx}$ with respect to $t$, then divide by $\dfrac{dx}{dt}$.
+  <span class="zh"><strong>陷阱。</strong>$\dfrac{d^2y}{dx^2} \ne \dfrac{d^2y/dt^2}{d^2x/dt^2}$。先把斜率 $\dfrac{dy}{dx}$ 对 $t$ 求导，再除以 $\dfrac{dx}{dt}$。</span>
+</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  For $x = t^2$, $y = t^3$ at $t = 1$, compute $\dfrac{d^2y/dt^2}{d^2x/dt^2}$. Then compute the correct second derivative. Are they equal?
+</p>
+<p class="zh">对于 $x = t^2$，$y = t^3$ 在 $t = 1$ 时，计算 $\dfrac{d^2y/dt^2}{d^2x/dt^2}$，再计算正确的二阶导数。两者相等吗？</p>
+<details>
+  <summary>Show the worked solution &middot; 显示完整解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        Wrong quotient: $\dfrac{d^2y}{dt^2} = 6t$ and $\dfrac{d^2x}{dt^2} = 2$, so $\dfrac{6t}{2} = 3t$. At $t=1$: $3$.
+        <span class="zh">错误的商：$\dfrac{d^2y}{dt^2} = 6t$，$\dfrac{d^2x}{dt^2} = 2$，所以 $\dfrac{6t}{2} = 3t$。$t=1$ 时为 $3$。</span>
+      </li>
+      <li>
+        Slope first: $\dfrac{dy}{dx} = \dfrac{3t^2}{2t} = \dfrac{3t}{2}$ (for $t \ne 0$).
+        <span class="zh">先求斜率：$\dfrac{dy}{dx} = \dfrac{3t^2}{2t} = \dfrac{3t}{2}$（$t \ne 0$）。</span>
+      </li>
+      <li>
+        Differentiate the slope in $t$: $\dfrac{d}{dt}\left(\dfrac{3t}{2}\right) = \dfrac{3}{2}$.
+        <span class="zh">把斜率对 $t$ 求导：$\dfrac{d}{dt}\left(\dfrac{3t}{2}\right) = \dfrac{3}{2}$。</span>
+      </li>
+      <li>
+        Divide by $\dfrac{dx}{dt} = 2t$: $\dfrac{d^2y}{dx^2} = \dfrac{3/2}{2t} = \dfrac{3}{4t}$. At $t=1$: $\dfrac{3}{4}$.
+        <span class="zh">除以 $\dfrac{dx}{dt} = 2t$：$\dfrac{d^2y}{dx^2} = \dfrac{3/2}{2t} = \dfrac{3}{4t}$。$t=1$ 时为 $\dfrac{3}{4}$。</span>
+      </li>
+    </ol>
+    <p>$3 \ne \dfrac{3}{4}$. The quotient of second derivatives is wrong. Also, $\dfrac{3}{4t} > 0$ for $t > 0$ (concave up) and $< 0$ for $t < 0$ (concave down).</p>
+    <p class="zh">$3 \ne \dfrac{3}{4}$，所以二阶导数之商是错的。并且 $t > 0$ 时 $\dfrac{3}{4t} > 0$（凹向上），$t < 0$ 时小于 $0$（凹向下）。</p>
+  </div>
+</details>
+
+<h3 id="worked-second">Worked example &middot; 完整例题</h3>
+<p>Return to $x = t^2 + 1$, $y = t^3 - 3t$. Find $\dfrac{d^2y}{dx^2}$ in terms of $t$, then decide concavity at $t = 2$.</p>
+<p class="zh">回到 $x = t^2 + 1$，$y = t^3 - 3t$。求用 $t$ 表示的 $\dfrac{d^2y}{dx^2}$，再判断 $t = 2$ 时的凹性。</p>
+<p class="step">Try first &middot; 先自己想</p>
+<p>Start from the slope in Section 2. Rewrite it as $\dfrac{3}{2}\left(t - \dfrac{1}{t}\right)$ before differentiating.</p>
+<p class="zh">从第 2 节的斜率出发。先把它改写成 $\dfrac{3}{2}\left(t - \dfrac{1}{t}\right)$，再求导。</p>
+<details>
+  <summary>Show the worked solution &middot; 显示完整解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>
+        Slope: $\dfrac{dy}{dx} = \dfrac{3t^2 - 3}{2t} = \dfrac{3}{2}\left(t - \dfrac{1}{t}\right)$.
+        <span class="zh">斜率：$\dfrac{dy}{dx} = \dfrac{3t^2 - 3}{2t} = \dfrac{3}{2}\left(t - \dfrac{1}{t}\right)$。</span>
+      </li>
+      <li>
+        Differentiate in $t$: $\dfrac{d}{dt}\left(\dfrac{dy}{dx}\right) = \dfrac{3}{2}\left(1 + \dfrac{1}{t^2}\right)$.
+        <span class="zh">对 $t$ 求导：$\dfrac{d}{dt}\left(\dfrac{dy}{dx}\right) = \dfrac{3}{2}\left(1 + \dfrac{1}{t^2}\right)$。</span>
+      </li>
+      <li>
+        Divide by $\dfrac{dx}{dt} = 2t$: $\dfrac{d^2y}{dx^2} = \dfrac{3}{2}\left(1 + \dfrac{1}{t^2}\right)\cdot\dfrac{1}{2t} = \dfrac{3(t^2+1)}{4t^3}$.
+        <span class="zh">除以 $\dfrac{dx}{dt} = 2t$：$\dfrac{d^2y}{dx^2} = \dfrac{3}{2}\left(1 + \dfrac{1}{t^2}\right)\cdot\dfrac{1}{2t} = \dfrac{3(t^2+1)}{4t^3}$。</span>
+      </li>
+      <li>
+        At $t = 2$: $\dfrac{3(4+1)}{4(8)} = \dfrac{15}{32} > 0$. The curve is concave up there.
+        <span class="zh">$t = 2$ 时：$\dfrac{3(4+1)}{4(8)} = \dfrac{15}{32} > 0$，所以该处曲线凹向上。</span>
+      </li>
+    </ol>
+    <p><strong>Answer: $\dfrac{d^2y}{dx^2} = \dfrac{3(t^2+1)}{4t^3}$; at $t = 2$, $\dfrac{15}{32} > 0$, concave up.</strong> <span class="zh"><strong>答案：$\dfrac{d^2y}{dx^2} = \dfrac{3(t^2+1)}{4t^3}$；$t = 2$ 时为 $\dfrac{15}{32} > 0$，凹向上。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step5">5. Practice &middot; 练习</h2>
+<p>
+  For $x = t^2$, $y = t^4$ with $t \ne 0$: find $\dfrac{dy}{dx}$, then $\dfrac{d^2y}{dx^2}$. Then check your second derivative by eliminating $t$ and differentiating $y$ as a function of $x$.
+</p>
+<p class="zh">对于 $x = t^2$，$y = t^4$（$t \ne 0$）：求 $\dfrac{dy}{dx}$，再求 $\dfrac{d^2y}{dx^2}$。然后消去参数，把 $y$ 当成 $x$ 的函数求二阶导数来验算。</p>
+<p class="step">Try first &middot; 先自己想</p>
+<p>Slope first. Then differentiate the slope in $t$, then divide by $\dfrac{dx}{dt}$. For the check, note that $t^4 = (t^2)^2$.</p>
+<p class="zh">先求斜率，再把斜率对 $t$ 求导，然后除以 $\dfrac{dx}{dt}$。验算时注意 $t^4 = (t^2)^2$。</p>
+<details>
+  <summary>Show the solution &middot; 显示解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>$\dfrac{dx}{dt} = 2t$ and $\dfrac{dy}{dt} = 4t^3$, so $\dfrac{dy}{dx} = \dfrac{4t^3}{2t} = 2t^2$. <span class="zh">$\dfrac{dx}{dt} = 2t$，$\dfrac{dy}{dt} = 4t^3$，所以 $\dfrac{dy}{dx} = \dfrac{4t^3}{2t} = 2t^2$。</span></li>
+      <li>$\dfrac{d}{dt}(2t^2) = 4t$. Divide by $2t$: $\dfrac{d^2y}{dx^2} = \dfrac{4t}{2t} = 2$. <span class="zh">$\dfrac{d}{dt}(2t^2) = 4t$。除以 $2t$：$\dfrac{d^2y}{dx^2} = \dfrac{4t}{2t} = 2$。</span></li>
+      <li>Check: $y = t^4 = (t^2)^2 = x^2$, so $y = x^2$ and $\dfrac{d^2y}{dx^2} = 2$. It matches. <span class="zh">验算：$y = t^4 = (t^2)^2 = x^2$，所以 $y = x^2$，$\dfrac{d^2y}{dx^2} = 2$。结果一致。</span></li>
+    </ol>
+    <p><strong>Answer: $\dfrac{dy}{dx} = 2t^2$ and $\dfrac{d^2y}{dx^2} = 2$.</strong> <span class="zh"><strong>答案：$\dfrac{dy}{dx} = 2t^2$，$\dfrac{d^2y}{dx^2} = 2$。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="mistakes">6. Common mistakes &middot; 常见错误</h2>
+<ul>
+  <li>
+    Writing $\dfrac{d^2y}{dx^2} = \dfrac{d^2y/dt^2}{d^2x/dt^2}$. Differentiate the slope in $t$, then divide by $\dfrac{dx}{dt}$.
+    <span class="zh">把 $\dfrac{d^2y}{dx^2}$ 写成 $\dfrac{d^2y/dt^2}{d^2x/dt^2}$。应先把斜率对 $t$ 求导，再除以 $\dfrac{dx}{dt}$。</span>
+  </li>
+  <li>
+    Dividing by $\dfrac{dx}{dt}$ when it is $0$. There the slope formula does not apply; check for a vertical tangent instead.
+    <span class="zh">在 $\dfrac{dx}{dt} = 0$ 时仍用它作除数。此时斜率公式不适用，应改判是否为竖直切线。</span>
+  </li>
+  <li>
+    Calling a tangent horizontal when both rates are $0$. You need $\dfrac{dy}{dt} = 0$ and $\dfrac{dx}{dt} \ne 0$.
+    <span class="zh">两个变化率都为 $0$ 时就说切线水平。水平切线需要 $\dfrac{dy}{dt} = 0$ 且 $\dfrac{dx}{dt} \ne 0$。</span>
+  </li>
+  <li>
+    Forgetting the point. A tangent line needs both the slope and $(x(t),y(t))$ at the same $t$.
+    <span class="zh">忘记求点。切线方程既需要斜率，也需要同一个 $t$ 对应的 $(x(t),y(t))$。</span>
+  </li>
+</ul>
+
+<!-- ===================================================================== -->
+<h2 id="quiz">7. Check yourself &middot; 自测</h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="0">
+    <p>1. For $x = \cos t$, $y = \sin t$, what is $\dfrac{dy}{dx}$?</p>
+    <p class="zh">1. 对于 $x = \cos t$，$y = \sin t$，$\dfrac{dy}{dx}$ 是什么？</p>
+    <div class="opts">
+      <button type="button">$-\cot t$</button>
+      <button type="button">$\cot t$</button>
+      <button type="button">$-\tan t$</button>
+      <button type="button">$\tan t$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\dfrac{dy}{dx} = \dfrac{\cos t}{-\sin t} = -\cot t$.
+      <span class="zh">$\dfrac{dy}{dx} = \dfrac{\cos t}{-\sin t} = -\cot t$。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>2. Which condition gives a horizontal tangent?</p>
+    <p class="zh">2. 哪个条件给出水平切线？</p>
+    <div class="opts">
+      <button type="button">$x'(t)=0,\ y'(t)\ne0$</button>
+      <button type="button">$x'(t)=0,\ y'(t)=0$</button>
+      <button type="button">$x'(t)\ne0,\ y'(t)=0$</button>
+      <button type="button">$x'(t)\ne0,\ y'(t)\ne0$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>Slope $= \dfrac{y'(t)}{x'(t)}$. It is $0$ when the numerator is $0$ and the denominator is not.
+      <span class="zh">斜率 $= \dfrac{y'(t)}{x'(t)}$。分子为 $0$ 且分母不为 $0$ 时，斜率为 $0$。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>3. For $x = t^2$, $y = t^3$, what is $\dfrac{d^2y}{dx^2}$ at $t = 1$?</p>
+    <p class="zh">3. 对于 $x = t^2$，$y = t^3$，$t = 1$ 时的 $\dfrac{d^2y}{dx^2}$ 是多少？</p>
+    <div class="opts">
+      <button type="button">$3$</button>
+      <button type="button">$\tfrac{3}{4}$</button>
+      <button type="button">$\tfrac{3}{2}$</button>
+      <button type="button">$\tfrac{4}{3}$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\dfrac{dy}{dx} = \dfrac{3t}{2}$. Then $\dfrac{d^2y}{dx^2} = \dfrac{d/dt(3t/2)}{2t} = \dfrac{3}{4t}$, so at $t=1$ it is $\dfrac{3}{4}$. The answer $3$ is the wrong quotient $\dfrac{y''(t)}{x''(t)}$.
+      <span class="zh">$\dfrac{dy}{dx} = \dfrac{3t}{2}$。于是 $\dfrac{d^2y}{dx^2} = \dfrac{d/dt(3t/2)}{2t} = \dfrac{3}{4t}$，$t=1$ 时为 $\dfrac{3}{4}$。答案 $3$ 是错误算法 $\dfrac{y''(t)}{x''(t)}$ 的结果。</span></p>
+  </div>
+
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="source">Primary source &middot; 主要来源</h2>
+<p class="callout">
+  Read <a href="https://tutorial.math.lamar.edu/classes/calcii/paratangent.aspx">Paul's Online Math Notes: Tangents with Parametric Equations</a>. It derives $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$ with the chain rule, gives $\dfrac{d^2y}{dx^2} = \dfrac{\frac{d}{dt}(dy/dx)}{dx/dt}$, and warns against $\dfrac{d^2y/dt^2}{d^2x/dt^2}$. For the definitions and graphs of parametric equations, see <a href="https://openstax.org/books/calculus-volume-3/pages/1-1-parametric-equations">OpenStax Calculus Volume 3, Section 1.1: Parametric Equations</a>. Read after you have tried Sections 1 to 4.
+  <span class="zh">请阅读 <a href="https://tutorial.math.lamar.edu/classes/calcii/paratangent.aspx">Paul's Online Math Notes：Tangents with Parametric Equations</a>。它用链式法则推导 $\dfrac{dy}{dx} = \dfrac{dy/dt}{dx/dt}$，给出 $\dfrac{d^2y}{dx^2} = \dfrac{\frac{d}{dt}(dy/dx)}{dx/dt}$，并提醒不要写成 $\dfrac{d^2y/dt^2}{d^2x/dt^2}$。参数方程的定义与图像可看 <a href="https://openstax.org/books/calculus-volume-3/pages/1-1-parametric-equations">OpenStax Calculus Volume 3，第 1.1 节：Parametric Equations</a>。请在自己做完第 1 至 4 节之后再读。</span>
+</p>
+<p>
+  Reference sheet: <a href="../reference/parametric-and-vectors.html">one-page reference: parametric equations and vector-valued functions</a>.
+</p>
+<p class="zh">参考页：<a href="../reference/parametric-and-vectors.html">参数方程与向量值函数一页速查表</a>。</p>
+
+<h2 id="next">Next time &middot; 下次课</h2>
+<p>
+  Lesson 0019: Topic 9.3 finds the length of a parametric curve by adding up $\sqrt{(dx/dt)^2 + (dy/dt)^2}\,dt$. Topic 9.4 then packages the same motion into a vector $\langle x(t),y(t)\rangle$, with velocity, acceleration, and speed.
+</p>
+<p class="zh">第 0019 课：9.3 通过累加 $\sqrt{(dx/dt)^2 + (dy/dt)^2}\,dt$ 求参数曲线的弧长；9.4 再把同样的运动装进向量 $\langle x(t),y(t)\rangle$，学习速度、加速度和速率。</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

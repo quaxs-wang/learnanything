@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0019: Arc Length and Vector-Valued Functions / 第 0019 课：弧长与向量值函数</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+  <script src="../../assets/quiz.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Lesson 0019 &middot; Topics 9.3&ndash;9.4 &middot; about 30 minutes / 大约 30 分钟</p>
+<h1>Arc Length and Vector-Valued Functions</h1>
+<p class="zh-sub">参数曲线的弧长与向量值函数</p>
+<p class="lede">Lesson 0018 found the direction of a parametric curve. Now find its length: add up tiny pieces of distance. The same square root is the speed of a moving point, and packaging the position as a vector lets you differentiate motion component by component.</p>
+<p class="zh">第 0018 课求出了参数曲线的方向。现在求它的长度：把许多小段距离加起来。同一个平方根就是动点的速率；把位置写成向量后，就可以逐分量地对运动求导。</p>
+
+<nav class="lesson-nav" aria-label="Lesson navigation">
+  <span>&larr; <a href="0018-parametric-derivatives.html">Lesson 0018 (Topics 9.1&ndash;9.2)</a></span>
+  <span>
+    <a href="#step1">1. Length, old way</a> &middot;
+    <a href="#step2">2. Arc length</a> &middot;
+    <a href="#step3">3. Vectors</a> &middot;
+    <a href="#step4">4. Speed</a> &middot;
+    <a href="#step5">5. Practice</a> &middot;
+    <a href="#quiz">Quiz</a> &middot;
+    <a href="#source">Source</a> &middot;
+    <a href="../reference/parametric-and-vectors.html">Ref Sheet</a>
+  </span>
+</nav>
+
+<div class="callout" id="scope">
+  <p><strong>Scope for this lesson (Topics 9.3 and 9.4) &middot; 本课范围：</strong></p>
+  <ul>
+    <li>Arc length of a parametric curve, $L = \displaystyle\int_a^b \sqrt{(dx/dt)^2 + (dy/dt)^2}\,dt$, including the "traced once" condition (CHA-6.B.1). <span class="zh">参数曲线的弧长 $L = \displaystyle\int_a^b \sqrt{(dx/dt)^2 + (dy/dt)^2}\,dt$，以及“只描一次”的条件（CHA-6.B.1）。</span></li>
+    <li>Vector-valued functions $\vec r(t) = \langle x(t),y(t)\rangle$: position, velocity $\vec v = \vec r'$, acceleration $\vec a = \vec r''$, and speed $\|\vec v\|$ (CHA-3.H.1). <span class="zh">向量值函数 $\vec r(t) = \langle x(t),y(t)\rangle$：位置、速度 $\vec v = \vec r'$、加速度 $\vec a = \vec r''$ 和速率 $\|\vec v\|$（CHA-3.H.1）。</span></li>
+    <li>Integrating vector-valued functions (9.5) and full motion problems (9.6) come next, not here. <span class="zh">向量值函数的积分（9.5）和完整的运动问题（9.6）在后面，不在本课。</span></li>
+  </ul>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="step1">1. Length the old way &middot; 旧方法求长度</h2>
+<p>
+  Lesson 0018 gave you the slope of a parametric curve. A slope is local: it tells you the direction at one point. Arc length is the whole story: how far the point travels from $t = a$ to $t = b$.
+</p>
+<p class="zh">第 0018 课给出了参数曲线的斜率。斜率是局部的：它只告诉你某一点的方向。弧长则是整体：动点从 $t = a$ 到 $t = b$ 一共走了多远。</p>
+
+<p class="step">Try first &middot; 先自己想</p>
+<p>
+  A point moves along $x = 3t$, $y = 4t$ for $0 \le t \le 2$. It starts at $(0,0)$ and ends at $(6,8)$. Use the distance formula to find the length of this straight path.
+</p>
+<p class="zh">动点沿 $x = 3t$，$y = 4t$ 运动，$0 \le t \le 2$。它从 $(0,0)$ 出发，到 $(6,8)$ 停止。用距离公式求这条直线路径的长度。</p>
+<details>
+  <summary>Show answer &middot; 显示答案</summary>
+  <div class="step-box">
+    <p>$L = \sqrt{(6-0)^2 + (8-0)^2} = \sqrt{36 + 64} = \sqrt{100} = 10$.</p>
+    <p class="zh">$L = \sqrt{(6-0)^2 + (8-0)^2} = \sqrt{36 + 64} = \sqrt{100} = 10$。</p>
+  </div>
+</details>
+
+<p>
+  The distance formula works because the path is straight. For a curved path, the straight segment between the endpoints is shorter than the path. The old plan would be: eliminate $t$, then use the arc length formula for an ordinary function $y = f(x)$. But for the cycloid $x = t - \sin t$, $y = 1 - \cos t$ (the path of a point on a rolling wheel), you cannot solve for $t$ in terms of $x$. The old plan stops again.
+</p>
+<p class="zh">距离公式能用，是因为路径是直的。对于弯曲路径，两端点之间的直线段比实际路径短。旧计划是：消去 $t$，再用普通函数 $y = f(x)$ 的弧长公式。但对于摆线 $x = t - \sin t$，$y = 1 - \cos t$（滚动轮子上一点的轨迹），你无法用 $x$ 解出 $t$。旧计划又停住了。</p>
+<p>
+  We need a length formula that uses $\dfrac{dx}{dt}$ and $\dfrac{dy}{dt}$ directly, just as the slope formula did.
+</p>
+<p class="zh">我们需要一个直接使用 $\dfrac{dx}{dt}$ 和 $\dfrac{dy}{dt}$ 的长度公式，就像斜率公式那样。</p>
+
+<!-- ===================================================================== -->
+<h2 id="step2">2. Arc length: add up tiny distances &middot; 弧长：累加小段距离</h2>
+<p>
+  Zoom in on a very short time interval $dt$. The point moves $dx = \dfrac{dx}{dt}\,dt$ horizontally and $dy = \dfrac{dy}{dt}\,dt$ vertically. That tiny piece of the curve is almost straight, so the Pythagorean theorem gives its length:
+</p>
+<p class="zh">把时间间隔 $dt$ 放得非常短。动点在水平方向移动 $dx = \dfrac{dx}{dt}\,dt$，竖直方向移动 $dy = \dfrac{dy}{dt}\,dt$。这一小段曲线几乎是直的，所以用勾股定理得到它的长度：</p>
+
+<figure class="diagram">
+<svg id="fig-ds" viewBox="0 0 340 210" role="img" aria-label="A curve with a tiny segment ds. A right triangle shows horizontal change dx and vertical change dy, with ds as the hypotenuse.">
+  <path d="M25 175 C 80 170, 110 130, 155 110 S 250 60, 310 30" fill="none" stroke="#8a3b12" stroke-width="2"/>
+  <line x1="150" y1="112" x2="225" y2="112" stroke="#1f1f1f" stroke-width="1.3"/>
+  <line x1="225" y1="112" x2="225" y2="72" stroke="#1f1f1f" stroke-width="1.3"/>
+  <line x1="150" y1="112" x2="225" y2="72" stroke="#2f6b3a" stroke-width="2.2"/>
+  <text x="187" y="128" font-size="12" text-anchor="middle" font-family="Georgia, serif" font-style="italic" fill="#1f1f1f">dx</text>
+  <text x="234" y="95" font-size="12" font-family="Georgia, serif" font-style="italic" fill="#1f1f1f">dy</text>
+  <text x="178" y="84" font-size="12" font-family="Georgia, serif" font-style="italic" fill="#2f6b3a">ds</text>
+  <text x="170" y="200" font-size="11" text-anchor="middle" fill="#6b6b6b" font-family="system-ui">ds = sqrt(dx^2 + dy^2) = sqrt(x'(t)^2 + y'(t)^2) dt</text>
+</svg>
+<figcaption>Each tiny piece is the hypotenuse of a right triangle. <span class="zh">每一小段都是一个直角三角形的斜边。</span></figcaption>
+</figure>
+
+<div class="display" id="kp-arc-length">
+$$ds = \sqrt{dx^2 + dy^2} = \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt$$
+$$L = \int_a^b \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt$$
+</div>
+
+<p>
+  Add up all the pieces with an integral. The expression under the root is the speed of the point: distance traveled per unit time. It is never negative. If the point traces the curve exactly once as $t$ goes from $a$ to $b$, the integral is the geometric arc length. If it traces the curve twice, the integral counts it twice.
+</p>
+<p class="zh">用积分把所有小段加起来。根号里的式子就是动点的速率：每单位时间走过的距离。它永远不为负。如果动点在 $t$ 从 $a$ 到 $b$ 的过程中恰好把曲线描一次，积分就是几何弧长；如果描了两次，积分也会算两次。</p>
+
+<h3 id="worked-line">Worked example 1 &middot; 完整例题 1</h3>
+<p>Find the length of $x = 3t$, $y = 4t$ for $0 \le t \le 2$ with the formula, and compare with the distance $10$ from Section 1.</p>
+<p class="zh">用公式求 $x = 3t$，$y = 4t$ 在 $0 \le t \le 2$ 上的长度，并与第 1 节的距离 $10$ 比较。</p>
+<p class="step">Try first &middot; 先自己想</p>
+<p>Use $\dfrac{dx}{dt} = 3$ and $\dfrac{dy}{dt} = 4$. What is the speed? Integrate it from $0$ to $2$.</p>
+<p class="zh">用 $\dfrac{dx}{dt} = 3$ 和 $\dfrac{dy}{dt} = 4$。速率是多少？把它从 $0$ 到 $2$ 积分。</p>
+<details>
+  <summary>Show the worked solution &middot; 显示完整解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>$\dfrac{dx}{dt} = 3$ and $\dfrac{dy}{dt} = 4$. <span class="zh">$\dfrac{dx}{dt} = 3$，$\dfrac{dy}{dt} = 4$。</span></li>
+      <li>Speed: $\sqrt{3^2 + 4^2} = \sqrt{25} = 5$. <span class="zh">速率：$\sqrt{3^2 + 4^2} = \sqrt{25} = 5$。</span></li>
+      <li>$L = \displaystyle\int_0^2 5\,dt = [5t]_0^2 = 10 - 0 = 10$. This matches the distance formula. <span class="zh">$L = \displaystyle\int_0^2 5\,dt = [5t]_0^2 = 10 - 0 = 10$。与距离公式一致。</span></li>
+    </ol>
+    <p><strong>Answer: $L = 10$.</strong> <span class="zh"><strong>答案：$L = 10$。</strong></span></p>
+  </div>
+</details>
+
+<h3 id="worked-circle">Worked example 2 &middot; 完整例题 2</h3>
+<p>Find the length of $x = \cos t$, $y = \sin t$ for $0 \le t \le \pi$. Describe which part of the curve is traced.</p>
+<p class="zh">求 $x = \cos t$，$y = \sin t$ 在 $0 \le t \le \pi$ 上的长度，并说明描出了曲线的哪一部分。</p>
+<p class="step">Try first &middot; 先自己想</p>
+<p>Compute the speed first. Then integrate from $0$ to $\pi$. What shape is the path?</p>
+<p class="zh">先计算速率，再从 $0$ 到 $\pi$ 积分。路径是什么形状？</p>
+<details>
+  <summary>Show the worked solution &middot; 显示完整解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>$\dfrac{dx}{dt} = -\sin t$ and $\dfrac{dy}{dt} = \cos t$. <span class="zh">$\dfrac{dx}{dt} = -\sin t$，$\dfrac{dy}{dt} = \cos t$。</span></li>
+      <li>Speed: $\sqrt{(-\sin t)^2 + (\cos t)^2} = \sqrt{\sin^2 t + \cos^2 t} = \sqrt{1} = 1$. <span class="zh">速率：$\sqrt{(-\sin t)^2 + (\cos t)^2} = \sqrt{\sin^2 t + \cos^2 t} = \sqrt{1} = 1$。</span></li>
+      <li>$L = \displaystyle\int_0^\pi 1\,dt = \pi$. <span class="zh">$L = \displaystyle\int_0^\pi 1\,dt = \pi$。</span></li>
+      <li>Since $x^2 + y^2 = \cos^2 t + \sin^2 t = 1$, the path is the unit circle. At $t=0$ it is at $(1,0)$; at $t=\pi$ it is at $(-1,0)$, and $y = \sin t \ge 0$ in between. So it traces the upper half once. A full circle would have length $2\pi$, and half of it has length $\pi$. <span class="zh">因为 $x^2 + y^2 = \cos^2 t + \sin^2 t = 1$，路径是单位圆。$t=0$ 时在 $(1,0)$，$t=\pi$ 时在 $(-1,0)$，中间 $y = \sin t \ge 0$。所以它恰好描出上半圆一次。整圆周长是 $2\pi$，一半是 $\pi$。</span></li>
+    </ol>
+    <p><strong>Answer: $L = \pi$, the upper half of the unit circle, traced once.</strong> <span class="zh"><strong>答案：$L = \pi$，即单位圆的上半部分，恰好描一次。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step3">3. Vector-valued functions &middot; 向量值函数</h2>
+<p>
+  A vector-valued function packages the two parametric equations into one object. The position vector $\vec r(t)$ starts at the origin and ends at the point $(x(t),y(t))$:
+</p>
+<p class="zh">向量值函数把两个参数方程装进同一个对象。位置向量 $\vec r(t)$ 从原点出发，终点是 $(x(t),y(t))$：</p>
+<div class="display">
+$$\vec r(t) = \langle x(t),\,y(t)\rangle$$
+</div>
+<p>
+  To differentiate a vector, differentiate each component. The result is again a vector, not a scalar. The Chinese word for component is 分量.
+</p>
+<p class="zh">对向量求导，就是对每个分量分别求导。结果仍然是向量，不是标量。分量的英文是 component。</p>
+<div class="display" id="kp-vector-derivative">
+$$\vec r'(t) = \langle x'(t),\,y'(t)\rangle, \qquad \vec r''(t) = \langle x''(t),\,y''(t)\rangle$$
+</div>
+
+<h3 id="worked-vector">Worked example &middot; 完整例题</h3>
+<p>For $\vec r(t) = \langle t^2, e^t\rangle$, find the velocity $\vec v(t) = \vec r'(t)$, the acceleration $\vec a(t) = \vec r''(t)$, and both at $t = 0$.</p>
+<p class="zh">对于 $\vec r(t) = \langle t^2, e^t\rangle$，求速度 $\vec v(t) = \vec r'(t)$、加速度 $\vec a(t) = \vec r''(t)$，以及它们在 $t = 0$ 时的值。</p>
+<p class="step">Try first &middot; 先自己想</p>
+<p>Differentiate each component separately. Then substitute $t = 0$.</p>
+<p class="zh">分别对每个分量求导，再代入 $t = 0$。</p>
+<details>
+  <summary>Show the worked solution &middot; 显示完整解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>Position at $0$: $\vec r(0) = \langle 0^2, e^0\rangle = \langle 0,1\rangle$. <span class="zh">$0$ 时的位置：$\vec r(0) = \langle 0^2, e^0\rangle = \langle 0,1\rangle$。</span></li>
+      <li>Velocity: $\vec v(t) = \langle 2t, e^t\rangle$, so $\vec v(0) = \langle 0,1\rangle$. <span class="zh">速度：$\vec v(t) = \langle 2t, e^t\rangle$，所以 $\vec v(0) = \langle 0,1\rangle$。</span></li>
+      <li>Acceleration: $\vec a(t) = \langle 2, e^t\rangle$, so $\vec a(0) = \langle 2,1\rangle$. <span class="zh">加速度：$\vec a(t) = \langle 2, e^t\rangle$，所以 $\vec a(0) = \langle 2,1\rangle$。</span></li>
+    </ol>
+    <p><strong>Answer: $\vec v(t) = \langle 2t,e^t\rangle$, $\vec a(t) = \langle 2,e^t\rangle$; at $t=0$, $\vec v = \langle 0,1\rangle$ and $\vec a = \langle 2,1\rangle$.</strong> <span class="zh"><strong>答案：$\vec v(t) = \langle 2t,e^t\rangle$，$\vec a(t) = \langle 2,e^t\rangle$；$t=0$ 时，$\vec v = \langle 0,1\rangle$，$\vec a = \langle 2,1\rangle$。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step4">4. Speed: the magnitude of velocity &middot; 速率：速度的大小</h2>
+<p>
+  Velocity is a vector: it has direction and size. Speed is the size only, a nonnegative scalar. It is the magnitude $\|\vec v(t)\|$, computed with the distance formula on the components:
+</p>
+<p class="zh">速度是向量：有方向也有大小。速率只有大小，是一个非负的标量。它就是模 $\|\vec v(t)\|$，用分量按距离公式计算：</p>
+<div class="display" id="kp-speed">
+$$\text{speed} = \|\vec v(t)\| = \|\vec r'(t)\| = \sqrt{(x'(t))^2 + (y'(t))^2}$$
+</div>
+<p>
+  This is exactly the arc length integrand from Section 2. That is why arc length can be written $L = \displaystyle\int_a^b \|\vec v(t)\|\,dt$: distance is accumulated speed. Do not confuse the velocity vector with the scalar speed.
+</p>
+<p class="zh">这正是第 2 节弧长公式里的被积函数。所以弧长可以写成 $L = \displaystyle\int_a^b \|\vec v(t)\|\,dt$：距离就是速率的累积。不要把速度向量和标量速率混淆。</p>
+
+<h3 id="practice-vector">Practice &middot; 练习</h3>
+<p>For $\vec r(t) = \langle \sin 2t, \cos 2t\rangle$, find $\vec v(t)$, the speed, $\vec a(t)$, and the magnitude $\|\vec a(t)\|$.</p>
+<p class="zh">对于 $\vec r(t) = \langle \sin 2t, \cos 2t\rangle$，求 $\vec v(t)$、速率、$\vec a(t)$ 和模 $\|\vec a(t)\|$。</p>
+<details>
+  <summary>Show the solution &middot; 显示解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>$\vec v(t) = \langle 2\cos 2t, -2\sin 2t\rangle$. <span class="zh">$\vec v(t) = \langle 2\cos 2t, -2\sin 2t\rangle$。</span></li>
+      <li>Speed: $\|\vec v(t)\| = \sqrt{4\cos^2 2t + 4\sin^2 2t} = \sqrt{4} = 2$. The speed is constant. <span class="zh">速率：$\|\vec v(t)\| = \sqrt{4\cos^2 2t + 4\sin^2 2t} = \sqrt{4} = 2$。速率是常数。</span></li>
+      <li>$\vec a(t) = \langle -4\sin 2t, -4\cos 2t\rangle = -4\vec r(t)$. <span class="zh">$\vec a(t) = \langle -4\sin 2t, -4\cos 2t\rangle = -4\vec r(t)$。</span></li>
+      <li>$\|\vec a(t)\| = \sqrt{16\sin^2 2t + 16\cos^2 2t} = 4$. <span class="zh">$\|\vec a(t)\| = \sqrt{16\sin^2 2t + 16\cos^2 2t} = 4$。</span></li>
+    </ol>
+    <p>The path is the unit circle, traced at constant speed $2$. The acceleration points toward the center and has magnitude $4$. <span class="zh">路径是单位圆，以恒定速率 $2$ 描出。加速度指向圆心，大小为 $4$。</span></p>
+    <p><strong>Answer: $\vec v = \langle 2\cos 2t,-2\sin 2t\rangle$, speed $2$, $\vec a = \langle -4\sin 2t,-4\cos 2t\rangle$, $\|\vec a\| = 4$.</strong> <span class="zh"><strong>答案：$\vec v = \langle 2\cos 2t,-2\sin 2t\rangle$，速率 $2$，$\vec a = \langle -4\sin 2t,-4\cos 2t\rangle$，$\|\vec a\| = 4$。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="step5">5. Challenge practice: a cycloid &middot; 挑战练习：摆线</h2>
+<p>
+  A point on a rolling wheel follows $x = t - \sin t$, $y = 1 - \cos t$. Find its arc length for $0 \le t \le 2\pi$. Use the identity $1 - \cos t = 2\sin^2\dfrac{t}{2}$, and note that $\sin\dfrac{t}{2} \ge 0$ on $[0,2\pi]$.
+</p>
+<p class="zh">滚动轮子上一点的轨迹是 $x = t - \sin t$，$y = 1 - \cos t$。求它在 $0 \le t \le 2\pi$ 上的弧长。使用恒等式 $1 - \cos t = 2\sin^2\dfrac{t}{2}$，并注意在 $[0,2\pi]$ 上 $\sin\dfrac{t}{2} \ge 0$。</p>
+<p class="step">Try first &middot; 先自己想</p>
+<p>Write $\dfrac{dx}{dt}$ and $\dfrac{dy}{dt}$. Simplify the speed before integrating.</p>
+<p class="zh">写出 $\dfrac{dx}{dt}$ 和 $\dfrac{dy}{dt}$。先化简速率，再积分。</p>
+<details>
+  <summary>Show the solution &middot; 显示解答</summary>
+  <div class="step-box">
+    <ol>
+      <li>$\dfrac{dx}{dt} = 1 - \cos t$ and $\dfrac{dy}{dt} = \sin t$. <span class="zh">$\dfrac{dx}{dt} = 1 - \cos t$，$\dfrac{dy}{dt} = \sin t$。</span></li>
+      <li>
+        Speed squared: $(1-\cos t)^2 + \sin^2 t = 1 - 2\cos t + \cos^2 t + \sin^2 t = 2 - 2\cos t$.
+        <span class="zh">速率的平方：$(1-\cos t)^2 + \sin^2 t = 1 - 2\cos t + \cos^2 t + \sin^2 t = 2 - 2\cos t$。</span>
+      </li>
+      <li>
+        Using the identity: $2 - 2\cos t = 4\sin^2\dfrac{t}{2}$. So speed $= 2\left|\sin\dfrac{t}{2}\right| = 2\sin\dfrac{t}{2}$ on $[0,2\pi]$.
+        <span class="zh">用恒等式：$2 - 2\cos t = 4\sin^2\dfrac{t}{2}$。所以速率 $= 2\left|\sin\dfrac{t}{2}\right| = 2\sin\dfrac{t}{2}$，在 $[0,2\pi]$ 上成立。</span>
+      </li>
+      <li>
+        $L = \displaystyle\int_0^{2\pi} 2\sin\dfrac{t}{2}\,dt = \left[-4\cos\dfrac{t}{2}\right]_0^{2\pi} = -4\cos\pi + 4\cos 0 = 4 + 4 = 8$.
+        <span class="zh">$L = \displaystyle\int_0^{2\pi} 2\sin\dfrac{t}{2}\,dt = \left[-4\cos\dfrac{t}{2}\right]_0^{2\pi} = -4\cos\pi + 4\cos 0 = 4 + 4 = 8$。</span>
+      </li>
+    </ol>
+    <p><strong>Answer: $L = 8$.</strong> <span class="zh"><strong>答案：$L = 8$。</strong></span></p>
+  </div>
+</details>
+
+<!-- ===================================================================== -->
+<h2 id="mistakes">6. Common mistakes &middot; 常见错误</h2>
+<ul>
+  <li>
+    Using the straight-line distance between endpoints for a curved path. Arc length follows the path.
+    <span class="zh">对弯曲路径使用两端点之间的直线距离。弧长必须沿路径计算。</span>
+  </li>
+  <li>
+    Forgetting the "traced once" condition. $x = \cos t$, $y = \sin t$ on $[0,4\pi]$ goes around the circle twice, so the integral is $4\pi$, not $2\pi$.
+    <span class="zh">忘记“只描一次”的条件。$x = \cos t$，$y = \sin t$ 在 $[0,4\pi]$ 上绕圆两圈，所以积分是 $4\pi$，不是 $2\pi$。</span>
+  </li>
+  <li>
+    Leaving out the square root, or integrating with respect to $x$. The integrand is speed, and $dt$ matches the parameter.
+    <span class="zh">漏掉平方根，或对 $x$ 积分。被积函数是速率，微分应是与参数对应的 $dt$。</span>
+  </li>
+  <li>
+    Treating $\vec v(t)$ as a number. Velocity and acceleration are vectors; speed $\|\vec v(t)\|$ is a scalar.
+    <span class="zh">把 $\vec v(t)$ 当成一个数。速度和加速度是向量；速率 $\|\vec v(t)\|$ 才是标量。</span>
+  </li>
+</ul>
+
+<!-- ===================================================================== -->
+<h2 id="quiz">7. Check yourself &middot; 自测</h2>
+<p>Pick an answer. You get feedback right away. Each question has one correct answer.</p>
+<p class="zh">选一个答案，马上会看到对错。每题只有一个正确答案。</p>
+
+<div class="quiz">
+
+  <div class="q" data-answer="0">
+    <p>1. Which integral gives the arc length of $x = t^2$, $y = t^3$ for $0 \le t \le 1$?</p>
+    <p class="zh">1. 哪个积分给出 $x = t^2$，$y = t^3$ 在 $0 \le t \le 1$ 上的弧长？</p>
+    <div class="opts">
+      <button type="button">$\displaystyle\int_0^1 \sqrt{4t^2+9t^4}\,dt$</button>
+      <button type="button">$\displaystyle\int_0^1 \sqrt{2t+3t^2}\,dt$</button>
+      <button type="button">$\displaystyle\int_0^1 (2t+3t^2)\,dt$</button>
+      <button type="button">$\displaystyle\int_0^1 \sqrt{4t^2-9t^4}\,dt$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$x' = 2t$, $y' = 3t^2$. Speed $= \sqrt{(2t)^2 + (3t^2)^2} = \sqrt{4t^2 + 9t^4}$. Integrate with $dt$.
+      <span class="zh">$x' = 2t$，$y' = 3t^2$。速率 $= \sqrt{(2t)^2 + (3t^2)^2} = \sqrt{4t^2 + 9t^4}$。用 $dt$ 积分。</span></p>
+  </div>
+
+  <div class="q" data-answer="2">
+    <p>2. A particle has $\vec r(t) = \langle 3t,4t\rangle$. What is its speed?</p>
+    <p class="zh">2. 质点的 $\vec r(t) = \langle 3t,4t\rangle$。它的速率是多少？</p>
+    <div class="opts">
+      <button type="button">$3$</button>
+      <button type="button">$4$</button>
+      <button type="button">$5$</button>
+      <button type="button">$7$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\vec v = \langle 3,4\rangle$, so speed $= \sqrt{3^2+4^2} = 5$.
+      <span class="zh">$\vec v = \langle 3,4\rangle$，所以速率 $= \sqrt{3^2+4^2} = 5$。</span></p>
+  </div>
+
+  <div class="q" data-answer="1">
+    <p>3. For $\vec r(t) = \langle t^2,e^t\rangle$, what is $\vec a(0)$?</p>
+    <p class="zh">3. 对于 $\vec r(t) = \langle t^2,e^t\rangle$，$\vec a(0)$ 是什么？</p>
+    <div class="opts">
+      <button type="button">$\langle 0,1\rangle$</button>
+      <button type="button">$\langle 2,1\rangle$</button>
+      <button type="button">$\langle 2t,e^t\rangle$</button>
+      <button type="button">$\langle 2,e^t\rangle$</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+    <p class="explain" hidden>$\vec v = \langle 2t,e^t\rangle$ and $\vec a = \langle 2,e^t\rangle$. At $t=0$, $\vec a = \langle 2,1\rangle$.
+      <span class="zh">$\vec v = \langle 2t,e^t\rangle$，$\vec a = \langle 2,e^t\rangle$。$t=0$ 时，$\vec a = \langle 2,1\rangle$。</span></p>
+  </div>
+
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="source">Primary source &middot; 主要来源</h2>
+<p class="callout">
+  Read <a href="https://tutorial.math.lamar.edu/classes/calcii/paraarclength.aspx">Paul's Online Math Notes: Arc Length with Parametric Equations</a>. It derives $L = \displaystyle\int_\alpha^\beta \sqrt{(dx/dt)^2 + (dy/dt)^2}\,dt$ and states the "traced once" assumption. For vector-valued functions, read <a href="https://tutorial.math.lamar.edu/classes/calcii/vectorfcnscalculus.aspx">Calculus with Vector Functions</a> (component-by-component derivatives) and <a href="https://tutorial.math.lamar.edu/classes/calcii/velocity_acceleration.aspx">Velocity and Acceleration</a> (velocity $\vec r'$, acceleration $\vec r''$, speed $\|\vec r'\|$). Read after you have tried Sections 1 to 4.
+  <span class="zh">请阅读 <a href="https://tutorial.math.lamar.edu/classes/calcii/paraarclength.aspx">Paul's Online Math Notes：Arc Length with Parametric Equations</a>。它推导 $L = \displaystyle\int_\alpha^\beta \sqrt{(dx/dt)^2 + (dy/dt)^2}\,dt$，并说明“只描一次”的假设。向量值函数请读 <a href="https://tutorial.math.lamar.edu/classes/calcii/vectorfcnscalculus.aspx">Calculus with Vector Functions</a>（逐分量求导）和 <a href="https://tutorial.math.lamar.edu/classes/calcii/velocity_acceleration.aspx">Velocity and Acceleration</a>（速度 $\vec r'$、加速度 $\vec r''$、速率 $\|\vec r'\|$）。请在自己做完第 1 至 4 节之后再读。</span>
+</p>
+<p>
+  Reference sheet: <a href="../reference/parametric-and-vectors.html">one-page reference: parametric equations and vector-valued functions</a>.
+</p>
+<p class="zh">参考页：<a href="../reference/parametric-and-vectors.html">参数方程与向量值函数一页速查表</a>。</p>
+
+<h2 id="next">Next time &middot; 下次课</h2>
+<p>
+  Topic 9.5 reverses the process: given a velocity or acceleration vector and an initial condition, integrate component by component to recover position. Topic 9.6 then uses all of this for planar motion: displacement, distance traveled, and whether a particle speeds up or slows down.
+</p>
+<p class="zh">9.5 是反过来：给定速度或加速度向量以及初始条件，逐分量积分求位置。9.6 则把这些用于平面运动：位移、路程，以及质点是在加速还是减速。</p>
+
+<footer>
+  Got a question about this lesson? Ask your teacher (the agent) in the chat. Ask about any step, even if it feels basic.
+  <span class="zh">对这节课有问题吗？在聊天里问你的老师（也就是我）。任何一步不懂都可以问，哪怕看起来很基础。</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference: Parametric Equations and Vector-Valued Functions / 参考：参数方程与向量值函数</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script src="../../assets/katex/katex.min.js" defer></script>
+  <script src="../../assets/katex/contrib/auto-render.min.js" defer></script>
+  <script src="../../assets/math.js" defer></script>
+</head>
+<body>
+
+<p class="kicker">AP Calculus BC &middot; Reference / 参考页</p>
+<h1>Parametric Equations and Vector-Valued Functions</h1>
+<p class="zh-sub">参数方程与向量值函数</p>
+<p class="lede">From <a href="../lessons/0018-parametric-derivatives.html">Lesson 0018</a> (Topics 9.1&ndash;9.2) and <a href="../lessons/0019-parametric-arc-length-and-vectors.html">Lesson 0019</a> (Topics 9.3&ndash;9.4).</p>
+<p class="zh">来自<a href="../lessons/0018-parametric-derivatives.html">第 0018 课</a>（9.1–9.2）和<a href="../lessons/0019-parametric-arc-length-and-vectors.html">第 0019 课</a>（9.3–9.4）。</p>
+
+<h2>Slope (9.1) <span class="zh-inline">斜率（9.1）</span></h2>
+<div class="display">
+$$\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{y'(t)}{x'(t)}, \qquad \frac{dx}{dt} \ne 0$$
+$$\text{Horizontal tangent: } \frac{dy}{dt} = 0 \ \text{and}\ \frac{dx}{dt} \ne 0$$
+$$\text{Vertical tangent: } \frac{dx}{dt} = 0 \ \text{and}\ \frac{dy}{dt} \ne 0$$
+</div>
+<p>Point first, then slope. The tangent line at $t = t_0$ uses $(x(t_0),y(t_0))$ and the slope at $t_0$.</p>
+<p class="zh">先求点，再求斜率。$t = t_0$ 处的切线要用 $(x(t_0),y(t_0))$ 和 $t_0$ 处的斜率。</p>
+
+<h2>Second derivative (9.2) <span class="zh-inline">二阶导数（9.2）</span></h2>
+<div class="display">
+$$\frac{d^2y}{dx^2} = \frac{\dfrac{d}{dt}\left(\dfrac{dy}{dx}\right)}{\dfrac{dx}{dt}}, \qquad \frac{dx}{dt} \ne 0$$
+</div>
+<p>Positive means concave up; negative means concave down. The sign of $\dfrac{dx}{dt}$ matters, so do not drop the denominator.</p>
+<p class="zh">为正表示凹向上；为负表示凹向下。$\dfrac{dx}{dt}$ 的符号有影响，所以不能漏掉分母。</p>
+
+<h2>Arc length and speed (9.3) <span class="zh-inline">弧长与速率（9.3）</span></h2>
+<div class="display">
+$$L = \int_a^b \sqrt{\left(\frac{dx}{dt}\right)^2 + \left(\frac{dy}{dt}\right)^2}\,dt = \int_a^b \|\vec v(t)\|\,dt$$
+</div>
+<p>The integrand is speed, the distance traveled per unit time. The formula gives geometric arc length when the curve is traced exactly once on $[a,b]$.</p>
+<p class="zh">被积函数是速率，即每单位时间走过的距离。只有当曲线在 $[a,b]$ 上恰好描一次时，公式才给出几何弧长。</p>
+
+<h2>Vector-valued functions (9.4) <span class="zh-inline">向量值函数（9.4）</span></h2>
+<div class="display">
+$$\vec r(t) = \langle x(t),y(t)\rangle$$
+$$\vec v(t) = \vec r'(t) = \langle x'(t),y'(t)\rangle, \qquad \vec a(t) = \vec r''(t) = \langle x''(t),y''(t)\rangle$$
+$$\|\vec v(t)\| = \sqrt{(x'(t))^2 + (y'(t))^2} \quad \text{(speed, a scalar)}$$
+</div>
+<p>Velocity and acceleration are vectors. Speed is the magnitude of velocity. Differentiate component by component: 分量 component, 位置向量 position vector, 速度 velocity, 加速度 acceleration, 速率 speed.</p>
+<p class="zh">速度和加速度是向量。速率是速度的模。逐分量求导：component 分量，position vector 位置向量，velocity 速度，acceleration 加速度，speed 速率。</p>
+
+<h2>Checked results <span class="zh-inline">已验算结果</span></h2>
+<div class="display">
+$$x = t^2+1,\ y = t^3-3t \text{ at } t=2: \quad (5,2),\quad \frac{dy}{dx} = \frac{9}{4},\quad \frac{d^2y}{dx^2} = \frac{15}{32}$$
+$$x = t^2,\ y = t^3\ (t\ne0): \quad \frac{dy}{dx} = \frac{3t}{2},\quad \frac{d^2y}{dx^2} = \frac{3}{4t}$$
+$$x = t^2,\ y = t^4\ (t\ne0): \quad \frac{dy}{dx} = 2t^2,\quad \frac{d^2y}{dx^2} = 2 \quad (\text{check: } y = x^2)$$
+$$x = 3t,\ y = 4t,\ 0\le t\le2: \quad L = \int_0^2 5\,dt = 10$$
+$$x = \cos t,\ y = \sin t,\ 0\le t\le\pi: \quad L = \int_0^\pi 1\,dt = \pi \quad (\text{upper unit semicircle})$$
+$$x = t-\sin t,\ y = 1-\cos t,\ 0\le t\le2\pi: \quad L = \int_0^{2\pi} 2\sin\tfrac{t}{2}\,dt = 8$$
+$$\vec r = \langle t^2,e^t\rangle \text{ at } t=0: \quad \vec v = \langle0,1\rangle,\quad \text{speed } 1,\quad \vec a = \langle2,1\rangle$$
+$$\vec r = \langle\sin2t,\cos2t\rangle: \quad \text{speed } 2,\quad \vec a = -4\vec r,\quad \|\vec a\| = 4$$
+</div>
+
+<h2>Traps <span class="zh-inline">陷阱</span></h2>
+<ul>
+  <li>
+    $\dfrac{d^2y}{dx^2} \ne \dfrac{d^2y/dt^2}{d^2x/dt^2}$. Differentiate the slope in $t$, then divide by $\dfrac{dx}{dt}$.
+    <span class="zh">$\dfrac{d^2y}{dx^2} \ne \dfrac{d^2y/dt^2}{d^2x/dt^2}$。先把斜率对 $t$ 求导，再除以 $\dfrac{dx}{dt}$。</span>
+  </li>
+  <li>
+    Using $\dfrac{dy}{dx} = \dfrac{y'(t)}{x'(t)}$ when $x'(t) = 0$. Check for a vertical tangent; if both rates are zero, investigate further.
+    <span class="zh">在 $x'(t) = 0$ 时仍用 $\dfrac{dy}{dx} = \dfrac{y'(t)}{x'(t)}$。应改判竖直切线；若两个变化率都为 $0$，还需进一步分析。</span>
+  </li>
+  <li>
+    Using endpoint distance for a curved path, or forgetting that $[0,4\pi]$ traces the unit circle twice.
+    <span class="zh">对弯曲路径使用端点距离，或忘记 $[0,4\pi]$ 会把单位圆描两圈。</span>
+  </li>
+  <li>
+    Dropping the square root in speed, or integrating speed with $dx$ instead of $dt$.
+    <span class="zh">求速率时漏掉平方根，或把速率用 $dx$ 而不是 $dt$ 积分。</span>
+  </li>
+  <li>
+    Confusing the velocity vector $\vec v$ with the scalar speed $\|\vec v\|$, or treating acceleration as a scalar.
+    <span class="zh">混淆速度向量 $\vec v$ 和标量速率 $\|\vec v\|$，或把加速度当成标量。</span>
+  </li>
+</ul>
+
+<footer>
+  Method sources: <a href="https://tutorial.math.lamar.edu/classes/calcii/paratangent.aspx">Paul's: Tangents with Parametric Equations</a> and <a href="https://tutorial.math.lamar.edu/classes/calcii/paraarclength.aspx">Arc Length with Parametric Equations</a>; <a href="https://tutorial.math.lamar.edu/classes/calcii/vectorfcnscalculus.aspx">Calculus with Vector Functions</a>. Check results against your course formula sheet.
+  <span class="zh">方法来源：<a href="https://tutorial.math.lamar.edu/classes/calcii/paratangent.aspx">Paul's：Tangents with Parametric Equations</a>、<a href="https://tutorial.math.lamar.edu/classes/calcii/paraarclength.aspx">Arc Length with Parametric Equations</a>；<a href="https://tutorial.math.lamar.edu/classes/calcii/vectorfcnscalculus.aspx">Calculus with Vector Functions</a>。请与你们课程的公式表核对。</span>
+</footer>
+
+</body>
+</html>
